@@ -1,0 +1,36 @@
+var class__file_8h =
+[
+    [ "MemberInfo", "structMemberInfo.html", "structMemberInfo" ],
+    [ "ClassFile", "structClassFile.html", "structClassFile" ],
+    [ "CLASS_FILE_MAGIC", "class__file_8h_ac969475f5e69112ea4c586cf081973ce.html#ac969475f5e69112ea4c586cf081973ce", null ],
+    [ "CLASS_FILE_MAX_MAJOR", "class__file_8h_a570262809f016e950721fcdf7d66b46d.html#a570262809f016e950721fcdf7d66b46d", null ],
+    [ "CLASS_FILE_MIN_MAJOR", "class__file_8h_a9c3e20dac2dff4317a17e888de96db45.html#a9c3e20dac2dff4317a17e888de96db45", null ],
+    [ "ClassFile", "class__file_8h_aa07e89a6a70b8f868c66e1f8e2a8956f.html#aa07e89a6a70b8f868c66e1f8e2a8956f", null ],
+    [ "FieldInfo", "class__file_8h_ab581852e3f949a4cbee43e18a341e4ff.html#ab581852e3f949a4cbee43e18a341e4ff", null ],
+    [ "MemberInfo", "class__file_8h.html#a8b38e28afb68220e2883e1a771ff061d", null ],
+    [ "MethodInfo", "class__file_8h_ac4013f8796f3a421c21ebfbd086ea477.html#ac4013f8796f3a421c21ebfbd086ea477", null ],
+    [ "AccessFlag", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88", [
+      [ "ACC_PUBLIC", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ad6addf2497a04181c180bee6a0fc98d7", null ],
+      [ "ACC_PRIVATE", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a731a95fbfab2cc573d34f824c68103da", null ],
+      [ "ACC_PROTECTED", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ad1378b6f4a9d71ae89f08ff9c41e2643", null ],
+      [ "ACC_STATIC", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a881208cf77b17d32dfc923ff4541c1fe", null ],
+      [ "ACC_FINAL", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ab78a5bd0833ef7c394ee026acdfb166f", null ],
+      [ "ACC_SUPER", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a59ef122665d2a44976860b18e074e8a2", null ],
+      [ "ACC_SYNCHRONIZED", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ad1b97438d7d91ae90cbe69668b25e0e9", null ],
+      [ "ACC_VOLATILE", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a062990ad544d7fe6f1910880dcce455e", null ],
+      [ "ACC_BRIDGE", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a69ae3efc84a507f0dab732f391a29243", null ],
+      [ "ACC_TRANSIENT", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a63a2d0424d59c2fed955a1633974f50a", null ],
+      [ "ACC_VARARGS", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a4103e9877019a62fd8ad9576db36d889", null ],
+      [ "ACC_NATIVE", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a94900e08f1643779887f4eb0e1e16f1f", null ],
+      [ "ACC_INTERFACE", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a6d061156e0c1a7d2fd2612cdfc22cc9e", null ],
+      [ "ACC_ABSTRACT", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ac326b159ac221f52e4eb29b48d0da481", null ],
+      [ "ACC_STRICT", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a76a7711c5903238a058555ac603ac435", null ],
+      [ "ACC_SYNTHETIC", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a980b3db8759afd4fd626103668481058", null ],
+      [ "ACC_ANNOTATION", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88abedbd225ab565bd9c53fb8fb8c9d7d0a", null ],
+      [ "ACC_ENUM", "class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88af7ec80e4cc96c1779ff701cad295637a", null ]
+    ] ],
+    [ "class_file_free", "class__file_8h_ac2a903ca90c86598f6612739f8512e37.html#ac2a903ca90c86598f6612739f8512e37", null ],
+    [ "class_file_java_version_name", "class__file_8h_a1488a5c13c0917b99c96fe5423a8111f.html#a1488a5c13c0917b99c96fe5423a8111f", null ],
+    [ "class_file_load", "class__file_8h_afca325cddcf76296ad1d4eca4a24314f.html#afca325cddcf76296ad1d4eca4a24314f", null ],
+    [ "class_file_parse", "class__file_8h_a8bc663930bdac699e4e19800697e9239.html#a8bc663930bdac699e4e19800697e9239", null ]
+];

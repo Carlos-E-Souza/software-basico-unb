@@ -1,0 +1,212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de src/classfile/attr_free.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('attr__free_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">attr_free.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="attr__free_8c.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="attributes_8h.html">classfile/attributes.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="attr__free_8c_a1c4615dd940871a6ef43c99653bf8e90.html#a1c4615dd940871a6ef43c99653bf8e90">   17</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="attr__free_8c_a1c4615dd940871a6ef43c99653bf8e90.html#a1c4615dd940871a6ef43c99653bf8e90">code_free</a>(<a class="code hl_struct" href="structCodeAttribute.html">CodeAttribute</a> *code)</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">if</span> (code == NULL) {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    }</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    free(code-&gt;<a class="code hl_variable" href="structCodeAttribute_a95d8e9c3e0b93220defcbc9852ec6c27.html#a95d8e9c3e0b93220defcbc9852ec6c27">code</a>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    free(code-&gt;<a class="code hl_variable" href="structCodeAttribute_ab959e73e03d3410e43305cf066bae678.html#ab959e73e03d3410e43305cf066bae678">exception_table</a>);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_function" href="attr__free_8c_a7428f34581ac7bb483d2f8c7c169feaf.html#a7428f34581ac7bb483d2f8c7c169feaf">attributes_free</a>(code-&gt;<a class="code hl_variable" href="structCodeAttribute_a20a1bcfbaf3fa38de894cdfc631417fc.html#a20a1bcfbaf3fa38de894cdfc631417fc">attributes</a>, code-&gt;<a class="code hl_variable" href="structCodeAttribute_a7a5c471692a3376b19d7b55b034b7c45.html#a7a5c471692a3376b19d7b55b034b7c45">attributes_count</a>);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    free(code);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="}">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="attr__free_8c_a7428f34581ac7bb483d2f8c7c169feaf.html#a7428f34581ac7bb483d2f8c7c169feaf">   28</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="attr__free_8c_a7428f34581ac7bb483d2f8c7c169feaf.html#a7428f34581ac7bb483d2f8c7c169feaf">attributes_free</a>(<a class="code hl_struct" href="structAttributeInfo.html">AttributeInfo</a> *attributes, uint16_t count)</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    uint16_t i, j;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">if</span> (attributes == NULL) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">for</span> (i = 0; i &lt; count; i++) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <a class="code hl_struct" href="structAttributeInfo.html">AttributeInfo</a> *a = &amp;attributes[i];</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">switch</span> (a-&gt;<a class="code hl_variable" href="structAttributeInfo_a283781fbedf49fbdd942ec68731b7ede.html#a283781fbedf49fbdd942ec68731b7ede">kind</a>) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeadc871c647416d0877783475a04bbc16f">ATTR_CODE</a>:</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            <a class="code hl_function" href="attr__free_8c_a1c4615dd940871a6ef43c99653bf8e90.html#a1c4615dd940871a6ef43c99653bf8e90">code_free</a>(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo_ac6aa16bfaf7eb5a17c7678e3013b50a8.html#ac6aa16bfaf7eb5a17c7678e3013b50a8">code</a>);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea0f3228178ac1c63f9511df5675d574b2">ATTR_STACK_MAP_TABLE</a>:</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            <span class="keywordflow">for</span> (j = 0; j &lt; a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ae241e7a36c3e309df5fb44aeb87f7844">stack_map_table</a>.<a class="code hl_variable" href="structAttributeInfo_a8f18254b2d1ec48416a3c8b68dca2617.html#a8f18254b2d1ec48416a3c8b68dca2617">number_of_entries</a>; j++) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ae241e7a36c3e309df5fb44aeb87f7844">stack_map_table</a>.<a class="code hl_variable" href="structAttributeInfo_a1e0b23529ed5252cd1e305298d5b6483.html#a1e0b23529ed5252cd1e305298d5b6483">entries</a>[j].<a class="code hl_variable" href="structStackMapFrame_abcb6101e203b8893bf91ad71ccd1aa43.html#abcb6101e203b8893bf91ad71ccd1aa43">locals</a>);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ae241e7a36c3e309df5fb44aeb87f7844">stack_map_table</a>.<a class="code hl_variable" href="structAttributeInfo_a1e0b23529ed5252cd1e305298d5b6483.html#a1e0b23529ed5252cd1e305298d5b6483">entries</a>[j].<a class="code hl_variable" href="structStackMapFrame_a942546a60c6848c57fe5bf423f42f445.html#a942546a60c6848c57fe5bf423f42f445">stack</a>);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ae241e7a36c3e309df5fb44aeb87f7844">stack_map_table</a>.<a class="code hl_variable" href="structAttributeInfo_a1e0b23529ed5252cd1e305298d5b6483.html#a1e0b23529ed5252cd1e305298d5b6483">entries</a>);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeaf07e15278dc9d4e34e5b232b694017a0">ATTR_EXCEPTIONS</a>:</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#af5a6021d152a3c9412aec88e012f2448">exceptions</a>.<a class="code hl_variable" href="structAttributeInfo_a8f76c675c6a195e70bf38da5674de68a.html#a8f76c675c6a195e70bf38da5674de68a">exception_index_table</a>);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeaf6f7102313ee386b1a04b45dd65f46fa">ATTR_INNER_CLASSES</a>:</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#a0214066bde31cc00b7fef182331f30fd">inner_classes</a>.<a class="code hl_variable" href="structAttributeInfo_a9899290301727091016bdb97e2f2a8a8.html#a9899290301727091016bdb97e2f2a8a8">classes</a>);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adead12ef7b90debd37d55e575042d401e12">ATTR_LINE_NUMBER_TABLE</a>:</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ae3ef2214db16e9a1ff9993347f62d6f0">line_numbers</a>.<a class="code hl_variable" href="structAttributeInfo_a84d9ff200e104b3ab9082b27c9ac972f.html#a84d9ff200e104b3ab9082b27c9ac972f">line_number_table</a>);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea3f8499e52b7ac45b061792181c7824f8">ATTR_LOCAL_VARIABLE_TABLE</a>:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeadbfa59750ee207db0e944b7e4e4727da">ATTR_LOCAL_VARIABLE_TYPE_TABLE</a>:</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ac164231f35cf5a9492fccc9801f8e55d">local_variables</a>.<a class="code hl_variable" href="structAttributeInfo_ac3c376a1bf53ea00411447e98daa8d0f.html#ac3c376a1bf53ea00411447e98daa8d0f">local_variable_table</a>);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea758775bbdabe6487ec875712ee21cfbd">ATTR_BOOTSTRAP_METHODS</a>:</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <span class="keywordflow">for</span> (j = 0; j &lt; a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ae39d62f180944776cf30d40d52d6ed38">bootstrap</a>.<a class="code hl_variable" href="structAttributeInfo_ad1711677dc575a5755f825dab8f2dbdb.html#ad1711677dc575a5755f825dab8f2dbdb">num_bootstrap_methods</a>; j++) {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ae39d62f180944776cf30d40d52d6ed38">bootstrap</a>.<a class="code hl_variable" href="structAttributeInfo_acd114e6634c22dd596d0481ec74ce4ae.html#acd114e6634c22dd596d0481ec74ce4ae">bootstrap_methods</a>[j].<a class="code hl_variable" href="structBootstrapMethod_a85dca00e87a3ab42aaf3905c3cb5ab3d.html#a85dca00e87a3ab42aaf3905c3cb5ab3d">bootstrap_arguments</a>);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            }</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo.html#ae39d62f180944776cf30d40d52d6ed38">bootstrap</a>.<a class="code hl_variable" href="structAttributeInfo_acd114e6634c22dd596d0481ec74ce4ae.html#acd114e6634c22dd596d0481ec74ce4ae">bootstrap_methods</a>);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea3b3cacd0afda8882a34d8eef5a2c5ca6">ATTR_UNKNOWN</a>:</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            free(a-&gt;<a class="code hl_variable" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">info</a>.<a class="code hl_variable" href="structAttributeInfo_a46398fe9982554e58c123e4bf704119e.html#a46398fe9982554e58c123e4bf704119e">raw</a>);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keywordflow">break</span>; <span class="comment">/* tipos sem memória própria */</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        }</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    free(attributes);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
+</div>
+<div class="ttc" id="aattr__free_8c_a1c4615dd940871a6ef43c99653bf8e90_html_a1c4615dd940871a6ef43c99653bf8e90"><div class="ttname"><a href="attr__free_8c_a1c4615dd940871a6ef43c99653bf8e90.html#a1c4615dd940871a6ef43c99653bf8e90">code_free</a></div><div class="ttdeci">static void code_free(CodeAttribute *code)</div><div class="ttdoc">Libera o conteúdo de um atributo Code.</div><div class="ttdef"><b>Definição</b> <a href="#l00017">attr_free.c:17</a></div></div>
+<div class="ttc" id="aattr__free_8c_a7428f34581ac7bb483d2f8c7c169feaf_html_a7428f34581ac7bb483d2f8c7c169feaf"><div class="ttname"><a href="attr__free_8c_a7428f34581ac7bb483d2f8c7c169feaf.html#a7428f34581ac7bb483d2f8c7c169feaf">attributes_free</a></div><div class="ttdeci">void attributes_free(AttributeInfo *attributes, uint16_t count)</div><div class="ttdoc">Libera um vetor de atributos e todo o conteúdo interno.</div><div class="ttdef"><b>Definição</b> <a href="#l00028">attr_free.c:28</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adea0f3228178ac1c63f9511df5675d574b2"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea0f3228178ac1c63f9511df5675d574b2">ATTR_STACK_MAP_TABLE</a></div><div class="ttdeci">@ ATTR_STACK_MAP_TABLE</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00018">attribute_info.h:18</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adea3b3cacd0afda8882a34d8eef5a2c5ca6"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea3b3cacd0afda8882a34d8eef5a2c5ca6">ATTR_UNKNOWN</a></div><div class="ttdeci">@ ATTR_UNKNOWN</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00015">attribute_info.h:15</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adea3f8499e52b7ac45b061792181c7824f8"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea3f8499e52b7ac45b061792181c7824f8">ATTR_LOCAL_VARIABLE_TABLE</a></div><div class="ttdeci">@ ATTR_LOCAL_VARIABLE_TABLE</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00026">attribute_info.h:26</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adea758775bbdabe6487ec875712ee21cfbd"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea758775bbdabe6487ec875712ee21cfbd">ATTR_BOOTSTRAP_METHODS</a></div><div class="ttdeci">@ ATTR_BOOTSTRAP_METHODS</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00029">attribute_info.h:29</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adead12ef7b90debd37d55e575042d401e12"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adead12ef7b90debd37d55e575042d401e12">ATTR_LINE_NUMBER_TABLE</a></div><div class="ttdeci">@ ATTR_LINE_NUMBER_TABLE</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00025">attribute_info.h:25</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adeadbfa59750ee207db0e944b7e4e4727da"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeadbfa59750ee207db0e944b7e4e4727da">ATTR_LOCAL_VARIABLE_TYPE_TABLE</a></div><div class="ttdeci">@ ATTR_LOCAL_VARIABLE_TYPE_TABLE</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00027">attribute_info.h:27</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adeadc871c647416d0877783475a04bbc16f"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeadc871c647416d0877783475a04bbc16f">ATTR_CODE</a></div><div class="ttdeci">@ ATTR_CODE</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00017">attribute_info.h:17</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adeaf07e15278dc9d4e34e5b232b694017a0"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeaf07e15278dc9d4e34e5b232b694017a0">ATTR_EXCEPTIONS</a></div><div class="ttdeci">@ ATTR_EXCEPTIONS</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00019">attribute_info.h:19</a></div></div>
+<div class="ttc" id="aattribute__info_8h_ae35a381d74eb7257124045a96ae47ade_html_ae35a381d74eb7257124045a96ae47adeaf6f7102313ee386b1a04b45dd65f46fa"><div class="ttname"><a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeaf6f7102313ee386b1a04b45dd65f46fa">ATTR_INNER_CLASSES</a></div><div class="ttdeci">@ ATTR_INNER_CLASSES</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00020">attribute_info.h:20</a></div></div>
+<div class="ttc" id="aattributes_8h_html"><div class="ttname"><a href="attributes_8h.html">attributes.h</a></div><div class="ttdoc">Leitura, consulta e liberação de atributos (attribute_info).</div></div>
+<div class="ttc" id="astructAttributeInfo_a1e0b23529ed5252cd1e305298d5b6483_html_a1e0b23529ed5252cd1e305298d5b6483"><div class="ttname"><a href="structAttributeInfo_a1e0b23529ed5252cd1e305298d5b6483.html#a1e0b23529ed5252cd1e305298d5b6483">AttributeInfo::entries</a></div><div class="ttdeci">StackMapFrame * entries</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00163">attribute_info.h:163</a></div></div>
+<div class="ttc" id="astructAttributeInfo_a283781fbedf49fbdd942ec68731b7ede_html_a283781fbedf49fbdd942ec68731b7ede"><div class="ttname"><a href="structAttributeInfo_a283781fbedf49fbdd942ec68731b7ede.html#a283781fbedf49fbdd942ec68731b7ede">AttributeInfo::kind</a></div><div class="ttdeci">AttributeKind kind</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00128">attribute_info.h:128</a></div></div>
+<div class="ttc" id="astructAttributeInfo_a46398fe9982554e58c123e4bf704119e_html_a46398fe9982554e58c123e4bf704119e"><div class="ttname"><a href="structAttributeInfo_a46398fe9982554e58c123e4bf704119e.html#a46398fe9982554e58c123e4bf704119e">AttributeInfo::raw</a></div><div class="ttdeci">uint8_t * raw</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00170">attribute_info.h:170</a></div></div>
+<div class="ttc" id="astructAttributeInfo_a84d9ff200e104b3ab9082b27c9ac972f_html_a84d9ff200e104b3ab9082b27c9ac972f"><div class="ttname"><a href="structAttributeInfo_a84d9ff200e104b3ab9082b27c9ac972f.html#a84d9ff200e104b3ab9082b27c9ac972f">AttributeInfo::line_number_table</a></div><div class="ttdeci">LineNumberEntry * line_number_table</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00153">attribute_info.h:153</a></div></div>
+<div class="ttc" id="astructAttributeInfo_a8f18254b2d1ec48416a3c8b68dca2617_html_a8f18254b2d1ec48416a3c8b68dca2617"><div class="ttname"><a href="structAttributeInfo_a8f18254b2d1ec48416a3c8b68dca2617.html#a8f18254b2d1ec48416a3c8b68dca2617">AttributeInfo::number_of_entries</a></div><div class="ttdeci">uint16_t number_of_entries</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00162">attribute_info.h:162</a></div></div>
+<div class="ttc" id="astructAttributeInfo_a8f76c675c6a195e70bf38da5674de68a_html_a8f76c675c6a195e70bf38da5674de68a"><div class="ttname"><a href="structAttributeInfo_a8f76c675c6a195e70bf38da5674de68a.html#a8f76c675c6a195e70bf38da5674de68a">AttributeInfo::exception_index_table</a></div><div class="ttdeci">uint16_t * exception_index_table</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00136">attribute_info.h:136</a></div></div>
+<div class="ttc" id="astructAttributeInfo_a9899290301727091016bdb97e2f2a8a8_html_a9899290301727091016bdb97e2f2a8a8"><div class="ttname"><a href="structAttributeInfo_a9899290301727091016bdb97e2f2a8a8.html#a9899290301727091016bdb97e2f2a8a8">AttributeInfo::classes</a></div><div class="ttdeci">InnerClassEntry * classes</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00141">attribute_info.h:141</a></div></div>
+<div class="ttc" id="astructAttributeInfo_ac3c376a1bf53ea00411447e98daa8d0f_html_ac3c376a1bf53ea00411447e98daa8d0f"><div class="ttname"><a href="structAttributeInfo_ac3c376a1bf53ea00411447e98daa8d0f.html#ac3c376a1bf53ea00411447e98daa8d0f">AttributeInfo::local_variable_table</a></div><div class="ttdeci">LocalVariableEntry * local_variable_table</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00158">attribute_info.h:158</a></div></div>
+<div class="ttc" id="astructAttributeInfo_ac6aa16bfaf7eb5a17c7678e3013b50a8_html_ac6aa16bfaf7eb5a17c7678e3013b50a8"><div class="ttname"><a href="structAttributeInfo_ac6aa16bfaf7eb5a17c7678e3013b50a8.html#ac6aa16bfaf7eb5a17c7678e3013b50a8">AttributeInfo::code</a></div><div class="ttdeci">CodeAttribute * code</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00132">attribute_info.h:132</a></div></div>
+<div class="ttc" id="astructAttributeInfo_acd114e6634c22dd596d0481ec74ce4ae_html_acd114e6634c22dd596d0481ec74ce4ae"><div class="ttname"><a href="structAttributeInfo_acd114e6634c22dd596d0481ec74ce4ae.html#acd114e6634c22dd596d0481ec74ce4ae">AttributeInfo::bootstrap_methods</a></div><div class="ttdeci">BootstrapMethod * bootstrap_methods</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00168">attribute_info.h:168</a></div></div>
+<div class="ttc" id="astructAttributeInfo_ad1711677dc575a5755f825dab8f2dbdb_html_ad1711677dc575a5755f825dab8f2dbdb"><div class="ttname"><a href="structAttributeInfo_ad1711677dc575a5755f825dab8f2dbdb.html#ad1711677dc575a5755f825dab8f2dbdb">AttributeInfo::num_bootstrap_methods</a></div><div class="ttdeci">uint16_t num_bootstrap_methods</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00167">attribute_info.h:167</a></div></div>
+<div class="ttc" id="astructAttributeInfo_html"><div class="ttname"><a href="structAttributeInfo.html">AttributeInfo</a></div><div class="ttdoc">Um atributo (attribute_info) já interpretado.</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00125">attribute_info.h:125</a></div></div>
+<div class="ttc" id="astructAttributeInfo_html_a0214066bde31cc00b7fef182331f30fd"><div class="ttname"><a href="structAttributeInfo.html#a0214066bde31cc00b7fef182331f30fd">AttributeInfo::inner_classes</a></div><div class="ttdeci">struct AttributeInfo::@143027015237352322135164156033121144220035222164::@257007237276253130106043157333155076302361227305 inner_classes</div><div class="ttdoc">InnerClasses.</div></div>
+<div class="ttc" id="astructAttributeInfo_html_a4cc841f681750a56c1d34bba1fc58abd"><div class="ttname"><a href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">AttributeInfo::info</a></div><div class="ttdeci">union AttributeInfo::@143027015237352322135164156033121144220035222164 info</div><div class="ttdoc">Conteúdo do atributo, conforme kind.</div></div>
+<div class="ttc" id="astructAttributeInfo_html_ac164231f35cf5a9492fccc9801f8e55d"><div class="ttname"><a href="structAttributeInfo.html#ac164231f35cf5a9492fccc9801f8e55d">AttributeInfo::local_variables</a></div><div class="ttdeci">struct AttributeInfo::@143027015237352322135164156033121144220035222164::@017143126240150166133377250044264162346220121327 local_variables</div><div class="ttdoc">LocalVariableTable e LocalVariableTypeTable.</div></div>
+<div class="ttc" id="astructAttributeInfo_html_ae241e7a36c3e309df5fb44aeb87f7844"><div class="ttname"><a href="structAttributeInfo.html#ae241e7a36c3e309df5fb44aeb87f7844">AttributeInfo::stack_map_table</a></div><div class="ttdeci">struct AttributeInfo::@143027015237352322135164156033121144220035222164::@226266025241172054075176216362261135103172112072 stack_map_table</div><div class="ttdoc">StackMapTable.</div></div>
+<div class="ttc" id="astructAttributeInfo_html_ae39d62f180944776cf30d40d52d6ed38"><div class="ttname"><a href="structAttributeInfo.html#ae39d62f180944776cf30d40d52d6ed38">AttributeInfo::bootstrap</a></div><div class="ttdeci">struct AttributeInfo::@143027015237352322135164156033121144220035222164::@200270304003240223046225003263073224275350066236 bootstrap</div><div class="ttdoc">BootstrapMethods.</div></div>
+<div class="ttc" id="astructAttributeInfo_html_ae3ef2214db16e9a1ff9993347f62d6f0"><div class="ttname"><a href="structAttributeInfo.html#ae3ef2214db16e9a1ff9993347f62d6f0">AttributeInfo::line_numbers</a></div><div class="ttdeci">struct AttributeInfo::@143027015237352322135164156033121144220035222164::@132121231330013042355263327113326020314261152262 line_numbers</div><div class="ttdoc">LineNumberTable.</div></div>
+<div class="ttc" id="astructAttributeInfo_html_af5a6021d152a3c9412aec88e012f2448"><div class="ttname"><a href="structAttributeInfo.html#af5a6021d152a3c9412aec88e012f2448">AttributeInfo::exceptions</a></div><div class="ttdeci">struct AttributeInfo::@143027015237352322135164156033121144220035222164::@307375333016374155057145004023003113044051317156 exceptions</div><div class="ttdoc">Exceptions.</div></div>
+<div class="ttc" id="astructBootstrapMethod_a85dca00e87a3ab42aaf3905c3cb5ab3d_html_a85dca00e87a3ab42aaf3905c3cb5ab3d"><div class="ttname"><a href="structBootstrapMethod_a85dca00e87a3ab42aaf3905c3cb5ab3d.html#a85dca00e87a3ab42aaf3905c3cb5ab3d">BootstrapMethod::bootstrap_arguments</a></div><div class="ttdeci">uint16_t * bootstrap_arguments</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00116">attribute_info.h:116</a></div></div>
+<div class="ttc" id="astructCodeAttribute_a20a1bcfbaf3fa38de894cdfc631417fc_html_a20a1bcfbaf3fa38de894cdfc631417fc"><div class="ttname"><a href="structCodeAttribute_a20a1bcfbaf3fa38de894cdfc631417fc.html#a20a1bcfbaf3fa38de894cdfc631417fc">CodeAttribute::attributes</a></div><div class="ttdeci">struct AttributeInfo * attributes</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00051">attribute_info.h:51</a></div></div>
+<div class="ttc" id="astructCodeAttribute_a7a5c471692a3376b19d7b55b034b7c45_html_a7a5c471692a3376b19d7b55b034b7c45"><div class="ttname"><a href="structCodeAttribute_a7a5c471692a3376b19d7b55b034b7c45.html#a7a5c471692a3376b19d7b55b034b7c45">CodeAttribute::attributes_count</a></div><div class="ttdeci">uint16_t attributes_count</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00050">attribute_info.h:50</a></div></div>
+<div class="ttc" id="astructCodeAttribute_a95d8e9c3e0b93220defcbc9852ec6c27_html_a95d8e9c3e0b93220defcbc9852ec6c27"><div class="ttname"><a href="structCodeAttribute_a95d8e9c3e0b93220defcbc9852ec6c27.html#a95d8e9c3e0b93220defcbc9852ec6c27">CodeAttribute::code</a></div><div class="ttdeci">uint8_t * code</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00047">attribute_info.h:47</a></div></div>
+<div class="ttc" id="astructCodeAttribute_ab959e73e03d3410e43305cf066bae678_html_ab959e73e03d3410e43305cf066bae678"><div class="ttname"><a href="structCodeAttribute_ab959e73e03d3410e43305cf066bae678.html#ab959e73e03d3410e43305cf066bae678">CodeAttribute::exception_table</a></div><div class="ttdeci">ExceptionTableEntry * exception_table</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00049">attribute_info.h:49</a></div></div>
+<div class="ttc" id="astructCodeAttribute_html"><div class="ttname"><a href="structCodeAttribute.html">CodeAttribute</a></div><div class="ttdoc">Atributo Code: bytecode de um método e suas tabelas.</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00043">attribute_info.h:43</a></div></div>
+<div class="ttc" id="astructStackMapFrame_a942546a60c6848c57fe5bf423f42f445_html_a942546a60c6848c57fe5bf423f42f445"><div class="ttname"><a href="structStackMapFrame_a942546a60c6848c57fe5bf423f42f445.html#a942546a60c6848c57fe5bf423f42f445">StackMapFrame::stack</a></div><div class="ttdeci">VerificationTypeInfo * stack</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00109">attribute_info.h:109</a></div></div>
+<div class="ttc" id="astructStackMapFrame_abcb6101e203b8893bf91ad71ccd1aa43_html_abcb6101e203b8893bf91ad71ccd1aa43"><div class="ttname"><a href="structStackMapFrame_abcb6101e203b8893bf91ad71ccd1aa43.html#abcb6101e203b8893bf91ad71ccd1aa43">StackMapFrame::locals</a></div><div class="ttdeci">VerificationTypeInfo * locals</div><div class="ttdef"><b>Definição</b> <a href="attribute__info_8h_source.html#l00107">attribute_info.h:107</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>classfile</b></li><li class="navelem"><a href="attr__free_8c.html">attr_free.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

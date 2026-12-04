@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência da Estrutura CodeAttribute</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('structCodeAttribute.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência da Estrutura CodeAttribute</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Atributo Code: bytecode de um método e suas tabelas.  
+ <a href="#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="attribute__info_8h_source.html">classfile/attribute_info.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboração para CodeAttribute:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structCodeAttribute__coll__graph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de Dados</h2></td></tr>
+<tr class="memitem:af667d99766b769740b500823151a1b01" id="r_af667d99766b769740b500823151a1b01"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute_af667d99766b769740b500823151a1b01.html#af667d99766b769740b500823151a1b01">max_stack</a></td></tr>
+<tr class="memitem:a5e2d72942cf05feb8a512fcae6c3b2f3" id="r_a5e2d72942cf05feb8a512fcae6c3b2f3"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute_a5e2d72942cf05feb8a512fcae6c3b2f3.html#a5e2d72942cf05feb8a512fcae6c3b2f3">max_locals</a></td></tr>
+<tr class="memitem:a78ee2a78d9310a51b91d07b39813bc73" id="r_a78ee2a78d9310a51b91d07b39813bc73"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute_a78ee2a78d9310a51b91d07b39813bc73.html#a78ee2a78d9310a51b91d07b39813bc73">code_length</a></td></tr>
+<tr class="memitem:a95d8e9c3e0b93220defcbc9852ec6c27" id="r_a95d8e9c3e0b93220defcbc9852ec6c27"><td class="memItemLeft" align="right" valign="top">uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute_a95d8e9c3e0b93220defcbc9852ec6c27.html#a95d8e9c3e0b93220defcbc9852ec6c27">code</a></td></tr>
+<tr class="memitem:a2ccde57be0af451e0bf4dcae05e67cc7" id="r_a2ccde57be0af451e0bf4dcae05e67cc7"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute_a2ccde57be0af451e0bf4dcae05e67cc7.html#a2ccde57be0af451e0bf4dcae05e67cc7">exception_table_length</a></td></tr>
+<tr class="memitem:ab959e73e03d3410e43305cf066bae678" id="r_ab959e73e03d3410e43305cf066bae678"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structExceptionTableEntry.html">ExceptionTableEntry</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute_ab959e73e03d3410e43305cf066bae678.html#ab959e73e03d3410e43305cf066bae678">exception_table</a></td></tr>
+<tr class="memitem:a7a5c471692a3376b19d7b55b034b7c45" id="r_a7a5c471692a3376b19d7b55b034b7c45"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute_a7a5c471692a3376b19d7b55b034b7c45.html#a7a5c471692a3376b19d7b55b034b7c45">attributes_count</a></td></tr>
+<tr class="memitem:a20a1bcfbaf3fa38de894cdfc631417fc" id="r_a20a1bcfbaf3fa38de894cdfc631417fc"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute_a20a1bcfbaf3fa38de894cdfc631417fc.html#a20a1bcfbaf3fa38de894cdfc631417fc">attributes</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Atributo Code: bytecode de um método e suas tabelas. </p>
+
+<p class="definition">Definição na linha <a class="el" href="attribute__info_8h_source.html#l00043">43</a> do arquivo <a class="el" href="attribute__info_8h_source.html">attribute_info.h</a>.</p>
+</div><hr/>A documentação para essa estrutura foi gerada a partir do seguinte arquivo:<ul>
+<li>include/classfile/<a class="el" href="attribute__info_8h_source.html">attribute_info.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structCodeAttribute.html">CodeAttribute</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

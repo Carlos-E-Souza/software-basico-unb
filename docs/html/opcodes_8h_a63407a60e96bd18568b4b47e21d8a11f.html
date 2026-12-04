@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: bytecode_instruction_length</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('opcodes_8h_a63407a60e96bd18568b4b47e21d8a11f.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<a id="a63407a60e96bd18568b4b47e21d8a11f" name="a63407a60e96bd18568b4b47e21d8a11f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63407a60e96bd18568b4b47e21d8a11f">&#9670;&#160;</a></span>bytecode_instruction_length()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t bytecode_instruction_length </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>code</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>code_length</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>pc</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcula o tamanho (em bytes) da instrução que começa em <code class="param">pc</code>. </p>
+<p><b>Algoritmo:</b></p><ol type="1">
+<li>Opcodes inválidos retornam 0;</li>
+<li>Formatos fixos retornam 1 + tamanho dos operandos;</li>
+<li><span class="tt">tableswitch</span>/<span class="tt">lookupswitch</span>: calcula o alinhamento até o próximo múltiplo de 4 (contado desde o início do código), lê <span class="tt">low/high</span> ou <span class="tt">npairs</span> e soma o tamanho da tabela; valores incoerentes retornam 0;</li>
+<li><span class="tt">wide</span>: 4 bytes para loads/stores/<span class="tt">ret</span> e 6 para <span class="tt">iinc</span>; outros, 0.</li>
+<li>Se a instrução ultrapassar <code class="param">code_length</code>, retorna 0.</li>
+</ol>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">code</td><td>Bytecode do método. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">code_length</td><td>Tamanho do bytecode. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pc</td><td>Posição do opcode. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Tamanho da instrução, ou 0 se ela for inválida ou estiver truncada. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="instruction_8c_source.html#l00074">74</a> do arquivo <a class="el" href="instruction_8c_source.html">instruction.c</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="opcodes_8h_source.html#l00049">OPCODE_IINC</a>, <a class="el" href="opcodes_8c_source.html#l00232">opcode_info()</a>, <a class="el" href="opcodes_8h_source.html#l00029">OPK_BRANCH_S2</a>, <a class="el" href="opcodes_8h_source.html#l00030">OPK_BRANCH_S4</a>, <a class="el" href="opcodes_8h_source.html#l00026">OPK_CP_U1</a>, <a class="el" href="opcodes_8h_source.html#l00027">OPK_CP_U2</a>, <a class="el" href="opcodes_8h_source.html#l00028">OPK_IINC</a>, <a class="el" href="opcodes_8h_source.html#l00021">OPK_INVALID</a>, <a class="el" href="opcodes_8h_source.html#l00033">OPK_INVOKEDYNAMIC</a>, <a class="el" href="opcodes_8h_source.html#l00032">OPK_INVOKEINTERFACE</a>, <a class="el" href="opcodes_8h_source.html#l00025">OPK_LOCAL</a>, <a class="el" href="opcodes_8h_source.html#l00036">OPK_LOOKUPSWITCH</a>, <a class="el" href="opcodes_8h_source.html#l00034">OPK_MULTIANEWARRAY</a>, <a class="el" href="opcodes_8h_source.html#l00031">OPK_NEWARRAY</a>, <a class="el" href="opcodes_8h_source.html#l00022">OPK_NONE</a>, <a class="el" href="opcodes_8h_source.html#l00023">OPK_S1</a>, <a class="el" href="opcodes_8h_source.html#l00024">OPK_S2</a>, <a class="el" href="opcodes_8h_source.html#l00035">OPK_TABLESWITCH</a>, <a class="el" href="opcodes_8h_source.html#l00037">OPK_WIDE</a> e <a class="el" href="instruction_8c_source.html#l00046">switch_length()</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="disassembler_8c_source.html#l00187">disassemble_code()</a> e <a class="el" href="interpreter_8c_source.html#l00115">interpreter_step()</a>.</p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="opcodes_8h_a63407a60e96bd18568b4b47e21d8a11f_a63407a60e96bd18568b4b47e21d8a11f_cgraph.svg" width="515" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="opcodes_8h_a63407a60e96bd18568b4b47e21d8a11f_a63407a60e96bd18568b4b47e21d8a11f_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>bytecode</b></li><li class="navelem"><a href="opcodes_8h.html">opcodes.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

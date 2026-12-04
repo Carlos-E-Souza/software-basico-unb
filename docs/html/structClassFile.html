@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência da Estrutura ClassFile</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('structClassFile.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência da Estrutura ClassFile</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Representação em memória de um arquivo <span class="tt">.class</span> (estrutura <span class="tt"><a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a></span>).  
+ <a href="#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="class__file_8h_source.html">classfile/class_file.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboração para ClassFile:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structClassFile__coll__graph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de Dados</h2></td></tr>
+<tr class="memitem:a9d4d72751ff9250dd3305d5d853f7921" id="r_a9d4d72751ff9250dd3305d5d853f7921"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a9d4d72751ff9250dd3305d5d853f7921.html#a9d4d72751ff9250dd3305d5d853f7921">magic</a></td></tr>
+<tr class="memitem:a357116b538d1b1ef11073560eba9396d" id="r_a357116b538d1b1ef11073560eba9396d"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a357116b538d1b1ef11073560eba9396d.html#a357116b538d1b1ef11073560eba9396d">minor_version</a></td></tr>
+<tr class="memitem:a931ebda6a22c18e009891d40016b2790" id="r_a931ebda6a22c18e009891d40016b2790"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a931ebda6a22c18e009891d40016b2790.html#a931ebda6a22c18e009891d40016b2790">major_version</a></td></tr>
+<tr class="memitem:a17e222c05279fafba8da96ef45ff8be2" id="r_a17e222c05279fafba8da96ef45ff8be2"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a17e222c05279fafba8da96ef45ff8be2.html#a17e222c05279fafba8da96ef45ff8be2">constant_pool_count</a></td></tr>
+<tr class="memitem:a37d6225a875eb08366583ee200c97830" id="r_a37d6225a875eb08366583ee200c97830"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structCpInfo.html">CpInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a37d6225a875eb08366583ee200c97830.html#a37d6225a875eb08366583ee200c97830">constant_pool</a></td></tr>
+<tr class="memitem:a2d095ef980330834af44c587ce52590e" id="r_a2d095ef980330834af44c587ce52590e"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a2d095ef980330834af44c587ce52590e.html#a2d095ef980330834af44c587ce52590e">access_flags</a></td></tr>
+<tr class="memitem:aa45abc9545fe11fca252d9769b665294" id="r_aa45abc9545fe11fca252d9769b665294"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_aa45abc9545fe11fca252d9769b665294.html#aa45abc9545fe11fca252d9769b665294">this_class</a></td></tr>
+<tr class="memitem:aa48f683b6e5b60021410f88a5e831cbe" id="r_aa48f683b6e5b60021410f88a5e831cbe"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_aa48f683b6e5b60021410f88a5e831cbe.html#aa48f683b6e5b60021410f88a5e831cbe">super_class</a></td></tr>
+<tr class="memitem:a25f384f7a9746352aad90fb499126704" id="r_a25f384f7a9746352aad90fb499126704"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a25f384f7a9746352aad90fb499126704.html#a25f384f7a9746352aad90fb499126704">interfaces_count</a></td></tr>
+<tr class="memitem:a86680de028c6df386edafa8e8436b92c" id="r_a86680de028c6df386edafa8e8436b92c"><td class="memItemLeft" align="right" valign="top">uint16_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a86680de028c6df386edafa8e8436b92c.html#a86680de028c6df386edafa8e8436b92c">interfaces</a></td></tr>
+<tr class="memitem:a517d14b0d9e507f1485a3b6d3cb38683" id="r_a517d14b0d9e507f1485a3b6d3cb38683"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a517d14b0d9e507f1485a3b6d3cb38683.html#a517d14b0d9e507f1485a3b6d3cb38683">fields_count</a></td></tr>
+<tr class="memitem:add171dc12613ad29ef94f4f18a50f06a" id="r_add171dc12613ad29ef94f4f18a50f06a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class__file_8h_ab581852e3f949a4cbee43e18a341e4ff.html#ab581852e3f949a4cbee43e18a341e4ff">FieldInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_add171dc12613ad29ef94f4f18a50f06a.html#add171dc12613ad29ef94f4f18a50f06a">fields</a></td></tr>
+<tr class="memitem:a479310e3e0674d9171d24beb794fcb14" id="r_a479310e3e0674d9171d24beb794fcb14"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a479310e3e0674d9171d24beb794fcb14.html#a479310e3e0674d9171d24beb794fcb14">methods_count</a></td></tr>
+<tr class="memitem:a67e02d50e6807bb97d7d8f265deef9a0" id="r_a67e02d50e6807bb97d7d8f265deef9a0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class__file_8h_ac4013f8796f3a421c21ebfbd086ea477.html#ac4013f8796f3a421c21ebfbd086ea477">MethodInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_a67e02d50e6807bb97d7d8f265deef9a0.html#a67e02d50e6807bb97d7d8f265deef9a0">methods</a></td></tr>
+<tr class="memitem:accd99ee441c45eb8fdcd3836d56e9ef4" id="r_accd99ee441c45eb8fdcd3836d56e9ef4"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_accd99ee441c45eb8fdcd3836d56e9ef4.html#accd99ee441c45eb8fdcd3836d56e9ef4">attributes_count</a></td></tr>
+<tr class="memitem:ad7db56de00dc682671cb8cfb837d92b7" id="r_ad7db56de00dc682671cb8cfb837d92b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structAttributeInfo.html">AttributeInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile_ad7db56de00dc682671cb8cfb837d92b7.html#ad7db56de00dc682671cb8cfb837d92b7">attributes</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Representação em memória de um arquivo <span class="tt">.class</span> (estrutura <span class="tt"><a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a></span>). </p>
+<p>O pool de constantes é indexado de 1 a <span class="tt"><a class="el" href="structClassFile_a17e222c05279fafba8da96ef45ff8be2.html#a17e222c05279fafba8da96ef45ff8be2">constant_pool_count</a> - 1</span>, exatamente como na especificação; a posição 0 e a segunda posição de cada Long/Double têm tag <a class="el" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4eaa4aa34b67a7a44e62b1635f520b4d">CONSTANT_Unusable</a>. </p>
+
+<p class="definition">Definição na linha <a class="el" href="class__file_8h_source.html#l00094">94</a> do arquivo <a class="el" href="class__file_8h_source.html">class_file.h</a>.</p>
+</div><hr/>A documentação para essa estrutura foi gerada a partir do seguinte arquivo:<ul>
+<li>include/classfile/<a class="el" href="class__file_8h_source.html">class_file.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structClassFile.html">ClassFile</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

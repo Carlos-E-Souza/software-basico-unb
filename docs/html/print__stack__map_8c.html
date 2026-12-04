@@ -1,0 +1,140 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo src/viewer/print_stack_map.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('print__stack__map_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo print_stack_map.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Exibição dos quadros do atributo StackMapTable.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="printer__internal_8h_source.html">viewer/printer_internal.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para print_stack_map.c:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="print__stack__map_8c__incl.svg" width="100%" height="581"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="print__stack__map_8c_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:ac673f70abb4c36d670ee6118aa903121" id="r_ac673f70abb4c36d670ee6118aa903121"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="print__stack__map_8c_ac673f70abb4c36d670ee6118aa903121.html#ac673f70abb4c36d670ee6118aa903121">print_verification_type</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *cf, const <a class="el" href="structVerificationTypeInfo.html">VerificationTypeInfo</a> *info)</td></tr>
+<tr class="memdesc:ac673f70abb4c36d670ee6118aa903121"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve um <span class="tt">verification_type_info</span> (ex.: <span class="tt">int</span>, <span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a> cp_info #5 &lt;[[I&gt;</span>).  <br /></td></tr>
+<tr class="memitem:a83e40d793fe8b8d18fd5683a0b133660" id="r_a83e40d793fe8b8d18fd5683a0b133660"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="print__stack__map_8c_a83e40d793fe8b8d18fd5683a0b133660.html#a83e40d793fe8b8d18fd5683a0b133660">print_verification_list</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *cf, const <a class="el" href="structVerificationTypeInfo.html">VerificationTypeInfo</a> *items, uint16_t count)</td></tr>
+<tr class="memdesc:a83e40d793fe8b8d18fd5683a0b133660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve uma lista de <span class="tt">verification_type_info</span> entre colchetes.  <br /></td></tr>
+<tr class="memitem:adaba5020061a931404a257adcfe448d5" id="r_adaba5020061a931404a257adcfe448d5"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="print__stack__map_8c_adaba5020061a931404a257adcfe448d5.html#adaba5020061a931404a257adcfe448d5">frame_type_name</a> (uint8_t type)</td></tr>
+<tr class="memdesc:adaba5020061a931404a257adcfe448d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o nome da forma de um quadro do StackMapTable.  <br /></td></tr>
+<tr class="memitem:aaad207c8b0d5dcdda1daf00aedb82412" id="r_aaad207c8b0d5dcdda1daf00aedb82412"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="print__stack__map_8c_aaad207c8b0d5dcdda1daf00aedb82412.html#aaad207c8b0d5dcdda1daf00aedb82412">print_stack_map_table</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *cf, const <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, int indent)</td></tr>
+<tr class="memdesc:aaad207c8b0d5dcdda1daf00aedb82412"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve os quadros de um StackMapTable.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Exibição dos quadros do atributo StackMapTable. </p>
+
+<p class="definition">Definição no arquivo <a class="el" href="print__stack__map_8c_source.html">print_stack_map.c</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>viewer</b></li><li class="navelem"><a href="print__stack__map_8c.html">print_stack_map.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

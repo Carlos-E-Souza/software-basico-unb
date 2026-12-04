@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo include/bytecode/opcodes.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('opcodes_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo opcodes.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Tabela das instruções da JVM: mnemônico, formato dos operandos e tamanho.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para opcodes.h:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="opcodes_8h__incl.svg" width="214" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="opcodes_8h__dep__incl.svg" width="100%" height="386"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="opcodes_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:OpcodeInfo" id="r_OpcodeInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structOpcodeInfo.html">OpcodeInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descrição de um opcode.  <a href="structOpcodeInfo.html#details">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:a2a836620bb930cc36b9aa534d3fc7187" id="r_a2a836620bb930cc36b9aa534d3fc7187"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="opcodes_8h_a2a836620bb930cc36b9aa534d3fc7187.html#a2a836620bb930cc36b9aa534d3fc7187">OPCODE_WIDE</a>&#160;&#160;&#160;0xC4u</td></tr>
+<tr class="memdesc:a2a836620bb930cc36b9aa534d3fc7187"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opcode do prefixo <span class="tt">wide</span>.  <br /></td></tr>
+<tr class="memitem:a161716d0cd9c4fe1a2cace080574ddcb" id="r_a161716d0cd9c4fe1a2cace080574ddcb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="opcodes_8h_a161716d0cd9c4fe1a2cace080574ddcb.html#a161716d0cd9c4fe1a2cace080574ddcb">OPCODE_IINC</a>&#160;&#160;&#160;0x84u</td></tr>
+<tr class="memdesc:a161716d0cd9c4fe1a2cace080574ddcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opcode de <span class="tt">iinc</span> (forma estendida tem 2 operandos u2 quando precedido de <span class="tt">wide</span>).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:a52f7de3d99759f107dc000dc13f111de" id="r_a52f7de3d99759f107dc000dc13f111de"><td class="memItemLeft" align="right" valign="top"><a id="a52f7de3d99759f107dc000dc13f111de" name="a52f7de3d99759f107dc000dc13f111de"></a>
+typedef enum <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90">OperandKind</a>&#160;</td><td class="memItemRight" valign="bottom"><b>OperandKind</b></td></tr>
+<tr class="memdesc:a52f7de3d99759f107dc000dc13f111de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formato dos operandos que seguem um opcode no bytecode. <br /></td></tr>
+<tr class="memitem:a654b45c8d0d5b830d8be989a83189e0c" id="r_a654b45c8d0d5b830d8be989a83189e0c"><td class="memItemLeft" align="right" valign="top"><a id="a654b45c8d0d5b830d8be989a83189e0c" name="a654b45c8d0d5b830d8be989a83189e0c"></a>
+typedef struct OpcodeInfo&#160;</td><td class="memItemRight" valign="bottom"><b>OpcodeInfo</b></td></tr>
+<tr class="memdesc:a654b45c8d0d5b830d8be989a83189e0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descrição de um opcode. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:a30a5800c306d3690ae310b2e00b51c90" id="r_a30a5800c306d3690ae310b2e00b51c90"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90">OperandKind</a> { <br />
+&#160;&#160;<a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90adbfa290bf7742399b694d6048a082cb3">OPK_INVALID</a> = 0
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a7af69bc52e9e0b2c7fe8b71d6d1e5923">OPK_NONE</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a2c4ffa6507078b1a386c2dae1512a43d">OPK_S1</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a764e513641791f23851717779aeb56fc">OPK_S2</a>
+, <br />
+&#160;&#160;<a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90afc9699255e71b9c22fbf90fd5f952451">OPK_LOCAL</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a779dc8aefa37ac09c0bd9d94b7904538">OPK_CP_U1</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a697047d5e095e0304c8716f5c09e4386">OPK_CP_U2</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a6ffe48f5247b570379275c5ed69f5ba2">OPK_IINC</a>
+, <br />
+&#160;&#160;<a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90ad99ede19d47eeb819959ab5ca66d09ee">OPK_BRANCH_S2</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a8a195bd1c53b4f08a7d0f6ce62f7a5ad">OPK_BRANCH_S4</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a1730512c84c8a415b6f194d7b6e5ca53">OPK_NEWARRAY</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90af6d46ee026f3c66859a3b1748417671c">OPK_INVOKEINTERFACE</a>
+, <br />
+&#160;&#160;<a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a9ba8b8ab428d132d78e9bc7353dfee5e">OPK_INVOKEDYNAMIC</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a7ea373a8f85a3988f52f65bd298f7ec4">OPK_MULTIANEWARRAY</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a1d270a4ab54479f742a5b94b5f77fed4">OPK_TABLESWITCH</a>
+, <a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90a15b8fe37d31e90bef22d93a0d15429b6">OPK_LOOKUPSWITCH</a>
+, <br />
+&#160;&#160;<a class="el" href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90ae5581e77708cddb33702d8b2c648736d">OPK_WIDE</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a30a5800c306d3690ae310b2e00b51c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formato dos operandos que seguem um opcode no bytecode.  <a href="opcodes_8h_a30a5800c306d3690ae310b2e00b51c90.html#a30a5800c306d3690ae310b2e00b51c90">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:ab52b3afade2468c69be5cc9623c6c272" id="r_ab52b3afade2468c69be5cc9623c6c272"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structOpcodeInfo.html">OpcodeInfo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="opcodes_8h_ab52b3afade2468c69be5cc9623c6c272.html#ab52b3afade2468c69be5cc9623c6c272">opcode_info</a> (uint8_t opcode)</td></tr>
+<tr class="memdesc:ab52b3afade2468c69be5cc9623c6c272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna a descrição de um opcode.  <br /></td></tr>
+<tr class="memitem:a8ae647213d255e4fd64dcf3a3a840f4a" id="r_a8ae647213d255e4fd64dcf3a3a840f4a"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="opcodes_8h_a8ae647213d255e4fd64dcf3a3a840f4a.html#a8ae647213d255e4fd64dcf3a3a840f4a">opcode_newarray_type_name</a> (uint8_t atype)</td></tr>
+<tr class="memdesc:a8ae647213d255e4fd64dcf3a3a840f4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o nome de um tipo primitivo de <span class="tt">newarray</span> (4 = boolean ... 11 = long).  <br /></td></tr>
+<tr class="memitem:a8f32edd4ed6948d20c22ebb3ccd05e7b" id="r_a8f32edd4ed6948d20c22ebb3ccd05e7b"><td class="memItemLeft" align="right" valign="top">int16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="opcodes_8h_a8f32edd4ed6948d20c22ebb3ccd05e7b.html#a8f32edd4ed6948d20c22ebb3ccd05e7b">bytecode_read_s2</a> (const uint8_t *p)</td></tr>
+<tr class="memdesc:a8f32edd4ed6948d20c22ebb3ccd05e7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê um inteiro de 16 bits com sinal em big-endian.  <br /></td></tr>
+<tr class="memitem:a155683050e01373aef921d9d3937826f" id="r_a155683050e01373aef921d9d3937826f"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="opcodes_8h_a155683050e01373aef921d9d3937826f.html#a155683050e01373aef921d9d3937826f">bytecode_read_s4</a> (const uint8_t *p)</td></tr>
+<tr class="memdesc:a155683050e01373aef921d9d3937826f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê um inteiro de 32 bits com sinal em big-endian.  <br /></td></tr>
+<tr class="memitem:a63407a60e96bd18568b4b47e21d8a11f" id="r_a63407a60e96bd18568b4b47e21d8a11f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="opcodes_8h_a63407a60e96bd18568b4b47e21d8a11f.html#a63407a60e96bd18568b4b47e21d8a11f">bytecode_instruction_length</a> (const uint8_t *code, uint32_t code_length, uint32_t pc)</td></tr>
+<tr class="memdesc:a63407a60e96bd18568b4b47e21d8a11f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula o tamanho (em bytes) da instrução que começa em <code class="param">pc</code>.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Tabela das instruções da JVM: mnemônico, formato dos operandos e tamanho. </p>
+<p>Compartilhada pelo exibidor (desmontagem do bytecode) e pelo interpretador. Cobre os 202 opcodes definidos de 0x00 (<span class="tt">nop</span>) a 0xC9 (<span class="tt">jsr_w</span>). Os opcodes reservados (0xCA <span class="tt">breakpoint</span>, 0xFE/0xFF <span class="tt">impdep</span>) e os não atribuídos são tratados como inválidos.</p>
+<p>Implementação: a tabela fica em <a class="el" href="opcodes_8c.html" title="Tabela dos 202 opcodes da JVM (mnemônico e formato dos operandos).">opcodes.c</a>; a leitura de operandos com sinal e o cálculo do tamanho das instruções, em <a class="el" href="instruction_8c.html" title="Decodificação de instruções: leitura de operandos com sinal e cálculo do tamanho de cada instrução no...">instruction.c</a>. </p>
+
+<p class="definition">Definição no arquivo <a class="el" href="opcodes_8h_source.html">opcodes.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>bytecode</b></li><li class="navelem"><a href="opcodes_8h.html">opcodes.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

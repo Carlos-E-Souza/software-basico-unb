@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo include/classfile/class_file.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('class__file_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo class_file.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Estruturas de dados que representam um arquivo <span class="tt">.class</span> em memória e funções para carregá-lo e liberá-lo.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="attribute__info_8h_source.html">classfile/attribute_info.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="cf__error_8h_source.html">classfile/cf_error.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="cp__info_8h_source.html">classfile/cp_info.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="platform_8h_source.html">common/platform.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para class_file.h:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class__file_8h__incl.svg" width="664" height="224"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class__file_8h__dep__incl.svg" width="100%" height="537"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="class__file_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:MemberInfo" id="r_MemberInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structMemberInfo.html">MemberInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo ou método (<span class="tt">field_info</span> e <span class="tt">method_info</span> têm o mesmo formato).  <a href="structMemberInfo.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:ClassFile" id="r_ClassFile"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html">ClassFile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Representação em memória de um arquivo <span class="tt">.class</span> (estrutura <span class="tt"><a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a></span>).  <a href="structClassFile.html#details">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:ac969475f5e69112ea4c586cf081973ce" id="r_ac969475f5e69112ea4c586cf081973ce"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_ac969475f5e69112ea4c586cf081973ce.html#ac969475f5e69112ea4c586cf081973ce">CLASS_FILE_MAGIC</a>&#160;&#160;&#160;0xCAFEBABEu</td></tr>
+<tr class="memdesc:ac969475f5e69112ea4c586cf081973ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Número mágico que inicia todo arquivo <span class="tt">.class</span>.  <br /></td></tr>
+<tr class="memitem:a9c3e20dac2dff4317a17e888de96db45" id="r_a9c3e20dac2dff4317a17e888de96db45"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_a9c3e20dac2dff4317a17e888de96db45.html#a9c3e20dac2dff4317a17e888de96db45">CLASS_FILE_MIN_MAJOR</a>&#160;&#160;&#160;45</td></tr>
+<tr class="memdesc:a9c3e20dac2dff4317a17e888de96db45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Menor <em>major version</em> aceita (45 = Java 1.0/1.1).  <br /></td></tr>
+<tr class="memitem:a570262809f016e950721fcdf7d66b46d" id="r_a570262809f016e950721fcdf7d66b46d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_a570262809f016e950721fcdf7d66b46d.html#a570262809f016e950721fcdf7d66b46d">CLASS_FILE_MAX_MAJOR</a>&#160;&#160;&#160;52</td></tr>
+<tr class="memdesc:a570262809f016e950721fcdf7d66b46d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maior <em>major version</em> aceita (52 = Java 8).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:a8b38e28afb68220e2883e1a771ff061d" id="r_a8b38e28afb68220e2883e1a771ff061d"><td class="memItemLeft" align="right" valign="top"><a id="a8b38e28afb68220e2883e1a771ff061d" name="a8b38e28afb68220e2883e1a771ff061d"></a>
+typedef struct MemberInfo&#160;</td><td class="memItemRight" valign="bottom"><b>MemberInfo</b></td></tr>
+<tr class="memdesc:a8b38e28afb68220e2883e1a771ff061d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo ou método (<span class="tt">field_info</span> e <span class="tt">method_info</span> têm o mesmo formato). <br /></td></tr>
+<tr class="memitem:ab581852e3f949a4cbee43e18a341e4ff" id="r_ab581852e3f949a4cbee43e18a341e4ff"><td class="memItemLeft" align="right" valign="top">typedef <a class="el" href="structMemberInfo.html">MemberInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_ab581852e3f949a4cbee43e18a341e4ff.html#ab581852e3f949a4cbee43e18a341e4ff">FieldInfo</a></td></tr>
+<tr class="memdesc:ab581852e3f949a4cbee43e18a341e4ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo de uma classe (<span class="tt">field_info</span>).  <br /></td></tr>
+<tr class="memitem:ac4013f8796f3a421c21ebfbd086ea477" id="r_ac4013f8796f3a421c21ebfbd086ea477"><td class="memItemLeft" align="right" valign="top">typedef <a class="el" href="structMemberInfo.html">MemberInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_ac4013f8796f3a421c21ebfbd086ea477.html#ac4013f8796f3a421c21ebfbd086ea477">MethodInfo</a></td></tr>
+<tr class="memdesc:ac4013f8796f3a421c21ebfbd086ea477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Método de uma classe (<span class="tt">method_info</span>).  <br /></td></tr>
+<tr class="memitem:aa07e89a6a70b8f868c66e1f8e2a8956f" id="r_aa07e89a6a70b8f868c66e1f8e2a8956f"><td class="memItemLeft" align="right" valign="top">typedef struct ClassFile&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_aa07e89a6a70b8f868c66e1f8e2a8956f.html#aa07e89a6a70b8f868c66e1f8e2a8956f">ClassFile</a></td></tr>
+<tr class="memdesc:aa07e89a6a70b8f868c66e1f8e2a8956f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Representação em memória de um arquivo <span class="tt">.class</span> (estrutura <span class="tt"><a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a></span>).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:a0264ba9838b8a8c36ec892a688141f88" id="r_a0264ba9838b8a8c36ec892a688141f88"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88">AccessFlag</a> { <br />
+&#160;&#160;<a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ad6addf2497a04181c180bee6a0fc98d7">ACC_PUBLIC</a> = 0x0001
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a731a95fbfab2cc573d34f824c68103da">ACC_PRIVATE</a> = 0x0002
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ad1378b6f4a9d71ae89f08ff9c41e2643">ACC_PROTECTED</a> = 0x0004
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a881208cf77b17d32dfc923ff4541c1fe">ACC_STATIC</a> = 0x0008
+, <br />
+&#160;&#160;<a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ab78a5bd0833ef7c394ee026acdfb166f">ACC_FINAL</a> = 0x0010
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a59ef122665d2a44976860b18e074e8a2">ACC_SUPER</a> = 0x0020
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ad1b97438d7d91ae90cbe69668b25e0e9">ACC_SYNCHRONIZED</a> = 0x0020
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a062990ad544d7fe6f1910880dcce455e">ACC_VOLATILE</a> = 0x0040
+, <br />
+&#160;&#160;<a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a69ae3efc84a507f0dab732f391a29243">ACC_BRIDGE</a> = 0x0040
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a63a2d0424d59c2fed955a1633974f50a">ACC_TRANSIENT</a> = 0x0080
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a4103e9877019a62fd8ad9576db36d889">ACC_VARARGS</a> = 0x0080
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a94900e08f1643779887f4eb0e1e16f1f">ACC_NATIVE</a> = 0x0100
+, <br />
+&#160;&#160;<a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a6d061156e0c1a7d2fd2612cdfc22cc9e">ACC_INTERFACE</a> = 0x0200
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ac326b159ac221f52e4eb29b48d0da481">ACC_ABSTRACT</a> = 0x0400
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a76a7711c5903238a058555ac603ac435">ACC_STRICT</a> = 0x0800
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a980b3db8759afd4fd626103668481058">ACC_SYNTHETIC</a> = 0x1000
+, <br />
+&#160;&#160;<a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88abedbd225ab565bd9c53fb8fb8c9d7d0a">ACC_ANNOTATION</a> = 0x2000
+, <a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88af7ec80e4cc96c1779ff701cad295637a">ACC_ENUM</a> = 0x4000
+<br />
+ }</td></tr>
+<tr class="memdesc:a0264ba9838b8a8c36ec892a688141f88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flags de acesso de classes, campos, métodos e classes internas.  <a href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a8bc663930bdac699e4e19800697e9239" id="r_a8bc663930bdac699e4e19800697e9239"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_a8bc663930bdac699e4e19800697e9239.html#a8bc663930bdac699e4e19800697e9239">class_file_parse</a> (const uint8_t *data, size_t size, <a class="el" href="structClassFile.html">ClassFile</a> **out, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:a8bc663930bdac699e4e19800697e9239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta um <span class="tt">.class</span> a partir de um buffer em memória.  <br /></td></tr>
+<tr class="memitem:afca325cddcf76296ad1d4eca4a24314f" id="r_afca325cddcf76296ad1d4eca4a24314f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_afca325cddcf76296ad1d4eca4a24314f.html#afca325cddcf76296ad1d4eca4a24314f">class_file_load</a> (const char *path, <a class="el" href="structClassFile.html">ClassFile</a> **out, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:afca325cddcf76296ad1d4eca4a24314f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê um arquivo <span class="tt">.class</span> do disco e o interpreta.  <br /></td></tr>
+<tr class="memitem:ac2a903ca90c86598f6612739f8512e37" id="r_ac2a903ca90c86598f6612739f8512e37"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_ac2a903ca90c86598f6612739f8512e37.html#ac2a903ca90c86598f6612739f8512e37">class_file_free</a> (<a class="el" href="structClassFile.html">ClassFile</a> *class_file)</td></tr>
+<tr class="memdesc:ac2a903ca90c86598f6612739f8512e37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera toda a memória de uma estrutura <a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a>.  <br /></td></tr>
+<tr class="memitem:a1488a5c13c0917b99c96fe5423a8111f" id="r_a1488a5c13c0917b99c96fe5423a8111f"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class__file_8h_a1488a5c13c0917b99c96fe5423a8111f.html#a1488a5c13c0917b99c96fe5423a8111f">class_file_java_version_name</a> (uint16_t major_version)</td></tr>
+<tr class="memdesc:a1488a5c13c0917b99c96fe5423a8111f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retorna o nome da versão do Java correspondente a uma <em>major version</em>.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Estruturas de dados que representam um arquivo <span class="tt">.class</span> em memória e funções para carregá-lo e liberá-lo. </p>
+<p>As estruturas seguem fielmente o capítulo 4 da especificação da JVM (JVMS SE 8). Os nomes dos campos são os mesmos da especificação, para facilitar a consulta. Toda a memória pertence à estrutura <a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a> e é liberada por <a class="el" href="class__file_8h_ac2a903ca90c86598f6612739f8512e37.html#ac2a903ca90c86598f6612739f8512e37" title="Libera toda a memória de uma estrutura ClassFile.">class_file_free()</a>.</p>
+<p>Organização dos headers:</p><ul>
+<li><a class="el" href="cp__info_8h.html" title="Estruturas das entradas do pool de constantes (cp_info, JVMS §4.4).">cp_info.h</a>: entradas do pool de constantes (<a class="el" href="structCpInfo.html" title="Uma entrada do pool de constantes (cp_info).">CpInfo</a>);</li>
+<li><a class="el" href="attribute__info_8h.html" title="Estruturas dos atributos (attribute_info, JVMS §4.7) já interpretados.">attribute_info.h</a>: atributos (<a class="el" href="structAttributeInfo.html" title="Um atributo (attribute_info) já interpretado.">AttributeInfo</a>, <a class="el" href="structCodeAttribute.html" title="Atributo Code: bytecode de um método e suas tabelas.">CodeAttribute</a>, ...);</li>
+<li>este arquivo: flags de acesso, campos/métodos (<a class="el" href="structMemberInfo.html" title="Campo ou método (field_info e method_info têm o mesmo formato).">MemberInfo</a>) e a estrutura raiz <a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a>.</li>
+</ul>
+<p>Organização da leitura:</p><ul>
+<li><a class="el" href="class__file_8c.html" title="Leitura da estrutura principal ClassFile: cabeçalho, flags, interfaces, campos, métodos e atributos d...">class_file.c</a>: estrutura principal, interfaces, campos e métodos;</li>
+<li><a class="el" href="constant__pool_8c.html" title="Leitura e liberação do pool de constantes.">constant_pool.c</a>, <a class="el" href="cp__validate_8c.html" title="Validação das referências internas do pool de constantes.">cp_validate.c</a>, <a class="el" href="cp__query_8c.html" title="Consultas seguras ao pool de constantes (cp_check, cp_tag, cp_get_*).">cp_query.c</a>: pool de constantes (leitura, validação e consulta);</li>
+<li><a class="el" href="attributes_8c.html" title="Leitura genérica de atributos: cabeçalho, sub-leitor, despacho por tipo e os utilitários (erro,...">attributes.c</a> e attr_*.c: atributos (Code, ConstantValue, StackMapTable, ...). </li>
+</ul>
+
+<p class="definition">Definição no arquivo <a class="el" href="class__file_8h_source.html">class_file.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>classfile</b></li><li class="navelem"><a href="class__file_8h.html">class_file.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

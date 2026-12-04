@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo include/viewer/printer_internal.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('printer__internal_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo printer_internal.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Funções internas do exibidor, compartilhadas entre os arquivos <span class="tt">src/viewer/</span>.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="class__file_8h_source.html">classfile/class_file.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para printer_internal.h:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="printer__internal_8h__incl.svg" width="100%" height="525"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="printer__internal_8h__dep__incl.svg" width="100%" height="411"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="printer__internal_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:a74264f42a120006d4348cfa2de70750d" id="r_a74264f42a120006d4348cfa2de70750d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a74264f42a120006d4348cfa2de70750d.html#a74264f42a120006d4348cfa2de70750d">FLAGS_BUFFER_SIZE</a>&#160;&#160;&#160;256</td></tr>
+<tr class="memdesc:a74264f42a120006d4348cfa2de70750d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamanho de buffer suficiente para qualquer combinação de flags formatada.  <br /></td></tr>
+<tr class="memitem:a2dd60719f2d573cbe74c3ef5d3261adc" id="r_a2dd60719f2d573cbe74c3ef5d3261adc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a2dd60719f2d573cbe74c3ef5d3261adc.html#a2dd60719f2d573cbe74c3ef5d3261adc">LABEL_WIDTH</a>&#160;&#160;&#160;24</td></tr>
+<tr class="memdesc:a2dd60719f2d573cbe74c3ef5d3261adc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largura da coluna dos rótulos ("Rotulo: valor").  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:a77b2ec81755d79802d93dec38a10440a" id="r_a77b2ec81755d79802d93dec38a10440a"><td class="memItemLeft" align="right" valign="top"><a id="a77b2ec81755d79802d93dec38a10440a" name="a77b2ec81755d79802d93dec38a10440a"></a>
+typedef enum <a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4">FlagContext</a>&#160;</td><td class="memItemRight" valign="bottom"><b>FlagContext</b></td></tr>
+<tr class="memdesc:a77b2ec81755d79802d93dec38a10440a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contexto das flags de acesso (o mesmo bit tem significados diferentes). <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:a493c6b5df94230d18bb67a17456f16e4" id="r_a493c6b5df94230d18bb67a17456f16e4"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4">FlagContext</a> { <a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4a7e4130c0386e90a1cc2c1e5e5470cab7">FLAGS_CLASS</a>
+, <a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4adaf693be771616db7f439f990ae3779e">FLAGS_FIELD</a>
+, <a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4ab43b95eb2d6fc78bdb40ad223a4b63f3">FLAGS_METHOD</a>
+, <a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4a018f4d3cc07af347db5c5e33ed4c5bbf">FLAGS_INNER_CLASS</a>
+ }</td></tr>
+<tr class="memdesc:a493c6b5df94230d18bb67a17456f16e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contexto das flags de acesso (o mesmo bit tem significados diferentes).  <a href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a71154cd000ff1d0aa3079a85c05ffa48" id="r_a71154cd000ff1d0aa3079a85c05ffa48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a71154cd000ff1d0aa3079a85c05ffa48.html#a71154cd000ff1d0aa3079a85c05ffa48">format_access_flags</a> (char *buffer, size_t size, uint16_t flags, <a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4">FlagContext</a> context)</td></tr>
+<tr class="memdesc:a71154cd000ff1d0aa3079a85c05ffa48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converte flags de acesso em texto no estilo do jclasslib (ex.: "public static").  <br /></td></tr>
+<tr class="memitem:a52b467930dc449cf6839858e8b9e3c86" id="r_a52b467930dc449cf6839858e8b9e3c86"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a52b467930dc449cf6839858e8b9e3c86.html#a52b467930dc449cf6839858e8b9e3c86">print_indent</a> (FILE *out, int count)</td></tr>
+<tr class="memdesc:a52b467930dc449cf6839858e8b9e3c86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve <code class="param">count</code> espaços (indentação).  <br /></td></tr>
+<tr class="memitem:a02ed04c7651dbbf5370316b404c15334" id="r_a02ed04c7651dbbf5370316b404c15334"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a02ed04c7651dbbf5370316b404c15334.html#a02ed04c7651dbbf5370316b404c15334">print_mutf8</a> (FILE *out, const char *bytes, size_t length)</td></tr>
+<tr class="memdesc:a02ed04c7651dbbf5370316b404c15334"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve um texto MUTF-8 como UTF-8 legível, escapando caracteres de controle.  <br /></td></tr>
+<tr class="memitem:a1ba1bf53210b2c8c7cab1a6528705b8f" id="r_a1ba1bf53210b2c8c7cab1a6528705b8f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a1ba1bf53210b2c8c7cab1a6528705b8f.html#a1ba1bf53210b2c8c7cab1a6528705b8f">print_label</a> (FILE *out, int indent, const char *label)</td></tr>
+<tr class="memdesc:a1ba1bf53210b2c8c7cab1a6528705b8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve o início de uma linha <span class="tt">Rotulo:   </span> alinhada.  <br /></td></tr>
+<tr class="memitem:a1e3663b14330a6af4e0a7e21a80d71a8" id="r_a1e3663b14330a6af4e0a7e21a80d71a8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a1e3663b14330a6af4e0a7e21a80d71a8.html#a1e3663b14330a6af4e0a7e21a80d71a8">print_ref_line</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *cf, int indent, const char *label, uint16_t index)</td></tr>
+<tr class="memdesc:a1e3663b14330a6af4e0a7e21a80d71a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve uma linha <span class="tt">Rotulo: cp_info #n &lt;constante&gt;</span>.  <br /></td></tr>
+<tr class="memitem:ac1a004f1ded5551951c8d9c9ff4992b3" id="r_ac1a004f1ded5551951c8d9c9ff4992b3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_ac1a004f1ded5551951c8d9c9ff4992b3.html#ac1a004f1ded5551951c8d9c9ff4992b3">print_number_line</a> (FILE *out, int indent, const char *label, unsigned long value)</td></tr>
+<tr class="memdesc:ac1a004f1ded5551951c8d9c9ff4992b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve uma linha <span class="tt">Rotulo: número</span>.  <br /></td></tr>
+<tr class="memitem:aeb11cee75b7db474ddd6b48e53c51a65" id="r_aeb11cee75b7db474ddd6b48e53c51a65"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_aeb11cee75b7db474ddd6b48e53c51a65.html#aeb11cee75b7db474ddd6b48e53c51a65">print_flags_line</a> (FILE *out, int indent, uint16_t flags, <a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4">FlagContext</a> context)</td></tr>
+<tr class="memdesc:aeb11cee75b7db474ddd6b48e53c51a65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve uma linha <span class="tt">Rotulo: 0x0021 [public super]</span>.  <br /></td></tr>
+<tr class="memitem:a2574e4d8b55be919dd762f4c7cd6ae20" id="r_a2574e4d8b55be919dd762f4c7cd6ae20"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a2574e4d8b55be919dd762f4c7cd6ae20.html#a2574e4d8b55be919dd762f4c7cd6ae20">print_section</a> (FILE *out, const char *title, long count)</td></tr>
+<tr class="memdesc:a2574e4d8b55be919dd762f4c7cd6ae20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve o título de uma seção (ex.: <span class="tt">=== Methods (count = 5) ===</span>).  <br /></td></tr>
+<tr class="memitem:a44b7c4dbc4e66aa3ec011cf62cb8cf10" id="r_a44b7c4dbc4e66aa3ec011cf62cb8cf10"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a44b7c4dbc4e66aa3ec011cf62cb8cf10.html#a44b7c4dbc4e66aa3ec011cf62cb8cf10">print_constant_pool</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *cf)</td></tr>
+<tr class="memdesc:a44b7c4dbc4e66aa3ec011cf62cb8cf10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve a seção Constant Pool.  <br /></td></tr>
+<tr class="memitem:a3ea6b070dfea9f61248af660ed1c8ee0" id="r_a3ea6b070dfea9f61248af660ed1c8ee0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a3ea6b070dfea9f61248af660ed1c8ee0.html#a3ea6b070dfea9f61248af660ed1c8ee0">print_constant</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, uint16_t index)</td></tr>
+<tr class="memdesc:a3ea6b070dfea9f61248af660ed1c8ee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve o valor representado por uma entrada do pool, no estilo do jclasslib.  <br /></td></tr>
+<tr class="memitem:adee79289bbcc56146ce05311f009dab8" id="r_adee79289bbcc56146ce05311f009dab8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_adee79289bbcc56146ce05311f009dab8.html#adee79289bbcc56146ce05311f009dab8">print_cp_ref</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, uint16_t index)</td></tr>
+<tr class="memdesc:adee79289bbcc56146ce05311f009dab8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve uma referência ao pool no formato <span class="tt">cp_info #n &lt;constante&gt;</span>.  <br /></td></tr>
+<tr class="memitem:a1d6c9f97b88ced74a0e034b7571ad3f8" id="r_a1d6c9f97b88ced74a0e034b7571ad3f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_a1d6c9f97b88ced74a0e034b7571ad3f8.html#a1d6c9f97b88ced74a0e034b7571ad3f8">print_attributes</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *cf, const <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attributes, uint16_t count, int indent)</td></tr>
+<tr class="memdesc:a1d6c9f97b88ced74a0e034b7571ad3f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve um vetor de atributos.  <br /></td></tr>
+<tr class="memitem:aaad207c8b0d5dcdda1daf00aedb82412" id="r_aaad207c8b0d5dcdda1daf00aedb82412"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="printer__internal_8h_aaad207c8b0d5dcdda1daf00aedb82412.html#aaad207c8b0d5dcdda1daf00aedb82412">print_stack_map_table</a> (FILE *out, const <a class="el" href="structClassFile.html">ClassFile</a> *cf, const <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, int indent)</td></tr>
+<tr class="memdesc:aaad207c8b0d5dcdda1daf00aedb82412"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve os quadros de um StackMapTable.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Funções internas do exibidor, compartilhadas entre os arquivos <span class="tt">src/viewer/</span>. </p>
+<p>Não faz parte da interface pública (veja <a class="el" href="viewer_8h.html" title="Exibidor: escreve todas as estruturas de um .class lido.">viewer.h</a>). Organização:</p><ul>
+<li><a class="el" href="format_8c.html" title="Formatação geral do exibidor: flags de acesso, indentação, texto MUTF-8 na tela e linhas no formato R...">format.c</a>: formatação geral (flags de acesso, indentação, texto MUTF-8 e linhas no formato <span class="tt">Rotulo: valor</span>);</li>
+<li><a class="el" href="printer_8c.html" title="Implementação do exibidor das estruturas de um .class.">printer.c</a>: <a class="el" href="printer_8c_aa453eb1202b7773ee69fcc00203aaa85.html#aa453eb1202b7773ee69fcc00203aaa85" title="Escreve, em formato legível, todas as estruturas de uma classe.">viewer_print_class()</a> e as seções General Information, Interfaces, Fields e Methods;</li>
+<li><a class="el" href="print__constant__pool_8c.html" title="Pool de constantes no exibidor: a seção Constant Pool e a representação textual de cada constante (cp...">print_constant_pool.c</a>: seção Constant Pool e representação textual das constantes no estilo do jclasslib;</li>
+<li><a class="el" href="print__attributes_8c.html" title="Exibição dos atributos (attribute_info) e do atributo Code.">print_attributes.c</a>: atributos (Code, tabelas, desconhecidos...);</li>
+<li><a class="el" href="print__stack__map_8c.html" title="Exibição dos quadros do atributo StackMapTable.">print_stack_map.c</a>: quadros do atributo StackMapTable;</li>
+<li><a class="el" href="disassembler_8c.html" title="Implementação da desmontagem do bytecode no estilo do jclasslib.">disassembler.c</a>: bytecode com mnemônicos (veja <a class="el" href="disassembler_8h.html" title="Desmontagem do bytecode de um método em mnemônicos legíveis, no estilo do jclasslib.">disassembler.h</a>). </li>
+</ul>
+
+<p class="definition">Definição no arquivo <a class="el" href="printer__internal_8h_source.html">printer_internal.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>viewer</b></li><li class="navelem"><a href="printer__internal_8h.html">printer_internal.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

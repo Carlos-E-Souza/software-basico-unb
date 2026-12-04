@@ -1,0 +1,144 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de include/vm/heap.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('heap_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">heap.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="heap_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#ifndef JVM_HEAP_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#define JVM_HEAP_H</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="runtime_8h.html">vm/runtime.h</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="heap_8h_a6df2a37d1dd63f0edc58a6728a15f95b.html#a6df2a37d1dd63f0edc58a6728a15f95b">   16</a></span><span class="preprocessor">#define HEAP_LIMIT (256u * 1024u * 1024u)</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keywordtype">void</span> *<a class="code hl_function" href="heap_8h_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf">heap_alloc</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keywordtype">size_t</span> size);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><a class="code hl_struct" href="structObject.html">Object</a> *<a class="code hl_function" href="heap_8h_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f">heap_new_object</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <a class="code hl_struct" href="structRuntimeClass.html">RuntimeClass</a> *class_ref);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><a class="code hl_struct" href="structObject.html">Object</a> *<a class="code hl_function" href="heap_8h_a4643ba3075b98b51e69badc11f9bbafb.html#a4643ba3075b98b51e69badc11f9bbafb">heap_new_array</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *type, int32_t length);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><a class="code hl_struct" href="structObject.html">Object</a> *<a class="code hl_function" href="heap_8h_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291">heap_new_string</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> uint16_t *chars, int32_t length);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><a class="code hl_struct" href="structObject.html">Object</a> *<a class="code hl_function" href="heap_8h_a1cdff2aeb223ef6635547472619477c4.html#a1cdff2aeb223ef6635547472619477c4">heap_new_string_utf8</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *text);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><a class="code hl_struct" href="structObject.html">Object</a> *<a class="code hl_function" href="heap_8h_a1ea11004f59afd29731ded63e0b5c520.html#a1ea11004f59afd29731ded63e0b5c520">heap_intern</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *text);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><a class="code hl_struct" href="structField.html">Field</a> *<a class="code hl_function" href="heap_8h_a216d8907c44fc48846fde9970bf507e2.html#a216d8907c44fc48846fde9970bf507e2">object_field</a>(<a class="code hl_struct" href="structObject.html">Object</a> *<span class="keywordtype">object</span>, <span class="keyword">const</span> <a class="code hl_struct" href="structField.html">Field</a> *decl);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keywordtype">void</span> <a class="code hl_function" href="heap_8h_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4">heap_free_all</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor">#endif </span><span class="comment">/* JVM_HEAP_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="aheap_8h_a061ca51db6dcb4ec4cc46a2813b14ecf_html_a061ca51db6dcb4ec4cc46a2813b14ecf"><div class="ttname"><a href="heap_8h_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf">heap_alloc</a></div><div class="ttdeci">void * heap_alloc(Vm *vm, size_t size)</div><div class="ttdoc">Aloca memória zerada contabilizada no heap.</div><div class="ttdef"><b>Definição</b> <a href="heap_8c_source.html#l00014">heap.c:14</a></div></div>
+<div class="ttc" id="aheap_8h_a1cdff2aeb223ef6635547472619477c4_html_a1cdff2aeb223ef6635547472619477c4"><div class="ttname"><a href="heap_8h_a1cdff2aeb223ef6635547472619477c4.html#a1cdff2aeb223ef6635547472619477c4">heap_new_string_utf8</a></div><div class="ttdeci">Object * heap_new_string_utf8(Vm *vm, const char *text)</div><div class="ttdoc">Cria uma String a partir de texto MUTF-8/ASCII.</div><div class="ttdef"><b>Definição</b> <a href="heap_8c_source.html#l00167">heap.c:167</a></div></div>
+<div class="ttc" id="aheap_8h_a1ea11004f59afd29731ded63e0b5c520_html_a1ea11004f59afd29731ded63e0b5c520"><div class="ttname"><a href="heap_8h_a1ea11004f59afd29731ded63e0b5c520.html#a1ea11004f59afd29731ded63e0b5c520">heap_intern</a></div><div class="ttdeci">Object * heap_intern(Vm *vm, const char *text)</div><div class="ttdoc">Devolve o objeto String internado de um literal (ldc).</div><div class="ttdef"><b>Definição</b> <a href="heap_8c_source.html#l00183">heap.c:183</a></div></div>
+<div class="ttc" id="aheap_8h_a216d8907c44fc48846fde9970bf507e2_html_a216d8907c44fc48846fde9970bf507e2"><div class="ttname"><a href="heap_8h_a216d8907c44fc48846fde9970bf507e2.html#a216d8907c44fc48846fde9970bf507e2">object_field</a></div><div class="ttdeci">Field * object_field(Object *object, const Field *decl)</div><div class="ttdoc">Procura em um objeto o campo correspondente a uma declaração.</div><div class="ttdef"><b>Definição</b> <a href="heap_8c_source.html#l00215">heap.c:215</a></div></div>
+<div class="ttc" id="aheap_8h_a42028e9b47a2a4d0fd5790fbd4590d1f_html_a42028e9b47a2a4d0fd5790fbd4590d1f"><div class="ttname"><a href="heap_8h_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f">heap_new_object</a></div><div class="ttdeci">Object * heap_new_object(Vm *vm, RuntimeClass *class_ref)</div><div class="ttdoc">Cria uma instância de uma classe com os campos zerados (D21).</div><div class="ttdef"><b>Definição</b> <a href="heap_8c_source.html#l00079">heap.c:79</a></div></div>
+<div class="ttc" id="aheap_8h_a4643ba3075b98b51e69badc11f9bbafb_html_a4643ba3075b98b51e69badc11f9bbafb"><div class="ttname"><a href="heap_8h_a4643ba3075b98b51e69badc11f9bbafb.html#a4643ba3075b98b51e69badc11f9bbafb">heap_new_array</a></div><div class="ttdeci">Object * heap_new_array(Vm *vm, const char *type, int32_t length)</div><div class="ttdoc">Cria um array com elementos zerados.</div><div class="ttdef"><b>Definição</b> <a href="heap_8c_source.html#l00121">heap.c:121</a></div></div>
+<div class="ttc" id="aheap_8h_a717655fd588175e8722be4b818b0cbb4_html_a717655fd588175e8722be4b818b0cbb4"><div class="ttname"><a href="heap_8h_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4">heap_free_all</a></div><div class="ttdeci">void heap_free_all(Vm *vm)</div><div class="ttdoc">Libera todos os objetos do heap (D8).</div><div class="ttdef"><b>Definição</b> <a href="heap_8c_source.html#l00229">heap.c:229</a></div></div>
+<div class="ttc" id="aheap_8h_ac243578b06fdc01338e6945ea8e05291_html_ac243578b06fdc01338e6945ea8e05291"><div class="ttname"><a href="heap_8h_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291">heap_new_string</a></div><div class="ttdeci">Object * heap_new_string(Vm *vm, const uint16_t *chars, int32_t length)</div><div class="ttdoc">Cria uma String com uma cópia das unidades UTF-16 (D22).</div><div class="ttdef"><b>Definição</b> <a href="heap_8c_source.html#l00145">heap.c:145</a></div></div>
+<div class="ttc" id="aruntime_8h_html"><div class="ttname"><a href="runtime_8h.html">runtime.h</a></div><div class="ttdoc">Tipos de tempo de execução do interpretador: slots, campos, objetos, arrays, strings,...</div></div>
+<div class="ttc" id="astructField_html"><div class="ttname"><a href="structField.html">Field</a></div><div class="ttdoc">Campo de instância ou estático: nome, descritor e valor (D21).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00039">runtime.h:39</a></div></div>
+<div class="ttc" id="astructObject_html"><div class="ttname"><a href="structObject.html">Object</a></div><div class="ttdoc">Objeto do heap (instância, array ou texto).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00069">runtime.h:69</a></div></div>
+<div class="ttc" id="astructRuntimeClass_html"><div class="ttname"><a href="structRuntimeClass.html">RuntimeClass</a></div><div class="ttdoc">Classe carregada (do usuário ou nativa, D7).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00093">runtime.h:93</a></div></div>
+<div class="ttc" id="astructVm_html"><div class="ttname"><a href="structVm.html">Vm</a></div><div class="ttdoc">Estado global da máquina virtual (monothread, D9).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00131">runtime.h:131</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="heap_8h.html">heap.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

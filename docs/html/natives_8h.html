@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo include/vm/natives.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('natives_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo natives.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Classes e métodos nativos da biblioteca simulada em C (D7, D23): <span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a></span>, <span class="tt">String</span>, <span class="tt">StringBuilder</span>/<span class="tt">StringBuffer</span>, <span class="tt">System.out</span>/ <span class="tt">PrintStream</span>, <span class="tt">Throwable</span> e as exceções padrão.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="runtime_8h_source.html">vm/runtime.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para natives.h:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="natives_8h__incl.svg" width="100%" height="569"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="natives_8h__dep__incl.svg" width="100%" height="386"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="natives_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:NativeEntry" id="r_NativeEntry"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structNativeEntry.html">NativeEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linha da tabela de métodos nativos <span class="tt">{classe, método, descritor, função}</span> (D7).  <a href="structNativeEntry.html#details">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:a9a2a96e66b619aa7ba27098339e0b74a" id="r_a9a2a96e66b619aa7ba27098339e0b74a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a9a2a96e66b619aa7ba27098339e0b74a.html#a9a2a96e66b619aa7ba27098339e0b74a">THROWABLE_MESSAGE_FIELD</a>&#160;&#160;&#160;&quot;detailMessage&quot;</td></tr>
+<tr class="memdesc:a9a2a96e66b619aa7ba27098339e0b74a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nome do campo de mensagem de <span class="tt">Throwable</span> (D23).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:af5c388948f7222d153fda963f8d98cdb" id="r_af5c388948f7222d153fda963f8d98cdb"><td class="memItemLeft" align="right" valign="top"><a id="af5c388948f7222d153fda963f8d98cdb" name="af5c388948f7222d153fda963f8d98cdb"></a>
+typedef struct NativeEntry&#160;</td><td class="memItemRight" valign="bottom"><b>NativeEntry</b></td></tr>
+<tr class="memdesc:af5c388948f7222d153fda963f8d98cdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linha da tabela de métodos nativos <span class="tt">{classe, método, descritor, função}</span> (D7). <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a6f154e27567ec946f6a43b1c457f331c" id="r_a6f154e27567ec946f6a43b1c457f331c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a6f154e27567ec946f6a43b1c457f331c.html#a6f154e27567ec946f6a43b1c457f331c">natives_class_super</a> (const char *name, const char **super_name)</td></tr>
+<tr class="memdesc:a6f154e27567ec946f6a43b1c457f331c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se um nome é de classe nativa e devolve a superclasse.  <br /></td></tr>
+<tr class="memitem:a685c1ef3f18e3d9fa069bcc55b0f8dd5" id="r_a685c1ef3f18e3d9fa069bcc55b0f8dd5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a685c1ef3f18e3d9fa069bcc55b0f8dd5.html#a685c1ef3f18e3d9fa069bcc55b0f8dd5">natives_setup_class</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *class_ref)</td></tr>
+<tr class="memdesc:a685c1ef3f18e3d9fa069bcc55b0f8dd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepara uma classe nativa recém-criada.  <br /></td></tr>
+<tr class="memitem:a0bd0c3dafc95b56015d84251948ef864" id="r_a0bd0c3dafc95b56015d84251948ef864"><td class="memItemLeft" align="right" valign="top"><a class="el" href="runtime_8h_a036a3fb46445e6834efdaf2d7f7c7d69.html#a036a3fb46445e6834efdaf2d7f7c7d69">NativeMethod</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a0bd0c3dafc95b56015d84251948ef864.html#a0bd0c3dafc95b56015d84251948ef864">natives_find</a> (const char *class_name, const char *name, const char *descriptor, bool *is_static)</td></tr>
+<tr class="memdesc:a0bd0c3dafc95b56015d84251948ef864"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procura um método nativo.  <br /></td></tr>
+<tr class="memitem:a2b51837d2bb16aa0ab3358289054e3e5" id="r_a2b51837d2bb16aa0ab3358289054e3e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a2b51837d2bb16aa0ab3358289054e3e5.html#a2b51837d2bb16aa0ab3358289054e3e5">natives_to_string</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *type, const <a class="el" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *value)</td></tr>
+<tr class="memdesc:a2b51837d2bb16aa0ab3358289054e3e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converte um valor qualquer para <span class="tt">String</span> (como <span class="tt">String.valueOf</span>).  <br /></td></tr>
+<tr class="memitem:a4ab232facd904e4d40ae1ec3dc2b08d0" id="r_a4ab232facd904e4d40ae1ec3dc2b08d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structText.html">Text</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a4ab232facd904e4d40ae1ec3dc2b08d0.html#a4ab232facd904e4d40ae1ec3dc2b08d0">natives_text</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structObject.html">Object</a> *object)</td></tr>
+<tr class="memdesc:a4ab232facd904e4d40ae1ec3dc2b08d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devolve o texto de um objeto de texto, com verificação.  <br /></td></tr>
+<tr class="memitem:a7b35ef708a050ed8c86350825cc7099a" id="r_a7b35ef708a050ed8c86350825cc7099a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a7b35ef708a050ed8c86350825cc7099a.html#a7b35ef708a050ed8c86350825cc7099a">natives_text_append</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structText.html">Text</a> *text, const uint16_t *chars, int32_t length)</td></tr>
+<tr class="memdesc:a7b35ef708a050ed8c86350825cc7099a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acrescenta unidades UTF-16 ao fim de um texto.  <br /></td></tr>
+<tr class="memitem:aa73a2ba518505828dcd965c9968f7c6c" id="r_aa73a2ba518505828dcd965c9968f7c6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_aa73a2ba518505828dcd965c9968f7c6c.html#aa73a2ba518505828dcd965c9968f7c6c">natives_write_utf16</a> (FILE *out, const uint16_t *chars, int32_t length)</td></tr>
+<tr class="memdesc:aa73a2ba518505828dcd965c9968f7c6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escreve um texto UTF-16 em UTF-8.  <br /></td></tr>
+<tr class="memitem:a7e57b47277f50cbdf7bda58973770586" id="r_a7e57b47277f50cbdf7bda58973770586"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structField.html">Field</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a7e57b47277f50cbdf7bda58973770586.html#a7e57b47277f50cbdf7bda58973770586">natives_message_field</a> (<a class="el" href="structObject.html">Object</a> *exception)</td></tr>
+<tr class="memdesc:a7e57b47277f50cbdf7bda58973770586"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devolve o campo de mensagem (<span class="tt">detailMessage</span>) de um <span class="tt">Throwable</span>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variáveis</h2></td></tr>
+<tr class="memitem:a359f8bedae6c962e7e9504dd39e6e41b" id="r_a359f8bedae6c962e7e9504dd39e6e41b"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structNativeEntry.html">NativeEntry</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a359f8bedae6c962e7e9504dd39e6e41b.html#a359f8bedae6c962e7e9504dd39e6e41b">native_object_methods</a> []</td></tr>
+<tr class="memdesc:a359f8bedae6c962e7e9504dd39e6e41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nativos de <span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a></span> e <span class="tt">Throwable</span> (<a class="el" href="native__object_8c.html" title="Métodos nativos de java/lang/Object e de java/lang/Throwable (herdados por todas as exceções,...">native_object.c</a>), terminada por <span class="tt">{NULL}</span>.  <br /></td></tr>
+<tr class="memitem:ab593095b5460fca1d775b777acf3cf48" id="r_ab593095b5460fca1d775b777acf3cf48"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structNativeEntry.html">NativeEntry</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_ab593095b5460fca1d775b777acf3cf48.html#ab593095b5460fca1d775b777acf3cf48">native_string_methods</a> []</td></tr>
+<tr class="memdesc:ab593095b5460fca1d775b777acf3cf48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nativos de <span class="tt">String</span>, <span class="tt">StringBuilder</span> e <span class="tt">StringBuffer</span> (<a class="el" href="native__string_8c.html" title="Métodos nativos de java/lang/String e construtores, length() e toString() de StringBuilder/StringBuff...">native_string.c</a>), terminada por <span class="tt">{NULL}</span>.  <br /></td></tr>
+<tr class="memitem:a41d6d0135361deaa32437c8973b261d0" id="r_a41d6d0135361deaa32437c8973b261d0"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structNativeEntry.html">NativeEntry</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a41d6d0135361deaa32437c8973b261d0.html#a41d6d0135361deaa32437c8973b261d0">native_text_methods</a> []</td></tr>
+<tr class="memdesc:a41d6d0135361deaa32437c8973b261d0"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">valueOf(x)</span> e <span class="tt">append(x)</span> para todos os tipos (<a class="el" href="native__text_8c.html" title="Conversão de valores para texto: utilitários de texto UTF-16, escrita em UTF-8, String....">native_text.c</a>), terminada por <span class="tt">{NULL}</span>.  <br /></td></tr>
+<tr class="memitem:a0460f333e39f2fc684034a30177d8c68" id="r_a0460f333e39f2fc684034a30177d8c68"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structNativeEntry.html">NativeEntry</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="natives_8h_a0460f333e39f2fc684034a30177d8c68.html#a0460f333e39f2fc684034a30177d8c68">native_print_methods</a> []</td></tr>
+<tr class="memdesc:a0460f333e39f2fc684034a30177d8c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nativos de <span class="tt">PrintStream</span> (<a class="el" href="native__print_8c.html" title="Simulação de System.out.print/println (java/io/PrintStream) para todos os tipos (I-05,...">native_print.c</a>), terminada por <span class="tt">{NULL}</span>.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Classes e métodos nativos da biblioteca simulada em C (D7, D23): <span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a></span>, <span class="tt">String</span>, <span class="tt">StringBuilder</span>/<span class="tt">StringBuffer</span>, <span class="tt">System.out</span>/ <span class="tt">PrintStream</span>, <span class="tt">Throwable</span> e as exceções padrão. </p>
+<p>Nenhum <span class="tt">.class</span> da biblioteca é lido (R2). As classes nativas são linhas de uma tabela <span class="tt">{nome, superclasse}</span> e os métodos, linhas de uma tabela <span class="tt">{classe, método, descritor, função}</span> (<a class="el" href="natives_8c.html" title="Tabela das classes nativas {nome, superclasse} (D7, D23), preparação dessas classes e busca de método...">natives.c</a>). </p>
+
+<p class="definition">Definição no arquivo <a class="el" href="natives_8h_source.html">natives.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="natives_8h.html">natives.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

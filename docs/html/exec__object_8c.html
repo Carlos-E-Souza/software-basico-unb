@@ -1,0 +1,166 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo src/vm/exec_object.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('exec__object_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo exec_object.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Objetos e campos: <span class="tt">new</span>, <span class="tt">getfield</span>, <span class="tt">putfield</span>, <span class="tt">getstatic</span>, <span class="tt">putstatic</span>, <span class="tt">instanceof</span>, <span class="tt">checkcast</span>, <span class="tt">athrow</span>, <span class="tt">monitorenter</span> e <span class="tt">monitorexit</span> (I-06, I-09, I-10).  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="constant__pool_8h_source.html">classfile/constant_pool.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="class__loader_8h_source.html">vm/class_loader.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="descriptor_8h_source.html">vm/descriptor.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="frame_8h_source.html">vm/frame.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="heap_8h_source.html">vm/heap.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="interpreter_8h_source.html">vm/interpreter.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para exec_object.c:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__object_8c__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="exec__object_8c_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:ad2ee81f75ce0f1cff393c5213a826a31" id="r_ad2ee81f75ce0f1cff393c5213a826a31"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_ad2ee81f75ce0f1cff393c5213a826a31.html#ad2ee81f75ce0f1cff393c5213a826a31">CAST_MESSAGE_SIZE</a>&#160;&#160;&#160;600</td></tr>
+<tr class="memdesc:ad2ee81f75ce0f1cff393c5213a826a31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamanho do buffer da mensagem de <span class="tt">ClassCastException</span>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:aab7e109d90821ab7cbff040be491c0a5" id="r_aab7e109d90821ab7cbff040be491c0a5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_aab7e109d90821ab7cbff040be491c0a5.html#aab7e109d90821ab7cbff040be491c0a5">resolve_field</a> (<a class="el" href="structFrame.html">Frame</a> *frame, const char **name, const char **descriptor)</td></tr>
+<tr class="memdesc:aab7e109d90821ab7cbff040be491c0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve o <span class="tt">Fieldref</span> do operando u2 da instrução.  <br /></td></tr>
+<tr class="memitem:a63e5d9e5d8f7319b88a8a6bb90410ea5" id="r_a63e5d9e5d8f7319b88a8a6bb90410ea5"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a63e5d9e5d8f7319b88a8a6bb90410ea5.html#a63e5d9e5d8f7319b88a8a6bb90410ea5">push_field</a> (<a class="el" href="structFrame.html">Frame</a> *frame, const char *descriptor, const <a class="el" href="structField.html">Field</a> *field)</td></tr>
+<tr class="memdesc:a63e5d9e5d8f7319b88a8a6bb90410ea5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empilha o valor de um campo conforme o descritor.  <br /></td></tr>
+<tr class="memitem:a1339f35e778e46919bd55b8eb803a544" id="r_a1339f35e778e46919bd55b8eb803a544"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a1339f35e778e46919bd55b8eb803a544.html#a1339f35e778e46919bd55b8eb803a544">pop_field</a> (<a class="el" href="structFrame.html">Frame</a> *frame, const char *descriptor, <a class="el" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *value)</td></tr>
+<tr class="memdesc:a1339f35e778e46919bd55b8eb803a544"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desempilha um valor para um campo conforme o descritor.  <br /></td></tr>
+<tr class="memitem:ab8c578cdc5e1df30697b46d556a27edb" id="r_ab8c578cdc5e1df30697b46d556a27edb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_ab8c578cdc5e1df30697b46d556a27edb.html#ab8c578cdc5e1df30697b46d556a27edb">op_new</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
+<tr class="memdesc:ab8c578cdc5e1df30697b46d556a27edb"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">new</span>: cria uma instância da classe do operando.  <br /></td></tr>
+<tr class="memitem:a5ac16d9c86a1a0004ca7031dc286bd72" id="r_a5ac16d9c86a1a0004ca7031dc286bd72"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a5ac16d9c86a1a0004ca7031dc286bd72.html#a5ac16d9c86a1a0004ca7031dc286bd72">op_field</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
+<tr class="memdesc:a5ac16d9c86a1a0004ca7031dc286bd72"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">getfield</span>/<span class="tt">putfield</span>: lê ou escreve um campo de instância.  <br /></td></tr>
+<tr class="memitem:a8a7e3b874f53fda2c64c570f6e7e77be" id="r_a8a7e3b874f53fda2c64c570f6e7e77be"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a8a7e3b874f53fda2c64c570f6e7e77be.html#a8a7e3b874f53fda2c64c570f6e7e77be">op_static</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
+<tr class="memdesc:a8a7e3b874f53fda2c64c570f6e7e77be"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">getstatic</span>/<span class="tt">putstatic</span>: lê ou escreve um campo estático.  <br /></td></tr>
+<tr class="memitem:a84140f109ee70910d4225a47a934b6f7" id="r_a84140f109ee70910d4225a47a934b6f7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a84140f109ee70910d4225a47a934b6f7.html#a84140f109ee70910d4225a47a934b6f7">dotted_name</a> (char *buffer, size_t size, const char *name)</td></tr>
+<tr class="memdesc:a84140f109ee70910d4225a47a934b6f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia um nome interno trocando <span class="tt">/</span> por <span class="tt">.</span> (formato das mensagens).  <br /></td></tr>
+<tr class="memitem:a5b73f38377bbcba422031499075a95c2" id="r_a5b73f38377bbcba422031499075a95c2"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a5b73f38377bbcba422031499075a95c2.html#a5b73f38377bbcba422031499075a95c2">op_type_check</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
+<tr class="memdesc:a5b73f38377bbcba422031499075a95c2"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">instanceof</span>/<span class="tt">checkcast</span>: testa o tipo de uma referência.  <br /></td></tr>
+<tr class="memitem:a6b7440b4d2dd997f8f6d5e0d2af7c6a0" id="r_a6b7440b4d2dd997f8f6d5e0d2af7c6a0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a6b7440b4d2dd997f8f6d5e0d2af7c6a0.html#a6b7440b4d2dd997f8f6d5e0d2af7c6a0">op_athrow</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
+<tr class="memdesc:a6b7440b4d2dd997f8f6d5e0d2af7c6a0"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">athrow</span>: lança a exceção do topo da pilha.  <br /></td></tr>
+<tr class="memitem:a8b8096824f3d3f040e8acd9027f15cf4" id="r_a8b8096824f3d3f040e8acd9027f15cf4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a8b8096824f3d3f040e8acd9027f15cf4.html#a8b8096824f3d3f040e8acd9027f15cf4">op_monitor</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
+<tr class="memdesc:a8b8096824f3d3f040e8acd9027f15cf4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">monitorenter</span>/<span class="tt">monitorexit</span>: sem efeito (monothread, D9).  <br /></td></tr>
+<tr class="memitem:a4747bc07b893c50e8af06b80eeb1e065" id="r_a4747bc07b893c50e8af06b80eeb1e065"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a4747bc07b893c50e8af06b80eeb1e065.html#a4747bc07b893c50e8af06b80eeb1e065">exec_object_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a4747bc07b893c50e8af06b80eeb1e065"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com objetos, campos, tipos, <span class="tt">athrow</span> e monitores (<a class="el" href="exec__object_8c.html" title="Objetos e campos: new, getfield, putfield, getstatic, putstatic, instanceof, checkcast,...">exec_object.c</a>).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Objetos e campos: <span class="tt">new</span>, <span class="tt">getfield</span>, <span class="tt">putfield</span>, <span class="tt">getstatic</span>, <span class="tt">putstatic</span>, <span class="tt">instanceof</span>, <span class="tt">checkcast</span>, <span class="tt">athrow</span>, <span class="tt">monitorenter</span> e <span class="tt">monitorexit</span> (I-06, I-09, I-10). </p>
+<p>Campos são localizados por nome + descritor subindo a hierarquia a cada execução (D19, D21). Os monitores não têm efeito (sem threads, D9). </p>
+
+<p class="definition">Definição no arquivo <a class="el" href="exec__object_8c_source.html">exec_object.c</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="exec__object_8c.html">exec_object.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

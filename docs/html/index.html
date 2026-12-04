@@ -1,0 +1,182 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: JVM Didática</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">JVM Didática </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="mainpage"></a></p>
+<p>Máquina Virtual Java didática escrita em <b>C99</b> e compilada em <b>32 bits</b> (<span class="tt">-m32</span>), desenvolvida para a disciplina de <b>Software Básico (UnB)</b>. O objetivo é uma JVM funcional e o mais simples possível: sem threads, JIT, coleta de lixo ou verificador de bytecode.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+Modos de operação</h1>
+<ul>
+<li><b>Leitor/Exibidor:</b> lê um arquivo <span class="tt">.class</span> e exibe as estruturas montadas (pool de constantes, campos, métodos, atributos) e o bytecode com os mnemônicos.</li>
+<li><b>Interpretador:</b> executa programas Java compilados com <span class="tt">javac</span> para Java 2 (1.2), Java 6 ou Java 8.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Como compilar</h1>
+<p>Linux/WSL com GCC multilib (<span class="tt">-m32</span>), Make e, para os testes, o JDK 8:</p>
+<div class="fragment"><div class="line">make               # build/jvm (ELF 32 bits)</div>
+<div class="line">make windows       # build/jvm.exe (PE32, MinGW i686), roda no Windows 10/11</div>
+<div class="line">make check         # testes unitários + comparação com javap + integração</div>
+<div class="line">make docs          # esta documentação (docs/html)</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Uso</h1>
+<div class="fragment"><div class="line">jvm --mode viewer      --classpath &lt;dir&gt; &lt;Classe|arquivo.class&gt; [--output &lt;arquivo&gt;]</div>
+<div class="line">jvm --mode interpreter --classpath &lt;dir&gt; &lt;ClassePrincipal&gt;</div>
+</div><!-- fragment --><p>Atalhos: <span class="tt">-v</span>, <span class="tt">-i</span>, <span class="tt">-cp</span>, <span class="tt">-o</span>. Exemplo: <span class="tt">jvm -i -cp out/java8 Exemplo</span>. Códigos de saída: <span class="tt">0</span> sucesso, <span class="tt">1</span> argumentos inválidos, <span class="tt">3</span> erro no <span class="tt">.class</span> ou classe não encontrada, <span class="tt">4</span> exceção não capturada, <span class="tt">5</span> erro fatal do interpretador.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Arquitetura</h1>
+<div class="fragment"><div class="line">main ─► cli ─┬─► classfile (leitura) ─► viewer (exibição)                 [-v]</div>
+<div class="line">             └─► vm: class_loader ─► classfile ─► interpreter             [-i]</div>
+<div class="line">                               │                    ├─► heap (objetos, arrays, strings)</div>
+<div class="line">                               │                    ├─► frame (pilha de operandos e locais)</div>
+<div class="line">                               │                    ├─► exec_* (instruções, tabela handlers[256])</div>
+<div class="line">                               └────────────────────┴─► natives (Object, String, System.out, exceções)</div>
+</div><!-- fragment --><ul>
+<li><b>Exibidor:</b> <a class="el" href="class__file_8c_afca325cddcf76296ad1d4eca4a24314f.html#afca325cddcf76296ad1d4eca4a24314f" title="Lê um arquivo .class do disco e o interpreta.">class_file_load()</a> lê o <span class="tt">.class</span> byte a byte (big-endian) e valida tudo; <a class="el" href="printer_8c_aa453eb1202b7773ee69fcc00203aaa85.html#aa453eb1202b7773ee69fcc00203aaa85" title="Escreve, em formato legível, todas as estruturas de uma classe.">viewer_print_class()</a> escreve as seções no formato do jclasslib, com <span class="tt">cp_info #n &lt;constante&gt;</span> em toda referência ao pool.</li>
+<li><b>Interpretador:</b> <a class="el" href="vm_8c_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2" title="Executa public static void main(String[]) de uma classe.">vm_run_main()</a> carrega a classe principal (e, sob demanda, as demais), executa <span class="tt">&lt;clinit&gt;</span> e chama <span class="tt"><a class="el" href="main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Função principal: interpreta os argumentos e despacha para o modo escolhido.">main</a></span>. Cada método roda em <a class="el" href="interpreter_8c_aa97a1c122acdc30a3f5e5b1c7ca12ee8.html#aa97a1c122acdc30a3f5e5b1c7ca12ee8" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a>, cujo laço chama <a class="el" href="interpreter_8c_ab56992150cd49f8b89feb09aff278304.html#ab56992150cd49f8b89feb09aff278304" title="Executa uma única instrução do frame (usado pelo laço e pelos testes).">interpreter_step()</a>: um índice na tabela <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (D18).">handlers</a>[256]</span> por instrução. As classes da biblioteca (<span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a></span>, <span class="tt">String</span>, <span class="tt">StringBuilder</span>, <span class="tt">System.out</span>, exceções) são simuladas em C.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Como navegar nesta documentação</h1>
+<ul>
+<li><b>Arquivos:</b> cada arquivo-fonte com suas funções, grafos de inclusão e código navegável.</li>
+<li><b>Funções:</b> cada função tem página própria com objetivo, parâmetros de entrada e de saída, descrição do algoritmo, links para as funções chamadas (<em>Referências</em>) e chamadoras (<em>Referenciado por</em>), além dos grafos de chamada e de chamadoras (diagrama de comunicação entre funções).</li>
+<li><b>Estruturas de dados:</b> veja a página <a class="el" href="estruturas.html">Principais estruturas de dados</a>.</li>
+<li><b>Organização do código:</b> veja a seção abaixo.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Organização do código</h1>
+<p>Cada módulo fica em um diretório de <span class="tt">src/</span> com os headers correspondentes em <span class="tt">include/</span>. Cada arquivo tem <b>uma responsabilidade</b> e <b>cerca de 300 linhas no máximo</b>: arquivos com a mesma responsabilidade ficam juntos até esse limite, e um arquivo que passa dele é dividido por responsabilidade; as funções compartilhadas entre as partes são declaradas em um header interno (que não faz parte da interface pública do módulo).</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Módulo  </th><th class="markdownTableHeadNone">Arquivos  </th><th class="markdownTableHeadNone">Responsabilidade  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">common</span>  </td><td class="markdownTableBodyNone"><span class="tt">file_io</span>, <span class="tt">mutf8</span>, <span class="tt">number_format</span>, <span class="tt"><a class="el" href="platform_8h.html" title="Garantias de plataforma do projeto: código de 32 bits (-m32).">platform.h</a></span>  </td><td class="markdownTableBodyNone">Utilitários: leitura de arquivos, UTF-8 modificado, formatação de números no estilo do Java e verificação de 32 bits (<span class="tt">-m32</span>). A versão do programa é a macro <span class="tt"><a class="el" href="version_8h_ad3687563a4b5b5af66ce95e3e599eea6.html#ad3687563a4b5b5af66ce95e3e599eea6" title="Versão do programa no formato &quot;MAJOR.MINOR.PATCH&quot;.">JVM_VERSION</a></span> de <span class="tt"><a class="el" href="version_8h.html" title="Versão do programa, exibida pela opção --version.">version.h</a></span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">cli</span>  </td><td class="markdownTableBodyNone"><span class="tt">cli</span>  </td><td class="markdownTableBodyNone">Argumentos de linha de comando.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">classfile</span>  </td><td class="markdownTableBodyNone"><span class="tt">byte_reader</span>, <span class="tt">cf_error</span>  </td><td class="markdownTableBodyNone">Leitura de <span class="tt">u1</span>/<span class="tt">u2</span>/<span class="tt">u4</span> com verificação de limites e erros do leitor.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">class_file</span>  </td><td class="markdownTableBodyNone">Estrutura raiz, interfaces, campos e métodos. Estruturas em <span class="tt"><a class="el" href="class__file_8h.html" title="Estruturas de dados que representam um arquivo .class em memória e funções para carregá-lo e liberá-l...">class_file.h</a></span>, <span class="tt"><a class="el" href="cp__info_8h.html" title="Estruturas das entradas do pool de constantes (cp_info, JVMS §4.4).">cp_info.h</a></span> e <span class="tt"><a class="el" href="attribute__info_8h.html" title="Estruturas dos atributos (attribute_info, JVMS §4.7) já interpretados.">attribute_info.h</a></span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">constant_pool</span>, <span class="tt"><a class="el" href="cp__validate_8c_aa763bc3e8a17c72eef1d63de2de10644.html#aa763bc3e8a17c72eef1d63de2de10644" title="Verifica se todas as referências internas do pool apontam para entradas do tipo correto.">cp_validate</a></span>, <span class="tt">cp_query</span>  </td><td class="markdownTableBodyNone">Pool de constantes: leitura/liberação, validação das referências internas e consultas <span class="tt">cp_get_*</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">attributes</span>, <span class="tt">attr_*</span> (header interno <span class="tt"><a class="el" href="attr__parsers_8h.html" title="Funções internas do leitor de atributos, compartilhadas entre os arquivos src/classfile/attr_*....">attr_parsers.h</a></span>)  </td><td class="markdownTableBodyNone">Atributos: leitura genérica, despacho e utilitários (<span class="tt"><a class="el" href="attributes_8c.html" title="Leitura genérica de atributos: cabeçalho, sub-leitor, despacho por tipo e os utilitários (erro,...">attributes.c</a></span>), atributos informativos e desconhecidos (<span class="tt"><a class="el" href="attr__metadata_8c.html" title="Leitura dos atributos informativos do .class (metadados que não são o corpo do método) e dos atributo...">attr_metadata.c</a></span>), Code (<span class="tt"><a class="el" href="attr__code_8c.html" title="Leitura do atributo Code.">attr_code.c</a></span>), StackMapTable (<span class="tt"><a class="el" href="attr__stack__map_8c.html" title="Leitura do atributo StackMapTable (JVMS §4.7.4).">attr_stack_map.c</a></span>) e liberação (<span class="tt"><a class="el" href="attr__free_8c.html" title="Liberação da memória dos atributos.">attr_free.c</a></span>).  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">bytecode</span>  </td><td class="markdownTableBodyNone"><span class="tt">opcodes</span>, <span class="tt">instruction</span>  </td><td class="markdownTableBodyNone">Tabela dos 202 opcodes e cálculo do tamanho de cada instrução.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">vm</span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="runtime_8h.html" title="Tipos de tempo de execução do interpretador: slots, campos, objetos, arrays, strings,...">runtime.h</a></span>  </td><td class="markdownTableBodyNone">Tipos de execução: <span class="tt"><a class="el" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a" title="Um slot de 32 bits da pilha de operandos ou das variáveis locais (D6).">Slot</a></span>, <span class="tt"><a class="el" href="structField.html" title="Campo de instância ou estático: nome, descritor e valor (D21).">Field</a></span>, <span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a></span> (instância, array ou texto), <span class="tt"><a class="el" href="structRuntimeClass.html" title="Classe carregada (do usuário ou nativa, D7).">RuntimeClass</a></span>, <span class="tt"><a class="el" href="structFrame.html" title="Frame de um método em execução (JVMS §2.6).">Frame</a></span>, <span class="tt"><a class="el" href="structVm.html" title="Estado global da máquina virtual (monothread, D9).">Vm</a></span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">frame</span>, <span class="tt">heap</span>, <span class="tt">descriptor</span>  </td><td class="markdownTableBodyNone">Pilha de operandos e locais (cat. 1/cat. 2, etiquetas de slot), heap sem GC e leitura de descritores.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">class_loader</span>, <span class="tt">class_hierarchy</span>  </td><td class="markdownTableBodyNone">Carregamento de classes do usuário e nativas, <span class="tt">&lt;clinit&gt;</span>, busca de métodos/campos e compatibilidade de tipos (busca linear, D19).  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">vm</span>, <span class="tt">interpreter</span>  </td><td class="markdownTableBodyNone">Estado da VM, erros fatais, exceções, <span class="tt"><a class="el" href="main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Função principal: interpreta os argumentos e despacha para o modo escolhido.">main</a></span>, laço de execução com a tabela <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (D18).">handlers</a>[256]</span> e chamada de métodos.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">exec_*</span>  </td><td class="markdownTableBodyNone">Instruções por família: constantes/loads/stores (<span class="tt">exec_load_store</span>), pilha (<span class="tt">exec_stack</span>), <span class="tt">int</span>/<span class="tt">long</span> (<span class="tt">exec_int</span>), ponto flutuante/conversões/comparações (<span class="tt">exec_float</span>), desvios/retornos (<span class="tt">exec_branch</span>), objetos/campos (<span class="tt">exec_object</span>), invocação (<span class="tt">exec_invoke</span>) e arrays (<span class="tt">exec_array</span>).  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><span class="tt">natives</span>, <span class="tt">native_*</span>  </td><td class="markdownTableBodyNone">Biblioteca simulada em C (D7): tabela de classes nativas, <span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a></span>/<span class="tt">Throwable</span> (<span class="tt">native_object</span>), <span class="tt">String</span>/<span class="tt">StringBuilder</span> (<span class="tt">native_string</span>), conversão para texto, <span class="tt">valueOf</span> e <span class="tt">append</span> (<span class="tt">native_text</span>) e <span class="tt">System.out</span> (<span class="tt">native_print</span>).  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">viewer</span>  </td><td class="markdownTableBodyNone"><span class="tt">printer</span>, <span class="tt">print_*</span>, <span class="tt">format</span>, <span class="tt">disassembler</span> (header interno <span class="tt"><a class="el" href="printer__internal_8h.html" title="Funções internas do exibidor, compartilhadas entre os arquivos src/viewer/.">printer_internal.h</a></span>)  </td><td class="markdownTableBodyNone">Exibidor: seções gerais, campos e métodos (<span class="tt"><a class="el" href="printer_8c.html" title="Implementação do exibidor das estruturas de um .class.">printer.c</a></span>), formatação geral — flags, MUTF-8, linhas <span class="tt">Rotulo: valor</span> (<span class="tt"><a class="el" href="format_8c.html" title="Formatação geral do exibidor: flags de acesso, indentação, texto MUTF-8 na tela e linhas no formato R...">format.c</a></span>), pool e representação das constantes (<span class="tt"><a class="el" href="print__constant__pool_8c.html" title="Pool de constantes no exibidor: a seção Constant Pool e a representação textual de cada constante (cp...">print_constant_pool.c</a></span>), atributos (<span class="tt"><a class="el" href="print__attributes_8c.html" title="Exibição dos atributos (attribute_info) e do atributo Code.">print_attributes.c</a></span>), StackMapTable (<span class="tt"><a class="el" href="print__stack__map_8c.html" title="Exibição dos quadros do atributo StackMapTable.">print_stack_map.c</a></span>) e desmontagem do bytecode (<span class="tt"><a class="el" href="disassembler_8c.html" title="Implementação da desmontagem do bytecode no estilo do jclasslib.">disassembler.c</a></span>).  </td></tr>
+</table>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

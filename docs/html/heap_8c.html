@@ -1,0 +1,159 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo src/vm/heap.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('heap_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo heap.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8, sem GC).  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="mutf8_8h_source.html">common/mutf8.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="class__loader_8h_source.html">vm/class_loader.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="heap_8h_source.html">vm/heap.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="interpreter_8h_source.html">vm/interpreter.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para heap.c:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="heap_8c__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="heap_8c_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a061ca51db6dcb4ec4cc46a2813b14ecf" id="r_a061ca51db6dcb4ec4cc46a2813b14ecf"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf">heap_alloc</a> (<a class="el" href="structVm.html">Vm</a> *vm, size_t size)</td></tr>
+<tr class="memdesc:a061ca51db6dcb4ec4cc46a2813b14ecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aloca memória zerada contabilizada no heap.  <br /></td></tr>
+<tr class="memitem:a6ceeb08aefe56c077a5d43a39d704c90" id="r_a6ceeb08aefe56c077a5d43a39d704c90"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a6ceeb08aefe56c077a5d43a39d704c90.html#a6ceeb08aefe56c077a5d43a39d704c90">new_header</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="runtime_8h_ac3b0677926528858fd29ac7fe358ee93.html#ac3b0677926528858fd29ac7fe358ee93">ObjectKind</a> kind, <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *class_ref)</td></tr>
+<tr class="memdesc:a6ceeb08aefe56c077a5d43a39d704c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria um objeto vazio e o insere na lista do heap.  <br /></td></tr>
+<tr class="memitem:a9e3adcea9526557f68fe0d4243bc6416" id="r_a9e3adcea9526557f68fe0d4243bc6416"><td class="memItemLeft" align="right" valign="top">static uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a9e3adcea9526557f68fe0d4243bc6416.html#a9e3adcea9526557f68fe0d4243bc6416">copy_fields</a> (const <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *class_ref, <a class="el" href="structField.html">Field</a> *items, uint16_t next)</td></tr>
+<tr class="memdesc:a9e3adcea9526557f68fe0d4243bc6416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia os modelos de campos de uma classe e das superclasses.  <br /></td></tr>
+<tr class="memitem:a42028e9b47a2a4d0fd5790fbd4590d1f" id="r_a42028e9b47a2a4d0fd5790fbd4590d1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f">heap_new_object</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *class_ref)</td></tr>
+<tr class="memdesc:a42028e9b47a2a4d0fd5790fbd4590d1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma instância de uma classe com os campos zerados (D21).  <br /></td></tr>
+<tr class="memitem:afcc863d7afc5917bad9c0dbceaed5db8" id="r_afcc863d7afc5917bad9c0dbceaed5db8"><td class="memItemLeft" align="right" valign="top">static uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_afcc863d7afc5917bad9c0dbceaed5db8.html#afcc863d7afc5917bad9c0dbceaed5db8">element_size</a> (char elem)</td></tr>
+<tr class="memdesc:afcc863d7afc5917bad9c0dbceaed5db8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamanho real de um elemento de array conforme o seu tipo.  <br /></td></tr>
+<tr class="memitem:a4643ba3075b98b51e69badc11f9bbafb" id="r_a4643ba3075b98b51e69badc11f9bbafb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a4643ba3075b98b51e69badc11f9bbafb.html#a4643ba3075b98b51e69badc11f9bbafb">heap_new_array</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *type, int32_t length)</td></tr>
+<tr class="memdesc:a4643ba3075b98b51e69badc11f9bbafb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria um array com elementos zerados.  <br /></td></tr>
+<tr class="memitem:ac243578b06fdc01338e6945ea8e05291" id="r_ac243578b06fdc01338e6945ea8e05291"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291">heap_new_string</a> (<a class="el" href="structVm.html">Vm</a> *vm, const uint16_t *chars, int32_t length)</td></tr>
+<tr class="memdesc:ac243578b06fdc01338e6945ea8e05291"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma <span class="tt">String</span> com uma cópia das unidades UTF-16 (D22).  <br /></td></tr>
+<tr class="memitem:a1cdff2aeb223ef6635547472619477c4" id="r_a1cdff2aeb223ef6635547472619477c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a1cdff2aeb223ef6635547472619477c4.html#a1cdff2aeb223ef6635547472619477c4">heap_new_string_utf8</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *text)</td></tr>
+<tr class="memdesc:a1cdff2aeb223ef6635547472619477c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma <span class="tt">String</span> a partir de texto MUTF-8/ASCII.  <br /></td></tr>
+<tr class="memitem:a1ea11004f59afd29731ded63e0b5c520" id="r_a1ea11004f59afd29731ded63e0b5c520"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a1ea11004f59afd29731ded63e0b5c520.html#a1ea11004f59afd29731ded63e0b5c520">heap_intern</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *text)</td></tr>
+<tr class="memdesc:a1ea11004f59afd29731ded63e0b5c520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devolve o objeto <span class="tt">String</span> internado de um literal (<span class="tt">ldc</span>).  <br /></td></tr>
+<tr class="memitem:a216d8907c44fc48846fde9970bf507e2" id="r_a216d8907c44fc48846fde9970bf507e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structField.html">Field</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a216d8907c44fc48846fde9970bf507e2.html#a216d8907c44fc48846fde9970bf507e2">object_field</a> (<a class="el" href="structObject.html">Object</a> *object, const <a class="el" href="structField.html">Field</a> *decl)</td></tr>
+<tr class="memdesc:a216d8907c44fc48846fde9970bf507e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procura em um objeto o campo correspondente a uma declaração.  <br /></td></tr>
+<tr class="memitem:a717655fd588175e8722be4b818b0cbb4" id="r_a717655fd588175e8722be4b818b0cbb4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4">heap_free_all</a> (<a class="el" href="structVm.html">Vm</a> *vm)</td></tr>
+<tr class="memdesc:a717655fd588175e8722be4b818b0cbb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera todos os objetos do heap (D8).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8, sem GC). </p>
+
+<p class="definition">Definição no arquivo <a class="el" href="heap_8c_source.html">heap.c</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="heap_8c.html">heap.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

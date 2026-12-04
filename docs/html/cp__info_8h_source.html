@@ -1,0 +1,242 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de include/classfile/cp_info.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('cp__info_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">cp_info.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="cp__info_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef JVM_CP_INFO_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define JVM_CP_INFO_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2">   14</a></span><span class="keyword">typedef</span> <span class="keyword">enum</span> <a class="code hl_enumeration" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2">ConstantTag</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4eaa4aa34b67a7a44e62b1635f520b4d">   15</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4eaa4aa34b67a7a44e62b1635f520b4d">CONSTANT_Unusable</a>           = 0,  </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed">   16</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed">CONSTANT_Utf8</a>               = 1,  </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a211cf9d5f5f1416862052d4671ad440f">   17</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a211cf9d5f5f1416862052d4671ad440f">CONSTANT_Integer</a>            = 3,  </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2aaef0ceec2622d1d49b45fbe54e406f21">   18</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2aaef0ceec2622d1d49b45fbe54e406f21">CONSTANT_Float</a>              = 4,  </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a1d98ddfe1f9abb18cf43bc2c1b74bdd5">   19</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a1d98ddfe1f9abb18cf43bc2c1b74bdd5">CONSTANT_Long</a>               = 5,  </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a728b77a24433c54f6c8a0f613e50a2c5">   20</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a728b77a24433c54f6c8a0f613e50a2c5">CONSTANT_Double</a>             = 6,  </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a0c47012a59af298b394855447822a7e3">   21</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a0c47012a59af298b394855447822a7e3">CONSTANT_Class</a>              = 7,  </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a2c4493d41b4f7ff5cf9f2846e1bb92e0">   22</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a2c4493d41b4f7ff5cf9f2846e1bb92e0">CONSTANT_String</a>             = 8,  </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a6f435c620d73f5e9366149665dc8ec6e">   23</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a6f435c620d73f5e9366149665dc8ec6e">CONSTANT_Fieldref</a>           = 9,  </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a74af7140e84140c938fbf89e0c33eea8">   24</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a74af7140e84140c938fbf89e0c33eea8">CONSTANT_Methodref</a>          = 10, </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a49962b9b17bc2ab27647a398b8083828">   25</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a49962b9b17bc2ab27647a398b8083828">CONSTANT_InterfaceMethodref</a> = 11, </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a80805f21212baf2079b2ab767e2ab061">   26</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a80805f21212baf2079b2ab767e2ab061">CONSTANT_NameAndType</a>        = 12, </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2ac9fdca41420c578c73fadfa67d4ae26a">   27</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2ac9fdca41420c578c73fadfa67d4ae26a">CONSTANT_MethodHandle</a>       = 15, </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a52dbe317b7b19ea9d13a8b185842d245">   28</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a52dbe317b7b19ea9d13a8b185842d245">CONSTANT_MethodType</a>         = 16, </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a914abae8d35d480c7856e97ca4fc00e0">   29</a></span>    <a class="code hl_enumvalue" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a914abae8d35d480c7856e97ca4fc00e0">CONSTANT_InvokeDynamic</a>      = 18  </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="cp__info_8h.html#a5f6838e7cbc7321da79f2b023938a9a8">   30</a></span>} <a class="code hl_enumeration" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2">ConstantTag</a>;</div>
+</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="};">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structCpUtf8.html">   33</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCpUtf8.html">CpUtf8</a> {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structCpUtf8_a611ea8fd4eda79872433b585ee4d2fbe.html#a611ea8fd4eda79872433b585ee4d2fbe">   34</a></span>    uint16_t <a class="code hl_variable" href="structCpUtf8_a611ea8fd4eda79872433b585ee4d2fbe.html#a611ea8fd4eda79872433b585ee4d2fbe">length</a>; </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structCpUtf8_abaacf3e632a7f2c0ab8e1a156d5cad81.html#abaacf3e632a7f2c0ab8e1a156d5cad81">   35</a></span>    <span class="keywordtype">char</span> *<a class="code hl_variable" href="structCpUtf8_abaacf3e632a7f2c0ab8e1a156d5cad81.html#abaacf3e632a7f2c0ab8e1a156d5cad81">bytes</a>;     </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="cp__info_8h.html#a1dfd89d2b45278a561ae1d73d121da8c">   36</a></span>} <a class="code hl_struct" href="structCpUtf8.html">CpUtf8</a>;</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structCpWide.html">   39</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCpWide.html">CpWide</a> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structCpWide_a68ea9c8020d9ebe6d3231ebb2f0cbef2.html#a68ea9c8020d9ebe6d3231ebb2f0cbef2">   40</a></span>    uint32_t <a class="code hl_variable" href="structCpWide_a68ea9c8020d9ebe6d3231ebb2f0cbef2.html#a68ea9c8020d9ebe6d3231ebb2f0cbef2">high_bytes</a>; </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structCpWide_af44b6ccfb42a924c53d4bd709b207d2a.html#af44b6ccfb42a924c53d4bd709b207d2a">   41</a></span>    uint32_t <a class="code hl_variable" href="structCpWide_af44b6ccfb42a924c53d4bd709b207d2a.html#af44b6ccfb42a924c53d4bd709b207d2a">low_bytes</a>;  </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="cp__info_8h.html#ae4cfac66f7c4491dcc4081e4b37999c6">   42</a></span>} <a class="code hl_struct" href="structCpWide.html">CpWide</a>;</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structCpRef.html">   45</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCpRef.html">CpRef</a> {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structCpRef_afb5c865033190320a558affedf2e3d04.html#afb5c865033190320a558affedf2e3d04">   46</a></span>    uint16_t <a class="code hl_variable" href="structCpRef_afb5c865033190320a558affedf2e3d04.html#afb5c865033190320a558affedf2e3d04">class_index</a>;         </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structCpRef_a41ef36916efd32fdfc7d3f5ebfd190dc.html#a41ef36916efd32fdfc7d3f5ebfd190dc">   47</a></span>    uint16_t <a class="code hl_variable" href="structCpRef_a41ef36916efd32fdfc7d3f5ebfd190dc.html#a41ef36916efd32fdfc7d3f5ebfd190dc">name_and_type_index</a>; </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="cp__info_8h.html#a9339cfa3fdbe85dcca38f2aa30398991">   48</a></span>} <a class="code hl_struct" href="structCpRef.html">CpRef</a>;</div>
+</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="};">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structCpNameAndType.html">   51</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCpNameAndType.html">CpNameAndType</a> {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structCpNameAndType_a7f5dd8e1fe46f03a483a9888c07bf88e.html#a7f5dd8e1fe46f03a483a9888c07bf88e">   52</a></span>    uint16_t <a class="code hl_variable" href="structCpNameAndType_a7f5dd8e1fe46f03a483a9888c07bf88e.html#a7f5dd8e1fe46f03a483a9888c07bf88e">name_index</a>;       </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structCpNameAndType_a0c6722be5e23e0f45912f2bf2e5a93bd.html#a0c6722be5e23e0f45912f2bf2e5a93bd">   53</a></span>    uint16_t <a class="code hl_variable" href="structCpNameAndType_a0c6722be5e23e0f45912f2bf2e5a93bd.html#a0c6722be5e23e0f45912f2bf2e5a93bd">descriptor_index</a>; </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="cp__info_8h.html#a20ed909a482863c8f629e89331c0b75f">   54</a></span>} <a class="code hl_struct" href="structCpNameAndType.html">CpNameAndType</a>;</div>
+</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="};">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="structCpMethodHandle.html">   57</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCpMethodHandle.html">CpMethodHandle</a> {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structCpMethodHandle_ab8cb7081b199997c728e81657b63ec51.html#ab8cb7081b199997c728e81657b63ec51">   58</a></span>    uint8_t <a class="code hl_variable" href="structCpMethodHandle_ab8cb7081b199997c728e81657b63ec51.html#ab8cb7081b199997c728e81657b63ec51">reference_kind</a>;   </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structCpMethodHandle_ad9988286859564431ca376c90a4fd4ab.html#ad9988286859564431ca376c90a4fd4ab">   59</a></span>    uint16_t <a class="code hl_variable" href="structCpMethodHandle_ad9988286859564431ca376c90a4fd4ab.html#ad9988286859564431ca376c90a4fd4ab">reference_index</a>; </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="cp__info_8h.html#a0d82c64e00548c8d0328bcb8f19a638e">   60</a></span>} <a class="code hl_struct" href="structCpMethodHandle.html">CpMethodHandle</a>;</div>
+</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="};">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structCpInvokeDynamic.html">   63</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCpInvokeDynamic.html">CpInvokeDynamic</a> {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structCpInvokeDynamic_ab235da931dcde4acbbd02c312f4647ba.html#ab235da931dcde4acbbd02c312f4647ba">   64</a></span>    uint16_t <a class="code hl_variable" href="structCpInvokeDynamic_ab235da931dcde4acbbd02c312f4647ba.html#ab235da931dcde4acbbd02c312f4647ba">bootstrap_method_attr_index</a>; </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structCpInvokeDynamic_af2d27c9960995ec19bec7ef77f5cfc59.html#af2d27c9960995ec19bec7ef77f5cfc59">   65</a></span>    uint16_t <a class="code hl_variable" href="structCpInvokeDynamic_af2d27c9960995ec19bec7ef77f5cfc59.html#af2d27c9960995ec19bec7ef77f5cfc59">name_and_type_index</a>;         </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="cp__info_8h.html#a6db081f1732dce35500fe4322d42fe80">   66</a></span>} <a class="code hl_struct" href="structCpInvokeDynamic.html">CpInvokeDynamic</a>;</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="};">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="structCpInfo.html">   73</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structCpInfo.html">CpInfo</a> {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structCpInfo_ac20d96c33f871bde2e903708a215a2dc.html#ac20d96c33f871bde2e903708a215a2dc">   74</a></span>    uint8_t <a class="code hl_variable" href="structCpInfo_ac20d96c33f871bde2e903708a215a2dc.html#ac20d96c33f871bde2e903708a215a2dc">tag</a>; </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">union </span>{</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="structCpInfo_a4c5df4f30cd4b7c6d47510ae2acf27ac.html#a4c5df4f30cd4b7c6d47510ae2acf27ac">   77</a></span>        <a class="code hl_struct" href="structCpUtf8.html">CpUtf8</a> <a class="code hl_variable" href="structCpInfo_a4c5df4f30cd4b7c6d47510ae2acf27ac.html#a4c5df4f30cd4b7c6d47510ae2acf27ac">utf8</a>;                    </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="structCpInfo_ad40a96b4ff09297fe31ccdec4d08ca24.html#ad40a96b4ff09297fe31ccdec4d08ca24">   78</a></span>        uint32_t <a class="code hl_variable" href="structCpInfo_ad40a96b4ff09297fe31ccdec4d08ca24.html#ad40a96b4ff09297fe31ccdec4d08ca24">integer_bytes</a>;         </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="structCpInfo_a69fac041809d935b6e1d04b385c561a5.html#a69fac041809d935b6e1d04b385c561a5">   79</a></span>        uint32_t <a class="code hl_variable" href="structCpInfo_a69fac041809d935b6e1d04b385c561a5.html#a69fac041809d935b6e1d04b385c561a5">float_bytes</a>;           </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="structCpInfo_aaa0ddbd03a89e97c01cf8d228f22a737.html#aaa0ddbd03a89e97c01cf8d228f22a737">   80</a></span>        <a class="code hl_struct" href="structCpWide.html">CpWide</a> <a class="code hl_variable" href="structCpInfo_aaa0ddbd03a89e97c01cf8d228f22a737.html#aaa0ddbd03a89e97c01cf8d228f22a737">wide</a>;                    </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="structCpInfo_adee32de53d8354d306d0b1f0e98b92df.html#adee32de53d8354d306d0b1f0e98b92df">   81</a></span>        uint16_t <a class="code hl_variable" href="structCpInfo_adee32de53d8354d306d0b1f0e98b92df.html#adee32de53d8354d306d0b1f0e98b92df">class_name_index</a>;      </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="structCpInfo_a4b2f7aa4ac461ac4d860d566c5e3323e.html#a4b2f7aa4ac461ac4d860d566c5e3323e">   82</a></span>        uint16_t <a class="code hl_variable" href="structCpInfo_a4b2f7aa4ac461ac4d860d566c5e3323e.html#a4b2f7aa4ac461ac4d860d566c5e3323e">string_index</a>;          </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="structCpInfo_ae511f8ef63aead98b81f6d389750f476.html#ae511f8ef63aead98b81f6d389750f476">   83</a></span>        <a class="code hl_struct" href="structCpRef.html">CpRef</a> <a class="code hl_variable" href="structCpInfo_ae511f8ef63aead98b81f6d389750f476.html#ae511f8ef63aead98b81f6d389750f476">ref</a>;                      </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="structCpInfo_a20e66fba96ad54907cb513d9024d3439.html#a20e66fba96ad54907cb513d9024d3439">   84</a></span>        <a class="code hl_struct" href="structCpNameAndType.html">CpNameAndType</a> <a class="code hl_variable" href="structCpInfo_a20e66fba96ad54907cb513d9024d3439.html#a20e66fba96ad54907cb513d9024d3439">name_and_type</a>;    </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="structCpInfo_a7d05bf71c0862612ec419fab71304cd6.html#a7d05bf71c0862612ec419fab71304cd6">   85</a></span>        <a class="code hl_struct" href="structCpMethodHandle.html">CpMethodHandle</a> <a class="code hl_variable" href="structCpInfo_a7d05bf71c0862612ec419fab71304cd6.html#a7d05bf71c0862612ec419fab71304cd6">method_handle</a>;   </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="structCpInfo_a9e21a7c98d97d8d7c690a6dd4d6cc54f.html#a9e21a7c98d97d8d7c690a6dd4d6cc54f">   86</a></span>        uint16_t <a class="code hl_variable" href="structCpInfo_a9e21a7c98d97d8d7c690a6dd4d6cc54f.html#a9e21a7c98d97d8d7c690a6dd4d6cc54f">method_type_index</a>;     </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="structCpInfo_ad573efcaf26dcc71f173cdfb2b7fe892.html#ad573efcaf26dcc71f173cdfb2b7fe892">   87</a></span>        <a class="code hl_struct" href="structCpInvokeDynamic.html">CpInvokeDynamic</a> <a class="code hl_variable" href="structCpInfo_ad573efcaf26dcc71f173cdfb2b7fe892.html#ad573efcaf26dcc71f173cdfb2b7fe892">invoke_dynamic</a>; </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="structCpInfo.html#a9c6c6483729db50ee6e586d5e23fe046">   88</a></span>    } <a class="code hl_variable" href="structCpInfo.html#a9c6c6483729db50ee6e586d5e23fe046">info</a>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="cp__info_8h_aedc04a264dbc6ae9f1174f6beb993043.html#aedc04a264dbc6ae9f1174f6beb993043">   89</a></span>} <a class="code hl_struct" href="structCpInfo.html">CpInfo</a>;</div>
+</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="preprocessor">#endif </span><span class="comment">/* JVM_CP_INFO_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2">ConstantTag</a></div><div class="ttdeci">ConstantTag</div><div class="ttdoc">Tags das entradas do pool de constantes.</div><div class="ttdef"><b>Definição</b> <a href="#l00014">cp_info.h:14</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a0c47012a59af298b394855447822a7e3"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a0c47012a59af298b394855447822a7e3">CONSTANT_Class</a></div><div class="ttdeci">@ CONSTANT_Class</div><div class="ttdef"><b>Definição</b> <a href="#l00021">cp_info.h:21</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a1d98ddfe1f9abb18cf43bc2c1b74bdd5"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a1d98ddfe1f9abb18cf43bc2c1b74bdd5">CONSTANT_Long</a></div><div class="ttdeci">@ CONSTANT_Long</div><div class="ttdef"><b>Definição</b> <a href="#l00019">cp_info.h:19</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a211cf9d5f5f1416862052d4671ad440f"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a211cf9d5f5f1416862052d4671ad440f">CONSTANT_Integer</a></div><div class="ttdeci">@ CONSTANT_Integer</div><div class="ttdef"><b>Definição</b> <a href="#l00017">cp_info.h:17</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a2c4493d41b4f7ff5cf9f2846e1bb92e0"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a2c4493d41b4f7ff5cf9f2846e1bb92e0">CONSTANT_String</a></div><div class="ttdeci">@ CONSTANT_String</div><div class="ttdef"><b>Definição</b> <a href="#l00022">cp_info.h:22</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed">CONSTANT_Utf8</a></div><div class="ttdeci">@ CONSTANT_Utf8</div><div class="ttdef"><b>Definição</b> <a href="#l00016">cp_info.h:16</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a49962b9b17bc2ab27647a398b8083828"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a49962b9b17bc2ab27647a398b8083828">CONSTANT_InterfaceMethodref</a></div><div class="ttdeci">@ CONSTANT_InterfaceMethodref</div><div class="ttdef"><b>Definição</b> <a href="#l00025">cp_info.h:25</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a4eaa4aa34b67a7a44e62b1635f520b4d"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4eaa4aa34b67a7a44e62b1635f520b4d">CONSTANT_Unusable</a></div><div class="ttdeci">@ CONSTANT_Unusable</div><div class="ttdef"><b>Definição</b> <a href="#l00015">cp_info.h:15</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a52dbe317b7b19ea9d13a8b185842d245"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a52dbe317b7b19ea9d13a8b185842d245">CONSTANT_MethodType</a></div><div class="ttdeci">@ CONSTANT_MethodType</div><div class="ttdef"><b>Definição</b> <a href="#l00028">cp_info.h:28</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a6f435c620d73f5e9366149665dc8ec6e"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a6f435c620d73f5e9366149665dc8ec6e">CONSTANT_Fieldref</a></div><div class="ttdeci">@ CONSTANT_Fieldref</div><div class="ttdef"><b>Definição</b> <a href="#l00023">cp_info.h:23</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a728b77a24433c54f6c8a0f613e50a2c5"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a728b77a24433c54f6c8a0f613e50a2c5">CONSTANT_Double</a></div><div class="ttdeci">@ CONSTANT_Double</div><div class="ttdef"><b>Definição</b> <a href="#l00020">cp_info.h:20</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a74af7140e84140c938fbf89e0c33eea8"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a74af7140e84140c938fbf89e0c33eea8">CONSTANT_Methodref</a></div><div class="ttdeci">@ CONSTANT_Methodref</div><div class="ttdef"><b>Definição</b> <a href="#l00024">cp_info.h:24</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a80805f21212baf2079b2ab767e2ab061"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a80805f21212baf2079b2ab767e2ab061">CONSTANT_NameAndType</a></div><div class="ttdeci">@ CONSTANT_NameAndType</div><div class="ttdef"><b>Definição</b> <a href="#l00026">cp_info.h:26</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2a914abae8d35d480c7856e97ca4fc00e0"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a914abae8d35d480c7856e97ca4fc00e0">CONSTANT_InvokeDynamic</a></div><div class="ttdeci">@ CONSTANT_InvokeDynamic</div><div class="ttdef"><b>Definição</b> <a href="#l00029">cp_info.h:29</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2aaef0ceec2622d1d49b45fbe54e406f21"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2aaef0ceec2622d1d49b45fbe54e406f21">CONSTANT_Float</a></div><div class="ttdeci">@ CONSTANT_Float</div><div class="ttdef"><b>Definição</b> <a href="#l00018">cp_info.h:18</a></div></div>
+<div class="ttc" id="acp__info_8h_a97579db28567d571a963c0b6ae5190b2_html_a97579db28567d571a963c0b6ae5190b2ac9fdca41420c578c73fadfa67d4ae26a"><div class="ttname"><a href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2ac9fdca41420c578c73fadfa67d4ae26a">CONSTANT_MethodHandle</a></div><div class="ttdeci">@ CONSTANT_MethodHandle</div><div class="ttdef"><b>Definição</b> <a href="#l00027">cp_info.h:27</a></div></div>
+<div class="ttc" id="astructCpInfo_a20e66fba96ad54907cb513d9024d3439_html_a20e66fba96ad54907cb513d9024d3439"><div class="ttname"><a href="structCpInfo_a20e66fba96ad54907cb513d9024d3439.html#a20e66fba96ad54907cb513d9024d3439">CpInfo::name_and_type</a></div><div class="ttdeci">CpNameAndType name_and_type</div><div class="ttdef"><b>Definição</b> <a href="#l00084">cp_info.h:84</a></div></div>
+<div class="ttc" id="astructCpInfo_a4b2f7aa4ac461ac4d860d566c5e3323e_html_a4b2f7aa4ac461ac4d860d566c5e3323e"><div class="ttname"><a href="structCpInfo_a4b2f7aa4ac461ac4d860d566c5e3323e.html#a4b2f7aa4ac461ac4d860d566c5e3323e">CpInfo::string_index</a></div><div class="ttdeci">uint16_t string_index</div><div class="ttdef"><b>Definição</b> <a href="#l00082">cp_info.h:82</a></div></div>
+<div class="ttc" id="astructCpInfo_a4c5df4f30cd4b7c6d47510ae2acf27ac_html_a4c5df4f30cd4b7c6d47510ae2acf27ac"><div class="ttname"><a href="structCpInfo_a4c5df4f30cd4b7c6d47510ae2acf27ac.html#a4c5df4f30cd4b7c6d47510ae2acf27ac">CpInfo::utf8</a></div><div class="ttdeci">CpUtf8 utf8</div><div class="ttdef"><b>Definição</b> <a href="#l00077">cp_info.h:77</a></div></div>
+<div class="ttc" id="astructCpInfo_a69fac041809d935b6e1d04b385c561a5_html_a69fac041809d935b6e1d04b385c561a5"><div class="ttname"><a href="structCpInfo_a69fac041809d935b6e1d04b385c561a5.html#a69fac041809d935b6e1d04b385c561a5">CpInfo::float_bytes</a></div><div class="ttdeci">uint32_t float_bytes</div><div class="ttdef"><b>Definição</b> <a href="#l00079">cp_info.h:79</a></div></div>
+<div class="ttc" id="astructCpInfo_a7d05bf71c0862612ec419fab71304cd6_html_a7d05bf71c0862612ec419fab71304cd6"><div class="ttname"><a href="structCpInfo_a7d05bf71c0862612ec419fab71304cd6.html#a7d05bf71c0862612ec419fab71304cd6">CpInfo::method_handle</a></div><div class="ttdeci">CpMethodHandle method_handle</div><div class="ttdef"><b>Definição</b> <a href="#l00085">cp_info.h:85</a></div></div>
+<div class="ttc" id="astructCpInfo_a9e21a7c98d97d8d7c690a6dd4d6cc54f_html_a9e21a7c98d97d8d7c690a6dd4d6cc54f"><div class="ttname"><a href="structCpInfo_a9e21a7c98d97d8d7c690a6dd4d6cc54f.html#a9e21a7c98d97d8d7c690a6dd4d6cc54f">CpInfo::method_type_index</a></div><div class="ttdeci">uint16_t method_type_index</div><div class="ttdef"><b>Definição</b> <a href="#l00086">cp_info.h:86</a></div></div>
+<div class="ttc" id="astructCpInfo_aaa0ddbd03a89e97c01cf8d228f22a737_html_aaa0ddbd03a89e97c01cf8d228f22a737"><div class="ttname"><a href="structCpInfo_aaa0ddbd03a89e97c01cf8d228f22a737.html#aaa0ddbd03a89e97c01cf8d228f22a737">CpInfo::wide</a></div><div class="ttdeci">CpWide wide</div><div class="ttdef"><b>Definição</b> <a href="#l00080">cp_info.h:80</a></div></div>
+<div class="ttc" id="astructCpInfo_ac20d96c33f871bde2e903708a215a2dc_html_ac20d96c33f871bde2e903708a215a2dc"><div class="ttname"><a href="structCpInfo_ac20d96c33f871bde2e903708a215a2dc.html#ac20d96c33f871bde2e903708a215a2dc">CpInfo::tag</a></div><div class="ttdeci">uint8_t tag</div><div class="ttdef"><b>Definição</b> <a href="#l00074">cp_info.h:74</a></div></div>
+<div class="ttc" id="astructCpInfo_ad40a96b4ff09297fe31ccdec4d08ca24_html_ad40a96b4ff09297fe31ccdec4d08ca24"><div class="ttname"><a href="structCpInfo_ad40a96b4ff09297fe31ccdec4d08ca24.html#ad40a96b4ff09297fe31ccdec4d08ca24">CpInfo::integer_bytes</a></div><div class="ttdeci">uint32_t integer_bytes</div><div class="ttdef"><b>Definição</b> <a href="#l00078">cp_info.h:78</a></div></div>
+<div class="ttc" id="astructCpInfo_ad573efcaf26dcc71f173cdfb2b7fe892_html_ad573efcaf26dcc71f173cdfb2b7fe892"><div class="ttname"><a href="structCpInfo_ad573efcaf26dcc71f173cdfb2b7fe892.html#ad573efcaf26dcc71f173cdfb2b7fe892">CpInfo::invoke_dynamic</a></div><div class="ttdeci">CpInvokeDynamic invoke_dynamic</div><div class="ttdef"><b>Definição</b> <a href="#l00087">cp_info.h:87</a></div></div>
+<div class="ttc" id="astructCpInfo_adee32de53d8354d306d0b1f0e98b92df_html_adee32de53d8354d306d0b1f0e98b92df"><div class="ttname"><a href="structCpInfo_adee32de53d8354d306d0b1f0e98b92df.html#adee32de53d8354d306d0b1f0e98b92df">CpInfo::class_name_index</a></div><div class="ttdeci">uint16_t class_name_index</div><div class="ttdef"><b>Definição</b> <a href="#l00081">cp_info.h:81</a></div></div>
+<div class="ttc" id="astructCpInfo_ae511f8ef63aead98b81f6d389750f476_html_ae511f8ef63aead98b81f6d389750f476"><div class="ttname"><a href="structCpInfo_ae511f8ef63aead98b81f6d389750f476.html#ae511f8ef63aead98b81f6d389750f476">CpInfo::ref</a></div><div class="ttdeci">CpRef ref</div><div class="ttdef"><b>Definição</b> <a href="#l00083">cp_info.h:83</a></div></div>
+<div class="ttc" id="astructCpInfo_html"><div class="ttname"><a href="structCpInfo.html">CpInfo</a></div><div class="ttdoc">Uma entrada do pool de constantes (cp_info).</div><div class="ttdef"><b>Definição</b> <a href="#l00073">cp_info.h:73</a></div></div>
+<div class="ttc" id="astructCpInfo_html_a9c6c6483729db50ee6e586d5e23fe046"><div class="ttname"><a href="structCpInfo.html#a9c6c6483729db50ee6e586d5e23fe046">CpInfo::info</a></div><div class="ttdeci">union CpInfo::@240050070376376136365250231030043003320160230103 info</div><div class="ttdoc">Dados da entrada, conforme tag.</div></div>
+<div class="ttc" id="astructCpInvokeDynamic_ab235da931dcde4acbbd02c312f4647ba_html_ab235da931dcde4acbbd02c312f4647ba"><div class="ttname"><a href="structCpInvokeDynamic_ab235da931dcde4acbbd02c312f4647ba.html#ab235da931dcde4acbbd02c312f4647ba">CpInvokeDynamic::bootstrap_method_attr_index</a></div><div class="ttdeci">uint16_t bootstrap_method_attr_index</div><div class="ttdef"><b>Definição</b> <a href="#l00064">cp_info.h:64</a></div></div>
+<div class="ttc" id="astructCpInvokeDynamic_af2d27c9960995ec19bec7ef77f5cfc59_html_af2d27c9960995ec19bec7ef77f5cfc59"><div class="ttname"><a href="structCpInvokeDynamic_af2d27c9960995ec19bec7ef77f5cfc59.html#af2d27c9960995ec19bec7ef77f5cfc59">CpInvokeDynamic::name_and_type_index</a></div><div class="ttdeci">uint16_t name_and_type_index</div><div class="ttdef"><b>Definição</b> <a href="#l00065">cp_info.h:65</a></div></div>
+<div class="ttc" id="astructCpInvokeDynamic_html"><div class="ttname"><a href="structCpInvokeDynamic.html">CpInvokeDynamic</a></div><div class="ttdoc">Conteúdo de CONSTANT_InvokeDynamic_info.</div><div class="ttdef"><b>Definição</b> <a href="#l00063">cp_info.h:63</a></div></div>
+<div class="ttc" id="astructCpMethodHandle_ab8cb7081b199997c728e81657b63ec51_html_ab8cb7081b199997c728e81657b63ec51"><div class="ttname"><a href="structCpMethodHandle_ab8cb7081b199997c728e81657b63ec51.html#ab8cb7081b199997c728e81657b63ec51">CpMethodHandle::reference_kind</a></div><div class="ttdeci">uint8_t reference_kind</div><div class="ttdef"><b>Definição</b> <a href="#l00058">cp_info.h:58</a></div></div>
+<div class="ttc" id="astructCpMethodHandle_ad9988286859564431ca376c90a4fd4ab_html_ad9988286859564431ca376c90a4fd4ab"><div class="ttname"><a href="structCpMethodHandle_ad9988286859564431ca376c90a4fd4ab.html#ad9988286859564431ca376c90a4fd4ab">CpMethodHandle::reference_index</a></div><div class="ttdeci">uint16_t reference_index</div><div class="ttdef"><b>Definição</b> <a href="#l00059">cp_info.h:59</a></div></div>
+<div class="ttc" id="astructCpMethodHandle_html"><div class="ttname"><a href="structCpMethodHandle.html">CpMethodHandle</a></div><div class="ttdoc">Conteúdo de CONSTANT_MethodHandle_info.</div><div class="ttdef"><b>Definição</b> <a href="#l00057">cp_info.h:57</a></div></div>
+<div class="ttc" id="astructCpNameAndType_a0c6722be5e23e0f45912f2bf2e5a93bd_html_a0c6722be5e23e0f45912f2bf2e5a93bd"><div class="ttname"><a href="structCpNameAndType_a0c6722be5e23e0f45912f2bf2e5a93bd.html#a0c6722be5e23e0f45912f2bf2e5a93bd">CpNameAndType::descriptor_index</a></div><div class="ttdeci">uint16_t descriptor_index</div><div class="ttdef"><b>Definição</b> <a href="#l00053">cp_info.h:53</a></div></div>
+<div class="ttc" id="astructCpNameAndType_a7f5dd8e1fe46f03a483a9888c07bf88e_html_a7f5dd8e1fe46f03a483a9888c07bf88e"><div class="ttname"><a href="structCpNameAndType_a7f5dd8e1fe46f03a483a9888c07bf88e.html#a7f5dd8e1fe46f03a483a9888c07bf88e">CpNameAndType::name_index</a></div><div class="ttdeci">uint16_t name_index</div><div class="ttdef"><b>Definição</b> <a href="#l00052">cp_info.h:52</a></div></div>
+<div class="ttc" id="astructCpNameAndType_html"><div class="ttname"><a href="structCpNameAndType.html">CpNameAndType</a></div><div class="ttdoc">Conteúdo de CONSTANT_NameAndType_info.</div><div class="ttdef"><b>Definição</b> <a href="#l00051">cp_info.h:51</a></div></div>
+<div class="ttc" id="astructCpRef_a41ef36916efd32fdfc7d3f5ebfd190dc_html_a41ef36916efd32fdfc7d3f5ebfd190dc"><div class="ttname"><a href="structCpRef_a41ef36916efd32fdfc7d3f5ebfd190dc.html#a41ef36916efd32fdfc7d3f5ebfd190dc">CpRef::name_and_type_index</a></div><div class="ttdeci">uint16_t name_and_type_index</div><div class="ttdef"><b>Definição</b> <a href="#l00047">cp_info.h:47</a></div></div>
+<div class="ttc" id="astructCpRef_afb5c865033190320a558affedf2e3d04_html_afb5c865033190320a558affedf2e3d04"><div class="ttname"><a href="structCpRef_afb5c865033190320a558affedf2e3d04.html#afb5c865033190320a558affedf2e3d04">CpRef::class_index</a></div><div class="ttdeci">uint16_t class_index</div><div class="ttdef"><b>Definição</b> <a href="#l00046">cp_info.h:46</a></div></div>
+<div class="ttc" id="astructCpRef_html"><div class="ttname"><a href="structCpRef.html">CpRef</a></div><div class="ttdoc">Conteúdo de CONSTANT_Fieldref/Methodref/InterfaceMethodref_info.</div><div class="ttdef"><b>Definição</b> <a href="#l00045">cp_info.h:45</a></div></div>
+<div class="ttc" id="astructCpUtf8_a611ea8fd4eda79872433b585ee4d2fbe_html_a611ea8fd4eda79872433b585ee4d2fbe"><div class="ttname"><a href="structCpUtf8_a611ea8fd4eda79872433b585ee4d2fbe.html#a611ea8fd4eda79872433b585ee4d2fbe">CpUtf8::length</a></div><div class="ttdeci">uint16_t length</div><div class="ttdef"><b>Definição</b> <a href="#l00034">cp_info.h:34</a></div></div>
+<div class="ttc" id="astructCpUtf8_abaacf3e632a7f2c0ab8e1a156d5cad81_html_abaacf3e632a7f2c0ab8e1a156d5cad81"><div class="ttname"><a href="structCpUtf8_abaacf3e632a7f2c0ab8e1a156d5cad81.html#abaacf3e632a7f2c0ab8e1a156d5cad81">CpUtf8::bytes</a></div><div class="ttdeci">char * bytes</div><div class="ttdef"><b>Definição</b> <a href="#l00035">cp_info.h:35</a></div></div>
+<div class="ttc" id="astructCpUtf8_html"><div class="ttname"><a href="structCpUtf8.html">CpUtf8</a></div><div class="ttdoc">Conteúdo de CONSTANT_Utf8_info.</div><div class="ttdef"><b>Definição</b> <a href="#l00033">cp_info.h:33</a></div></div>
+<div class="ttc" id="astructCpWide_a68ea9c8020d9ebe6d3231ebb2f0cbef2_html_a68ea9c8020d9ebe6d3231ebb2f0cbef2"><div class="ttname"><a href="structCpWide_a68ea9c8020d9ebe6d3231ebb2f0cbef2.html#a68ea9c8020d9ebe6d3231ebb2f0cbef2">CpWide::high_bytes</a></div><div class="ttdeci">uint32_t high_bytes</div><div class="ttdef"><b>Definição</b> <a href="#l00040">cp_info.h:40</a></div></div>
+<div class="ttc" id="astructCpWide_af44b6ccfb42a924c53d4bd709b207d2a_html_af44b6ccfb42a924c53d4bd709b207d2a"><div class="ttname"><a href="structCpWide_af44b6ccfb42a924c53d4bd709b207d2a.html#af44b6ccfb42a924c53d4bd709b207d2a">CpWide::low_bytes</a></div><div class="ttdeci">uint32_t low_bytes</div><div class="ttdef"><b>Definição</b> <a href="#l00041">cp_info.h:41</a></div></div>
+<div class="ttc" id="astructCpWide_html"><div class="ttname"><a href="structCpWide.html">CpWide</a></div><div class="ttdoc">Conteúdo de CONSTANT_Long_info e CONSTANT_Double_info.</div><div class="ttdef"><b>Definição</b> <a href="#l00039">cp_info.h:39</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>classfile</b></li><li class="navelem"><a href="cp__info_8h.html">cp_info.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

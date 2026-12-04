@@ -1,0 +1,176 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo include/classfile/attr_parsers.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('attr__parsers_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo attr_parsers.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Funções internas do leitor de atributos, compartilhadas entre os arquivos <span class="tt">src/classfile/attr_*.c</span>.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="byte__reader_8h_source.html">classfile/byte_reader.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="class__file_8h_source.html">classfile/class_file.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para attr_parsers.h:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="attr__parsers_8h__incl.svg" width="100%" height="525"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="attr__parsers_8h__dep__incl.svg" width="630" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div>
+<p><a href="attr__parsers_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:ac336532b2b3e030254f2243188416b39" id="r_ac336532b2b3e030254f2243188416b39"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_ac336532b2b3e030254f2243188416b39.html#ac336532b2b3e030254f2243188416b39">attr_too_short</a> (const <a class="el" href="structByteReader.html">ByteReader</a> *reader, const char *what, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:ac336532b2b3e030254f2243188416b39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gera o erro padrão para atributo cujo conteúdo acabou antes do esperado.  <br /></td></tr>
+<tr class="memitem:a20b0e8c4a36efce4e18bc22072e2b2c3" id="r_a20b0e8c4a36efce4e18bc22072e2b2c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_a20b0e8c4a36efce4e18bc22072e2b2c3.html#a20b0e8c4a36efce4e18bc22072e2b2c3">attr_check_index</a> (const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, const <a class="el" href="structByteReader.html">ByteReader</a> *reader, uint16_t index, <a class="el" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2">ConstantTag</a> tag, bool allow_zero, const char *what, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:a20b0e8c4a36efce4e18bc22072e2b2c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica um índice do pool usado por um atributo.  <br /></td></tr>
+<tr class="memitem:aee6b410190cf0cb74c06bfcb3cc6fb49" id="r_aee6b410190cf0cb74c06bfcb3cc6fb49"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_aee6b410190cf0cb74c06bfcb3cc6fb49.html#aee6b410190cf0cb74c06bfcb3cc6fb49">attr_alloc_array</a> (size_t count, size_t size, bool *ok)</td></tr>
+<tr class="memdesc:aee6b410190cf0cb74c06bfcb3cc6fb49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aloca um vetor zerado de <code class="param">count</code> elementos (NULL quando <code class="param">count</code> é 0).  <br /></td></tr>
+<tr class="memitem:a99405a2ca4607e9f6485da4ffeaf1e76" id="r_a99405a2ca4607e9f6485da4ffeaf1e76"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_a99405a2ca4607e9f6485da4ffeaf1e76.html#a99405a2ca4607e9f6485da4ffeaf1e76">attr_parse_constant_value</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:a99405a2ca4607e9f6485da4ffeaf1e76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta o atributo ConstantValue.  <br /></td></tr>
+<tr class="memitem:a9e9ddb5f939801ad7fca34cf91c01c11" id="r_a9e9ddb5f939801ad7fca34cf91c01c11"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_a9e9ddb5f939801ad7fca34cf91c01c11.html#a9e9ddb5f939801ad7fca34cf91c01c11">attr_parse_enclosing_method</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:a9e9ddb5f939801ad7fca34cf91c01c11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta o atributo EnclosingMethod.  <br /></td></tr>
+<tr class="memitem:aa8053c9b24ce185d32394ea60d76faa5" id="r_aa8053c9b24ce185d32394ea60d76faa5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_aa8053c9b24ce185d32394ea60d76faa5.html#aa8053c9b24ce185d32394ea60d76faa5">attr_parse_utf8_index</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, const char *what, uint16_t *index, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:aa8053c9b24ce185d32394ea60d76faa5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê um atributo cujo conteúdo é um único índice de <span class="tt"><a class="el" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed">CONSTANT_Utf8</a></span> (Signature e SourceFile).  <br /></td></tr>
+<tr class="memitem:a76cd1149a97ca11b6c92996f694d4b8d" id="r_a76cd1149a97ca11b6c92996f694d4b8d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_a76cd1149a97ca11b6c92996f694d4b8d.html#a76cd1149a97ca11b6c92996f694d4b8d">attr_parse_unknown</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:a76cd1149a97ca11b6c92996f694d4b8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copia os bytes de um atributo desconhecido.  <br /></td></tr>
+<tr class="memitem:a9030bc116b965def08c9e153aee67726" id="r_a9030bc116b965def08c9e153aee67726"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_a9030bc116b965def08c9e153aee67726.html#a9030bc116b965def08c9e153aee67726">attr_parse_code</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, unsigned depth, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:a9030bc116b965def08c9e153aee67726"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta o atributo Code.  <br /></td></tr>
+<tr class="memitem:af76a8d44e918c37a5269e1216a3ec368" id="r_af76a8d44e918c37a5269e1216a3ec368"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_af76a8d44e918c37a5269e1216a3ec368.html#af76a8d44e918c37a5269e1216a3ec368">attr_parse_stack_map_table</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:af76a8d44e918c37a5269e1216a3ec368"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta o atributo StackMapTable.  <br /></td></tr>
+<tr class="memitem:a2d420b82bf0a948953bd9f141f80b6fa" id="r_a2d420b82bf0a948953bd9f141f80b6fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_a2d420b82bf0a948953bd9f141f80b6fa.html#a2d420b82bf0a948953bd9f141f80b6fa">attr_parse_index_list</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, <a class="el" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2">ConstantTag</a> tag, const char *what, uint16_t *count, uint16_t **out, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:a2d420b82bf0a948953bd9f141f80b6fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lê um vetor de índices u2 do pool, validando a tag de cada um.  <br /></td></tr>
+<tr class="memitem:aec15c5136d9c7eb579499bc6b165f174" id="r_aec15c5136d9c7eb579499bc6b165f174"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_aec15c5136d9c7eb579499bc6b165f174.html#aec15c5136d9c7eb579499bc6b165f174">attr_parse_inner_classes</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:aec15c5136d9c7eb579499bc6b165f174"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta o atributo InnerClasses.  <br /></td></tr>
+<tr class="memitem:abb979359b4ab7b82f53bf0c2b901837a" id="r_abb979359b4ab7b82f53bf0c2b901837a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_abb979359b4ab7b82f53bf0c2b901837a.html#abb979359b4ab7b82f53bf0c2b901837a">attr_parse_line_numbers</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:abb979359b4ab7b82f53bf0c2b901837a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta o atributo LineNumberTable.  <br /></td></tr>
+<tr class="memitem:a18720f8990f7500a2171a252576fdd48" id="r_a18720f8990f7500a2171a252576fdd48"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_a18720f8990f7500a2171a252576fdd48.html#a18720f8990f7500a2171a252576fdd48">attr_parse_local_variables</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:a18720f8990f7500a2171a252576fdd48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta LocalVariableTable ou LocalVariableTypeTable (mesmo formato).  <br /></td></tr>
+<tr class="memitem:ac072a5cadd53ce924a7188f0039aba6c" id="r_ac072a5cadd53ce924a7188f0039aba6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attr__parsers_8h_ac072a5cadd53ce924a7188f0039aba6c.html#ac072a5cadd53ce924a7188f0039aba6c">attr_parse_bootstrap_methods</a> (<a class="el" href="structByteReader.html">ByteReader</a> *r, const <a class="el" href="structClassFile.html">ClassFile</a> *class_file, <a class="el" href="structAttributeInfo.html">AttributeInfo</a> *attr, <a class="el" href="structClassFileError.html">ClassFileError</a> *err)</td></tr>
+<tr class="memdesc:ac072a5cadd53ce924a7188f0039aba6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpreta o atributo BootstrapMethods.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Funções internas do leitor de atributos, compartilhadas entre os arquivos <span class="tt">src/classfile/attr_*.c</span>. </p>
+<p>Não faz parte da interface pública do leitor (veja <a class="el" href="attributes_8h.html" title="Leitura, consulta e liberação de atributos (attribute_info).">attributes.h</a>). Cada função <span class="tt">attr_parse_*</span> lê o conteúdo de um tipo de atributo a partir de um sub-leitor limitado a <span class="tt">attribute_length</span> bytes. Organização:</p><ul>
+<li><a class="el" href="attributes_8c.html" title="Leitura genérica de atributos: cabeçalho, sub-leitor, despacho por tipo e os utilitários (erro,...">attributes.c</a>: leitura genérica e utilitários (erro de atributo curto, validação de índice, alocação de vetores);</li>
+<li><a class="el" href="attr__metadata_8c.html" title="Leitura dos atributos informativos do .class (metadados que não são o corpo do método) e dos atributo...">attr_metadata.c</a>: atributos informativos (ConstantValue, EnclosingMethod, Signature, SourceFile, Exceptions, InnerClasses, LineNumberTable, LocalVariable(Type)Table, BootstrapMethods) e desconhecidos;</li>
+<li><a class="el" href="attr__code_8c.html" title="Leitura do atributo Code.">attr_code.c</a>: atributo Code;</li>
+<li><a class="el" href="attr__stack__map_8c.html" title="Leitura do atributo StackMapTable (JVMS §4.7.4).">attr_stack_map.c</a>: atributo StackMapTable;</li>
+<li><a class="el" href="attr__free_8c.html" title="Liberação da memória dos atributos.">attr_free.c</a>: liberação de atributos. </li>
+</ul>
+
+<p class="definition">Definição no arquivo <a class="el" href="attr__parsers_8h_source.html">attr_parsers.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>classfile</b></li><li class="navelem"><a href="attr__parsers_8h.html">attr_parsers.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo include/vm/interpreter.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('interpreter_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo interpreter.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço <em>fetch–decode–execute</em> (D18) e chamada de métodos.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="runtime_8h_source.html">vm/runtime.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para interpreter.h:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="interpreter_8h__incl.svg" width="100%" height="569"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="interpreter_8h__dep__incl.svg" width="100%" height="386"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="interpreter_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:acd2ddf8eed19ca6da836b0f5dcbd8853" id="r_acd2ddf8eed19ca6da836b0f5dcbd8853"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_acd2ddf8eed19ca6da836b0f5dcbd8853.html#acd2ddf8eed19ca6da836b0f5dcbd8853">VM_MAX_DEPTH</a>&#160;&#160;&#160;1024u</td></tr>
+<tr class="memdesc:acd2ddf8eed19ca6da836b0f5dcbd8853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Profundidade máxima de frames (acima disso: <span class="tt">StackOverflowError</span>).  <br /></td></tr>
+<tr class="memitem:a309013da7ab05cb8f2f81c3cb35128fd" id="r_a309013da7ab05cb8f2f81c3cb35128fd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a309013da7ab05cb8f2f81c3cb35128fd.html#a309013da7ab05cb8f2f81c3cb35128fd">EXIT_CODE_UNCAUGHT</a>&#160;&#160;&#160;4</td></tr>
+<tr class="memdesc:a309013da7ab05cb8f2f81c3cb35128fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Código de saída: exceção não capturada.  <br /></td></tr>
+<tr class="memitem:ac00a4cd57d7af507f2b6e5946b1bee3e" id="r_ac00a4cd57d7af507f2b6e5946b1bee3e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_ac00a4cd57d7af507f2b6e5946b1bee3e.html#ac00a4cd57d7af507f2b6e5946b1bee3e">EXIT_CODE_VM_ERROR</a>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:ac00a4cd57d7af507f2b6e5946b1bee3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Código de saída: erro fatal da VM (instrução inválida, sem suporte...).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a77ccc7bebde96fb01f79e6f9f2d6cd6e" id="r_a77ccc7bebde96fb01f79e6f9f2d6cd6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a77ccc7bebde96fb01f79e6f9f2d6cd6e.html#a77ccc7bebde96fb01f79e6f9f2d6cd6e">vm_init</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *classpath, FILE *out)</td></tr>
+<tr class="memdesc:a77ccc7bebde96fb01f79e6f9f2d6cd6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa o estado da VM.  <br /></td></tr>
+<tr class="memitem:ab10058d458c1631dfc9efa5c1fe74644" id="r_ab10058d458c1631dfc9efa5c1fe74644"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644">vm_free</a> (<a class="el" href="structVm.html">Vm</a> *vm)</td></tr>
+<tr class="memdesc:ab10058d458c1631dfc9efa5c1fe74644"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera tudo o que a VM alocou (heap e classes, D8).  <br /></td></tr>
+<tr class="memitem:a962283904506136deb9f6a668347aca2" id="r_a962283904506136deb9f6a668347aca2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a962283904506136deb9f6a668347aca2.html#a962283904506136deb9f6a668347aca2">vm_fatal</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *format,...)</td></tr>
+<tr class="memdesc:a962283904506136deb9f6a668347aca2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra um erro fatal: imprime a mensagem e para a execução.  <br /></td></tr>
+<tr class="memitem:ab80b2de34b0341293e70850f30591258" id="r_ab80b2de34b0341293e70850f30591258"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_ab80b2de34b0341293e70850f30591258.html#ab80b2de34b0341293e70850f30591258">vm_throw</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structObject.html">Object</a> *exception)</td></tr>
+<tr class="memdesc:ab80b2de34b0341293e70850f30591258"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lança uma exceção já criada.  <br /></td></tr>
+<tr class="memitem:ad069889b790f8529b13a7242b59a6042" id="r_ad069889b790f8529b13a7242b59a6042"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042">vm_throw_new</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *class_name, const char *message)</td></tr>
+<tr class="memdesc:ad069889b790f8529b13a7242b59a6042"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria e lança uma exceção nativa (D23) com mensagem opcional.  <br /></td></tr>
+<tr class="memitem:a5e31118139596e1db47cd183a16890aa" id="r_a5e31118139596e1db47cd183a16890aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a5e31118139596e1db47cd183a16890aa.html#a5e31118139596e1db47cd183a16890aa">vm_call_main</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *main_class)</td></tr>
+<tr class="memdesc:a5e31118139596e1db47cd183a16890aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chama o <span class="tt"><a class="el" href="main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Função principal: interpreta os argumentos e despacha para o modo escolhido.">main</a></span> de uma classe já carregada.  <br /></td></tr>
+<tr class="memitem:aae04b0804caee6b8519e7d5c9da146c2" id="r_aae04b0804caee6b8519e7d5c9da146c2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2">vm_run_main</a> (const char *classpath, const char *class_name)</td></tr>
+<tr class="memdesc:aae04b0804caee6b8519e7d5c9da146c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa <span class="tt">public static void main(String[])</span> de uma classe.  <br /></td></tr>
+<tr class="memitem:aa97a1c122acdc30a3f5e5b1c7ca12ee8" id="r_aa97a1c122acdc30a3f5e5b1c7ca12ee8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_aa97a1c122acdc30a3f5e5b1c7ca12ee8.html#aa97a1c122acdc30a3f5e5b1c7ca12ee8">interpreter_call</a> (<a class="el" href="structVm.html">Vm</a> *vm, const <a class="el" href="structMethodRef.html">MethodRef</a> *ref, const char *descriptor, const <a class="el" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *args, const uint8_t *tags, uint16_t arg_count, <a class="el" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *result)</td></tr>
+<tr class="memdesc:aa97a1c122acdc30a3f5e5b1c7ca12ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chama um método (do <span class="tt">.class</span> ou nativo) com os argumentos dados.  <br /></td></tr>
+<tr class="memitem:a9682a1f3b23397c98d7221f04e19d1ab" id="r_a9682a1f3b23397c98d7221f04e19d1ab"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a9682a1f3b23397c98d7221f04e19d1ab.html#a9682a1f3b23397c98d7221f04e19d1ab">interpreter_call_virtual</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structObject.html">Object</a> *object, const char *name, const char *descriptor, <a class="el" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *result)</td></tr>
+<tr class="memdesc:a9682a1f3b23397c98d7221f04e19d1ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chama um método virtual sem argumentos além de <span class="tt">this</span> (usado pelos nativos: <span class="tt">toString()</span>, <span class="tt">hashCode()</span>).  <br /></td></tr>
+<tr class="memitem:ab56992150cd49f8b89feb09aff278304" id="r_ab56992150cd49f8b89feb09aff278304"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_ab56992150cd49f8b89feb09aff278304.html#ab56992150cd49f8b89feb09aff278304">interpreter_step</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
+<tr class="memdesc:ab56992150cd49f8b89feb09aff278304"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa uma única instrução do frame (usado pelo laço e pelos testes).  <br /></td></tr>
+<tr class="memitem:a58d9c342a3902a46eeffd26f370e8285" id="r_a58d9c342a3902a46eeffd26f370e8285"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a58d9c342a3902a46eeffd26f370e8285.html#a58d9c342a3902a46eeffd26f370e8285">exec_load_store_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a58d9c342a3902a46eeffd26f370e8285"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche as posições da tabela de despacho de constantes, loads, stores e <span class="tt">wide</span> (<a class="el" href="exec__load__store_8c.html" title="Instruções de constantes, loads, stores, iinc e wide (I-03, D18).">exec_load_store.c</a>).  <br /></td></tr>
+<tr class="memitem:a76d587333484a3e67093b43d8be7b9f7" id="r_a76d587333484a3e67093b43d8be7b9f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a76d587333484a3e67093b43d8be7b9f7.html#a76d587333484a3e67093b43d8be7b9f7">exec_stack_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a76d587333484a3e67093b43d8be7b9f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com as instruções de pilha (<a class="el" href="exec__stack_8c.html" title="Instruções de manipulação da pilha: pop, pop2, dup, dup_x1, dup_x2, dup2, dup2_x1,...">exec_stack.c</a>).  <br /></td></tr>
+<tr class="memitem:a5b756c97b0ed09e9fc881daaeea24d9d" id="r_a5b756c97b0ed09e9fc881daaeea24d9d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a5b756c97b0ed09e9fc881daaeea24d9d.html#a5b756c97b0ed09e9fc881daaeea24d9d">exec_int_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a5b756c97b0ed09e9fc881daaeea24d9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com a aritmética de <span class="tt">int</span>/<span class="tt">long</span> (<a class="el" href="exec__int_8c.html" title="Aritmética e lógica de int e long (I-04).">exec_int.c</a>).  <br /></td></tr>
+<tr class="memitem:a30ea84f4422d2df060d3479badf428f1" id="r_a30ea84f4422d2df060d3479badf428f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a30ea84f4422d2df060d3479badf428f1.html#a30ea84f4422d2df060d3479badf428f1">exec_float_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a30ea84f4422d2df060d3479badf428f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com a aritmética de ponto flutuante, conversões e comparações (<a class="el" href="exec__float_8c.html" title="Aritmética de float/double, conversões entre tipos primitivos e comparações (lcmp,...">exec_float.c</a>).  <br /></td></tr>
+<tr class="memitem:a8cb3731af2d4c7c7dfa5b23867f492bc" id="r_a8cb3731af2d4c7c7dfa5b23867f492bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a8cb3731af2d4c7c7dfa5b23867f492bc.html#a8cb3731af2d4c7c7dfa5b23867f492bc">exec_branch_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a8cb3731af2d4c7c7dfa5b23867f492bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com desvios, <span class="tt">switch</span>, <span class="tt">jsr</span>/<span class="tt">ret</span> e retornos (<a class="el" href="exec__branch_8c.html" title="Desvios condicionais e incondicionais, tableswitch, lookupswitch, jsr/ret/jsr_w (D10) e *return (I-05...">exec_branch.c</a>).  <br /></td></tr>
+<tr class="memitem:a4747bc07b893c50e8af06b80eeb1e065" id="r_a4747bc07b893c50e8af06b80eeb1e065"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a4747bc07b893c50e8af06b80eeb1e065.html#a4747bc07b893c50e8af06b80eeb1e065">exec_object_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a4747bc07b893c50e8af06b80eeb1e065"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com objetos, campos, tipos, <span class="tt">athrow</span> e monitores (<a class="el" href="exec__object_8c.html" title="Objetos e campos: new, getfield, putfield, getstatic, putstatic, instanceof, checkcast,...">exec_object.c</a>).  <br /></td></tr>
+<tr class="memitem:a2c19d71403a62ca2d5c0cb0f1d19abd7" id="r_a2c19d71403a62ca2d5c0cb0f1d19abd7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a2c19d71403a62ca2d5c0cb0f1d19abd7.html#a2c19d71403a62ca2d5c0cb0f1d19abd7">exec_invoke_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a2c19d71403a62ca2d5c0cb0f1d19abd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com as instruções <span class="tt">invoke*</span> (<a class="el" href="exec__invoke_8c.html" title="Invocação de métodos: invokevirtual, invokespecial, invokestatic, invokeinterface e invokedynamic (se...">exec_invoke.c</a>).  <br /></td></tr>
+<tr class="memitem:a872692ef6bab162677bb25641acb4e07" id="r_a872692ef6bab162677bb25641acb4e07"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a872692ef6bab162677bb25641acb4e07.html#a872692ef6bab162677bb25641acb4e07">exec_array_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
+<tr class="memdesc:a872692ef6bab162677bb25641acb4e07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com as instruções de arrays (<a class="el" href="exec__array_8c.html" title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos (I-07).">exec_array.c</a>).  <br /></td></tr>
+<tr class="memitem:a308f4af71c554db1f6190f1c73a225f3" id="r_a308f4af71c554db1f6190f1c73a225f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3">interpreter_handler</a> (uint8_t opcode)</td></tr>
+<tr class="memdesc:a308f4af71c554db1f6190f1c73a225f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devolve a função que executa um opcode (usada pelos testes, I-10).  <br /></td></tr>
+<tr class="memitem:aee69fb1edae6eac00d7a8877febe5824" id="r_aee69fb1edae6eac00d7a8877febe5824"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8h_aee69fb1edae6eac00d7a8877febe5824.html#aee69fb1edae6eac00d7a8877febe5824">interpreter_is_unimplemented</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> handler)</td></tr>
+<tr class="memdesc:aee69fb1edae6eac00d7a8877febe5824"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se uma função da tabela é a de "opcode não implementado".  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço <em>fetch–decode–execute</em> (D18) e chamada de métodos. </p>
+<p>Fluxo: <a class="el" href="interpreter_8h_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2" title="Executa public static void main(String[]) de uma classe.">vm_run_main()</a> → <a class="el" href="class__loader_8c_a298bec00640d7c487cbd84d402f8e9a5.html#a298bec00640d7c487cbd84d402f8e9a5" title="Devolve uma classe carregada, carregando-a se necessário.">class_load()</a> → <a class="el" href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" title="Inicializa a classe na primeira utilização ativa (JVMS §5.5).">class_initialize()</a> → <a class="el" href="interpreter_8h_aa97a1c122acdc30a3f5e5b1c7ca12ee8.html#aa97a1c122acdc30a3f5e5b1c7ca12ee8" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a> → laço com a tabela <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (D18).">handlers</a>[256]</span>. As instruções <span class="tt">invoke*</span> chamam <a class="el" href="interpreter_8h_aa97a1c122acdc30a3f5e5b1c7ca12ee8.html#aa97a1c122acdc30a3f5e5b1c7ca12ee8" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a> recursivamente (um frame em C por frame Java); uma exceção não tratada faz <a class="el" href="interpreter_8h_aa97a1c122acdc30a3f5e5b1c7ca12ee8.html#aa97a1c122acdc30a3f5e5b1c7ca12ee8" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a> retornar <span class="tt">false</span> e o chamador procura o seu tratador. </p>
+
+<p class="definition">Definição no arquivo <a class="el" href="interpreter_8h_source.html">interpreter.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="interpreter_8h.html">interpreter.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

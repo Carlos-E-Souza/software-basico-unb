@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: parse_entry</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('constant__pool_8c_a92c5d2cfbef06cadece0059c8fc3e779.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<a id="a92c5d2cfbef06cadece0059c8fc3e779" name="a92c5d2cfbef06cadece0059c8fc3e779"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92c5d2cfbef06cadece0059c8fc3e779">&#9670;&#160;</a></span>parse_entry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755">CfStatus</a> parse_entry </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structByteReader.html">ByteReader</a> *</td>          <td class="paramname"><span class="paramname"><em>reader</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structCpInfo.html">CpInfo</a> *</td>          <td class="paramname"><span class="paramname"><em>entry</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structClassFileError.html">ClassFileError</a> *</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lê o conteúdo de uma entrada do pool conforme sua tag. </p>
+<p><b>Algoritmo:</b> <span class="tt">switch</span> sobre a tag lendo os campos de tamanho fixo de cada tipo (u1/u2/u4); Utf8 é delegado para <a class="el" href="constant__pool_8c_ab66f0a8bbdaf0ea715661ae7dbc8f692.html#ab66f0a8bbdaf0ea715661ae7dbc8f692" title="Lê o conteúdo de uma entrada CONSTANT_Utf8.">parse_utf8()</a>. Uma tag desconhecida gera <a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a113691d04a371a0f60ed4ad3d263454b">CF_ERR_BAD_CONSTANT</a>.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">reader</td><td>Leitor posicionado após a tag. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">entry</td><td>Entrada com a tag já preenchida. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Índice da entrada (para mensagens de erro). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">err</td><td>Detalhes do erro (pode ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8">CF_OK</a> ou código de erro. </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="constant__pool_8c_source.html#l00072">72</a> do arquivo <a class="el" href="constant__pool_8c_source.html">constant_pool.c</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="cp__info_8h_source.html#l00064">CpInvokeDynamic::bootstrap_method_attr_index</a>, <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00025">br_read_u1()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="byte__reader_8c_source.html#l00047">br_read_u4()</a>, <a class="el" href="cf__error_8h_source.html#l00022">CF_ERR_BAD_CONSTANT</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="cp__info_8h_source.html#l00046">CpRef::class_index</a>, <a class="el" href="cp__info_8h_source.html#l00081">CpInfo::class_name_index</a>, <a class="el" href="cp__info_8h_source.html#l00021">CONSTANT_Class</a>, <a class="el" href="cp__info_8h_source.html#l00020">CONSTANT_Double</a>, <a class="el" href="cp__info_8h_source.html#l00023">CONSTANT_Fieldref</a>, <a class="el" href="cp__info_8h_source.html#l00018">CONSTANT_Float</a>, <a class="el" href="cp__info_8h_source.html#l00017">CONSTANT_Integer</a>, <a class="el" href="cp__info_8h_source.html#l00025">CONSTANT_InterfaceMethodref</a>, <a class="el" href="cp__info_8h_source.html#l00029">CONSTANT_InvokeDynamic</a>, <a class="el" href="cp__info_8h_source.html#l00019">CONSTANT_Long</a>, <a class="el" href="cp__info_8h_source.html#l00027">CONSTANT_MethodHandle</a>, <a class="el" href="cp__info_8h_source.html#l00024">CONSTANT_Methodref</a>, <a class="el" href="cp__info_8h_source.html#l00028">CONSTANT_MethodType</a>, <a class="el" href="cp__info_8h_source.html#l00026">CONSTANT_NameAndType</a>, <a class="el" href="cp__info_8h_source.html#l00022">CONSTANT_String</a>, <a class="el" href="cp__info_8h_source.html#l00016">CONSTANT_Utf8</a>, <a class="el" href="cp__query_8c_source.html#l00026">cp_tag_name()</a>, <a class="el" href="cp__info_8h_source.html#l00053">CpNameAndType::descriptor_index</a>, <a class="el" href="cp__info_8h_source.html#l00079">CpInfo::float_bytes</a>, <a class="el" href="cp__info_8h_source.html#l00040">CpWide::high_bytes</a>, <a class="el" href="structCpInfo.html#a9c6c6483729db50ee6e586d5e23fe046">CpInfo::info</a>, <a class="el" href="cp__info_8h_source.html#l00078">CpInfo::integer_bytes</a>, <a class="el" href="cp__info_8h_source.html#l00087">CpInfo::invoke_dynamic</a>, <a class="el" href="cp__info_8h_source.html#l00041">CpWide::low_bytes</a>, <a class="el" href="cp__info_8h_source.html#l00085">CpInfo::method_handle</a>, <a class="el" href="cp__info_8h_source.html#l00086">CpInfo::method_type_index</a>, <a class="el" href="cp__info_8h_source.html#l00084">CpInfo::name_and_type</a>, <a class="el" href="cp__info_8h_source.html#l00065">CpInvokeDynamic::name_and_type_index</a>, <a class="el" href="cp__info_8h_source.html#l00047">CpRef::name_and_type_index</a>, <a class="el" href="cp__info_8h_source.html#l00052">CpNameAndType::name_index</a>, <a class="el" href="constant__pool_8c_source.html#l00029">parse_utf8()</a>, <a class="el" href="cp__info_8h_source.html#l00083">CpInfo::ref</a>, <a class="el" href="cp__info_8h_source.html#l00059">CpMethodHandle::reference_index</a>, <a class="el" href="cp__info_8h_source.html#l00058">CpMethodHandle::reference_kind</a>, <a class="el" href="cp__info_8h_source.html#l00082">CpInfo::string_index</a>, <a class="el" href="cp__info_8h_source.html#l00074">CpInfo::tag</a> e <a class="el" href="cp__info_8h_source.html#l00080">CpInfo::wide</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="constant__pool_8c_source.html#l00131">cp_parse()</a>.</p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="constant__pool_8c_a92c5d2cfbef06cadece0059c8fc3e779_a92c5d2cfbef06cadece0059c8fc3e779_cgraph.svg" width="599" height="400"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="constant__pool_8c_a92c5d2cfbef06cadece0059c8fc3e779_a92c5d2cfbef06cadece0059c8fc3e779_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>classfile</b></li><li class="navelem"><a href="constant__pool_8c.html">constant_pool.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

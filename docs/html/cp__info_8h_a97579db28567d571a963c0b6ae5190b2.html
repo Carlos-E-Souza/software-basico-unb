@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: ConstantTag</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<a id="a97579db28567d571a963c0b6ae5190b2" name="a97579db28567d571a963c0b6ae5190b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97579db28567d571a963c0b6ae5190b2">&#9670;&#160;</a></span>ConstantTag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a97579db28567d571a963c0b6ae5190b2">ConstantTag</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tags das entradas do pool de constantes. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumeradores</th></tr><tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a4eaa4aa34b67a7a44e62b1635f520b4d" name="a97579db28567d571a963c0b6ae5190b2a4eaa4aa34b67a7a44e62b1635f520b4d"></a>CONSTANT_Unusable&#160;</td><td class="fielddoc"><p>Entrada inexistente: índice 0 ou 2ª metade de Long/Double. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed" name="a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed"></a>CONSTANT_Utf8&#160;</td><td class="fielddoc"><p>String MUTF-8. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a211cf9d5f5f1416862052d4671ad440f" name="a97579db28567d571a963c0b6ae5190b2a211cf9d5f5f1416862052d4671ad440f"></a>CONSTANT_Integer&#160;</td><td class="fielddoc"><p>Inteiro de 32 bits. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2aaef0ceec2622d1d49b45fbe54e406f21" name="a97579db28567d571a963c0b6ae5190b2aaef0ceec2622d1d49b45fbe54e406f21"></a>CONSTANT_Float&#160;</td><td class="fielddoc"><p>Float IEEE 754 de 32 bits. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a1d98ddfe1f9abb18cf43bc2c1b74bdd5" name="a97579db28567d571a963c0b6ae5190b2a1d98ddfe1f9abb18cf43bc2c1b74bdd5"></a>CONSTANT_Long&#160;</td><td class="fielddoc"><p>Inteiro de 64 bits (ocupa 2 entradas). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a728b77a24433c54f6c8a0f613e50a2c5" name="a97579db28567d571a963c0b6ae5190b2a728b77a24433c54f6c8a0f613e50a2c5"></a>CONSTANT_Double&#160;</td><td class="fielddoc"><p>Double IEEE 754 de 64 bits (ocupa 2 entradas). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a0c47012a59af298b394855447822a7e3" name="a97579db28567d571a963c0b6ae5190b2a0c47012a59af298b394855447822a7e3"></a>CONSTANT_Class&#160;</td><td class="fielddoc"><p>Referência a classe ou interface. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a2c4493d41b4f7ff5cf9f2846e1bb92e0" name="a97579db28567d571a963c0b6ae5190b2a2c4493d41b4f7ff5cf9f2846e1bb92e0"></a>CONSTANT_String&#160;</td><td class="fielddoc"><p>Literal String. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a6f435c620d73f5e9366149665dc8ec6e" name="a97579db28567d571a963c0b6ae5190b2a6f435c620d73f5e9366149665dc8ec6e"></a>CONSTANT_Fieldref&#160;</td><td class="fielddoc"><p>Referência a campo. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a74af7140e84140c938fbf89e0c33eea8" name="a97579db28567d571a963c0b6ae5190b2a74af7140e84140c938fbf89e0c33eea8"></a>CONSTANT_Methodref&#160;</td><td class="fielddoc"><p>Referência a método de classe. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a49962b9b17bc2ab27647a398b8083828" name="a97579db28567d571a963c0b6ae5190b2a49962b9b17bc2ab27647a398b8083828"></a>CONSTANT_InterfaceMethodref&#160;</td><td class="fielddoc"><p>Referência a método de interface. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a80805f21212baf2079b2ab767e2ab061" name="a97579db28567d571a963c0b6ae5190b2a80805f21212baf2079b2ab767e2ab061"></a>CONSTANT_NameAndType&#160;</td><td class="fielddoc"><p>Par nome + descritor. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2ac9fdca41420c578c73fadfa67d4ae26a" name="a97579db28567d571a963c0b6ae5190b2ac9fdca41420c578c73fadfa67d4ae26a"></a>CONSTANT_MethodHandle&#160;</td><td class="fielddoc"><p><em>Method handle</em> (Java 7+). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a52dbe317b7b19ea9d13a8b185842d245" name="a97579db28567d571a963c0b6ae5190b2a52dbe317b7b19ea9d13a8b185842d245"></a>CONSTANT_MethodType&#160;</td><td class="fielddoc"><p>Tipo de método (Java 7+). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a97579db28567d571a963c0b6ae5190b2a914abae8d35d480c7856e97ca4fc00e0" name="a97579db28567d571a963c0b6ae5190b2a914abae8d35d480c7856e97ca4fc00e0"></a>CONSTANT_InvokeDynamic&#160;</td><td class="fielddoc"><p>Sítio de chamada dinâmica (Java 7+). </p>
+</td></tr>
+</table>
+
+<p class="definition">Definição na linha <a class="el" href="cp__info_8h_source.html#l00014">14</a> do arquivo <a class="el" href="cp__info_8h_source.html">cp_info.h</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>classfile</b></li><li class="navelem"><a href="cp__info_8h.html">cp_info.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

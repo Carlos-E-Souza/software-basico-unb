@@ -1,0 +1,182 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de src/vm/native_print.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('native__print_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">native_print.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="native__print_8c.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="interpreter_8h.html">vm/interpreter.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="natives_8h.html">vm/natives.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="native__print_8c_a38f2f64eceb3234f7134f896b4c32bfd.html#a38f2f64eceb3234f7134f896b4c32bfd">   24</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="native__print_8c_a38f2f64eceb3234f7134f896b4c32bfd.html#a38f2f64eceb3234f7134f896b4c32bfd">print_value</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *descriptor, <span class="keyword">const</span> <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *args, <span class="keywordtype">bool</span> newline)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">if</span> (descriptor[1] != <span class="charliteral">&#39;)&#39;</span>) {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <a class="code hl_struct" href="structObject.html">Object</a> *text = <a class="code hl_function" href="native__text_8c_a2b51837d2bb16aa0ab3358289054e3e5.html#a2b51837d2bb16aa0ab3358289054e3e5">natives_to_string</a>(vm, descriptor + 1, args + 1);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="keywordflow">if</span> (text == NULL || <a class="code hl_function" href="native__text_8c_a4ab232facd904e4d40ae1ec3dc2b08d0.html#a4ab232facd904e4d40ae1ec3dc2b08d0">natives_text</a>(vm, text) == NULL) {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <a class="code hl_function" href="native__text_8c_aa73a2ba518505828dcd965c9968f7c6c.html#aa73a2ba518505828dcd965c9968f7c6c">natives_write_utf16</a>(vm-&gt;<a class="code hl_variable" href="structVm_ad8f268c44c78806b3c733091f7c74950.html#ad8f268c44c78806b3c733091f7c74950">out</a>, text-&gt;<a class="code hl_variable" href="structObject.html#a4cb5589d87e201c4d50a76bf8b667e10">as</a>.<a class="code hl_variable" href="structObject_a36abd4dd37c9be867b9bcb44c8a3f253.html#a36abd4dd37c9be867b9bcb44c8a3f253">text</a>.<a class="code hl_variable" href="structText_a682566cb9edb460cefcdb445c6dc39bf.html#a682566cb9edb460cefcdb445c6dc39bf">chars</a>, text-&gt;<a class="code hl_variable" href="structObject.html#a4cb5589d87e201c4d50a76bf8b667e10">as</a>.<a class="code hl_variable" href="structObject_a36abd4dd37c9be867b9bcb44c8a3f253.html#a36abd4dd37c9be867b9bcb44c8a3f253">text</a>.<a class="code hl_variable" href="structText_ac75164c3237351a13554dfa4ddd1310b.html#ac75164c3237351a13554dfa4ddd1310b">length</a>);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    }</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">if</span> (newline) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        fputc(<span class="charliteral">&#39;\n&#39;</span>, vm-&gt;<a class="code hl_variable" href="structVm_ad8f268c44c78806b3c733091f7c74950.html#ad8f268c44c78806b3c733091f7c74950">out</a>);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="native__print_8c_add5fed977fe0eedb93e7cbfa8f9a979f.html#add5fed977fe0eedb93e7cbfa8f9a979f">   46</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="native__print_8c_add5fed977fe0eedb93e7cbfa8f9a979f.html#add5fed977fe0eedb93e7cbfa8f9a979f">print</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *descriptor, <span class="keyword">const</span> <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *args, <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *result)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>{</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    (void)result;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_function" href="native__print_8c_a38f2f64eceb3234f7134f896b4c32bfd.html#a38f2f64eceb3234f7134f896b4c32bfd">print_value</a>(vm, descriptor, args, <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8">   60</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8">println</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *descriptor, <span class="keyword">const</span> <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *args, <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *result)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>{</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    (void)result;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_function" href="native__print_8c_a38f2f64eceb3234f7134f896b4c32bfd.html#a38f2f64eceb3234f7134f896b4c32bfd">print_value</a>(vm, descriptor, args, <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
+</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="foldopen" id="foldopen00067" data-start="" data-end="">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">   67</a></span><span class="preprocessor">#define PRINT_ENTRIES(type)                                     \</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="preprocessor">    {&quot;java/io/PrintStream&quot;, &quot;print&quot;, &quot;(&quot; type &quot;)V&quot;, print, false},     \</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="preprocessor">    {&quot;java/io/PrintStream&quot;, &quot;println&quot;, &quot;(&quot; type &quot;)V&quot;, println, false}</span></div>
+</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="foldopen" id="foldopen00071" data-start="{" data-end="};">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="native__print_8c_a0460f333e39f2fc684034a30177d8c68.html#a0460f333e39f2fc684034a30177d8c68">   71</a></span><span class="keyword">const</span> <a class="code hl_struct" href="structNativeEntry.html">NativeEntry</a> <a class="code hl_variable" href="native__print_8c_a0460f333e39f2fc684034a30177d8c68.html#a0460f333e39f2fc684034a30177d8c68">native_print_methods</a>[] = {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    {<span class="stringliteral">&quot;java/io/PrintStream&quot;</span>, <span class="stringliteral">&quot;println&quot;</span>, <span class="stringliteral">&quot;()V&quot;</span>, <a class="code hl_function" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8">println</a>, <span class="keyword">false</span>},</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;I&quot;</span>),</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;J&quot;</span>),</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;F&quot;</span>),</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;D&quot;</span>),</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;C&quot;</span>),</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;Z&quot;</span>),</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;[C&quot;</span>),</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;Ljava/lang/String;&quot;</span>),</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;Ljava/lang/Object;&quot;</span>),</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    {NULL, NULL, NULL, NULL, <span class="keyword">false</span>}</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>};</div>
+</div>
+<div class="ttc" id="ainterpreter_8h_html"><div class="ttname"><a href="interpreter_8h.html">interpreter.h</a></div><div class="ttdoc">Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço fetch–decode–execute (D18...</div></div>
+<div class="ttc" id="anative__print_8c_a0460f333e39f2fc684034a30177d8c68_html_a0460f333e39f2fc684034a30177d8c68"><div class="ttname"><a href="native__print_8c_a0460f333e39f2fc684034a30177d8c68.html#a0460f333e39f2fc684034a30177d8c68">native_print_methods</a></div><div class="ttdeci">const NativeEntry native_print_methods[]</div><div class="ttdoc">Nativos de PrintStream (native_print.c), terminada por {NULL}.</div><div class="ttdef"><b>Definição</b> <a href="#l00071">native_print.c:71</a></div></div>
+<div class="ttc" id="anative__print_8c_a38f2f64eceb3234f7134f896b4c32bfd_html_a38f2f64eceb3234f7134f896b4c32bfd"><div class="ttname"><a href="native__print_8c_a38f2f64eceb3234f7134f896b4c32bfd.html#a38f2f64eceb3234f7134f896b4c32bfd">print_value</a></div><div class="ttdeci">static void print_value(Vm *vm, const char *descriptor, const Slot *args, bool newline)</div><div class="ttdoc">Escreve o valor do parâmetro (se houver) e, opcionalmente, \n.</div><div class="ttdef"><b>Definição</b> <a href="#l00024">native_print.c:24</a></div></div>
+<div class="ttc" id="anative__print_8c_a775a550c4d55c61a34ae1b45071ceac8_html_a775a550c4d55c61a34ae1b45071ceac8"><div class="ttname"><a href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8">println</a></div><div class="ttdeci">static void println(Vm *vm, const char *descriptor, const Slot *args, Slot *result)</div><div class="ttdoc">PrintStream.println()V e PrintStream.println(x)V.</div><div class="ttdef"><b>Definição</b> <a href="#l00060">native_print.c:60</a></div></div>
+<div class="ttc" id="anative__print_8c_ace128fe35e408af77290ed775bfe4546_html_ace128fe35e408af77290ed775bfe4546"><div class="ttname"><a href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a></div><div class="ttdeci">#define PRINT_ENTRIES(type)</div><div class="ttdoc">Gera as linhas print(x) e println(x) para um tipo de parâmetro.</div><div class="ttdef"><b>Definição</b> <a href="#l00067">native_print.c:67</a></div></div>
+<div class="ttc" id="anative__print_8c_add5fed977fe0eedb93e7cbfa8f9a979f_html_add5fed977fe0eedb93e7cbfa8f9a979f"><div class="ttname"><a href="native__print_8c_add5fed977fe0eedb93e7cbfa8f9a979f.html#add5fed977fe0eedb93e7cbfa8f9a979f">print</a></div><div class="ttdeci">static void print(Vm *vm, const char *descriptor, const Slot *args, Slot *result)</div><div class="ttdoc">PrintStream.print(x)V.</div><div class="ttdef"><b>Definição</b> <a href="#l00046">native_print.c:46</a></div></div>
+<div class="ttc" id="anative__text_8c_a2b51837d2bb16aa0ab3358289054e3e5_html_a2b51837d2bb16aa0ab3358289054e3e5"><div class="ttname"><a href="native__text_8c_a2b51837d2bb16aa0ab3358289054e3e5.html#a2b51837d2bb16aa0ab3358289054e3e5">natives_to_string</a></div><div class="ttdeci">Object * natives_to_string(Vm *vm, const char *type, const Slot *value)</div><div class="ttdoc">Converte um valor qualquer para String (como String.valueOf).</div><div class="ttdef"><b>Definição</b> <a href="native__text_8c_source.html#l00112">native_text.c:112</a></div></div>
+<div class="ttc" id="anative__text_8c_a4ab232facd904e4d40ae1ec3dc2b08d0_html_a4ab232facd904e4d40ae1ec3dc2b08d0"><div class="ttname"><a href="native__text_8c_a4ab232facd904e4d40ae1ec3dc2b08d0.html#a4ab232facd904e4d40ae1ec3dc2b08d0">natives_text</a></div><div class="ttdeci">Text * natives_text(Vm *vm, Object *object)</div><div class="ttdoc">Devolve o texto de um objeto de texto, com verificação.</div><div class="ttdef"><b>Definição</b> <a href="native__text_8c_source.html#l00017">native_text.c:17</a></div></div>
+<div class="ttc" id="anative__text_8c_aa73a2ba518505828dcd965c9968f7c6c_html_aa73a2ba518505828dcd965c9968f7c6c"><div class="ttname"><a href="native__text_8c_aa73a2ba518505828dcd965c9968f7c6c.html#aa73a2ba518505828dcd965c9968f7c6c">natives_write_utf16</a></div><div class="ttdeci">void natives_write_utf16(FILE *out, const uint16_t *chars, int32_t length)</div><div class="ttdoc">Escreve um texto UTF-16 em UTF-8.</div><div class="ttdef"><b>Definição</b> <a href="native__text_8c_source.html#l00049">native_text.c:49</a></div></div>
+<div class="ttc" id="anatives_8h_html"><div class="ttname"><a href="natives_8h.html">natives.h</a></div><div class="ttdoc">Classes e métodos nativos da biblioteca simulada em C (D7, D23): Object, String, StringBuilder/String...</div></div>
+<div class="ttc" id="aruntime_8h_a1a23bb261af0203d0de22ddb2a0fe85a_html_a1a23bb261af0203d0de22ddb2a0fe85a"><div class="ttname"><a href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a></div><div class="ttdeci">uint32_t Slot</div><div class="ttdoc">Um slot de 32 bits da pilha de operandos ou das variáveis locais (D6).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00029">runtime.h:29</a></div></div>
+<div class="ttc" id="astructNativeEntry_html"><div class="ttname"><a href="structNativeEntry.html">NativeEntry</a></div><div class="ttdoc">Linha da tabela de métodos nativos {classe, método, descritor, função} (D7).</div><div class="ttdef"><b>Definição</b> <a href="natives_8h_source.html#l00122">natives.h:122</a></div></div>
+<div class="ttc" id="astructObject_a36abd4dd37c9be867b9bcb44c8a3f253_html_a36abd4dd37c9be867b9bcb44c8a3f253"><div class="ttname"><a href="structObject_a36abd4dd37c9be867b9bcb44c8a3f253.html#a36abd4dd37c9be867b9bcb44c8a3f253">Object::text</a></div><div class="ttdeci">Text text</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00081">runtime.h:81</a></div></div>
+<div class="ttc" id="astructObject_html"><div class="ttname"><a href="structObject.html">Object</a></div><div class="ttdoc">Objeto do heap (instância, array ou texto).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00069">runtime.h:69</a></div></div>
+<div class="ttc" id="astructObject_html_a4cb5589d87e201c4d50a76bf8b667e10"><div class="ttname"><a href="structObject.html#a4cb5589d87e201c4d50a76bf8b667e10">Object::as</a></div><div class="ttdeci">union Object::@200307373320117145323001040003256253260123332253 as</div><div class="ttdoc">Dados conforme kind.</div></div>
+<div class="ttc" id="astructText_a682566cb9edb460cefcdb445c6dc39bf_html_a682566cb9edb460cefcdb445c6dc39bf"><div class="ttname"><a href="structText_a682566cb9edb460cefcdb445c6dc39bf.html#a682566cb9edb460cefcdb445c6dc39bf">Text::chars</a></div><div class="ttdeci">uint16_t * chars</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00064">runtime.h:64</a></div></div>
+<div class="ttc" id="astructText_ac75164c3237351a13554dfa4ddd1310b_html_ac75164c3237351a13554dfa4ddd1310b"><div class="ttname"><a href="structText_ac75164c3237351a13554dfa4ddd1310b.html#ac75164c3237351a13554dfa4ddd1310b">Text::length</a></div><div class="ttdeci">int32_t length</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00065">runtime.h:65</a></div></div>
+<div class="ttc" id="astructVm_ad8f268c44c78806b3c733091f7c74950_html_ad8f268c44c78806b3c733091f7c74950"><div class="ttname"><a href="structVm_ad8f268c44c78806b3c733091f7c74950.html#ad8f268c44c78806b3c733091f7c74950">Vm::out</a></div><div class="ttdeci">FILE * out</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00133">runtime.h:133</a></div></div>
+<div class="ttc" id="astructVm_html"><div class="ttname"><a href="structVm.html">Vm</a></div><div class="ttdoc">Estado global da máquina virtual (monothread, D9).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00131">runtime.h:131</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="native__print_8c.html">native_print.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

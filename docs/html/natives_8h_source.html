@@ -1,0 +1,173 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de include/vm/natives.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('natives_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">natives.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="natives_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#ifndef JVM_NATIVES_H</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define JVM_NATIVES_H</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="runtime_8h.html">vm/runtime.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="natives_8h_a9a2a96e66b619aa7ba27098339e0b74a.html#a9a2a96e66b619aa7ba27098339e0b74a">   17</a></span><span class="preprocessor">#define THROWABLE_MESSAGE_FIELD &quot;detailMessage&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keywordtype">bool</span> <a class="code hl_function" href="natives_8h_a6f154e27567ec946f6a43b1c457f331c.html#a6f154e27567ec946f6a43b1c457f331c">natives_class_super</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *name, <span class="keyword">const</span> <span class="keywordtype">char</span> **super_name);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keywordtype">bool</span> <a class="code hl_function" href="natives_8h_a685c1ef3f18e3d9fa069bcc55b0f8dd5.html#a685c1ef3f18e3d9fa069bcc55b0f8dd5">natives_setup_class</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <a class="code hl_struct" href="structRuntimeClass.html">RuntimeClass</a> *class_ref);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><a class="code hl_typedef" href="runtime_8h_a036a3fb46445e6834efdaf2d7f7c7d69.html#a036a3fb46445e6834efdaf2d7f7c7d69">NativeMethod</a> <a class="code hl_function" href="natives_8h_a0bd0c3dafc95b56015d84251948ef864.html#a0bd0c3dafc95b56015d84251948ef864">natives_find</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *class_name, <span class="keyword">const</span> <span class="keywordtype">char</span> *name,</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                          <span class="keyword">const</span> <span class="keywordtype">char</span> *descriptor, <span class="keywordtype">bool</span> *is_static);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><a class="code hl_struct" href="structObject.html">Object</a> *<a class="code hl_function" href="natives_8h_a2b51837d2bb16aa0ab3358289054e3e5.html#a2b51837d2bb16aa0ab3358289054e3e5">natives_to_string</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *type, <span class="keyword">const</span> <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *value);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><a class="code hl_struct" href="structText.html">Text</a> *<a class="code hl_function" href="natives_8h_a4ab232facd904e4d40ae1ec3dc2b08d0.html#a4ab232facd904e4d40ae1ec3dc2b08d0">natives_text</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <a class="code hl_struct" href="structObject.html">Object</a> *<span class="keywordtype">object</span>);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="keywordtype">void</span> <a class="code hl_function" href="natives_8h_a7b35ef708a050ed8c86350825cc7099a.html#a7b35ef708a050ed8c86350825cc7099a">natives_text_append</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <a class="code hl_struct" href="structText.html">Text</a> *text, <span class="keyword">const</span> uint16_t *chars, int32_t length);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keywordtype">void</span> <a class="code hl_function" href="natives_8h_aa73a2ba518505828dcd965c9968f7c6c.html#aa73a2ba518505828dcd965c9968f7c6c">natives_write_utf16</a>(FILE *out, <span class="keyword">const</span> uint16_t *chars, int32_t length);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><a class="code hl_struct" href="structField.html">Field</a> *<a class="code hl_function" href="natives_8h_a7e57b47277f50cbdf7bda58973770586.html#a7e57b47277f50cbdf7bda58973770586">natives_message_field</a>(<a class="code hl_struct" href="structObject.html">Object</a> *exception);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span></div>
+<div class="foldopen" id="foldopen00122" data-start="{" data-end="};">
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="structNativeEntry.html">  122</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structNativeEntry.html">NativeEntry</a> {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="structNativeEntry_ad2044193f04e80acb26826f5109f00c0.html#ad2044193f04e80acb26826f5109f00c0">  123</a></span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="structNativeEntry_ad2044193f04e80acb26826f5109f00c0.html#ad2044193f04e80acb26826f5109f00c0">class_name</a>; </div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="structNativeEntry_a53693aaac8e5ee5d0078310ff492923d.html#a53693aaac8e5ee5d0078310ff492923d">  124</a></span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="structNativeEntry_a53693aaac8e5ee5d0078310ff492923d.html#a53693aaac8e5ee5d0078310ff492923d">name</a>;       </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="structNativeEntry_ac087f183ccf8a2644e06ed574faf5a6c.html#ac087f183ccf8a2644e06ed574faf5a6c">  125</a></span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="structNativeEntry_ac087f183ccf8a2644e06ed574faf5a6c.html#ac087f183ccf8a2644e06ed574faf5a6c">descriptor</a>; </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="structNativeEntry_a975bf739d2b13f3ebe937baf67604b80.html#a975bf739d2b13f3ebe937baf67604b80">  126</a></span>    <a class="code hl_typedef" href="runtime_8h_a036a3fb46445e6834efdaf2d7f7c7d69.html#a036a3fb46445e6834efdaf2d7f7c7d69">NativeMethod</a> <a class="code hl_variable" href="structNativeEntry_a975bf739d2b13f3ebe937baf67604b80.html#a975bf739d2b13f3ebe937baf67604b80">function</a>;  </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="structNativeEntry_a56eee584a5a6042b0ff20bc4de532d10.html#a56eee584a5a6042b0ff20bc4de532d10">  127</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structNativeEntry_a56eee584a5a6042b0ff20bc4de532d10.html#a56eee584a5a6042b0ff20bc4de532d10">is_static</a>;         </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="natives_8h.html#af5c388948f7222d153fda963f8d98cdb">  128</a></span>} <a class="code hl_struct" href="structNativeEntry.html">NativeEntry</a>;</div>
+</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="keyword">extern</span> <span class="keyword">const</span> <a class="code hl_struct" href="structNativeEntry.html">NativeEntry</a> <a class="code hl_variable" href="native__object_8c_a359f8bedae6c962e7e9504dd39e6e41b.html#a359f8bedae6c962e7e9504dd39e6e41b">native_object_methods</a>[];</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="keyword">extern</span> <span class="keyword">const</span> <a class="code hl_struct" href="structNativeEntry.html">NativeEntry</a> <a class="code hl_variable" href="native__string_8c_ab593095b5460fca1d775b777acf3cf48.html#ab593095b5460fca1d775b777acf3cf48">native_string_methods</a>[];</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keyword">extern</span> <span class="keyword">const</span> <a class="code hl_struct" href="structNativeEntry.html">NativeEntry</a> <a class="code hl_variable" href="native__text_8c_a41d6d0135361deaa32437c8973b261d0.html#a41d6d0135361deaa32437c8973b261d0">native_text_methods</a>[];</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="keyword">extern</span> <span class="keyword">const</span> <a class="code hl_struct" href="structNativeEntry.html">NativeEntry</a> <a class="code hl_variable" href="native__print_8c_a0460f333e39f2fc684034a30177d8c68.html#a0460f333e39f2fc684034a30177d8c68">native_print_methods</a>[];</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="preprocessor">#endif </span><span class="comment">/* JVM_NATIVES_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="anative__object_8c_a359f8bedae6c962e7e9504dd39e6e41b_html_a359f8bedae6c962e7e9504dd39e6e41b"><div class="ttname"><a href="native__object_8c_a359f8bedae6c962e7e9504dd39e6e41b.html#a359f8bedae6c962e7e9504dd39e6e41b">native_object_methods</a></div><div class="ttdeci">const NativeEntry native_object_methods[]</div><div class="ttdoc">Nativos de Object e Throwable (native_object.c), terminada por {NULL}.</div><div class="ttdef"><b>Definição</b> <a href="native__object_8c_source.html#l00197">native_object.c:197</a></div></div>
+<div class="ttc" id="anative__print_8c_a0460f333e39f2fc684034a30177d8c68_html_a0460f333e39f2fc684034a30177d8c68"><div class="ttname"><a href="native__print_8c_a0460f333e39f2fc684034a30177d8c68.html#a0460f333e39f2fc684034a30177d8c68">native_print_methods</a></div><div class="ttdeci">const NativeEntry native_print_methods[]</div><div class="ttdoc">Nativos de PrintStream (native_print.c), terminada por {NULL}.</div><div class="ttdef"><b>Definição</b> <a href="native__print_8c_source.html#l00071">native_print.c:71</a></div></div>
+<div class="ttc" id="anative__string_8c_ab593095b5460fca1d775b777acf3cf48_html_ab593095b5460fca1d775b777acf3cf48"><div class="ttname"><a href="native__string_8c_ab593095b5460fca1d775b777acf3cf48.html#ab593095b5460fca1d775b777acf3cf48">native_string_methods</a></div><div class="ttdeci">const NativeEntry native_string_methods[]</div><div class="ttdoc">Nativos de String, StringBuilder e StringBuffer (native_string.c), terminada por {NULL}...</div><div class="ttdef"><b>Definição</b> <a href="native__string_8c_source.html#l00283">native_string.c:283</a></div></div>
+<div class="ttc" id="anative__text_8c_a41d6d0135361deaa32437c8973b261d0_html_a41d6d0135361deaa32437c8973b261d0"><div class="ttname"><a href="native__text_8c_a41d6d0135361deaa32437c8973b261d0.html#a41d6d0135361deaa32437c8973b261d0">native_text_methods</a></div><div class="ttdeci">const NativeEntry native_text_methods[]</div><div class="ttdoc">valueOf(x) e append(x) para todos os tipos (native_text.c), terminada por {NULL}.</div><div class="ttdef"><b>Definição</b> <a href="native__text_8c_source.html#l00186">native_text.c:186</a></div></div>
+<div class="ttc" id="anatives_8h_a0bd0c3dafc95b56015d84251948ef864_html_a0bd0c3dafc95b56015d84251948ef864"><div class="ttname"><a href="natives_8h_a0bd0c3dafc95b56015d84251948ef864.html#a0bd0c3dafc95b56015d84251948ef864">natives_find</a></div><div class="ttdeci">NativeMethod natives_find(const char *class_name, const char *name, const char *descriptor, bool *is_static)</div><div class="ttdoc">Procura um método nativo.</div><div class="ttdef"><b>Definição</b> <a href="natives_8c_source.html#l00123">natives.c:123</a></div></div>
+<div class="ttc" id="anatives_8h_a2b51837d2bb16aa0ab3358289054e3e5_html_a2b51837d2bb16aa0ab3358289054e3e5"><div class="ttname"><a href="natives_8h_a2b51837d2bb16aa0ab3358289054e3e5.html#a2b51837d2bb16aa0ab3358289054e3e5">natives_to_string</a></div><div class="ttdeci">Object * natives_to_string(Vm *vm, const char *type, const Slot *value)</div><div class="ttdoc">Converte um valor qualquer para String (como String.valueOf).</div><div class="ttdef"><b>Definição</b> <a href="native__text_8c_source.html#l00112">native_text.c:112</a></div></div>
+<div class="ttc" id="anatives_8h_a4ab232facd904e4d40ae1ec3dc2b08d0_html_a4ab232facd904e4d40ae1ec3dc2b08d0"><div class="ttname"><a href="natives_8h_a4ab232facd904e4d40ae1ec3dc2b08d0.html#a4ab232facd904e4d40ae1ec3dc2b08d0">natives_text</a></div><div class="ttdeci">Text * natives_text(Vm *vm, Object *object)</div><div class="ttdoc">Devolve o texto de um objeto de texto, com verificação.</div><div class="ttdef"><b>Definição</b> <a href="native__text_8c_source.html#l00017">native_text.c:17</a></div></div>
+<div class="ttc" id="anatives_8h_a685c1ef3f18e3d9fa069bcc55b0f8dd5_html_a685c1ef3f18e3d9fa069bcc55b0f8dd5"><div class="ttname"><a href="natives_8h_a685c1ef3f18e3d9fa069bcc55b0f8dd5.html#a685c1ef3f18e3d9fa069bcc55b0f8dd5">natives_setup_class</a></div><div class="ttdeci">bool natives_setup_class(Vm *vm, RuntimeClass *class_ref)</div><div class="ttdoc">Prepara uma classe nativa recém-criada.</div><div class="ttdef"><b>Definição</b> <a href="natives_8c_source.html#l00065">natives.c:65</a></div></div>
+<div class="ttc" id="anatives_8h_a6f154e27567ec946f6a43b1c457f331c_html_a6f154e27567ec946f6a43b1c457f331c"><div class="ttname"><a href="natives_8h_a6f154e27567ec946f6a43b1c457f331c.html#a6f154e27567ec946f6a43b1c457f331c">natives_class_super</a></div><div class="ttdeci">bool natives_class_super(const char *name, const char **super_name)</div><div class="ttdoc">Indica se um nome é de classe nativa e devolve a superclasse.</div><div class="ttdef"><b>Definição</b> <a href="natives_8c_source.html#l00053">natives.c:53</a></div></div>
+<div class="ttc" id="anatives_8h_a7b35ef708a050ed8c86350825cc7099a_html_a7b35ef708a050ed8c86350825cc7099a"><div class="ttname"><a href="natives_8h_a7b35ef708a050ed8c86350825cc7099a.html#a7b35ef708a050ed8c86350825cc7099a">natives_text_append</a></div><div class="ttdeci">void natives_text_append(Vm *vm, Text *text, const uint16_t *chars, int32_t length)</div><div class="ttdoc">Acrescenta unidades UTF-16 ao fim de um texto.</div><div class="ttdef"><b>Definição</b> <a href="native__text_8c_source.html#l00026">native_text.c:26</a></div></div>
+<div class="ttc" id="anatives_8h_a7e57b47277f50cbdf7bda58973770586_html_a7e57b47277f50cbdf7bda58973770586"><div class="ttname"><a href="natives_8h_a7e57b47277f50cbdf7bda58973770586.html#a7e57b47277f50cbdf7bda58973770586">natives_message_field</a></div><div class="ttdeci">Field * natives_message_field(Object *exception)</div><div class="ttdoc">Devolve o campo de mensagem (detailMessage) de um Throwable.</div><div class="ttdef"><b>Definição</b> <a href="natives_8c_source.html#l00139">natives.c:139</a></div></div>
+<div class="ttc" id="anatives_8h_aa73a2ba518505828dcd965c9968f7c6c_html_aa73a2ba518505828dcd965c9968f7c6c"><div class="ttname"><a href="natives_8h_aa73a2ba518505828dcd965c9968f7c6c.html#aa73a2ba518505828dcd965c9968f7c6c">natives_write_utf16</a></div><div class="ttdeci">void natives_write_utf16(FILE *out, const uint16_t *chars, int32_t length)</div><div class="ttdoc">Escreve um texto UTF-16 em UTF-8.</div><div class="ttdef"><b>Definição</b> <a href="native__text_8c_source.html#l00049">native_text.c:49</a></div></div>
+<div class="ttc" id="aruntime_8h_a036a3fb46445e6834efdaf2d7f7c7d69_html_a036a3fb46445e6834efdaf2d7f7c7d69"><div class="ttname"><a href="runtime_8h_a036a3fb46445e6834efdaf2d7f7c7d69.html#a036a3fb46445e6834efdaf2d7f7c7d69">NativeMethod</a></div><div class="ttdeci">void(* NativeMethod)(Vm *vm, const char *descriptor, const Slot *args, Slot *result)</div><div class="ttdoc">Método nativo (D7): recebe a VM, o descritor e os argumentos (com this em args[0] nos métodos de inst...</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00156">runtime.h:156</a></div></div>
+<div class="ttc" id="aruntime_8h_a1a23bb261af0203d0de22ddb2a0fe85a_html_a1a23bb261af0203d0de22ddb2a0fe85a"><div class="ttname"><a href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a></div><div class="ttdeci">uint32_t Slot</div><div class="ttdoc">Um slot de 32 bits da pilha de operandos ou das variáveis locais (D6).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00029">runtime.h:29</a></div></div>
+<div class="ttc" id="aruntime_8h_html"><div class="ttname"><a href="runtime_8h.html">runtime.h</a></div><div class="ttdoc">Tipos de tempo de execução do interpretador: slots, campos, objetos, arrays, strings,...</div></div>
+<div class="ttc" id="astructField_html"><div class="ttname"><a href="structField.html">Field</a></div><div class="ttdoc">Campo de instância ou estático: nome, descritor e valor (D21).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00039">runtime.h:39</a></div></div>
+<div class="ttc" id="astructNativeEntry_a53693aaac8e5ee5d0078310ff492923d_html_a53693aaac8e5ee5d0078310ff492923d"><div class="ttname"><a href="structNativeEntry_a53693aaac8e5ee5d0078310ff492923d.html#a53693aaac8e5ee5d0078310ff492923d">NativeEntry::name</a></div><div class="ttdeci">const char * name</div><div class="ttdef"><b>Definição</b> <a href="#l00124">natives.h:124</a></div></div>
+<div class="ttc" id="astructNativeEntry_a56eee584a5a6042b0ff20bc4de532d10_html_a56eee584a5a6042b0ff20bc4de532d10"><div class="ttname"><a href="structNativeEntry_a56eee584a5a6042b0ff20bc4de532d10.html#a56eee584a5a6042b0ff20bc4de532d10">NativeEntry::is_static</a></div><div class="ttdeci">bool is_static</div><div class="ttdef"><b>Definição</b> <a href="#l00127">natives.h:127</a></div></div>
+<div class="ttc" id="astructNativeEntry_a975bf739d2b13f3ebe937baf67604b80_html_a975bf739d2b13f3ebe937baf67604b80"><div class="ttname"><a href="structNativeEntry_a975bf739d2b13f3ebe937baf67604b80.html#a975bf739d2b13f3ebe937baf67604b80">NativeEntry::function</a></div><div class="ttdeci">NativeMethod function</div><div class="ttdef"><b>Definição</b> <a href="#l00126">natives.h:126</a></div></div>
+<div class="ttc" id="astructNativeEntry_ac087f183ccf8a2644e06ed574faf5a6c_html_ac087f183ccf8a2644e06ed574faf5a6c"><div class="ttname"><a href="structNativeEntry_ac087f183ccf8a2644e06ed574faf5a6c.html#ac087f183ccf8a2644e06ed574faf5a6c">NativeEntry::descriptor</a></div><div class="ttdeci">const char * descriptor</div><div class="ttdef"><b>Definição</b> <a href="#l00125">natives.h:125</a></div></div>
+<div class="ttc" id="astructNativeEntry_ad2044193f04e80acb26826f5109f00c0_html_ad2044193f04e80acb26826f5109f00c0"><div class="ttname"><a href="structNativeEntry_ad2044193f04e80acb26826f5109f00c0.html#ad2044193f04e80acb26826f5109f00c0">NativeEntry::class_name</a></div><div class="ttdeci">const char * class_name</div><div class="ttdef"><b>Definição</b> <a href="#l00123">natives.h:123</a></div></div>
+<div class="ttc" id="astructNativeEntry_html"><div class="ttname"><a href="structNativeEntry.html">NativeEntry</a></div><div class="ttdoc">Linha da tabela de métodos nativos {classe, método, descritor, função} (D7).</div><div class="ttdef"><b>Definição</b> <a href="#l00122">natives.h:122</a></div></div>
+<div class="ttc" id="astructObject_html"><div class="ttname"><a href="structObject.html">Object</a></div><div class="ttdoc">Objeto do heap (instância, array ou texto).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00069">runtime.h:69</a></div></div>
+<div class="ttc" id="astructRuntimeClass_html"><div class="ttname"><a href="structRuntimeClass.html">RuntimeClass</a></div><div class="ttdoc">Classe carregada (do usuário ou nativa, D7).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00093">runtime.h:93</a></div></div>
+<div class="ttc" id="astructText_html"><div class="ttname"><a href="structText.html">Text</a></div><div class="ttdoc">Conteúdo de uma String ou de um StringBuilder/StringBuffer (D22).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00063">runtime.h:63</a></div></div>
+<div class="ttc" id="astructVm_html"><div class="ttname"><a href="structVm.html">Vm</a></div><div class="ttdoc">Estado global da máquina virtual (monothread, D9).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00131">runtime.h:131</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="natives_8h.html">natives.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

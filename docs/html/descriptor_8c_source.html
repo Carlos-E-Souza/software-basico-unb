@@ -1,0 +1,182 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de src/vm/descriptor.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('descriptor_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">descriptor.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="descriptor_8c.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="descriptor_8h.html">vm/descriptor.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="}">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="descriptor_8c_a4ca5b7d9d7efefec8944c8bfae1ddb71.html#a4ca5b7d9d7efefec8944c8bfae1ddb71">   10</a></span><span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_function" href="descriptor_8c_a4ca5b7d9d7efefec8944c8bfae1ddb71.html#a4ca5b7d9d7efefec8944c8bfae1ddb71">descriptor_skip_type</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *p)</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>{</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keywordflow">while</span> (*p == <span class="charliteral">&#39;[&#39;</span>) {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        p++;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    }</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">switch</span> (*p) {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordflow">case</span> <span class="charliteral">&#39;B&#39;</span>: <span class="keywordflow">case</span> <span class="charliteral">&#39;C&#39;</span>: <span class="keywordflow">case</span> <span class="charliteral">&#39;D&#39;</span>: <span class="keywordflow">case</span> <span class="charliteral">&#39;F&#39;</span>: <span class="keywordflow">case</span> <span class="charliteral">&#39;I&#39;</span>:</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordflow">case</span> <span class="charliteral">&#39;J&#39;</span>: <span class="keywordflow">case</span> <span class="charliteral">&#39;S&#39;</span>: <span class="keywordflow">case</span> <span class="charliteral">&#39;Z&#39;</span>:</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <span class="keywordflow">return</span> p + 1;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">case</span> <span class="charliteral">&#39;L&#39;</span>:</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        p = strchr(p, <span class="charliteral">&#39;;&#39;</span>);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">return</span> p == NULL ? NULL : p + 1;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">return</span> NULL;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    }</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="}">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="descriptor_8c_af6d8c01d07ac0b981fabf75a6a78ad72.html#af6d8c01d07ac0b981fabf75a6a78ad72">   27</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="descriptor_8c_af6d8c01d07ac0b981fabf75a6a78ad72.html#af6d8c01d07ac0b981fabf75a6a78ad72">descriptor_arg_slots</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *descriptor)</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *p = descriptor;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordtype">int</span> slots = 0;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">if</span> (*p != <span class="charliteral">&#39;(&#39;</span>) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    p++;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">while</span> (*p != <span class="charliteral">&#39;)&#39;</span>) {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keyword">const</span> <span class="keywordtype">char</span> *next = <a class="code hl_function" href="descriptor_8c_a4ca5b7d9d7efefec8944c8bfae1ddb71.html#a4ca5b7d9d7efefec8944c8bfae1ddb71">descriptor_skip_type</a>(p);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">if</span> (next == NULL) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            <span class="keywordflow">return</span> -1;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        }</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        slots += <a class="code hl_function" href="descriptor_8c_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b.html#aa0fb5939eeaaaa4b4dbc95ccc5df0c4b">descriptor_type_slots</a>(p);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        p = next;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> slots;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
+</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="descriptor_8c_ab999db8dd1cc20d1bf534e6a27456c4f.html#ab999db8dd1cc20d1bf534e6a27456c4f">   46</a></span><span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_function" href="descriptor_8c_ab999db8dd1cc20d1bf534e6a27456c4f.html#ab999db8dd1cc20d1bf534e6a27456c4f">descriptor_return</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *descriptor)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>{</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *p = strchr(descriptor, <span class="charliteral">&#39;)&#39;</span>);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">return</span> p == NULL ? <span class="stringliteral">&quot;V&quot;</span> : p + 1;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="descriptor_8c_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b.html#aa0fb5939eeaaaa4b4dbc95ccc5df0c4b">   52</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="descriptor_8c_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b.html#aa0fb5939eeaaaa4b4dbc95ccc5df0c4b">descriptor_type_slots</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *type)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>{</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">switch</span> (type[0]) {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">case</span> <span class="charliteral">&#39;J&#39;</span>: <span class="keywordflow">case</span> <span class="charliteral">&#39;D&#39;</span>: <span class="keywordflow">return</span> 2;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">case</span> <span class="charliteral">&#39;V&#39;</span>:           <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">default</span>:            <span class="keywordflow">return</span> 1;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>}</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="descriptor_8c_a218e3d5e37304c7fbd63a4222858407e.html#a218e3d5e37304c7fbd63a4222858407e">   61</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="descriptor_8c_a218e3d5e37304c7fbd63a4222858407e.html#a218e3d5e37304c7fbd63a4222858407e">descriptor_is_ref</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *type)</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>{</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">return</span> type[0] == <span class="charliteral">&#39;L&#39;</span> || type[0] == <span class="charliteral">&#39;[&#39;</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
+</div>
+<div class="ttc" id="adescriptor_8c_a218e3d5e37304c7fbd63a4222858407e_html_a218e3d5e37304c7fbd63a4222858407e"><div class="ttname"><a href="descriptor_8c_a218e3d5e37304c7fbd63a4222858407e.html#a218e3d5e37304c7fbd63a4222858407e">descriptor_is_ref</a></div><div class="ttdeci">bool descriptor_is_ref(const char *type)</div><div class="ttdoc">Indica se um tipo de campo é referência (L...; ou array).</div><div class="ttdef"><b>Definição</b> <a href="#l00061">descriptor.c:61</a></div></div>
+<div class="ttc" id="adescriptor_8c_a4ca5b7d9d7efefec8944c8bfae1ddb71_html_a4ca5b7d9d7efefec8944c8bfae1ddb71"><div class="ttname"><a href="descriptor_8c_a4ca5b7d9d7efefec8944c8bfae1ddb71.html#a4ca5b7d9d7efefec8944c8bfae1ddb71">descriptor_skip_type</a></div><div class="ttdeci">const char * descriptor_skip_type(const char *p)</div><div class="ttdoc">Avança sobre um tipo de campo (I, [[J, Lpkg/C;...).</div><div class="ttdef"><b>Definição</b> <a href="#l00010">descriptor.c:10</a></div></div>
+<div class="ttc" id="adescriptor_8c_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b_html_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b"><div class="ttname"><a href="descriptor_8c_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b.html#aa0fb5939eeaaaa4b4dbc95ccc5df0c4b">descriptor_type_slots</a></div><div class="ttdeci">int descriptor_type_slots(const char *type)</div><div class="ttdoc">Quantidade de slots de um tipo de campo.</div><div class="ttdef"><b>Definição</b> <a href="#l00052">descriptor.c:52</a></div></div>
+<div class="ttc" id="adescriptor_8c_ab999db8dd1cc20d1bf534e6a27456c4f_html_ab999db8dd1cc20d1bf534e6a27456c4f"><div class="ttname"><a href="descriptor_8c_ab999db8dd1cc20d1bf534e6a27456c4f.html#ab999db8dd1cc20d1bf534e6a27456c4f">descriptor_return</a></div><div class="ttdeci">const char * descriptor_return(const char *descriptor)</div><div class="ttdoc">Devolve o tipo de retorno de um descritor de método.</div><div class="ttdef"><b>Definição</b> <a href="#l00046">descriptor.c:46</a></div></div>
+<div class="ttc" id="adescriptor_8c_af6d8c01d07ac0b981fabf75a6a78ad72_html_af6d8c01d07ac0b981fabf75a6a78ad72"><div class="ttname"><a href="descriptor_8c_af6d8c01d07ac0b981fabf75a6a78ad72.html#af6d8c01d07ac0b981fabf75a6a78ad72">descriptor_arg_slots</a></div><div class="ttdeci">int descriptor_arg_slots(const char *descriptor)</div><div class="ttdoc">Conta os slots dos parâmetros de um descritor de método.</div><div class="ttdef"><b>Definição</b> <a href="#l00027">descriptor.c:27</a></div></div>
+<div class="ttc" id="adescriptor_8h_html"><div class="ttname"><a href="descriptor_8h.html">descriptor.h</a></div><div class="ttdoc">Leitura de descritores de campos e métodos (JVMS §4.3), usada para contar argumentos e tipos de retor...</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="descriptor_8c.html">descriptor.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

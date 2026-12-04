@@ -1,0 +1,177 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de src/common/mutf8.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('mutf8_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">mutf8.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="mutf8_8c.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="mutf8_8h.html">common/mutf8.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="}">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="mutf8_8c_aa86e72d5ef1fe5a9f7f3fd4eff128248.html#aa86e72d5ef1fe5a9f7f3fd4eff128248">   15</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="mutf8_8c_aa86e72d5ef1fe5a9f7f3fd4eff128248.html#aa86e72d5ef1fe5a9f7f3fd4eff128248">is_continuation</a>(uint8_t <span class="keywordtype">byte</span>)</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>{</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordflow">return</span> (<span class="keywordtype">byte</span> &amp; 0xC0u) == 0x80u;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>}</div>
+</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="}">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="mutf8_8c_aa16cc57ebb1677e180b517e060881094.html#aa16cc57ebb1677e180b517e060881094">   20</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="mutf8_8c_aa16cc57ebb1677e180b517e060881094.html#aa16cc57ebb1677e180b517e060881094">mutf8_is_valid</a>(<span class="keyword">const</span> uint8_t *bytes, <span class="keywordtype">size_t</span> length)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordtype">size_t</span> i = 0;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">while</span> (i &lt; length) {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        uint8_t b = bytes[i];</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">if</span> (b &gt;= 0x01u &amp;&amp; b &lt;= 0x7Fu) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>            i += 1;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((b &amp; 0xE0u) == 0xC0u) {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>            <span class="keywordflow">if</span> (i + 1 &gt;= length || !<a class="code hl_function" href="mutf8_8c_aa86e72d5ef1fe5a9f7f3fd4eff128248.html#aa86e72d5ef1fe5a9f7f3fd4eff128248">is_continuation</a>(bytes[i + 1])) {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>            }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>            i += 2;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((b &amp; 0xF0u) == 0xE0u) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            <span class="keywordflow">if</span> (i + 2 &gt;= length || !<a class="code hl_function" href="mutf8_8c_aa86e72d5ef1fe5a9f7f3fd4eff128248.html#aa86e72d5ef1fe5a9f7f3fd4eff128248">is_continuation</a>(bytes[i + 1]) ||</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>                !<a class="code hl_function" href="mutf8_8c_aa86e72d5ef1fe5a9f7f3fd4eff128248.html#aa86e72d5ef1fe5a9f7f3fd4eff128248">is_continuation</a>(bytes[i + 2])) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            i += 3;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>; <span class="comment">/* 0x00, continuação solta ou 0xF0-0xFF */</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>}</div>
+</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="mutf8_8c_acf7a92d07d37ff114f66e63a8dbc2ce6.html#acf7a92d07d37ff114f66e63a8dbc2ce6">   45</a></span><span class="keywordtype">size_t</span> <a class="code hl_function" href="mutf8_8c_acf7a92d07d37ff114f66e63a8dbc2ce6.html#acf7a92d07d37ff114f66e63a8dbc2ce6">mutf8_to_utf16</a>(<span class="keyword">const</span> uint8_t *bytes, <span class="keywordtype">size_t</span> length, uint16_t *out)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>{</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">size_t</span> i = 0;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">size_t</span> count = 0;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">while</span> (i &lt; length) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        uint8_t b = bytes[i];</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        uint16_t unit;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">if</span> (b &lt; 0x80u) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            unit = b;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            i += 1;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((b &amp; 0xE0u) == 0xC0u &amp;&amp; i + 1 &lt; length) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            unit = (uint16_t)(((b &amp; 0x1Fu) &lt;&lt; 6) | (bytes[i + 1] &amp; 0x3Fu));</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            i += 2;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (i + 2 &lt; length) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            unit = (uint16_t)(((b &amp; 0x0Fu) &lt;&lt; 12) |</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                              ((bytes[i + 1] &amp; 0x3Fu) &lt;&lt; 6) |</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                              (bytes[i + 2] &amp; 0x3Fu));</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            i += 3;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keywordflow">break</span>; <span class="comment">/* entrada inválida: interrompe com segurança */</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        }</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">if</span> (out != NULL) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            out[count] = unit;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        count++;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">return</span> count;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>}</div>
+</div>
+<div class="ttc" id="amutf8_8c_aa16cc57ebb1677e180b517e060881094_html_aa16cc57ebb1677e180b517e060881094"><div class="ttname"><a href="mutf8_8c_aa16cc57ebb1677e180b517e060881094.html#aa16cc57ebb1677e180b517e060881094">mutf8_is_valid</a></div><div class="ttdeci">bool mutf8_is_valid(const uint8_t *bytes, size_t length)</div><div class="ttdoc">Verifica se uma sequência de bytes é MUTF-8 bem formado.</div><div class="ttdef"><b>Definição</b> <a href="#l00020">mutf8.c:20</a></div></div>
+<div class="ttc" id="amutf8_8c_aa86e72d5ef1fe5a9f7f3fd4eff128248_html_aa86e72d5ef1fe5a9f7f3fd4eff128248"><div class="ttname"><a href="mutf8_8c_aa86e72d5ef1fe5a9f7f3fd4eff128248.html#aa86e72d5ef1fe5a9f7f3fd4eff128248">is_continuation</a></div><div class="ttdeci">static bool is_continuation(uint8_t byte)</div><div class="ttdoc">Indica se um byte é de continuação (10xxxxxx).</div><div class="ttdef"><b>Definição</b> <a href="#l00015">mutf8.c:15</a></div></div>
+<div class="ttc" id="amutf8_8c_acf7a92d07d37ff114f66e63a8dbc2ce6_html_acf7a92d07d37ff114f66e63a8dbc2ce6"><div class="ttname"><a href="mutf8_8c_acf7a92d07d37ff114f66e63a8dbc2ce6.html#acf7a92d07d37ff114f66e63a8dbc2ce6">mutf8_to_utf16</a></div><div class="ttdeci">size_t mutf8_to_utf16(const uint8_t *bytes, size_t length, uint16_t *out)</div><div class="ttdoc">Decodifica MUTF-8 para unidades UTF-16 (o tipo char do Java).</div><div class="ttdef"><b>Definição</b> <a href="#l00045">mutf8.c:45</a></div></div>
+<div class="ttc" id="amutf8_8h_html"><div class="ttname"><a href="mutf8_8h.html">mutf8.h</a></div><div class="ttdoc">Validação e decodificação de UTF-8 modificado (MUTF-8) da JVM.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>common</b></li><li class="navelem"><a href="mutf8_8c.html">mutf8.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

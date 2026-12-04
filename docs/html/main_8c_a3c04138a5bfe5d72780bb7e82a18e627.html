@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: main</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<a id="a3c04138a5bfe5d72780bb7e82a18e627" name="a3c04138a5bfe5d72780bb7e82a18e627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c04138a5bfe5d72780bb7e82a18e627">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>argc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **</td>          <td class="paramname"><span class="paramname"><em>argv</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Função principal: interpreta os argumentos e despacha para o modo escolhido. </p>
+<p><b>Algoritmo:</b></p><ol type="1">
+<li>Configura o console (UTF-8 no Windows);</li>
+<li>Interpreta os argumentos (<a class="el" href="cli_8c_a9429ddc9cd05e04a1acd5865e8a43b84.html#a9429ddc9cd05e04a1acd5865e8a43b84" title="Interpreta os argumentos da linha de comando.">cli_parse()</a>); em caso de erro, mostra a mensagem e a ajuda e retorna <a class="el" href="cli_8h_ac002d1fd0cac724ac0a4e2ef5cb26f21.html#ac002d1fd0cac724ac0a4e2ef5cb26f21" title="Código de saída: argumentos inválidos.">EXIT_CODE_USAGE</a>;</li>
+<li>Despacha: ajuda, versão, exibidor (<a class="el" href="main_8c_a714c1d3027c072d5bbcce8143e83996d.html#a714c1d3027c072d5bbcce8143e83996d" title="Executa o modo leitor/exibidor.">run_viewer()</a>) ou interpretador (<a class="el" href="vm_8c_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2" title="Executa public static void main(String[]) de uma classe.">vm_run_main()</a>).</li>
+</ol>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">argc</td><td>Quantidade de argumentos da linha de comando. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">argv</td><td>Vetor com os argumentos da linha de comando. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Retorna</dt><dd>Código de saída (ver <span class="tt"><a class="el" href="cli_8h.html" title="Interpretação dos argumentos de linha de comando e resolução do caminho do arquivo ....">cli.h</a></span>). </dd></dl>
+
+<p class="definition">Definição na linha <a class="el" href="main_8c_source.html#l00102">102</a> do arquivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="cli_8h_source.html#l00034">CliOptions::classpath</a>, <a class="el" href="cli_8h_source.html#l00040">CLI_ERROR_SIZE</a>, <a class="el" href="cli_8h_source.html#l00027">CLI_MODE_HELP</a>, <a class="el" href="cli_8h_source.html#l00026">CLI_MODE_INTERPRETER</a>, <a class="el" href="cli_8h_source.html#l00024">CLI_MODE_NONE</a>, <a class="el" href="cli_8h_source.html#l00028">CLI_MODE_VERSION</a>, <a class="el" href="cli_8h_source.html#l00025">CLI_MODE_VIEWER</a>, <a class="el" href="cli_8c_source.html#l00048">cli_parse()</a>, <a class="el" href="cli_8c_source.html#l00169">cli_print_usage()</a>, <a class="el" href="cli_8h_source.html#l00014">EXIT_CODE_OK</a>, <a class="el" href="cli_8h_source.html#l00016">EXIT_CODE_USAGE</a>, <a class="el" href="version_8h_source.html#l00009">JVM_VERSION</a>, <a class="el" href="cli_8h_source.html#l00033">CliOptions::mode</a>, <a class="el" href="main_8c_source.html#l00048">run_viewer()</a>, <a class="el" href="main_8c_source.html#l00027">setup_console()</a>, <a class="el" href="cli_8h_source.html#l00035">CliOptions::target</a> e <a class="el" href="vm_8c_source.html#l00161">vm_run_main()</a>.</p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="main_8c_a3c04138a5bfe5d72780bb7e82a18e627_a3c04138a5bfe5d72780bb7e82a18e627_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><a href="main_8c.html">main.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

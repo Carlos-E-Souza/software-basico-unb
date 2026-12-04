@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência da Estrutura CpInfo</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('structCpInfo.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência da Estrutura CpInfo</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Uma entrada do pool de constantes (<span class="tt">cp_info</span>).  
+ <a href="#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="cp__info_8h_source.html">classfile/cp_info.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboração para CpInfo:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structCpInfo__coll__graph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de Dados</h2></td></tr>
+<tr class="memitem:ac20d96c33f871bde2e903708a215a2dc" id="r_ac20d96c33f871bde2e903708a215a2dc"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCpInfo_ac20d96c33f871bde2e903708a215a2dc.html#ac20d96c33f871bde2e903708a215a2dc">tag</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft anon"><a id="a9c6c6483729db50ee6e586d5e23fe046" name="a9c6c6483729db50ee6e586d5e23fe046"></a>
+union {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:aff3e5467e58fa7d830e27524c038e6c2" id="r_aff3e5467e58fa7d830e27524c038e6c2"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structCpUtf8.html">CpUtf8</a>&#160;&#160;&#160;<a class="el" href="structCpInfo_a4c5df4f30cd4b7c6d47510ae2acf27ac.html#a4c5df4f30cd4b7c6d47510ae2acf27ac">utf8</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:ad4a692ac11a7e95c513d6abb5198c974" id="r_ad4a692ac11a7e95c513d6abb5198c974"><td class="memItemLeft anon">&#160;&#160;&#160;uint32_t&#160;&#160;&#160;<a class="el" href="structCpInfo_ad40a96b4ff09297fe31ccdec4d08ca24.html#ad40a96b4ff09297fe31ccdec4d08ca24">integer_bytes</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a9c4174085d7c80e85d972104f983cc6b" id="r_a9c4174085d7c80e85d972104f983cc6b"><td class="memItemLeft anon">&#160;&#160;&#160;uint32_t&#160;&#160;&#160;<a class="el" href="structCpInfo_a69fac041809d935b6e1d04b385c561a5.html#a69fac041809d935b6e1d04b385c561a5">float_bytes</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:afdde773699b04d639d252b19bf1fabea" id="r_afdde773699b04d639d252b19bf1fabea"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structCpWide.html">CpWide</a>&#160;&#160;&#160;<a class="el" href="structCpInfo_aaa0ddbd03a89e97c01cf8d228f22a737.html#aaa0ddbd03a89e97c01cf8d228f22a737">wide</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a7194e4210c606ad986affab632483fc8" id="r_a7194e4210c606ad986affab632483fc8"><td class="memItemLeft anon">&#160;&#160;&#160;uint16_t&#160;&#160;&#160;<a class="el" href="structCpInfo_adee32de53d8354d306d0b1f0e98b92df.html#adee32de53d8354d306d0b1f0e98b92df">class_name_index</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a8b257df52fd41e46822c85c670594dc9" id="r_a8b257df52fd41e46822c85c670594dc9"><td class="memItemLeft anon">&#160;&#160;&#160;uint16_t&#160;&#160;&#160;<a class="el" href="structCpInfo_a4b2f7aa4ac461ac4d860d566c5e3323e.html#a4b2f7aa4ac461ac4d860d566c5e3323e">string_index</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a26bf6d0b89af1e245e41e21e28d69c5f" id="r_a26bf6d0b89af1e245e41e21e28d69c5f"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structCpRef.html">CpRef</a>&#160;&#160;&#160;<a class="el" href="structCpInfo_ae511f8ef63aead98b81f6d389750f476.html#ae511f8ef63aead98b81f6d389750f476">ref</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a7dfb2754e2768cb0c98819039b660d9d" id="r_a7dfb2754e2768cb0c98819039b660d9d"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structCpNameAndType.html">CpNameAndType</a>&#160;&#160;&#160;<a class="el" href="structCpInfo_a20e66fba96ad54907cb513d9024d3439.html#a20e66fba96ad54907cb513d9024d3439">name_and_type</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:af78844fcd19a10570e692ef28d71dcb0" id="r_af78844fcd19a10570e692ef28d71dcb0"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structCpMethodHandle.html">CpMethodHandle</a>&#160;&#160;&#160;<a class="el" href="structCpInfo_a7d05bf71c0862612ec419fab71304cd6.html#a7d05bf71c0862612ec419fab71304cd6">method_handle</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:ad3da1c20780ea79c0c778f5be9e0db08" id="r_ad3da1c20780ea79c0c778f5be9e0db08"><td class="memItemLeft anon">&#160;&#160;&#160;uint16_t&#160;&#160;&#160;<a class="el" href="structCpInfo_a9e21a7c98d97d8d7c690a6dd4d6cc54f.html#a9e21a7c98d97d8d7c690a6dd4d6cc54f">method_type_index</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:ad3cb26baf3def3f8e640d7f7e032b545" id="r_ad3cb26baf3def3f8e640d7f7e032b545"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structCpInvokeDynamic.html">CpInvokeDynamic</a>&#160;&#160;&#160;<a class="el" href="structCpInfo_ad573efcaf26dcc71f173cdfb2b7fe892.html#ad573efcaf26dcc71f173cdfb2b7fe892">invoke_dynamic</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a9c6c6483729db50ee6e586d5e23fe046" id="r_a9c6c6483729db50ee6e586d5e23fe046"><td class="memItemLeft anonEnd" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><b>info</b></td></tr>
+<tr class="memdesc:a9c6c6483729db50ee6e586d5e23fe046"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dados da entrada, conforme <code>tag</code>. <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Uma entrada do pool de constantes (<span class="tt">cp_info</span>). </p>
+<p>O campo <code>tag</code> define qual membro da união <code>info</code> é válido. </p>
+
+<p class="definition">Definição na linha <a class="el" href="cp__info_8h_source.html#l00073">73</a> do arquivo <a class="el" href="cp__info_8h_source.html">cp_info.h</a>.</p>
+</div><hr/>A documentação para essa estrutura foi gerada a partir do seguinte arquivo:<ul>
+<li>include/classfile/<a class="el" href="cp__info_8h_source.html">cp_info.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structCpInfo.html">CpInfo</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

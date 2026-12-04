@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo src/vm/vm.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('vm_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo vm.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Estado da VM, erros fatais, lançamento de exceções nativas e execução do <span class="tt"><a class="el" href="main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Função principal: interpreta os argumentos e despacha para o modo escolhido.">main</a></span> (I-03, I-09).  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;stdarg.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="class__loader_8h_source.html">vm/class_loader.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="heap_8h_source.html">vm/heap.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="interpreter_8h_source.html">vm/interpreter.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="natives_8h_source.html">vm/natives.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para vm.c:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="vm_8c__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="vm_8c_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Definições e Macros</h2></td></tr>
+<tr class="memitem:a21169d935eb018b0857ab399cefd651a" id="r_a21169d935eb018b0857ab399cefd651a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_a21169d935eb018b0857ab399cefd651a.html#a21169d935eb018b0857ab399cefd651a">MAIN_NAME_SIZE</a>&#160;&#160;&#160;1024</td></tr>
+<tr class="memdesc:a21169d935eb018b0857ab399cefd651a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamanho máximo do nome interno da classe principal.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funções</h2></td></tr>
+<tr class="memitem:a77ccc7bebde96fb01f79e6f9f2d6cd6e" id="r_a77ccc7bebde96fb01f79e6f9f2d6cd6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_a77ccc7bebde96fb01f79e6f9f2d6cd6e.html#a77ccc7bebde96fb01f79e6f9f2d6cd6e">vm_init</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *classpath, FILE *out)</td></tr>
+<tr class="memdesc:a77ccc7bebde96fb01f79e6f9f2d6cd6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa o estado da VM.  <br /></td></tr>
+<tr class="memitem:ab10058d458c1631dfc9efa5c1fe74644" id="r_ab10058d458c1631dfc9efa5c1fe74644"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644">vm_free</a> (<a class="el" href="structVm.html">Vm</a> *vm)</td></tr>
+<tr class="memdesc:ab10058d458c1631dfc9efa5c1fe74644"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera tudo o que a VM alocou (heap e classes, D8).  <br /></td></tr>
+<tr class="memitem:a962283904506136deb9f6a668347aca2" id="r_a962283904506136deb9f6a668347aca2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_a962283904506136deb9f6a668347aca2.html#a962283904506136deb9f6a668347aca2">vm_fatal</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *format,...)</td></tr>
+<tr class="memdesc:a962283904506136deb9f6a668347aca2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra um erro fatal: imprime a mensagem e para a execução.  <br /></td></tr>
+<tr class="memitem:ab80b2de34b0341293e70850f30591258" id="r_ab80b2de34b0341293e70850f30591258"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_ab80b2de34b0341293e70850f30591258.html#ab80b2de34b0341293e70850f30591258">vm_throw</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structObject.html">Object</a> *exception)</td></tr>
+<tr class="memdesc:ab80b2de34b0341293e70850f30591258"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lança uma exceção já criada.  <br /></td></tr>
+<tr class="memitem:ad069889b790f8529b13a7242b59a6042" id="r_ad069889b790f8529b13a7242b59a6042"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042">vm_throw_new</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *class_name, const char *message)</td></tr>
+<tr class="memdesc:ad069889b790f8529b13a7242b59a6042"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria e lança uma exceção nativa (D23) com mensagem opcional.  <br /></td></tr>
+<tr class="memitem:add2edfcee2f3ebfad46b7f0f91c0f0e2" id="r_add2edfcee2f3ebfad46b7f0f91c0f0e2"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_add2edfcee2f3ebfad46b7f0f91c0f0e2.html#add2edfcee2f3ebfad46b7f0f91c0f0e2">print_uncaught</a> (<a class="el" href="structObject.html">Object</a> *exception)</td></tr>
+<tr class="memdesc:add2edfcee2f3ebfad46b7f0f91c0f0e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imprime uma exceção não capturada como a JVM real.  <br /></td></tr>
+<tr class="memitem:ac234a6a64fa28ac3b8bdd77d3925070d" id="r_ac234a6a64fa28ac3b8bdd77d3925070d"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_ac234a6a64fa28ac3b8bdd77d3925070d.html#ac234a6a64fa28ac3b8bdd77d3925070d">internal_name</a> (const char *class_name, char *buffer, size_t size)</td></tr>
+<tr class="memdesc:ac234a6a64fa28ac3b8bdd77d3925070d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converte o nome da classe da linha de comando para o nome interno.  <br /></td></tr>
+<tr class="memitem:a5e31118139596e1db47cd183a16890aa" id="r_a5e31118139596e1db47cd183a16890aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_a5e31118139596e1db47cd183a16890aa.html#a5e31118139596e1db47cd183a16890aa">vm_call_main</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *main_class)</td></tr>
+<tr class="memdesc:a5e31118139596e1db47cd183a16890aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chama o <span class="tt"><a class="el" href="main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Função principal: interpreta os argumentos e despacha para o modo escolhido.">main</a></span> de uma classe já carregada.  <br /></td></tr>
+<tr class="memitem:aae04b0804caee6b8519e7d5c9da146c2" id="r_aae04b0804caee6b8519e7d5c9da146c2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vm_8c_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2">vm_run_main</a> (const char *classpath, const char *class_name)</td></tr>
+<tr class="memdesc:aae04b0804caee6b8519e7d5c9da146c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa <span class="tt">public static void main(String[])</span> de uma classe.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Estado da VM, erros fatais, lançamento de exceções nativas e execução do <span class="tt"><a class="el" href="main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Função principal: interpreta os argumentos e despacha para o modo escolhido.">main</a></span> (I-03, I-09). </p>
+
+<p class="definition">Definição no arquivo <a class="el" href="vm_8c_source.html">vm.c</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="vm_8c.html">vm.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

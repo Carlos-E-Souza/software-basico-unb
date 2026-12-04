@@ -1,0 +1,189 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de include/vm/interpreter.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('interpreter_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">interpreter.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="interpreter_8h.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#ifndef JVM_INTERPRETER_H</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#define JVM_INTERPRETER_H</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="runtime_8h.html">vm/runtime.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="interpreter_8h_acd2ddf8eed19ca6da836b0f5dcbd8853.html#acd2ddf8eed19ca6da836b0f5dcbd8853">   18</a></span><span class="preprocessor">#define VM_MAX_DEPTH 1024u</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="interpreter_8h_a309013da7ab05cb8f2f81c3cb35128fd.html#a309013da7ab05cb8f2f81c3cb35128fd">   21</a></span><span class="preprocessor">#define EXIT_CODE_UNCAUGHT 4</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="interpreter_8h_ac00a4cd57d7af507f2b6e5946b1bee3e.html#ac00a4cd57d7af507f2b6e5946b1bee3e">   23</a></span><span class="preprocessor">#define EXIT_CODE_VM_ERROR 5</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a77ccc7bebde96fb01f79e6f9f2d6cd6e.html#a77ccc7bebde96fb01f79e6f9f2d6cd6e">vm_init</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *classpath, FILE *out);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644">vm_free</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a962283904506136deb9f6a668347aca2.html#a962283904506136deb9f6a668347aca2">vm_fatal</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *format, ...);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_ab80b2de34b0341293e70850f30591258.html#ab80b2de34b0341293e70850f30591258">vm_throw</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <a class="code hl_struct" href="structObject.html">Object</a> *exception);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042">vm_throw_new</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <span class="keywordtype">char</span> *class_name, <span class="keyword">const</span> <span class="keywordtype">char</span> *message);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a5e31118139596e1db47cd183a16890aa.html#a5e31118139596e1db47cd183a16890aa">vm_call_main</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <a class="code hl_struct" href="structRuntimeClass.html">RuntimeClass</a> *main_class);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="keywordtype">int</span> <a class="code hl_function" href="interpreter_8h_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2">vm_run_main</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *classpath, <span class="keyword">const</span> <span class="keywordtype">char</span> *class_name);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="keywordtype">bool</span> <a class="code hl_function" href="interpreter_8h_aa97a1c122acdc30a3f5e5b1c7ca12ee8.html#aa97a1c122acdc30a3f5e5b1c7ca12ee8">interpreter_call</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <span class="keyword">const</span> <a class="code hl_struct" href="structMethodRef.html">MethodRef</a> *ref, <span class="keyword">const</span> <span class="keywordtype">char</span> *descriptor,</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>                      <span class="keyword">const</span> <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *args, <span class="keyword">const</span> uint8_t *tags, uint16_t arg_count,</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                      <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *result);</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="keywordtype">bool</span> <a class="code hl_function" href="interpreter_8h_a9682a1f3b23397c98d7221f04e19d1ab.html#a9682a1f3b23397c98d7221f04e19d1ab">interpreter_call_virtual</a>(<a class="code hl_struct" href="structVm.html">Vm</a> *vm, <a class="code hl_struct" href="structObject.html">Object</a> *<span class="keywordtype">object</span>, <span class="keyword">const</span> <span class="keywordtype">char</span> *name,</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                              <span class="keyword">const</span> <span class="keywordtype">char</span> *descriptor, <a class="code hl_typedef" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a> *result);</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="keywordtype">bool</span> <a class="code hl_function" href="interpreter_8h_ab56992150cd49f8b89feb09aff278304.html#ab56992150cd49f8b89feb09aff278304">interpreter_step</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> *frame);</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a58d9c342a3902a46eeffd26f370e8285.html#a58d9c342a3902a46eeffd26f370e8285">exec_load_store_register</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a76d587333484a3e67093b43d8be7b9f7.html#a76d587333484a3e67093b43d8be7b9f7">exec_stack_register</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span></div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a5b756c97b0ed09e9fc881daaeea24d9d.html#a5b756c97b0ed09e9fc881daaeea24d9d">exec_int_register</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a30ea84f4422d2df060d3479badf428f1.html#a30ea84f4422d2df060d3479badf428f1">exec_float_register</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a8cb3731af2d4c7c7dfa5b23867f492bc.html#a8cb3731af2d4c7c7dfa5b23867f492bc">exec_branch_register</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table);</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a4747bc07b893c50e8af06b80eeb1e065.html#a4747bc07b893c50e8af06b80eeb1e065">exec_object_register</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table);</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a2c19d71403a62ca2d5c0cb0f1d19abd7.html#a2c19d71403a62ca2d5c0cb0f1d19abd7">exec_invoke_register</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span><span class="keywordtype">void</span> <a class="code hl_function" href="interpreter_8h_a872692ef6bab162677bb25641acb4e07.html#a872692ef6bab162677bb25641acb4e07">exec_array_register</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table);</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> <a class="code hl_function" href="interpreter_8h_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3">interpreter_handler</a>(uint8_t opcode);</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span><span class="keywordtype">bool</span> <a class="code hl_function" href="interpreter_8h_aee69fb1edae6eac00d7a8877febe5824.html#aee69fb1edae6eac00d7a8877febe5824">interpreter_is_unimplemented</a>(<a class="code hl_typedef" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> handler);</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="preprocessor">#endif </span><span class="comment">/* JVM_INTERPRETER_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="ainterpreter_8h_a2c19d71403a62ca2d5c0cb0f1d19abd7_html_a2c19d71403a62ca2d5c0cb0f1d19abd7"><div class="ttname"><a href="interpreter_8h_a2c19d71403a62ca2d5c0cb0f1d19abd7.html#a2c19d71403a62ca2d5c0cb0f1d19abd7">exec_invoke_register</a></div><div class="ttdeci">void exec_invoke_register(OpcodeHandler *table)</div><div class="ttdoc">Preenche a tabela com as instruções invoke* (exec_invoke.c).</div><div class="ttdef"><b>Definição</b> <a href="exec__invoke_8c_source.html#l00213">exec_invoke.c:213</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a308f4af71c554db1f6190f1c73a225f3_html_a308f4af71c554db1f6190f1c73a225f3"><div class="ttname"><a href="interpreter_8h_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3">interpreter_handler</a></div><div class="ttdeci">OpcodeHandler interpreter_handler(uint8_t opcode)</div><div class="ttdoc">Devolve a função que executa um opcode (usada pelos testes, I-10).</div><div class="ttdef"><b>Definição</b> <a href="interpreter_8c_source.html#l00061">interpreter.c:61</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a30ea84f4422d2df060d3479badf428f1_html_a30ea84f4422d2df060d3479badf428f1"><div class="ttname"><a href="interpreter_8h_a30ea84f4422d2df060d3479badf428f1.html#a30ea84f4422d2df060d3479badf428f1">exec_float_register</a></div><div class="ttdeci">void exec_float_register(OpcodeHandler *table)</div><div class="ttdoc">Preenche a tabela com a aritmética de ponto flutuante, conversões e comparações (exec_float....</div><div class="ttdef"><b>Definição</b> <a href="exec__float_8c_source.html#l00190">exec_float.c:190</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a4747bc07b893c50e8af06b80eeb1e065_html_a4747bc07b893c50e8af06b80eeb1e065"><div class="ttname"><a href="interpreter_8h_a4747bc07b893c50e8af06b80eeb1e065.html#a4747bc07b893c50e8af06b80eeb1e065">exec_object_register</a></div><div class="ttdeci">void exec_object_register(OpcodeHandler *table)</div><div class="ttdoc">Preenche a tabela com objetos, campos, tipos, athrow e monitores (exec_object.c).</div><div class="ttdef"><b>Definição</b> <a href="exec__object_8c_source.html#l00286">exec_object.c:286</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a58d9c342a3902a46eeffd26f370e8285_html_a58d9c342a3902a46eeffd26f370e8285"><div class="ttname"><a href="interpreter_8h_a58d9c342a3902a46eeffd26f370e8285.html#a58d9c342a3902a46eeffd26f370e8285">exec_load_store_register</a></div><div class="ttdeci">void exec_load_store_register(OpcodeHandler *table)</div><div class="ttdoc">Preenche as posições da tabela de despacho de constantes, loads, stores e wide (exec_load_store....</div><div class="ttdef"><b>Definição</b> <a href="exec__load__store_8c_source.html#l00286">exec_load_store.c:286</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a5b756c97b0ed09e9fc881daaeea24d9d_html_a5b756c97b0ed09e9fc881daaeea24d9d"><div class="ttname"><a href="interpreter_8h_a5b756c97b0ed09e9fc881daaeea24d9d.html#a5b756c97b0ed09e9fc881daaeea24d9d">exec_int_register</a></div><div class="ttdeci">void exec_int_register(OpcodeHandler *table)</div><div class="ttdoc">Preenche a tabela com a aritmética de int/long (exec_int.c).</div><div class="ttdef"><b>Definição</b> <a href="exec__int_8c_source.html#l00153">exec_int.c:153</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a5e31118139596e1db47cd183a16890aa_html_a5e31118139596e1db47cd183a16890aa"><div class="ttname"><a href="interpreter_8h_a5e31118139596e1db47cd183a16890aa.html#a5e31118139596e1db47cd183a16890aa">vm_call_main</a></div><div class="ttdeci">void vm_call_main(Vm *vm, RuntimeClass *main_class)</div><div class="ttdoc">Chama o main de uma classe já carregada.</div><div class="ttdef"><b>Definição</b> <a href="vm_8c_source.html#l00134">vm.c:134</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a76d587333484a3e67093b43d8be7b9f7_html_a76d587333484a3e67093b43d8be7b9f7"><div class="ttname"><a href="interpreter_8h_a76d587333484a3e67093b43d8be7b9f7.html#a76d587333484a3e67093b43d8be7b9f7">exec_stack_register</a></div><div class="ttdeci">void exec_stack_register(OpcodeHandler *table)</div><div class="ttdoc">Preenche a tabela com as instruções de pilha (exec_stack.c).</div><div class="ttdef"><b>Definição</b> <a href="exec__stack_8c_source.html#l00058">exec_stack.c:58</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a77ccc7bebde96fb01f79e6f9f2d6cd6e_html_a77ccc7bebde96fb01f79e6f9f2d6cd6e"><div class="ttname"><a href="interpreter_8h_a77ccc7bebde96fb01f79e6f9f2d6cd6e.html#a77ccc7bebde96fb01f79e6f9f2d6cd6e">vm_init</a></div><div class="ttdeci">void vm_init(Vm *vm, const char *classpath, FILE *out)</div><div class="ttdoc">Inicializa o estado da VM.</div><div class="ttdef"><b>Definição</b> <a href="vm_8c_source.html#l00018">vm.c:18</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a872692ef6bab162677bb25641acb4e07_html_a872692ef6bab162677bb25641acb4e07"><div class="ttname"><a href="interpreter_8h_a872692ef6bab162677bb25641acb4e07.html#a872692ef6bab162677bb25641acb4e07">exec_array_register</a></div><div class="ttdeci">void exec_array_register(OpcodeHandler *table)</div><div class="ttdoc">Preenche a tabela com as instruções de arrays (exec_array.c).</div><div class="ttdef"><b>Definição</b> <a href="exec__array_8c_source.html#l00299">exec_array.c:299</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a8cb3731af2d4c7c7dfa5b23867f492bc_html_a8cb3731af2d4c7c7dfa5b23867f492bc"><div class="ttname"><a href="interpreter_8h_a8cb3731af2d4c7c7dfa5b23867f492bc.html#a8cb3731af2d4c7c7dfa5b23867f492bc">exec_branch_register</a></div><div class="ttdeci">void exec_branch_register(OpcodeHandler *table)</div><div class="ttdoc">Preenche a tabela com desvios, switch, jsr/ret e retornos (exec_branch.c).</div><div class="ttdef"><b>Definição</b> <a href="exec__branch_8c_source.html#l00204">exec_branch.c:204</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a962283904506136deb9f6a668347aca2_html_a962283904506136deb9f6a668347aca2"><div class="ttname"><a href="interpreter_8h_a962283904506136deb9f6a668347aca2.html#a962283904506136deb9f6a668347aca2">vm_fatal</a></div><div class="ttdeci">void vm_fatal(Vm *vm, const char *format,...)</div><div class="ttdoc">Registra um erro fatal: imprime a mensagem e para a execução.</div><div class="ttdef"><b>Definição</b> <a href="vm_8c_source.html#l00034">vm.c:34</a></div></div>
+<div class="ttc" id="ainterpreter_8h_a9682a1f3b23397c98d7221f04e19d1ab_html_a9682a1f3b23397c98d7221f04e19d1ab"><div class="ttname"><a href="interpreter_8h_a9682a1f3b23397c98d7221f04e19d1ab.html#a9682a1f3b23397c98d7221f04e19d1ab">interpreter_call_virtual</a></div><div class="ttdeci">bool interpreter_call_virtual(Vm *vm, Object *object, const char *name, const char *descriptor, Slot *result)</div><div class="ttdoc">Chama um método virtual sem argumentos além de this (usado pelos nativos: toString(),...</div><div class="ttdef"><b>Definição</b> <a href="interpreter_8c_source.html#l00213">interpreter.c:213</a></div></div>
+<div class="ttc" id="ainterpreter_8h_aa97a1c122acdc30a3f5e5b1c7ca12ee8_html_aa97a1c122acdc30a3f5e5b1c7ca12ee8"><div class="ttname"><a href="interpreter_8h_aa97a1c122acdc30a3f5e5b1c7ca12ee8.html#aa97a1c122acdc30a3f5e5b1c7ca12ee8">interpreter_call</a></div><div class="ttdeci">bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor, const Slot *args, const uint8_t *tags, uint16_t arg_count, Slot *result)</div><div class="ttdoc">Chama um método (do .class ou nativo) com os argumentos dados.</div><div class="ttdef"><b>Definição</b> <a href="interpreter_8c_source.html#l00160">interpreter.c:160</a></div></div>
+<div class="ttc" id="ainterpreter_8h_aae04b0804caee6b8519e7d5c9da146c2_html_aae04b0804caee6b8519e7d5c9da146c2"><div class="ttname"><a href="interpreter_8h_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2">vm_run_main</a></div><div class="ttdeci">int vm_run_main(const char *classpath, const char *class_name)</div><div class="ttdoc">Executa public static void main(String[]) de uma classe.</div><div class="ttdef"><b>Definição</b> <a href="vm_8c_source.html#l00161">vm.c:161</a></div></div>
+<div class="ttc" id="ainterpreter_8h_ab10058d458c1631dfc9efa5c1fe74644_html_ab10058d458c1631dfc9efa5c1fe74644"><div class="ttname"><a href="interpreter_8h_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644">vm_free</a></div><div class="ttdeci">void vm_free(Vm *vm)</div><div class="ttdoc">Libera tudo o que a VM alocou (heap e classes, D8).</div><div class="ttdef"><b>Definição</b> <a href="vm_8c_source.html#l00025">vm.c:25</a></div></div>
+<div class="ttc" id="ainterpreter_8h_ab56992150cd49f8b89feb09aff278304_html_ab56992150cd49f8b89feb09aff278304"><div class="ttname"><a href="interpreter_8h_ab56992150cd49f8b89feb09aff278304.html#ab56992150cd49f8b89feb09aff278304">interpreter_step</a></div><div class="ttdeci">bool interpreter_step(Frame *frame)</div><div class="ttdoc">Executa uma única instrução do frame (usado pelo laço e pelos testes).</div><div class="ttdef"><b>Definição</b> <a href="interpreter_8c_source.html#l00115">interpreter.c:115</a></div></div>
+<div class="ttc" id="ainterpreter_8h_ab80b2de34b0341293e70850f30591258_html_ab80b2de34b0341293e70850f30591258"><div class="ttname"><a href="interpreter_8h_ab80b2de34b0341293e70850f30591258.html#ab80b2de34b0341293e70850f30591258">vm_throw</a></div><div class="ttdeci">void vm_throw(Vm *vm, Object *exception)</div><div class="ttdoc">Lança uma exceção já criada.</div><div class="ttdef"><b>Definição</b> <a href="vm_8c_source.html#l00054">vm.c:54</a></div></div>
+<div class="ttc" id="ainterpreter_8h_ad069889b790f8529b13a7242b59a6042_html_ad069889b790f8529b13a7242b59a6042"><div class="ttname"><a href="interpreter_8h_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042">vm_throw_new</a></div><div class="ttdeci">void vm_throw_new(Vm *vm, const char *class_name, const char *message)</div><div class="ttdoc">Cria e lança uma exceção nativa (D23) com mensagem opcional.</div><div class="ttdef"><b>Definição</b> <a href="vm_8c_source.html#l00059">vm.c:59</a></div></div>
+<div class="ttc" id="ainterpreter_8h_aee69fb1edae6eac00d7a8877febe5824_html_aee69fb1edae6eac00d7a8877febe5824"><div class="ttname"><a href="interpreter_8h_aee69fb1edae6eac00d7a8877febe5824.html#aee69fb1edae6eac00d7a8877febe5824">interpreter_is_unimplemented</a></div><div class="ttdeci">bool interpreter_is_unimplemented(OpcodeHandler handler)</div><div class="ttdoc">Indica se uma função da tabela é a de &quot;opcode não implementado&quot;.</div><div class="ttdef"><b>Definição</b> <a href="interpreter_8c_source.html#l00067">interpreter.c:67</a></div></div>
+<div class="ttc" id="aruntime_8h_a1a23bb261af0203d0de22ddb2a0fe85a_html_a1a23bb261af0203d0de22ddb2a0fe85a"><div class="ttname"><a href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a></div><div class="ttdeci">uint32_t Slot</div><div class="ttdoc">Um slot de 32 bits da pilha de operandos ou das variáveis locais (D6).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00029">runtime.h:29</a></div></div>
+<div class="ttc" id="aruntime_8h_a4f5dc165637de0786cfce88e5154dab7_html_a4f5dc165637de0786cfce88e5154dab7"><div class="ttname"><a href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a></div><div class="ttdeci">void(* OpcodeHandler)(Frame *frame)</div><div class="ttdoc">Função que executa uma instrução (D18).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00149">runtime.h:149</a></div></div>
+<div class="ttc" id="aruntime_8h_html"><div class="ttname"><a href="runtime_8h.html">runtime.h</a></div><div class="ttdoc">Tipos de tempo de execução do interpretador: slots, campos, objetos, arrays, strings,...</div></div>
+<div class="ttc" id="astructFrame_html"><div class="ttname"><a href="structFrame.html">Frame</a></div><div class="ttdoc">Frame de um método em execução (JVMS §2.6).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00109">runtime.h:109</a></div></div>
+<div class="ttc" id="astructMethodRef_html"><div class="ttname"><a href="structMethodRef.html">MethodRef</a></div><div class="ttdoc">Método resolvido: do .class (method) ou nativo (native).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00160">runtime.h:160</a></div></div>
+<div class="ttc" id="astructObject_html"><div class="ttname"><a href="structObject.html">Object</a></div><div class="ttdoc">Objeto do heap (instância, array ou texto).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00069">runtime.h:69</a></div></div>
+<div class="ttc" id="astructRuntimeClass_html"><div class="ttname"><a href="structRuntimeClass.html">RuntimeClass</a></div><div class="ttdoc">Classe carregada (do usuário ou nativa, D7).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00093">runtime.h:93</a></div></div>
+<div class="ttc" id="astructVm_html"><div class="ttname"><a href="structVm.html">Vm</a></div><div class="ttdoc">Estado global da máquina virtual (monothread, D9).</div><div class="ttdef"><b>Definição</b> <a href="runtime_8h_source.html#l00131">runtime.h:131</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>vm</b></li><li class="navelem"><a href="interpreter_8h.html">interpreter.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

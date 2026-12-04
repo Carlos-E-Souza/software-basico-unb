@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: print_constant_pool</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('printer__internal_8h_a44b7c4dbc4e66aa3ec011cf62cb8cf10.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<a id="a44b7c4dbc4e66aa3ec011cf62cb8cf10" name="a44b7c4dbc4e66aa3ec011cf62cb8cf10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44b7c4dbc4e66aa3ec011cf62cb8cf10">&#9670;&#160;</a></span>print_constant_pool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void print_constant_pool </td>
+          <td>(</td>
+          <td class="paramtype">FILE *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structClassFile.html">ClassFile</a> *</td>          <td class="paramname"><span class="paramname"><em>cf</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Escreve a seção Constant Pool. </p>
+<p><b>Algoritmo:</b> para cada índice de 1 a <span class="tt">count - 1</span>, escreve <span class="tt">[n] CONSTANT_Xxx_info</span> (nome da tag com <a class="el" href="cp__query_8c_ae5314cba3b40142f39609d5e714f2d76.html#ae5314cba3b40142f39609d5e714f2d76" title="Retorna o nome textual de uma tag (ex.: &quot;Methodref&quot;).">cp_tag_name()</a>) e os campos internos (<a class="el" href="print__constant__pool_8c_a860a6f2311eab779346eefd7fe2bd4ba.html#a860a6f2311eab779346eefd7fe2bd4ba" title="Escreve os campos internos de uma entrada do pool.">print_constant_details()</a>). A segunda posição de Long/Double aparece como "(large numeric continued)", como no jclasslib.</p>
+<dl class="params"><dt>Parâmetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">out</td><td>Fluxo de saída. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cf</td><td>Classe. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definição na linha <a class="el" href="print__constant__pool_8c_source.html#l00248">248</a> do arquivo <a class="el" href="print__constant__pool_8c_source.html">print_constant_pool.c</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="class__file_8h_source.html#l00099">ClassFile::constant_pool</a>, <a class="el" href="class__file_8h_source.html#l00098">ClassFile::constant_pool_count</a>, <a class="el" href="cp__info_8h_source.html#l00015">CONSTANT_Unusable</a>, <a class="el" href="cp__query_8c_source.html#l00026">cp_tag_name()</a>, <a class="el" href="print__constant__pool_8c_source.html#l00179">print_constant_details()</a>, <a class="el" href="format_8c_source.html#l00173">print_section()</a> e <a class="el" href="cp__info_8h_source.html#l00074">CpInfo::tag</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="printer_8c_source.html#l00106">viewer_print_class()</a>.</p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="printer__internal_8h_a44b7c4dbc4e66aa3ec011cf62cb8cf10_a44b7c4dbc4e66aa3ec011cf62cb8cf10_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="printer__internal_8h_a44b7c4dbc4e66aa3ec011cf62cb8cf10_a44b7c4dbc4e66aa3ec011cf62cb8cf10_icgraph.svg" width="595" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>viewer</b></li><li class="navelem"><a href="printer__internal_8h.html">printer_internal.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

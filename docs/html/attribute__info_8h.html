@@ -1,0 +1,230 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência do Arquivo include/classfile/attribute_info.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('attribute__info_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência do Arquivo attribute_info.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Estruturas dos atributos (<span class="tt">attribute_info</span>, JVMS §4.7) já interpretados.  
+<a href="#details">Mais...</a></p>
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependência de inclusões para attribute_info.h:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="attribute__info_8h__incl.svg" width="196" height="131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com esse arquivo:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="attribute__info_8h__dep__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+</div>
+<p><a href="attribute__info_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estruturas de Dados</h2></td></tr>
+<tr class="memitem:ExceptionTableEntry" id="r_ExceptionTableEntry"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structExceptionTableEntry.html">ExceptionTableEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrada da tabela de exceções do atributo Code.  <a href="structExceptionTableEntry.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:CodeAttribute" id="r_CodeAttribute"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCodeAttribute.html">CodeAttribute</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atributo Code: bytecode de um método e suas tabelas.  <a href="structCodeAttribute.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:LineNumberEntry" id="r_LineNumberEntry"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLineNumberEntry.html">LineNumberEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrada do atributo LineNumberTable.  <a href="structLineNumberEntry.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:LocalVariableEntry" id="r_LocalVariableEntry"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structLocalVariableEntry.html">LocalVariableEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrada dos atributos LocalVariableTable e LocalVariableTypeTable.  <a href="structLocalVariableEntry.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:InnerClassEntry" id="r_InnerClassEntry"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structInnerClassEntry.html">InnerClassEntry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrada do atributo InnerClasses.  <a href="structInnerClassEntry.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:VerificationTypeInfo" id="r_VerificationTypeInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structVerificationTypeInfo.html">VerificationTypeInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um <span class="tt">verification_type_info</span> do StackMapTable.  <a href="structVerificationTypeInfo.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:StackMapFrame" id="r_StackMapFrame"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structStackMapFrame.html">StackMapFrame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um quadro (<span class="tt">stack_map_frame</span>) do StackMapTable, em forma normalizada.  <a href="structStackMapFrame.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:BootstrapMethod" id="r_BootstrapMethod"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBootstrapMethod.html">BootstrapMethod</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um método de <em>bootstrap</em> do atributo BootstrapMethods.  <a href="structBootstrapMethod.html#details">Mais...</a><br /></td></tr>
+<tr class="memitem:AttributeInfo" id="r_AttributeInfo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structAttributeInfo.html">AttributeInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um atributo (<span class="tt">attribute_info</span>) já interpretado.  <a href="structAttributeInfo.html#details">Mais...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Definições de Tipos</h2></td></tr>
+<tr class="memitem:a79af362a6db78f3a50ae28b681137b0d" id="r_a79af362a6db78f3a50ae28b681137b0d"><td class="memItemLeft" align="right" valign="top"><a id="a79af362a6db78f3a50ae28b681137b0d" name="a79af362a6db78f3a50ae28b681137b0d"></a>
+typedef enum <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47ade">AttributeKind</a>&#160;</td><td class="memItemRight" valign="bottom"><b>AttributeKind</b></td></tr>
+<tr class="memdesc:a79af362a6db78f3a50ae28b681137b0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipos de atributo reconhecidos pelo leitor. <br /></td></tr>
+<tr class="memitem:a9bda831133233b2f54bc03f09f2305c6" id="r_a9bda831133233b2f54bc03f09f2305c6"><td class="memItemLeft" align="right" valign="top"><a id="a9bda831133233b2f54bc03f09f2305c6" name="a9bda831133233b2f54bc03f09f2305c6"></a>
+typedef struct ExceptionTableEntry&#160;</td><td class="memItemRight" valign="bottom"><b>ExceptionTableEntry</b></td></tr>
+<tr class="memdesc:a9bda831133233b2f54bc03f09f2305c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrada da tabela de exceções do atributo Code. <br /></td></tr>
+<tr class="memitem:a61375e2c55788bde9b31c51a491f1f98" id="r_a61375e2c55788bde9b31c51a491f1f98"><td class="memItemLeft" align="right" valign="top"><a id="a61375e2c55788bde9b31c51a491f1f98" name="a61375e2c55788bde9b31c51a491f1f98"></a>
+typedef struct CodeAttribute&#160;</td><td class="memItemRight" valign="bottom"><b>CodeAttribute</b></td></tr>
+<tr class="memdesc:a61375e2c55788bde9b31c51a491f1f98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atributo Code: bytecode de um método e suas tabelas. <br /></td></tr>
+<tr class="memitem:ab57ec83179e527d07ee8c53df98d31ae" id="r_ab57ec83179e527d07ee8c53df98d31ae"><td class="memItemLeft" align="right" valign="top"><a id="ab57ec83179e527d07ee8c53df98d31ae" name="ab57ec83179e527d07ee8c53df98d31ae"></a>
+typedef struct LineNumberEntry&#160;</td><td class="memItemRight" valign="bottom"><b>LineNumberEntry</b></td></tr>
+<tr class="memdesc:ab57ec83179e527d07ee8c53df98d31ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrada do atributo LineNumberTable. <br /></td></tr>
+<tr class="memitem:a35aa8ab74c85991351c76c96df78a747" id="r_a35aa8ab74c85991351c76c96df78a747"><td class="memItemLeft" align="right" valign="top"><a id="a35aa8ab74c85991351c76c96df78a747" name="a35aa8ab74c85991351c76c96df78a747"></a>
+typedef struct LocalVariableEntry&#160;</td><td class="memItemRight" valign="bottom"><b>LocalVariableEntry</b></td></tr>
+<tr class="memdesc:a35aa8ab74c85991351c76c96df78a747"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrada dos atributos LocalVariableTable e LocalVariableTypeTable. <br /></td></tr>
+<tr class="memitem:a15599164dbc40bbed88e7fe482d8e9cd" id="r_a15599164dbc40bbed88e7fe482d8e9cd"><td class="memItemLeft" align="right" valign="top"><a id="a15599164dbc40bbed88e7fe482d8e9cd" name="a15599164dbc40bbed88e7fe482d8e9cd"></a>
+typedef struct InnerClassEntry&#160;</td><td class="memItemRight" valign="bottom"><b>InnerClassEntry</b></td></tr>
+<tr class="memdesc:a15599164dbc40bbed88e7fe482d8e9cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entrada do atributo InnerClasses. <br /></td></tr>
+<tr class="memitem:a9321f1d2188e0784c488547fd77cc02b" id="r_a9321f1d2188e0784c488547fd77cc02b"><td class="memItemLeft" align="right" valign="top"><a id="a9321f1d2188e0784c488547fd77cc02b" name="a9321f1d2188e0784c488547fd77cc02b"></a>
+typedef enum <a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974a">VerificationTag</a>&#160;</td><td class="memItemRight" valign="bottom"><b>VerificationTag</b></td></tr>
+<tr class="memdesc:a9321f1d2188e0784c488547fd77cc02b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tags de <span class="tt">verification_type_info</span> (StackMapTable). <br /></td></tr>
+<tr class="memitem:a927bf771506e15953cf5c4df769aa4af" id="r_a927bf771506e15953cf5c4df769aa4af"><td class="memItemLeft" align="right" valign="top"><a id="a927bf771506e15953cf5c4df769aa4af" name="a927bf771506e15953cf5c4df769aa4af"></a>
+typedef struct VerificationTypeInfo&#160;</td><td class="memItemRight" valign="bottom"><b>VerificationTypeInfo</b></td></tr>
+<tr class="memdesc:a927bf771506e15953cf5c4df769aa4af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um <span class="tt">verification_type_info</span> do StackMapTable. <br /></td></tr>
+<tr class="memitem:abf60693dee587005dd32116ce7aff1cb" id="r_abf60693dee587005dd32116ce7aff1cb"><td class="memItemLeft" align="right" valign="top">typedef struct StackMapFrame&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attribute__info_8h_abf60693dee587005dd32116ce7aff1cb.html#abf60693dee587005dd32116ce7aff1cb">StackMapFrame</a></td></tr>
+<tr class="memdesc:abf60693dee587005dd32116ce7aff1cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um quadro (<span class="tt">stack_map_frame</span>) do StackMapTable, em forma normalizada.  <br /></td></tr>
+<tr class="memitem:a3d8cc988841f96b54decbf4c3858b342" id="r_a3d8cc988841f96b54decbf4c3858b342"><td class="memItemLeft" align="right" valign="top"><a id="a3d8cc988841f96b54decbf4c3858b342" name="a3d8cc988841f96b54decbf4c3858b342"></a>
+typedef struct BootstrapMethod&#160;</td><td class="memItemRight" valign="bottom"><b>BootstrapMethod</b></td></tr>
+<tr class="memdesc:a3d8cc988841f96b54decbf4c3858b342"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um método de <em>bootstrap</em> do atributo BootstrapMethods. <br /></td></tr>
+<tr class="memitem:ac6568edc28cb610a009987d4251d2236" id="r_ac6568edc28cb610a009987d4251d2236"><td class="memItemLeft" align="right" valign="top">typedef struct AttributeInfo&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attribute__info_8h_ac6568edc28cb610a009987d4251d2236.html#ac6568edc28cb610a009987d4251d2236">AttributeInfo</a></td></tr>
+<tr class="memdesc:ac6568edc28cb610a009987d4251d2236"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um atributo (<span class="tt">attribute_info</span>) já interpretado.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerações</h2></td></tr>
+<tr class="memitem:ae35a381d74eb7257124045a96ae47ade" id="r_ae35a381d74eb7257124045a96ae47ade"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47ade">AttributeKind</a> { <br />
+&#160;&#160;<a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea3b3cacd0afda8882a34d8eef5a2c5ca6">ATTR_UNKNOWN</a> = 0
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea631111f927ef4fcf84886b33540ad8bc">ATTR_CONSTANT_VALUE</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeadc871c647416d0877783475a04bbc16f">ATTR_CODE</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea0f3228178ac1c63f9511df5675d574b2">ATTR_STACK_MAP_TABLE</a>
+, <br />
+&#160;&#160;<a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeaf07e15278dc9d4e34e5b232b694017a0">ATTR_EXCEPTIONS</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeaf6f7102313ee386b1a04b45dd65f46fa">ATTR_INNER_CLASSES</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeacf326af93435968a7c075a48892dfe81">ATTR_ENCLOSING_METHOD</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea5fee11b1a165118dd299454c3607994a">ATTR_SYNTHETIC</a>
+, <br />
+&#160;&#160;<a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea06f72588a03686538db9c0b772ee442c">ATTR_SIGNATURE</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea20fa8ef5c84af5822873cf15c430834a">ATTR_SOURCE_FILE</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adead12ef7b90debd37d55e575042d401e12">ATTR_LINE_NUMBER_TABLE</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea3f8499e52b7ac45b061792181c7824f8">ATTR_LOCAL_VARIABLE_TABLE</a>
+, <br />
+&#160;&#160;<a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adeadbfa59750ee207db0e944b7e4e4727da">ATTR_LOCAL_VARIABLE_TYPE_TABLE</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea16987818af0bebb8cd102e7d7496e2f0">ATTR_DEPRECATED</a>
+, <a class="el" href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47adea758775bbdabe6487ec875712ee21cfbd">ATTR_BOOTSTRAP_METHODS</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ae35a381d74eb7257124045a96ae47ade"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipos de atributo reconhecidos pelo leitor.  <a href="attribute__info_8h_ae35a381d74eb7257124045a96ae47ade.html#ae35a381d74eb7257124045a96ae47ade">Mais...</a><br /></td></tr>
+<tr class="memitem:adbdb2a52be28af9dc889c4833942974a" id="r_adbdb2a52be28af9dc889c4833942974a"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974a">VerificationTag</a> { <br />
+&#160;&#160;<a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aabb2e4660927970307626910bc6f3a8cd">ITEM_Top</a> = 0
+, <a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aa2e12b2a91396d0b66412fe85f26581cb">ITEM_Integer</a> = 1
+, <a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aabb528067375a23991d536f996c34c8d1">ITEM_Float</a> = 2
+, <a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aa7772043e8b4e8c8231fc431b7b99fbcc">ITEM_Double</a> = 3
+, <br />
+&#160;&#160;<a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aae364f6765646b5d8e3ea40b6dda00508">ITEM_Long</a> = 4
+, <a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aa72236037126a816b77270a6f584521d1">ITEM_Null</a> = 5
+, <a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aad36a38b2b024545c5de43f0186280974">ITEM_UninitializedThis</a> = 6
+, <a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aafca39cd4e5e8d1c0f941c4f226663728">ITEM_Object</a> = 7
+, <br />
+&#160;&#160;<a class="el" href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974aa472e0823d46af583fa2dc0d60cb7d85d">ITEM_Uninitialized</a> = 8
+<br />
+ }</td></tr>
+<tr class="memdesc:adbdb2a52be28af9dc889c4833942974a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tags de <span class="tt">verification_type_info</span> (StackMapTable).  <a href="attribute__info_8h_adbdb2a52be28af9dc889c4833942974a.html#adbdb2a52be28af9dc889c4833942974a">Mais...</a><br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Estruturas dos atributos (<span class="tt">attribute_info</span>, JVMS §4.7) já interpretados. </p>
+<p>Incluído por <a class="el" href="class__file_8h.html" title="Estruturas de dados que representam um arquivo .class em memória e funções para carregá-lo e liberá-l...">class_file.h</a>. As funções de leitura e liberação de atributos estão em <a class="el" href="attributes_8h.html" title="Leitura, consulta e liberação de atributos (attribute_info).">attributes.h</a>. </p>
+
+<p class="definition">Definição no arquivo <a class="el" href="attribute__info_8h_source.html">attribute_info.h</a>.</p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>include</b></li><li class="navelem"><b>classfile</b></li><li class="navelem"><a href="attribute__info_8h.html">attribute_info.h</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

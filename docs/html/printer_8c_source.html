@@ -1,0 +1,230 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Código-Fonte de src/viewer/printer.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('printer_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">printer.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="printer_8c.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;inttypes.h&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;<a class="code" href="printer__internal_8h.html">viewer/printer_internal.h</a>&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &quot;<a class="code" href="viewer_8h.html">viewer/viewer.h</a>&quot;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="printer_8c_abffbb2db433346862bc0edfc4a373eac.html#abffbb2db433346862bc0edfc4a373eac">   32</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="printer_8c_abffbb2db433346862bc0edfc4a373eac.html#abffbb2db433346862bc0edfc4a373eac">print_general_info</a>(FILE *out, <span class="keyword">const</span> <a class="code hl_struct" href="structClassFile.html">ClassFile</a> *cf)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_function" href="format_8c_a2574e4d8b55be919dd762f4c7cd6ae20.html#a2574e4d8b55be919dd762f4c7cd6ae20">print_section</a>(out, <span class="stringliteral">&quot;General Information&quot;</span>, -1);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <a class="code hl_function" href="format_8c_a1ba1bf53210b2c8c7cab1a6528705b8f.html#a1ba1bf53210b2c8c7cab1a6528705b8f">print_label</a>(out, 2, <span class="stringliteral">&quot;Magic&quot;</span>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    fprintf(out, <span class="stringliteral">&quot;0x%08&quot;</span> PRIX32 <span class="stringliteral">&quot;\n&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_a9d4d72751ff9250dd3305d5d853f7921.html#a9d4d72751ff9250dd3305d5d853f7921">magic</a>);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_function" href="format_8c_ac1a004f1ded5551951c8d9c9ff4992b3.html#ac1a004f1ded5551951c8d9c9ff4992b3">print_number_line</a>(out, 2, <span class="stringliteral">&quot;Minor version&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_a357116b538d1b1ef11073560eba9396d.html#a357116b538d1b1ef11073560eba9396d">minor_version</a>);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_function" href="format_8c_a1ba1bf53210b2c8c7cab1a6528705b8f.html#a1ba1bf53210b2c8c7cab1a6528705b8f">print_label</a>(out, 2, <span class="stringliteral">&quot;Major version&quot;</span>);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    fprintf(out, <span class="stringliteral">&quot;%u [%s]\n&quot;</span>, (<span class="keywordtype">unsigned</span>)cf-&gt;<a class="code hl_variable" href="structClassFile_a931ebda6a22c18e009891d40016b2790.html#a931ebda6a22c18e009891d40016b2790">major_version</a>,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            <a class="code hl_function" href="class__file_8c_a1488a5c13c0917b99c96fe5423a8111f.html#a1488a5c13c0917b99c96fe5423a8111f">class_file_java_version_name</a>(cf-&gt;<a class="code hl_variable" href="structClassFile_a931ebda6a22c18e009891d40016b2790.html#a931ebda6a22c18e009891d40016b2790">major_version</a>));</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_function" href="format_8c_ac1a004f1ded5551951c8d9c9ff4992b3.html#ac1a004f1ded5551951c8d9c9ff4992b3">print_number_line</a>(out, 2, <span class="stringliteral">&quot;Constant pool count&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_a17e222c05279fafba8da96ef45ff8be2.html#a17e222c05279fafba8da96ef45ff8be2">constant_pool_count</a>);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_function" href="format_8c_aeb11cee75b7db474ddd6b48e53c51a65.html#aeb11cee75b7db474ddd6b48e53c51a65">print_flags_line</a>(out, 2, cf-&gt;<a class="code hl_variable" href="structClassFile_a2d095ef980330834af44c587ce52590e.html#a2d095ef980330834af44c587ce52590e">access_flags</a>, <a class="code hl_enumvalue" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4a7e4130c0386e90a1cc2c1e5e5470cab7">FLAGS_CLASS</a>);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_function" href="format_8c_a1e3663b14330a6af4e0a7e21a80d71a8.html#a1e3663b14330a6af4e0a7e21a80d71a8">print_ref_line</a>(out, cf, 2, <span class="stringliteral">&quot;This class&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_aa45abc9545fe11fca252d9769b665294.html#aa45abc9545fe11fca252d9769b665294">this_class</a>);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_function" href="format_8c_a1e3663b14330a6af4e0a7e21a80d71a8.html#a1e3663b14330a6af4e0a7e21a80d71a8">print_ref_line</a>(out, cf, 2, <span class="stringliteral">&quot;Super class&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_aa48f683b6e5b60021410f88a5e831cbe.html#aa48f683b6e5b60021410f88a5e831cbe">super_class</a>);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_function" href="format_8c_ac1a004f1ded5551951c8d9c9ff4992b3.html#ac1a004f1ded5551951c8d9c9ff4992b3">print_number_line</a>(out, 2, <span class="stringliteral">&quot;Interfaces count&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_a25f384f7a9746352aad90fb499126704.html#a25f384f7a9746352aad90fb499126704">interfaces_count</a>);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <a class="code hl_function" href="format_8c_ac1a004f1ded5551951c8d9c9ff4992b3.html#ac1a004f1ded5551951c8d9c9ff4992b3">print_number_line</a>(out, 2, <span class="stringliteral">&quot;Fields count&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_a517d14b0d9e507f1485a3b6d3cb38683.html#a517d14b0d9e507f1485a3b6d3cb38683">fields_count</a>);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_function" href="format_8c_ac1a004f1ded5551951c8d9c9ff4992b3.html#ac1a004f1ded5551951c8d9c9ff4992b3">print_number_line</a>(out, 2, <span class="stringliteral">&quot;Methods count&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_a479310e3e0674d9171d24beb794fcb14.html#a479310e3e0674d9171d24beb794fcb14">methods_count</a>);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_function" href="format_8c_ac1a004f1ded5551951c8d9c9ff4992b3.html#ac1a004f1ded5551951c8d9c9ff4992b3">print_number_line</a>(out, 2, <span class="stringliteral">&quot;Attributes count&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_accd99ee441c45eb8fdcd3836d56e9ef4.html#accd99ee441c45eb8fdcd3836d56e9ef4">attributes_count</a>);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="printer_8c_a530d82d5dcebd05f50466c712183cf65.html#a530d82d5dcebd05f50466c712183cf65">   60</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="printer_8c_a530d82d5dcebd05f50466c712183cf65.html#a530d82d5dcebd05f50466c712183cf65">print_interfaces</a>(FILE *out, <span class="keyword">const</span> <a class="code hl_struct" href="structClassFile.html">ClassFile</a> *cf)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>{</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    uint16_t i;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_function" href="format_8c_a2574e4d8b55be919dd762f4c7cd6ae20.html#a2574e4d8b55be919dd762f4c7cd6ae20">print_section</a>(out, <span class="stringliteral">&quot;Interfaces&quot;</span>, cf-&gt;<a class="code hl_variable" href="structClassFile_a25f384f7a9746352aad90fb499126704.html#a25f384f7a9746352aad90fb499126704">interfaces_count</a>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">for</span> (i = 0; i &lt; cf-&gt;<a class="code hl_variable" href="structClassFile_a25f384f7a9746352aad90fb499126704.html#a25f384f7a9746352aad90fb499126704">interfaces_count</a>; i++) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        fprintf(out, <span class="stringliteral">&quot;  [%u] Interface: &quot;</span>, (<span class="keywordtype">unsigned</span>)i);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <a class="code hl_function" href="print__constant__pool_8c_adee79289bbcc56146ce05311f009dab8.html#adee79289bbcc56146ce05311f009dab8">print_cp_ref</a>(out, cf, cf-&gt;<a class="code hl_variable" href="structClassFile_a86680de028c6df386edafa8e8436b92c.html#a86680de028c6df386edafa8e8436b92c">interfaces</a>[i]);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        fputc(<span class="charliteral">&#39;\n&#39;</span>, out);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>}</div>
+</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span></div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="printer_8c_a77291f93941ff6b674e04fa5296a5288.html#a77291f93941ff6b674e04fa5296a5288">   85</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="printer_8c_a77291f93941ff6b674e04fa5296a5288.html#a77291f93941ff6b674e04fa5296a5288">print_members</a>(FILE *out, <span class="keyword">const</span> <a class="code hl_struct" href="structClassFile.html">ClassFile</a> *cf, <span class="keyword">const</span> <span class="keywordtype">char</span> *title,</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>                          <span class="keyword">const</span> <a class="code hl_struct" href="structMemberInfo.html">MemberInfo</a> *members, uint16_t count,</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>                          <a class="code hl_enumeration" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4">FlagContext</a> context)</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>{</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    uint16_t i;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_function" href="format_8c_a2574e4d8b55be919dd762f4c7cd6ae20.html#a2574e4d8b55be919dd762f4c7cd6ae20">print_section</a>(out, title, count);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">for</span> (i = 0; i &lt; count; i++) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keyword">const</span> <a class="code hl_struct" href="structMemberInfo.html">MemberInfo</a> *m = &amp;members[i];</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">if</span> (i &gt; 0) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            fputc(<span class="charliteral">&#39;\n&#39;</span>, out);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        fprintf(out, <span class="stringliteral">&quot;  [%u] &quot;</span>, (<span class="keywordtype">unsigned</span>)i);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <a class="code hl_function" href="print__constant__pool_8c_a3ea6b070dfea9f61248af660ed1c8ee0.html#a3ea6b070dfea9f61248af660ed1c8ee0">print_constant</a>(out, cf, m-&gt;<a class="code hl_variable" href="structMemberInfo_ad04e8b1bc5f164f6e6be66d2297714c7.html#ad04e8b1bc5f164f6e6be66d2297714c7">name_index</a>);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        fputc(<span class="charliteral">&#39;\n&#39;</span>, out);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <a class="code hl_function" href="format_8c_a1e3663b14330a6af4e0a7e21a80d71a8.html#a1e3663b14330a6af4e0a7e21a80d71a8">print_ref_line</a>(out, cf, 8, <span class="stringliteral">&quot;Name&quot;</span>, m-&gt;<a class="code hl_variable" href="structMemberInfo_ad04e8b1bc5f164f6e6be66d2297714c7.html#ad04e8b1bc5f164f6e6be66d2297714c7">name_index</a>);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <a class="code hl_function" href="format_8c_a1e3663b14330a6af4e0a7e21a80d71a8.html#a1e3663b14330a6af4e0a7e21a80d71a8">print_ref_line</a>(out, cf, 8, <span class="stringliteral">&quot;Descriptor&quot;</span>, m-&gt;<a class="code hl_variable" href="structMemberInfo_a1e6e55813e119e666a13d313d62bfdc5.html#a1e6e55813e119e666a13d313d62bfdc5">descriptor_index</a>);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <a class="code hl_function" href="format_8c_aeb11cee75b7db474ddd6b48e53c51a65.html#aeb11cee75b7db474ddd6b48e53c51a65">print_flags_line</a>(out, 8, m-&gt;<a class="code hl_variable" href="structMemberInfo_a3d989ef8d56b70afc65307ff9fd1976c.html#a3d989ef8d56b70afc65307ff9fd1976c">access_flags</a>, context);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <a class="code hl_function" href="print__attributes_8c_a1d6c9f97b88ced74a0e034b7571ad3f8.html#a1d6c9f97b88ced74a0e034b7571ad3f8">print_attributes</a>(out, cf, m-&gt;<a class="code hl_variable" href="structMemberInfo_a71fbe137b86df059ff9e1d36ce9d52db.html#a71fbe137b86df059ff9e1d36ce9d52db">attributes</a>, m-&gt;<a class="code hl_variable" href="structMemberInfo_abbb04cd6f07e328546e0ea5f7bfd51d5.html#abbb04cd6f07e328546e0ea5f7bfd51d5">attributes_count</a>, 8);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>}</div>
+</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="printer_8c_aa453eb1202b7773ee69fcc00203aaa85.html#aa453eb1202b7773ee69fcc00203aaa85">  106</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="printer_8c_aa453eb1202b7773ee69fcc00203aaa85.html#aa453eb1202b7773ee69fcc00203aaa85">viewer_print_class</a>(FILE *out, <span class="keyword">const</span> <a class="code hl_struct" href="structClassFile.html">ClassFile</a> *class_file,</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>                        <span class="keyword">const</span> <span class="keywordtype">char</span> *source_name)</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>{</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    fputs(<span class="stringliteral">&quot;==================================================================\n&quot;</span>, out);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    fprintf(out, <span class="stringliteral">&quot; Arquivo: %s\n&quot;</span>, source_name != NULL ? source_name : <span class="stringliteral">&quot;(memoria)&quot;</span>);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    fputs(<span class="stringliteral">&quot;==================================================================\n&quot;</span>, out);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_function" href="printer_8c_abffbb2db433346862bc0edfc4a373eac.html#abffbb2db433346862bc0edfc4a373eac">print_general_info</a>(out, class_file);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <a class="code hl_function" href="print__constant__pool_8c_a44b7c4dbc4e66aa3ec011cf62cb8cf10.html#a44b7c4dbc4e66aa3ec011cf62cb8cf10">print_constant_pool</a>(out, class_file);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <a class="code hl_function" href="printer_8c_a530d82d5dcebd05f50466c712183cf65.html#a530d82d5dcebd05f50466c712183cf65">print_interfaces</a>(out, class_file);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <a class="code hl_function" href="printer_8c_a77291f93941ff6b674e04fa5296a5288.html#a77291f93941ff6b674e04fa5296a5288">print_members</a>(out, class_file, <span class="stringliteral">&quot;Fields&quot;</span>, class_file-&gt;<a class="code hl_variable" href="structClassFile_add171dc12613ad29ef94f4f18a50f06a.html#add171dc12613ad29ef94f4f18a50f06a">fields</a>,</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                  class_file-&gt;<a class="code hl_variable" href="structClassFile_a517d14b0d9e507f1485a3b6d3cb38683.html#a517d14b0d9e507f1485a3b6d3cb38683">fields_count</a>, <a class="code hl_enumvalue" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4adaf693be771616db7f439f990ae3779e">FLAGS_FIELD</a>);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_function" href="printer_8c_a77291f93941ff6b674e04fa5296a5288.html#a77291f93941ff6b674e04fa5296a5288">print_members</a>(out, class_file, <span class="stringliteral">&quot;Methods&quot;</span>, class_file-&gt;<a class="code hl_variable" href="structClassFile_a67e02d50e6807bb97d7d8f265deef9a0.html#a67e02d50e6807bb97d7d8f265deef9a0">methods</a>,</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                  class_file-&gt;<a class="code hl_variable" href="structClassFile_a479310e3e0674d9171d24beb794fcb14.html#a479310e3e0674d9171d24beb794fcb14">methods_count</a>, <a class="code hl_enumvalue" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4ab43b95eb2d6fc78bdb40ad223a4b63f3">FLAGS_METHOD</a>);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_function" href="format_8c_a2574e4d8b55be919dd762f4c7cd6ae20.html#a2574e4d8b55be919dd762f4c7cd6ae20">print_section</a>(out, <span class="stringliteral">&quot;Attributes&quot;</span>, class_file-&gt;<a class="code hl_variable" href="structClassFile_accd99ee441c45eb8fdcd3836d56e9ef4.html#accd99ee441c45eb8fdcd3836d56e9ef4">attributes_count</a>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <a class="code hl_function" href="print__attributes_8c_a1d6c9f97b88ced74a0e034b7571ad3f8.html#a1d6c9f97b88ced74a0e034b7571ad3f8">print_attributes</a>(out, class_file, class_file-&gt;<a class="code hl_variable" href="structClassFile_ad7db56de00dc682671cb8cfb837d92b7.html#ad7db56de00dc682671cb8cfb837d92b7">attributes</a>,</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                     class_file-&gt;<a class="code hl_variable" href="structClassFile_accd99ee441c45eb8fdcd3836d56e9ef4.html#accd99ee441c45eb8fdcd3836d56e9ef4">attributes_count</a>, 2);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
+</div>
+<div class="ttc" id="aclass__file_8c_a1488a5c13c0917b99c96fe5423a8111f_html_a1488a5c13c0917b99c96fe5423a8111f"><div class="ttname"><a href="class__file_8c_a1488a5c13c0917b99c96fe5423a8111f.html#a1488a5c13c0917b99c96fe5423a8111f">class_file_java_version_name</a></div><div class="ttdeci">const char * class_file_java_version_name(uint16_t major_version)</div><div class="ttdoc">Retorna o nome da versão do Java correspondente a uma major version.</div><div class="ttdef"><b>Definição</b> <a href="class__file_8c_source.html#l00013">class_file.c:13</a></div></div>
+<div class="ttc" id="aformat_8c_a1ba1bf53210b2c8c7cab1a6528705b8f_html_a1ba1bf53210b2c8c7cab1a6528705b8f"><div class="ttname"><a href="format_8c_a1ba1bf53210b2c8c7cab1a6528705b8f.html#a1ba1bf53210b2c8c7cab1a6528705b8f">print_label</a></div><div class="ttdeci">void print_label(FILE *out, int indent, const char *label)</div><div class="ttdoc">Escreve o início de uma linha Rotulo:  alinhada.</div><div class="ttdef"><b>Definição</b> <a href="format_8c_source.html#l00143">format.c:143</a></div></div>
+<div class="ttc" id="aformat_8c_a1e3663b14330a6af4e0a7e21a80d71a8_html_a1e3663b14330a6af4e0a7e21a80d71a8"><div class="ttname"><a href="format_8c_a1e3663b14330a6af4e0a7e21a80d71a8.html#a1e3663b14330a6af4e0a7e21a80d71a8">print_ref_line</a></div><div class="ttdeci">void print_ref_line(FILE *out, const ClassFile *cf, int indent, const char *label, uint16_t index)</div><div class="ttdoc">Escreve uma linha Rotulo: cp_info #n &lt;constante&gt;.</div><div class="ttdef"><b>Definição</b> <a href="format_8c_source.html#l00149">format.c:149</a></div></div>
+<div class="ttc" id="aformat_8c_a2574e4d8b55be919dd762f4c7cd6ae20_html_a2574e4d8b55be919dd762f4c7cd6ae20"><div class="ttname"><a href="format_8c_a2574e4d8b55be919dd762f4c7cd6ae20.html#a2574e4d8b55be919dd762f4c7cd6ae20">print_section</a></div><div class="ttdeci">void print_section(FILE *out, const char *title, long count)</div><div class="ttdoc">Escreve o título de uma seção (ex.: === Methods (count = 5) ===).</div><div class="ttdef"><b>Definição</b> <a href="format_8c_source.html#l00173">format.c:173</a></div></div>
+<div class="ttc" id="aformat_8c_ac1a004f1ded5551951c8d9c9ff4992b3_html_ac1a004f1ded5551951c8d9c9ff4992b3"><div class="ttname"><a href="format_8c_ac1a004f1ded5551951c8d9c9ff4992b3.html#ac1a004f1ded5551951c8d9c9ff4992b3">print_number_line</a></div><div class="ttdeci">void print_number_line(FILE *out, int indent, const char *label, unsigned long value)</div><div class="ttdoc">Escreve uma linha Rotulo: número.</div><div class="ttdef"><b>Definição</b> <a href="format_8c_source.html#l00157">format.c:157</a></div></div>
+<div class="ttc" id="aformat_8c_aeb11cee75b7db474ddd6b48e53c51a65_html_aeb11cee75b7db474ddd6b48e53c51a65"><div class="ttname"><a href="format_8c_aeb11cee75b7db474ddd6b48e53c51a65.html#aeb11cee75b7db474ddd6b48e53c51a65">print_flags_line</a></div><div class="ttdeci">void print_flags_line(FILE *out, int indent, uint16_t flags, FlagContext context)</div><div class="ttdoc">Escreve uma linha Rotulo: 0x0021 [public super].</div><div class="ttdef"><b>Definição</b> <a href="format_8c_source.html#l00164">format.c:164</a></div></div>
+<div class="ttc" id="aprint__attributes_8c_a1d6c9f97b88ced74a0e034b7571ad3f8_html_a1d6c9f97b88ced74a0e034b7571ad3f8"><div class="ttname"><a href="print__attributes_8c_a1d6c9f97b88ced74a0e034b7571ad3f8.html#a1d6c9f97b88ced74a0e034b7571ad3f8">print_attributes</a></div><div class="ttdeci">void print_attributes(FILE *out, const ClassFile *cf, const AttributeInfo *attributes, uint16_t count, int indent)</div><div class="ttdoc">Escreve um vetor de atributos.</div><div class="ttdef"><b>Definição</b> <a href="print__attributes_8c_source.html#l00225">print_attributes.c:225</a></div></div>
+<div class="ttc" id="aprint__constant__pool_8c_a3ea6b070dfea9f61248af660ed1c8ee0_html_a3ea6b070dfea9f61248af660ed1c8ee0"><div class="ttname"><a href="print__constant__pool_8c_a3ea6b070dfea9f61248af660ed1c8ee0.html#a3ea6b070dfea9f61248af660ed1c8ee0">print_constant</a></div><div class="ttdeci">void print_constant(FILE *out, const ClassFile *class_file, uint16_t index)</div><div class="ttdoc">Escreve o valor representado por uma entrada do pool, no estilo do jclasslib.</div><div class="ttdef"><b>Definição</b> <a href="print__constant__pool_8c_source.html#l00078">print_constant_pool.c:78</a></div></div>
+<div class="ttc" id="aprint__constant__pool_8c_a44b7c4dbc4e66aa3ec011cf62cb8cf10_html_a44b7c4dbc4e66aa3ec011cf62cb8cf10"><div class="ttname"><a href="print__constant__pool_8c_a44b7c4dbc4e66aa3ec011cf62cb8cf10.html#a44b7c4dbc4e66aa3ec011cf62cb8cf10">print_constant_pool</a></div><div class="ttdeci">void print_constant_pool(FILE *out, const ClassFile *cf)</div><div class="ttdoc">Escreve a seção Constant Pool.</div><div class="ttdef"><b>Definição</b> <a href="print__constant__pool_8c_source.html#l00248">print_constant_pool.c:248</a></div></div>
+<div class="ttc" id="aprint__constant__pool_8c_adee79289bbcc56146ce05311f009dab8_html_adee79289bbcc56146ce05311f009dab8"><div class="ttname"><a href="print__constant__pool_8c_adee79289bbcc56146ce05311f009dab8.html#adee79289bbcc56146ce05311f009dab8">print_cp_ref</a></div><div class="ttdeci">void print_cp_ref(FILE *out, const ClassFile *class_file, uint16_t index)</div><div class="ttdoc">Escreve uma referência ao pool no formato cp_info #n &lt;constante&gt;.</div><div class="ttdef"><b>Definição</b> <a href="print__constant__pool_8c_source.html#l00153">print_constant_pool.c:153</a></div></div>
+<div class="ttc" id="aprinter_8c_a530d82d5dcebd05f50466c712183cf65_html_a530d82d5dcebd05f50466c712183cf65"><div class="ttname"><a href="printer_8c_a530d82d5dcebd05f50466c712183cf65.html#a530d82d5dcebd05f50466c712183cf65">print_interfaces</a></div><div class="ttdeci">static void print_interfaces(FILE *out, const ClassFile *cf)</div><div class="ttdoc">Escreve a seção Interfaces.</div><div class="ttdef"><b>Definição</b> <a href="#l00060">printer.c:60</a></div></div>
+<div class="ttc" id="aprinter_8c_a77291f93941ff6b674e04fa5296a5288_html_a77291f93941ff6b674e04fa5296a5288"><div class="ttname"><a href="printer_8c_a77291f93941ff6b674e04fa5296a5288.html#a77291f93941ff6b674e04fa5296a5288">print_members</a></div><div class="ttdeci">static void print_members(FILE *out, const ClassFile *cf, const char *title, const MemberInfo *members, uint16_t count, FlagContext context)</div><div class="ttdoc">Escreve a seção Fields ou Methods.</div><div class="ttdef"><b>Definição</b> <a href="#l00085">printer.c:85</a></div></div>
+<div class="ttc" id="aprinter_8c_aa453eb1202b7773ee69fcc00203aaa85_html_aa453eb1202b7773ee69fcc00203aaa85"><div class="ttname"><a href="printer_8c_aa453eb1202b7773ee69fcc00203aaa85.html#aa453eb1202b7773ee69fcc00203aaa85">viewer_print_class</a></div><div class="ttdeci">void viewer_print_class(FILE *out, const ClassFile *class_file, const char *source_name)</div><div class="ttdoc">Escreve, em formato legível, todas as estruturas de uma classe.</div><div class="ttdef"><b>Definição</b> <a href="#l00106">printer.c:106</a></div></div>
+<div class="ttc" id="aprinter_8c_abffbb2db433346862bc0edfc4a373eac_html_abffbb2db433346862bc0edfc4a373eac"><div class="ttname"><a href="printer_8c_abffbb2db433346862bc0edfc4a373eac.html#abffbb2db433346862bc0edfc4a373eac">print_general_info</a></div><div class="ttdeci">static void print_general_info(FILE *out, const ClassFile *cf)</div><div class="ttdoc">Escreve a seção General Information.</div><div class="ttdef"><b>Definição</b> <a href="#l00032">printer.c:32</a></div></div>
+<div class="ttc" id="aprinter__internal_8h_a493c6b5df94230d18bb67a17456f16e4_html_a493c6b5df94230d18bb67a17456f16e4"><div class="ttname"><a href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4">FlagContext</a></div><div class="ttdeci">FlagContext</div><div class="ttdoc">Contexto das flags de acesso (o mesmo bit tem significados diferentes).</div><div class="ttdef"><b>Definição</b> <a href="printer__internal_8h_source.html#l00027">printer_internal.h:27</a></div></div>
+<div class="ttc" id="aprinter__internal_8h_a493c6b5df94230d18bb67a17456f16e4_html_a493c6b5df94230d18bb67a17456f16e4a7e4130c0386e90a1cc2c1e5e5470cab7"><div class="ttname"><a href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4a7e4130c0386e90a1cc2c1e5e5470cab7">FLAGS_CLASS</a></div><div class="ttdeci">@ FLAGS_CLASS</div><div class="ttdef"><b>Definição</b> <a href="printer__internal_8h_source.html#l00028">printer_internal.h:28</a></div></div>
+<div class="ttc" id="aprinter__internal_8h_a493c6b5df94230d18bb67a17456f16e4_html_a493c6b5df94230d18bb67a17456f16e4ab43b95eb2d6fc78bdb40ad223a4b63f3"><div class="ttname"><a href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4ab43b95eb2d6fc78bdb40ad223a4b63f3">FLAGS_METHOD</a></div><div class="ttdeci">@ FLAGS_METHOD</div><div class="ttdef"><b>Definição</b> <a href="printer__internal_8h_source.html#l00030">printer_internal.h:30</a></div></div>
+<div class="ttc" id="aprinter__internal_8h_a493c6b5df94230d18bb67a17456f16e4_html_a493c6b5df94230d18bb67a17456f16e4adaf693be771616db7f439f990ae3779e"><div class="ttname"><a href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4adaf693be771616db7f439f990ae3779e">FLAGS_FIELD</a></div><div class="ttdeci">@ FLAGS_FIELD</div><div class="ttdef"><b>Definição</b> <a href="printer__internal_8h_source.html#l00029">printer_internal.h:29</a></div></div>
+<div class="ttc" id="aprinter__internal_8h_html"><div class="ttname"><a href="printer__internal_8h.html">printer_internal.h</a></div><div class="ttdoc">Funções internas do exibidor, compartilhadas entre os arquivos src/viewer/.</div></div>
+<div class="ttc" id="astructClassFile_a17e222c05279fafba8da96ef45ff8be2_html_a17e222c05279fafba8da96ef45ff8be2"><div class="ttname"><a href="structClassFile_a17e222c05279fafba8da96ef45ff8be2.html#a17e222c05279fafba8da96ef45ff8be2">ClassFile::constant_pool_count</a></div><div class="ttdeci">uint16_t constant_pool_count</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00098">class_file.h:98</a></div></div>
+<div class="ttc" id="astructClassFile_a25f384f7a9746352aad90fb499126704_html_a25f384f7a9746352aad90fb499126704"><div class="ttname"><a href="structClassFile_a25f384f7a9746352aad90fb499126704.html#a25f384f7a9746352aad90fb499126704">ClassFile::interfaces_count</a></div><div class="ttdeci">uint16_t interfaces_count</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00103">class_file.h:103</a></div></div>
+<div class="ttc" id="astructClassFile_a2d095ef980330834af44c587ce52590e_html_a2d095ef980330834af44c587ce52590e"><div class="ttname"><a href="structClassFile_a2d095ef980330834af44c587ce52590e.html#a2d095ef980330834af44c587ce52590e">ClassFile::access_flags</a></div><div class="ttdeci">uint16_t access_flags</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00100">class_file.h:100</a></div></div>
+<div class="ttc" id="astructClassFile_a357116b538d1b1ef11073560eba9396d_html_a357116b538d1b1ef11073560eba9396d"><div class="ttname"><a href="structClassFile_a357116b538d1b1ef11073560eba9396d.html#a357116b538d1b1ef11073560eba9396d">ClassFile::minor_version</a></div><div class="ttdeci">uint16_t minor_version</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00096">class_file.h:96</a></div></div>
+<div class="ttc" id="astructClassFile_a479310e3e0674d9171d24beb794fcb14_html_a479310e3e0674d9171d24beb794fcb14"><div class="ttname"><a href="structClassFile_a479310e3e0674d9171d24beb794fcb14.html#a479310e3e0674d9171d24beb794fcb14">ClassFile::methods_count</a></div><div class="ttdeci">uint16_t methods_count</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00107">class_file.h:107</a></div></div>
+<div class="ttc" id="astructClassFile_a517d14b0d9e507f1485a3b6d3cb38683_html_a517d14b0d9e507f1485a3b6d3cb38683"><div class="ttname"><a href="structClassFile_a517d14b0d9e507f1485a3b6d3cb38683.html#a517d14b0d9e507f1485a3b6d3cb38683">ClassFile::fields_count</a></div><div class="ttdeci">uint16_t fields_count</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00105">class_file.h:105</a></div></div>
+<div class="ttc" id="astructClassFile_a67e02d50e6807bb97d7d8f265deef9a0_html_a67e02d50e6807bb97d7d8f265deef9a0"><div class="ttname"><a href="structClassFile_a67e02d50e6807bb97d7d8f265deef9a0.html#a67e02d50e6807bb97d7d8f265deef9a0">ClassFile::methods</a></div><div class="ttdeci">MethodInfo * methods</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00108">class_file.h:108</a></div></div>
+<div class="ttc" id="astructClassFile_a86680de028c6df386edafa8e8436b92c_html_a86680de028c6df386edafa8e8436b92c"><div class="ttname"><a href="structClassFile_a86680de028c6df386edafa8e8436b92c.html#a86680de028c6df386edafa8e8436b92c">ClassFile::interfaces</a></div><div class="ttdeci">uint16_t * interfaces</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00104">class_file.h:104</a></div></div>
+<div class="ttc" id="astructClassFile_a931ebda6a22c18e009891d40016b2790_html_a931ebda6a22c18e009891d40016b2790"><div class="ttname"><a href="structClassFile_a931ebda6a22c18e009891d40016b2790.html#a931ebda6a22c18e009891d40016b2790">ClassFile::major_version</a></div><div class="ttdeci">uint16_t major_version</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00097">class_file.h:97</a></div></div>
+<div class="ttc" id="astructClassFile_a9d4d72751ff9250dd3305d5d853f7921_html_a9d4d72751ff9250dd3305d5d853f7921"><div class="ttname"><a href="structClassFile_a9d4d72751ff9250dd3305d5d853f7921.html#a9d4d72751ff9250dd3305d5d853f7921">ClassFile::magic</a></div><div class="ttdeci">uint32_t magic</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00095">class_file.h:95</a></div></div>
+<div class="ttc" id="astructClassFile_aa45abc9545fe11fca252d9769b665294_html_aa45abc9545fe11fca252d9769b665294"><div class="ttname"><a href="structClassFile_aa45abc9545fe11fca252d9769b665294.html#aa45abc9545fe11fca252d9769b665294">ClassFile::this_class</a></div><div class="ttdeci">uint16_t this_class</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00101">class_file.h:101</a></div></div>
+<div class="ttc" id="astructClassFile_aa48f683b6e5b60021410f88a5e831cbe_html_aa48f683b6e5b60021410f88a5e831cbe"><div class="ttname"><a href="structClassFile_aa48f683b6e5b60021410f88a5e831cbe.html#aa48f683b6e5b60021410f88a5e831cbe">ClassFile::super_class</a></div><div class="ttdeci">uint16_t super_class</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00102">class_file.h:102</a></div></div>
+<div class="ttc" id="astructClassFile_accd99ee441c45eb8fdcd3836d56e9ef4_html_accd99ee441c45eb8fdcd3836d56e9ef4"><div class="ttname"><a href="structClassFile_accd99ee441c45eb8fdcd3836d56e9ef4.html#accd99ee441c45eb8fdcd3836d56e9ef4">ClassFile::attributes_count</a></div><div class="ttdeci">uint16_t attributes_count</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00109">class_file.h:109</a></div></div>
+<div class="ttc" id="astructClassFile_ad7db56de00dc682671cb8cfb837d92b7_html_ad7db56de00dc682671cb8cfb837d92b7"><div class="ttname"><a href="structClassFile_ad7db56de00dc682671cb8cfb837d92b7.html#ad7db56de00dc682671cb8cfb837d92b7">ClassFile::attributes</a></div><div class="ttdeci">AttributeInfo * attributes</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00110">class_file.h:110</a></div></div>
+<div class="ttc" id="astructClassFile_add171dc12613ad29ef94f4f18a50f06a_html_add171dc12613ad29ef94f4f18a50f06a"><div class="ttname"><a href="structClassFile_add171dc12613ad29ef94f4f18a50f06a.html#add171dc12613ad29ef94f4f18a50f06a">ClassFile::fields</a></div><div class="ttdeci">FieldInfo * fields</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00106">class_file.h:106</a></div></div>
+<div class="ttc" id="astructClassFile_html"><div class="ttname"><a href="structClassFile.html">ClassFile</a></div><div class="ttdoc">Representação em memória de um arquivo .class (estrutura ClassFile).</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00094">class_file.h:94</a></div></div>
+<div class="ttc" id="astructMemberInfo_a1e6e55813e119e666a13d313d62bfdc5_html_a1e6e55813e119e666a13d313d62bfdc5"><div class="ttname"><a href="structMemberInfo_a1e6e55813e119e666a13d313d62bfdc5.html#a1e6e55813e119e666a13d313d62bfdc5">MemberInfo::descriptor_index</a></div><div class="ttdeci">uint16_t descriptor_index</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00077">class_file.h:77</a></div></div>
+<div class="ttc" id="astructMemberInfo_a3d989ef8d56b70afc65307ff9fd1976c_html_a3d989ef8d56b70afc65307ff9fd1976c"><div class="ttname"><a href="structMemberInfo_a3d989ef8d56b70afc65307ff9fd1976c.html#a3d989ef8d56b70afc65307ff9fd1976c">MemberInfo::access_flags</a></div><div class="ttdeci">uint16_t access_flags</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00075">class_file.h:75</a></div></div>
+<div class="ttc" id="astructMemberInfo_a71fbe137b86df059ff9e1d36ce9d52db_html_a71fbe137b86df059ff9e1d36ce9d52db"><div class="ttname"><a href="structMemberInfo_a71fbe137b86df059ff9e1d36ce9d52db.html#a71fbe137b86df059ff9e1d36ce9d52db">MemberInfo::attributes</a></div><div class="ttdeci">AttributeInfo * attributes</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00079">class_file.h:79</a></div></div>
+<div class="ttc" id="astructMemberInfo_abbb04cd6f07e328546e0ea5f7bfd51d5_html_abbb04cd6f07e328546e0ea5f7bfd51d5"><div class="ttname"><a href="structMemberInfo_abbb04cd6f07e328546e0ea5f7bfd51d5.html#abbb04cd6f07e328546e0ea5f7bfd51d5">MemberInfo::attributes_count</a></div><div class="ttdeci">uint16_t attributes_count</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00078">class_file.h:78</a></div></div>
+<div class="ttc" id="astructMemberInfo_ad04e8b1bc5f164f6e6be66d2297714c7_html_ad04e8b1bc5f164f6e6be66d2297714c7"><div class="ttname"><a href="structMemberInfo_ad04e8b1bc5f164f6e6be66d2297714c7.html#ad04e8b1bc5f164f6e6be66d2297714c7">MemberInfo::name_index</a></div><div class="ttdeci">uint16_t name_index</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00076">class_file.h:76</a></div></div>
+<div class="ttc" id="astructMemberInfo_html"><div class="ttname"><a href="structMemberInfo.html">MemberInfo</a></div><div class="ttdoc">Campo ou método (field_info e method_info têm o mesmo formato).</div><div class="ttdef"><b>Definição</b> <a href="class__file_8h_source.html#l00074">class_file.h:74</a></div></div>
+<div class="ttc" id="aviewer_8h_html"><div class="ttname"><a href="viewer_8h.html">viewer.h</a></div><div class="ttdoc">Exibidor: escreve todas as estruturas de um .class lido.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><b>src</b></li><li class="navelem"><b>viewer</b></li><li class="navelem"><a href="printer_8c.html">printer.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>

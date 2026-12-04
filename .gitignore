@@ -67,7 +67,12 @@ oom-*
 slow-unit-*
 fuzz-*.log
 
-docs/
+# docs/: só as fontes .md e o HTML publicado no GitHub Pages são versionados
+docs/*
+!docs/*.md
+!docs/html/
+!docs/index.html
+!docs/.nojekyll
 ROTEIRO.md
 CLAUDE.md
 exemplos/
