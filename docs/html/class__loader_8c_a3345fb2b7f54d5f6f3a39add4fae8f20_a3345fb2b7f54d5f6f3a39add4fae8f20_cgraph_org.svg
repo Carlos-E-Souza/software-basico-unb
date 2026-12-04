@@ -137,7 +137,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000007"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="526,-2526.33 427.5,-2526.33 427.5,-2505.58 526,-2505.58 526,-2526.33"/>
 <text xml:space="preserve" text-anchor="middle" x="476.75" y="-2512.83" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -200,7 +200,7 @@
 <!-- Node71 -->
 <g id="Node000071" class="node">
 <title>Node71</title>
-<g id="a_Node000071"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000071"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="920.5,-2621.33 819.75,-2621.33 819.75,-2600.58 920.5,-2600.58 920.5,-2621.33"/>
 <text xml:space="preserve" text-anchor="middle" x="870.12" y="-2607.83" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>

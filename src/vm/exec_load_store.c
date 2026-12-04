@@ -1,6 +1,6 @@
 /**
  * @file exec_load_store.c
- * @brief Instruções de constantes, loads, stores, `iinc` e `wide` (I-03, D18).
+ * @brief Instruções de constantes, loads, stores, `iinc` e `wide`.
  *
  * @details As famílias em que o opcode codifica o tipo e o índice
  * (`iload_0` ... `aload_3`, `istore_0` ... `astore_3`, `iconst_m1` ...
@@ -12,7 +12,7 @@
 #include "vm/heap.h"
 #include "vm/interpreter.h"
 
-/** @brief Tipos das famílias de load/store, na ordem dos opcodes (JVMS §6.5). */
+/** @brief Tipos das famílias de load/store, na ordem dos opcodes. */
 static const char LOAD_STORE_TYPES[] = "IJFDA";
 
 /**
@@ -158,7 +158,7 @@ static void op_push(Frame *frame)
  * @details
  * **Algoritmo:** lê o índice (u1 em `ldc`, u2 nos demais) e, conforme a
  * tag: `Integer`/`Float` empilham os bits; `String` empilha o literal
- * internado (I-08); `Long`/`Double` (só em `ldc2_w`) empilham os 2 slots.
+ * internado; `Long`/`Double` (só em `ldc2_w`) empilham os 2 slots.
  * Qualquer outra tag é erro fatal.
  *
  * @param[in,out] frame Frame.

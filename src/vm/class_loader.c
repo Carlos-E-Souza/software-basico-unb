@@ -1,7 +1,7 @@
 /**
  * @file class_loader.c
  * @brief Carregamento de classes do usuário (`<dir>/pkg/Classe.class`) e
- *        nativas, campos de instância e estáticos e liberação (I-02, D19, D21).
+ *        nativas, campos de instância e estáticos e liberação.
  */
 #include <stdlib.h>
 #include <string.h>
@@ -24,7 +24,7 @@ static int load_nesting = 0;
 /**
  * @brief Procura uma classe já carregada.
  *
- * @details **Algoritmo:** busca linear por nome na lista da VM (D19).
+ * @details **Algoritmo:** busca linear por nome na lista da VM.
  *
  * @param[in] vm   Máquina virtual.
  * @param[in] name Nome interno.

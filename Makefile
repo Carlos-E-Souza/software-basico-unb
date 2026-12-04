@@ -14,7 +14,7 @@
 #   make fuzz-checkpoint  Sessão de fuzzing dos checkpoints (10 min por alvo)
 #   make fuzz-smoke    Verifica se o libFuzzer encontra o bug proposital
 #   make docs          Gera a documentação Doxygen em docs/html
-#   make cppcheck      Análise estática com o cppcheck (R11, D24)
+#   make cppcheck      Análise estática com o cppcheck
 #   make dist          Pacote de entrega build/entrega.zip (jvm.exe, fontes, docs, exemplos)
 #   make check-env     Verifica as ferramentas instaladas
 #   make clean         Remove build/ e a documentação gerada (docs/html)
@@ -24,12 +24,7 @@ CC     := gcc
 CLANG  := clang
 MINGW  := i686-w64-mingw32-gcc
 
-# Opções obrigatórias do projeto: C99 estrito, sem warnings e 32 bits
-# (-m32, requisito R10: a JVM é uma máquina de 32 bits).
-# -msse2 -mfpmath=sse: em 32 bits o GCC usaria o x87, que calcula float/double
-# com precisão estendida (80 bits) e quebra a semântica IEEE 754 exigida pelo
-# Java (ex.: 2.718281828 lido do pool != literal). Com SSE2 cada operação é
-# arredondada para 32/64 bits, como no Java.
+
 ARCH     := -m32 -msse2 -mfpmath=sse
 STD      := -std=c99
 WARN     := -Wall -Wextra -pedantic
@@ -174,7 +169,7 @@ fuzz-smoke: build/fuzz/fuzz_smoke
 	fi
 
 # ------------------------------------------------------- análise estática --
-# cppcheck em 32 bits (unix32, como -m32); falha com qualquer aviso (D24).
+# cppcheck em 32 bits (unix32, como -m32); falha com qualquer aviso.
 CPPCHECK_FLAGS := --std=c99 --platform=unix32 \
                   --enable=warning,style,performance,portability \
                   --inline-suppr --suppress=missingIncludeSystem --error-exitcode=1 -q
@@ -187,25 +182,6 @@ cppcheck:
 docs:
 	doxygen Doxyfile
 	@echo "Documentacao gerada em docs/html/index.html"
-
-# ---------------------------------------------------------- entrega (F-03) --
-# build/entrega/: jvm.exe, fontes, Makefile, documentação HTML, relatórios e
-# os programas de teste já compilados (exemplos/<versão>/<tema>/<Nome>/),
-# para executar no Windows sem JDK. O .zip é gerado com o módulo zipfile do
-# Python (o Windows 10/11 abre .zip nativamente).
-DIST := build/entrega
-
-dist: build/jvm.exe docs
-	tests/run_tests.sh --compile-only > /dev/null
-	rm -rf $(DIST) build/entrega.zip
-	mkdir -p $(DIST)/docs $(DIST)/plans
-	cp build/jvm.exe README.md LICENSE Makefile Doxyfile .gitattributes $(DIST)/
-	cp -r src include tests tools fuzz $(DIST)/
-	cp -r docs/html docs/mainpage.md docs/estruturas.md $(DIST)/docs/
-	cp -r plans/PLANO.md plans/relatorios $(DIST)/plans/
-	cp -r build/tests/classes $(DIST)/exemplos
-	cd build && python3 -m zipfile -c entrega.zip entrega
-	@echo "Pacote gerado: build/entrega.zip"
 
 # ----------------------------------------------------------------- outros ---
 check-env:

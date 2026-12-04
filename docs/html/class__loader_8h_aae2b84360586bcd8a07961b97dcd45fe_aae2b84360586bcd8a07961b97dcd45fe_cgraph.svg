@@ -517,7 +517,7 @@ var sectionId = 'dynsection-0';
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000019"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="891.25,-2310.96 792.75,-2310.96 792.75,-2290.21 891.25,-2290.21 891.25,-2310.96"/>
 <text xml:space="preserve" text-anchor="middle" x="842" y="-2297.46" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -571,7 +571,7 @@ var sectionId = 'dynsection-0';
 <!-- Node71 -->
 <g id="Node000071" class="node">
 <title>Node71</title>
-<g id="a_Node000071"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000071"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="1286.5,-2321.96 1185.75,-2321.96 1185.75,-2301.21 1286.5,-2301.21 1286.5,-2321.96"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.12" y="-2308.46" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>

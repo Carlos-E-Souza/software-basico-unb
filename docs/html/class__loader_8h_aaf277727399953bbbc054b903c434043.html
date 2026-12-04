@@ -118,7 +118,7 @@ $(function(){initNavTree('class__loader_8h_aaf277727399953bbbc054b903c434043.htm
       </table>
 </div><div class="memdoc">
 
-<p>Procura um método subindo a hierarquia (D19). </p>
+<p>Procura um método subindo a hierarquia. </p>
 <p><b>Algoritmo:</b> para cada classe, da inicial até <span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a></span>: procura nome + descritor nos métodos do <span class="tt">.class</span> ou, se a classe for nativa, na tabela de nativos (<a class="el" href="natives_8c_a0bd0c3dafc95b56015d84251948ef864.html#a0bd0c3dafc95b56015d84251948ef864" title="Procura um método nativo.">natives_find()</a>).</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
@@ -135,7 +135,7 @@ $(function(){initNavTree('class__loader_8h_aaf277727399953bbbc054b903c434043.htm
 
 <p class="reference">Referencias <a class="el" href="class__file_8h_source.html#l00050">ACC_STATIC</a>, <a class="el" href="class__file_8h_source.html#l00075">MemberInfo::access_flags</a>, <a class="el" href="runtime_8h_source.html#l00095">RuntimeClass::class_file</a>, <a class="el" href="class__hierarchy_8c_source.html#l00029">find_declared_method()</a>, <a class="el" href="runtime_8h_source.html#l00164">MethodRef::is_static</a>, <a class="el" href="runtime_8h_source.html#l00162">MethodRef::method</a>, <a class="el" href="runtime_8h_source.html#l00094">RuntimeClass::name</a>, <a class="el" href="runtime_8h_source.html#l00163">MethodRef::native</a>, <a class="el" href="natives_8c_source.html#l00123">natives_find()</a>, <a class="el" href="runtime_8h_source.html#l00161">MethodRef::owner</a> e <a class="el" href="runtime_8h_source.html#l00096">RuntimeClass::super_class</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__invoke_8c_source.html#l00074">find_target()</a>, <a class="el" href="interpreter_8c_source.html#l00213">interpreter_call_virtual()</a> e <a class="el" href="vm_8c_source.html#l00134">vm_call_main()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__invoke_8c_source.html#l00073">find_target()</a>, <a class="el" href="interpreter_8c_source.html#l00213">interpreter_call_virtual()</a> e <a class="el" href="vm_8c_source.html#l00134">vm_call_main()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

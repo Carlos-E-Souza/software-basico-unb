@@ -93,7 +93,7 @@ $(function(){initNavTree('exec__float_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Aritmética de <span class="tt">float</span>/<span class="tt">double</span>, conversões entre tipos primitivos e comparações (<span class="tt">lcmp</span>, <span class="tt">fcmp*</span>, <span class="tt">dcmp*</span>) (I-04).  
+<p>Aritmética de <span class="tt">float</span>/<span class="tt">double</span>, conversões entre tipos primitivos e comparações (<span class="tt">lcmp</span>, <span class="tt">fcmp*</span>, <span class="tt">dcmp*</span>).  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &lt;math.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="frame_8h_source.html">vm/frame.h</a>&quot;</code><br />
@@ -124,8 +124,8 @@ Funções</h2></td></tr>
 <tr class="memdesc:a30ea84f4422d2df060d3479badf428f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com a aritmética de ponto flutuante, conversões e comparações (<a class="el" href="exec__float_8c.html" title="Aritmética de float/double, conversões entre tipos primitivos e comparações (lcmp,...">exec_float.c</a>).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Aritmética de <span class="tt">float</span>/<span class="tt">double</span>, conversões entre tipos primitivos e comparações (<span class="tt">lcmp</span>, <span class="tt">fcmp*</span>, <span class="tt">dcmp*</span>) (I-04). </p>
-<p>Os cálculos usam SSE2 (D20), logo cada operação é arredondada para 32/64 bits como exige o Java. Conversões para inteiro seguem a JVMS §6.5: NaN vira 0 e valores fora da faixa saturam em MIN/MAX. </p>
+<div class="textblock"><p>Aritmética de <span class="tt">float</span>/<span class="tt">double</span>, conversões entre tipos primitivos e comparações (<span class="tt">lcmp</span>, <span class="tt">fcmp*</span>, <span class="tt">dcmp*</span>). </p>
+<p>Os cálculos usam SSE2, logo cada operação é arredondada para 32/64 bits como exige o Java. Conversões para inteiro seguem a especificação: NaN vira 0 e valores fora da faixa saturam em MIN/MAX. </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="exec__float_8c_source.html">exec_float.c</a>.</p>
 </div></div><!-- contents -->

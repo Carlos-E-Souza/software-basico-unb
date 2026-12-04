@@ -92,7 +92,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000005"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="1410.25,-760.75 1311.75,-760.75 1311.75,-740 1410.25,-740 1410.25,-760.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1361" y="-747.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -236,7 +236,7 @@
 <!-- Node75 -->
 <g id="Node000075" class="node">
 <title>Node75</title>
-<g id="a_Node000075"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000075"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="1823.12,-800.75 1722.38,-800.75 1722.38,-780 1823.12,-780 1823.12,-800.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1772.75" y="-787.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>
@@ -1406,7 +1406,7 @@
 <!-- Node86 -->
 <g id="Node000086" class="node">
 <title>Node86</title>
-<g id="a_Node000086"><a xlink:href="class__hierarchy_8c_aaf277727399953bbbc054b903c434043.html#aaf277727399953bbbc054b903c434043" target="_top" xlink:title="Procura um método subindo a hierarquia (D19).">
+<g id="a_Node000086"><a xlink:href="class__hierarchy_8c_aaf277727399953bbbc054b903c434043.html#aaf277727399953bbbc054b903c434043" target="_top" xlink:title="Procura um método subindo a hierarquia.">
 <polygon fill="white" stroke="#666666" points="674.75,-798.75 568,-798.75 568,-778 674.75,-778 674.75,-798.75"/>
 <text xml:space="preserve" text-anchor="middle" x="621.38" y="-785.25" font-family="Helvetica,sans-Serif" font-size="10.00">class_find_method</text>
 </a>
@@ -1622,7 +1622,7 @@
 <!-- Node101 -->
 <g id="Node000101" class="node">
 <title>Node101</title>
-<g id="a_Node000101"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa (D23) com mensagem opcional.">
+<g id="a_Node000101"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa com mensagem opcional.">
 <polygon fill="white" stroke="#666666" points="1406.12,-1066.75 1315.88,-1066.75 1315.88,-1046 1406.12,-1046 1406.12,-1066.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1361" y="-1053.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_throw_new</text>
 </a>
@@ -1857,7 +1857,7 @@
 <!-- Node209 -->
 <g id="Node000209" class="node">
 <title>Node209</title>
-<g id="a_Node000209"><a xlink:href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697" target="_top" xlink:title="Instrução sem implementação: erro fatal com nome e offset (D18).">
+<g id="a_Node000209"><a xlink:href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697" target="_top" xlink:title="Instrução sem implementação: erro fatal com nome e offset.">
 <polygon fill="white" stroke="#666666" points="1124,-1436.75 1013.5,-1436.75 1013.5,-1416 1124,-1416 1124,-1436.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1068.75" y="-1423.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_unimplemented</text>
 </a>
@@ -2001,7 +2001,7 @@
 <!-- Node113 -->
 <g id="Node000113" class="node">
 <title>Node113</title>
-<g id="a_Node000113"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits, D6).">
+<g id="a_Node000113"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits).">
 <polygon fill="#fff0f0" stroke="red" points="1966.25,-1180.75 1873.75,-1180.75 1873.75,-1160 1966.25,-1160 1966.25,-1180.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1920" y="-1167.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push_ref</text>
 </a>
@@ -2235,7 +2235,7 @@
 <!-- Node131 -->
 <g id="Node000131" class="node">
 <title>Node131</title>
-<g id="a_Node000131"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina (D10).">
+<g id="a_Node000131"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina.">
 <polygon fill="#fff0f0" stroke="red" points="1240.88,-1416.75 1195.62,-1416.75 1195.62,-1396 1240.88,-1396 1240.88,-1416.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1218.25" y="-1403.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_jsr</text>
 </a>
@@ -2253,7 +2253,7 @@
 <!-- Node132 -->
 <g id="Node000132" class="node">
 <title>Node132</title>
-<g id="a_Node000132"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local (D10).">
+<g id="a_Node000132"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local.">
 <polygon fill="#fff0f0" stroke="red" points="1384.38,-1492.75 1337.62,-1492.75 1337.62,-1472 1384.38,-1472 1384.38,-1492.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1361" y="-1479.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_ret</text>
 </a>

@@ -4,7 +4,7 @@
  *        e funções para carregá-lo e liberá-lo.
  *
  * @details As estruturas seguem fielmente o capítulo 4 da especificação da
- * JVM (JVMS SE 8). Os nomes dos campos são os mesmos da especificação, para
+ * JVM (Java SE 8). Os nomes dos campos são os mesmos da especificação, para
  * facilitar a consulta. Toda a memória pertence à estrutura #ClassFile e é
  * liberada por class_file_free().
  *
@@ -39,7 +39,7 @@
 #define CLASS_FILE_MAX_MAJOR 52
 
 /* ======================================================================== */
-/*                          Flags de acesso (JVMS 4.1, 4.5, 4.6, 4.7.6)     */
+/*                          Flags de acesso     */
 /* ======================================================================== */
 
 /** @brief Flags de acesso de classes, campos, métodos e classes internas. */
@@ -65,7 +65,7 @@ enum AccessFlag {
 };
 
 /* ======================================================================== */
-/*                     Campos, métodos e a classe (JVMS 4.1, 4.5, 4.6)      */
+/*                     Campos, métodos e a classe      */
 /* ======================================================================== */
 
 /**

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8,...">
+<g id="a_Node000001"><a xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (sem...">
 <polygon fill="#999999" stroke="#666666" points="718.12,-77.5 612.12,-77.5 612.12,-56.75 718.12,-56.75 718.12,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="665.12" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/heap.h</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos (I&#45;07).">
+<g id="a_Node000003"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos.">
 <polygon fill="white" stroke="#666666" points="250.12,-20.75 138.12,-20.75 138.12,0 250.12,0 250.12,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="194.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_array.c</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide (I&#45;03, D18).">
+<g id="a_Node000004"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide.">
 <polygon fill="white" stroke="#666666" points="407.62,-20.75 268.62,-20.75 268.62,0 407.62,0 407.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="338.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_load_store.c</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="heap_8c.html" target="_top" xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8,...">
+<g id="a_Node000006"><a xlink:href="heap_8c.html" target="_top" xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (sem...">
 <polygon fill="white" stroke="#666666" points="646.25,-20.75 562,-20.75 562,0 646.25,0 646.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="604.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/heap.c</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="native__object_8c.html" target="_top" xlink:title="Métodos nativos de java/lang/Object e de java/lang/Throwable (herdados por todas as exceções,...">
+<g id="a_Node000007"><a xlink:href="native__object_8c.html" target="_top" xlink:title="Métodos nativos de java/lang/Object e de java/lang/Throwable (herdados por todas as exceções).">
 <polygon fill="white" stroke="#666666" points="790.25,-20.75 664,-20.75 664,0 790.25,0 790.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="727.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/native_object.c</text>
 </a>
@@ -164,7 +164,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="natives_8c.html" target="_top" xlink:title="Tabela das classes nativas {nome, superclasse} (D7, D23), preparação dessas classes e busca de método...">
+<g id="a_Node000010"><a xlink:href="natives_8c.html" target="_top" xlink:title="Tabela das classes nativas {nome, superclasse}, preparação dessas classes e busca de métodos nativos.">
 <polygon fill="white" stroke="#666666" points="1180.25,-20.75 1084,-20.75 1084,0 1180.25,0 1180.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1132.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/natives.c</text>
 </a>
@@ -182,7 +182,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="vm_8c.html" target="_top" xlink:title="Estado da VM, erros fatais, lançamento de exceções nativas e execução do main (I&#45;03,...">
+<g id="a_Node000011"><a xlink:href="vm_8c.html" target="_top" xlink:title="Estado da VM, erros fatais, lançamento de exceções nativas e execução do main.">
 <polygon fill="white" stroke="#666666" points="1274.12,-20.75 1198.12,-20.75 1198.12,0 1274.12,0 1274.12,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/vm.c</text>
 </a>

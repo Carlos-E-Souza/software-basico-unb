@@ -1,12 +1,12 @@
 /**
  * @file exec_array.c
  * @brief Arrays: `newarray`, `anewarray`, `multianewarray`, `arraylength`,
- *        `*aload` e `*astore` de todos os tipos (I-07).
+ *        `*aload` e `*astore` de todos os tipos.
  *
  * @details Cada array guarda os elementos com o tamanho real do tipo
  * (`byte`/`boolean` = 1 byte, `char`/`short` = 2, `int`/`float`/referência
  * = 4, `long`/`double` = 8). O acesso confere `null`, os limites e se a
- * instrução combina com o tipo do array (I-10).
+ * instrução combina com o tipo do array.
  */
 #include <stdio.h>
 #include <string.h>

@@ -93,7 +93,7 @@ $(function(){initNavTree('exec__stack_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Instruções de manipulação da pilha: <span class="tt">pop</span>, <span class="tt">pop2</span>, <span class="tt">dup</span>, <span class="tt">dup_x1</span>, <span class="tt">dup_x2</span>, <span class="tt">dup2</span>, <span class="tt">dup2_x1</span>, <span class="tt">dup2_x2</span>, <span class="tt">swap</span> (I-03).  
+<p>Instruções de manipulação da pilha: <span class="tt">pop</span>, <span class="tt">pop2</span>, <span class="tt">dup</span>, <span class="tt">dup_x1</span>, <span class="tt">dup_x2</span>, <span class="tt">dup2</span>, <span class="tt">dup2_x1</span>, <span class="tt">dup2_x2</span>, <span class="tt">swap</span>.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="frame_8h_source.html">vm/frame.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="interpreter_8h_source.html">vm/interpreter.h</a>&quot;</code><br />
@@ -119,18 +119,18 @@ typedef struct StackShape&#160;</td><td class="memItemRight" valign="bottom"><b>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funções</h2></td></tr>
 <tr class="memitem:a950cd245368aba12cb6a61a8da6c8d82" id="r_a950cd245368aba12cb6a61a8da6c8d82"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__stack_8c_a950cd245368aba12cb6a61a8da6c8d82.html#a950cd245368aba12cb6a61a8da6c8d82">op_stack</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
-<tr class="memdesc:a950cd245368aba12cb6a61a8da6c8d82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa <span class="tt">pop</span> ... <span class="tt">swap</span> conforme a tabela <a class="el" href="exec__stack_8c_a339333eac12c1f9a8d0c8c2cc395ebe5.html#a339333eac12c1f9a8d0c8c2cc395ebe5" title="Formas das instruções 0x57 (pop) a 0x5F (swap), JVMS §6.5.">SHAPES</a>.  <br /></td></tr>
+<tr class="memdesc:a950cd245368aba12cb6a61a8da6c8d82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executa <span class="tt">pop</span> ... <span class="tt">swap</span> conforme a tabela <a class="el" href="exec__stack_8c_a339333eac12c1f9a8d0c8c2cc395ebe5.html#a339333eac12c1f9a8d0c8c2cc395ebe5" title="Formas das instruções 0x57 (pop) a 0x5F (swap).">SHAPES</a>.  <br /></td></tr>
 <tr class="memitem:a76d587333484a3e67093b43d8be7b9f7" id="r_a76d587333484a3e67093b43d8be7b9f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__stack_8c_a76d587333484a3e67093b43d8be7b9f7.html#a76d587333484a3e67093b43d8be7b9f7">exec_stack_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
 <tr class="memdesc:a76d587333484a3e67093b43d8be7b9f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com as instruções de pilha (<a class="el" href="exec__stack_8c.html" title="Instruções de manipulação da pilha: pop, pop2, dup, dup_x1, dup_x2, dup2, dup2_x1,...">exec_stack.c</a>).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variáveis</h2></td></tr>
 <tr class="memitem:a339333eac12c1f9a8d0c8c2cc395ebe5" id="r_a339333eac12c1f9a8d0c8c2cc395ebe5"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="structStackShape.html">StackShape</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__stack_8c_a339333eac12c1f9a8d0c8c2cc395ebe5.html#a339333eac12c1f9a8d0c8c2cc395ebe5">SHAPES</a> []</td></tr>
-<tr class="memdesc:a339333eac12c1f9a8d0c8c2cc395ebe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formas das instruções 0x57 (<span class="tt">pop</span>) a 0x5F (<span class="tt">swap</span>), JVMS §6.5.  <br /></td></tr>
+<tr class="memdesc:a339333eac12c1f9a8d0c8c2cc395ebe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formas das instruções 0x57 (<span class="tt">pop</span>) a 0x5F (<span class="tt">swap</span>).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Instruções de manipulação da pilha: <span class="tt">pop</span>, <span class="tt">pop2</span>, <span class="tt">dup</span>, <span class="tt">dup_x1</span>, <span class="tt">dup_x2</span>, <span class="tt">dup2</span>, <span class="tt">dup2_x1</span>, <span class="tt">dup2_x2</span>, <span class="tt">swap</span> (I-03). </p>
-<p>Todas operam sobre slots brutos (com as etiquetas), sem olhar o tipo: as formas de categoria 1 e de categoria 2 da especificação (ex.: <span class="tt">dup2</span> de dois <span class="tt">int</span> ou de um <span class="tt">long</span>) são a mesma operação sobre slots de 32 bits (D6). </p>
+<div class="textblock"><p>Instruções de manipulação da pilha: <span class="tt">pop</span>, <span class="tt">pop2</span>, <span class="tt">dup</span>, <span class="tt">dup_x1</span>, <span class="tt">dup_x2</span>, <span class="tt">dup2</span>, <span class="tt">dup2_x1</span>, <span class="tt">dup2_x2</span>, <span class="tt">swap</span>. </p>
+<p>Todas operam sobre slots brutos (com as etiquetas), sem olhar o tipo: as formas de categoria 1 e de categoria 2 da especificação (ex.: <span class="tt">dup2</span> de dois <span class="tt">int</span> ou de um <span class="tt">long</span>) são a mesma operação sobre slots de 32 bits. </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="exec__stack_8c_source.html">exec_stack.c</a>.</p>
 </div></div><!-- contents -->

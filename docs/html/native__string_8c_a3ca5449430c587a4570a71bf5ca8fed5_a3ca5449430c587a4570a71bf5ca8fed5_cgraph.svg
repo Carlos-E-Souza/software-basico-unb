@@ -112,7 +112,7 @@ var sectionId = 'dynsection-0';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa (D23) com mensagem opcional.">
+<g id="a_Node000005"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa com mensagem opcional.">
 <polygon fill="white" stroke="#666666" points="309.75,-253.58 219.5,-253.58 219.5,-232.83 309.75,-232.83 309.75,-253.58"/>
 <text xml:space="preserve" text-anchor="middle" x="264.62" y="-240.08" font-family="Helvetica,sans-Serif" font-size="10.00">vm_throw_new</text>
 </a>
@@ -184,7 +184,7 @@ var sectionId = 'dynsection-0';
 <!-- Node73 -->
 <g id="Node000073" class="node">
 <title>Node73</title>
-<g id="a_Node000073"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000073"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="1590,-87.58 1489.25,-87.58 1489.25,-66.83 1590,-66.83 1590,-87.58"/>
 <text xml:space="preserve" text-anchor="middle" x="1539.62" y="-74.08" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>
@@ -2690,7 +2690,7 @@ var sectionId = 'dynsection-0';
 <!-- Node71 -->
 <g id="Node000071" class="node">
 <title>Node71</title>
-<g id="a_Node000071"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000071"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="1430.75,-87.58 1332.25,-87.58 1332.25,-66.83 1430.75,-66.83 1430.75,-87.58"/>
 <text xml:space="preserve" text-anchor="middle" x="1381.5" y="-74.08" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>

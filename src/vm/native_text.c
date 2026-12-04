@@ -2,7 +2,7 @@
  * @file native_text.c
  * @brief Conversão de valores para texto: utilitários de texto UTF-16,
  *        escrita em UTF-8, `String.valueOf(x)` e `append(x)` de
- *        `StringBuilder` (Java 6/8) e `StringBuffer` (Java 2) (I-08).
+ *        `StringBuilder` (Java 6/8) e `StringBuffer` (Java 2).
  */
 #include <inttypes.h>
 #include <stdlib.h>

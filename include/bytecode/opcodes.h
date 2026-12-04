@@ -64,7 +64,7 @@ const OpcodeInfo *opcode_info(uint8_t opcode);
  *
  * @details **Algoritmo:** tabela indexada por `atype - 4`.
  *
- * @param[in] atype Código do tipo (JVMS §6.5 newarray).
+ * @param[in] atype Código do tipo.
  * @return Nome do tipo, ou NULL se @p atype for inválido.
  */
 const char *opcode_newarray_type_name(uint8_t atype);

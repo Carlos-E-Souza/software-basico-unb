@@ -1,11 +1,11 @@
 /**
  * @file exec_float.c
  * @brief Aritmética de `float`/`double`, conversões entre tipos primitivos
- *        e comparações (`lcmp`, `fcmp*`, `dcmp*`) (I-04).
+ *        e comparações (`lcmp`, `fcmp*`, `dcmp*`).
  *
- * @details Os cálculos usam SSE2 (D20), logo cada operação é arredondada
+ * @details Os cálculos usam SSE2, logo cada operação é arredondada
  * para 32/64 bits como exige o Java. Conversões para inteiro seguem a
- * JVMS §6.5: NaN vira 0 e valores fora da faixa saturam em MIN/MAX.
+ * especificação: NaN vira 0 e valores fora da faixa saturam em MIN/MAX.
  */
 #include <math.h>
 

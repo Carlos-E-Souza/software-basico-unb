@@ -65,7 +65,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa (JVMS §5.5).">
+<g id="a_Node000004"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa.">
 <polygon fill="white" stroke="#666666" points="843.75,-217.38 755.75,-217.38 755.75,-196.62 843.75,-196.62 843.75,-217.38"/>
 <text xml:space="preserve" text-anchor="middle" x="799.75" y="-203.88" font-family="Helvetica,sans-Serif" font-size="10.00">class_initialize</text>
 </a>
@@ -236,7 +236,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca, D19).">
+<g id="a_Node000012"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca).">
 <polygon fill="white" stroke="#666666" points="530.5,-256.38 433.5,-256.38 433.5,-235.62 530.5,-235.62 530.5,-256.38"/>
 <text xml:space="preserve" text-anchor="middle" x="482" y="-242.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokevirtual</text>
 </a>
@@ -290,7 +290,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes, I&#45;10).">
+<g id="a_Node000009"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes).">
 <polygon fill="white" stroke="#666666" points="109.75,-217.38 0,-217.38 0,-196.62 109.75,-196.62 109.75,-217.38"/>
 <text xml:space="preserve" text-anchor="middle" x="54.88" y="-203.88" font-family="Helvetica,sans-Serif" font-size="10.00">interpreter_handler</text>
 </a>

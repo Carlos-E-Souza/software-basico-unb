@@ -1,7 +1,7 @@
 /**
  * @file interpreter.h
  * @brief Máquina virtual e interpretador: estado da VM, erros fatais,
- *        exceções, laço *fetch–decode–execute* (D18) e chamada de métodos.
+ *        exceções, laço *fetch–decode–execute* e chamada de métodos.
  *
  * @details Fluxo: vm_run_main() → class_load() → class_initialize() →
  * interpreter_call() → laço com a tabela `handlers[256]`. As instruções
@@ -34,7 +34,7 @@
 void vm_init(Vm *vm, const char *classpath, FILE *out);
 
 /**
- * @brief Libera tudo o que a VM alocou (heap e classes, D8).
+ * @brief Libera tudo o que a VM alocou (heap e classes).
  *
  * @details **Algoritmo:** heap_free_all(), class_free_all() e o vetor de
  * literais internados.
@@ -68,7 +68,7 @@ void vm_fatal(Vm *vm, const char *format, ...);
 void vm_throw(Vm *vm, Object *exception);
 
 /**
- * @brief Cria e lança uma exceção nativa (D23) com mensagem opcional.
+ * @brief Cria e lança uma exceção nativa com mensagem opcional.
  *
  * @details **Algoritmo:** carrega a classe, cria o objeto, grava a
  * mensagem no campo de `Throwable` e chama vm_throw().
@@ -101,7 +101,7 @@ void vm_call_main(Vm *vm, RuntimeClass *main_class);
  * 3. Inicializa a classe (`<clinit>`) e chama `main` com um `String[0]`;
  * 4. Exceção não capturada: imprime `Exception in thread "main" ...` em
  *    `stderr`;
- * 5. Libera tudo (D8) e devolve o código de saída.
+ * 5. Libera tudo e devolve o código de saída.
  *
  * @param[in] classpath  Diretório dos `.class` (NULL = diretório atual).
  * @param[in] class_name Classe principal (ex.: `Exemplo` ou `pkg.Exemplo`).
@@ -227,7 +227,7 @@ void exec_invoke_register(OpcodeHandler *table);
 void exec_array_register(OpcodeHandler *table);
 
 /**
- * @brief Devolve a função que executa um opcode (usada pelos testes, I-10).
+ * @brief Devolve a função que executa um opcode (usada pelos testes).
  * @details **Algoritmo:** monta a tabela na primeira chamada e a indexa.
  * @param[in] opcode Opcode.
  * @return Função da tabela (`op_unimplemented` se não houver instrução).

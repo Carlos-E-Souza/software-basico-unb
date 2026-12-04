@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Devolve a função que executa um opcode (usada pelos testes, I&#45;10).">
+<g id="a_Node000001"><a xlink:title="Devolve a função que executa um opcode (usada pelos testes).">
 <polygon fill="#999999" stroke="#666666" points="109.75,-1062.17 0,-1062.17 0,-1041.42 109.75,-1041.42 109.75,-1062.17"/>
 <text xml:space="preserve" text-anchor="middle" x="54.88" y="-1048.67" font-family="Helvetica,sans-Serif" font-size="10.00">interpreter_handler</text>
 </a>
@@ -229,7 +229,7 @@ var sectionId = 'dynsection-0';
 <!-- Node204 -->
 <g id="Node000204" class="node">
 <title>Node204</title>
-<g id="a_Node000204"><a xlink:href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697" target="_top" xlink:title="Instrução sem implementação: erro fatal com nome e offset (D18).">
+<g id="a_Node000204"><a xlink:href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697" target="_top" xlink:title="Instrução sem implementação: erro fatal com nome e offset.">
 <polygon fill="white" stroke="#666666" points="393,-101.17 282.5,-101.17 282.5,-80.42 393,-80.42 393,-101.17"/>
 <text xml:space="preserve" text-anchor="middle" x="337.75" y="-87.67" font-family="Helvetica,sans-Serif" font-size="10.00">op_unimplemented</text>
 </a>
@@ -481,7 +481,7 @@ var sectionId = 'dynsection-0';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa (D23) com mensagem opcional.">
+<g id="a_Node000007"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa com mensagem opcional.">
 <polygon fill="#fff0f0" stroke="red" points="992.88,-2230.17 902.62,-2230.17 902.62,-2209.42 992.88,-2209.42 992.88,-2230.17"/>
 <text xml:space="preserve" text-anchor="middle" x="947.75" y="-2216.67" font-family="Helvetica,sans-Serif" font-size="10.00">vm_throw_new</text>
 </a>
@@ -652,7 +652,7 @@ var sectionId = 'dynsection-0';
 <!-- Node93 -->
 <g id="Node000093" class="node">
 <title>Node93</title>
-<g id="a_Node000093"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits, D6).">
+<g id="a_Node000093"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits).">
 <polygon fill="white" stroke="#666666" points="848.25,-1964.17 755.75,-1964.17 755.75,-1943.42 848.25,-1943.42 848.25,-1964.17"/>
 <text xml:space="preserve" text-anchor="middle" x="802" y="-1950.67" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push_ref</text>
 </a>
@@ -1057,7 +1057,7 @@ var sectionId = 'dynsection-0';
 <!-- Node111 -->
 <g id="Node000111" class="node">
 <title>Node111</title>
-<g id="a_Node000111"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina (D10).">
+<g id="a_Node000111"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina.">
 <polygon fill="white" stroke="#666666" points="676.62,-1425.17 631.38,-1425.17 631.38,-1404.42 676.62,-1404.42 676.62,-1425.17"/>
 <text xml:space="preserve" text-anchor="middle" x="654" y="-1411.67" font-family="Helvetica,sans-Serif" font-size="10.00">op_jsr</text>
 </a>
@@ -1075,7 +1075,7 @@ var sectionId = 'dynsection-0';
 <!-- Node112 -->
 <g id="Node000112" class="node">
 <title>Node112</title>
-<g id="a_Node000112"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local (D10).">
+<g id="a_Node000112"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local.">
 <polygon fill="white" stroke="#666666" points="677.38,-1120.17 630.62,-1120.17 630.62,-1099.42 677.38,-1099.42 677.38,-1120.17"/>
 <text xml:space="preserve" text-anchor="middle" x="654" y="-1106.67" font-family="Helvetica,sans-Serif" font-size="10.00">op_ret</text>
 </a>
@@ -2074,7 +2074,7 @@ var sectionId = 'dynsection-0';
 <!-- Node137 -->
 <g id="Node000137" class="node">
 <title>Node137</title>
-<g id="a_Node000137"><a xlink:href="exec__invoke_8c_a4dc2d598335209ee0c908f7b0a7fa0ba.html#a4dc2d598335209ee0c908f7b0a7fa0ba" target="_top" xlink:title="invokedynamic: fora do escopo (D9), erro fatal.">
+<g id="a_Node000137"><a xlink:href="exec__invoke_8c_a4dc2d598335209ee0c908f7b0a7fa0ba.html#a4dc2d598335209ee0c908f7b0a7fa0ba" target="_top" xlink:title="invokedynamic: fora do escopo, erro fatal.">
 <polygon fill="white" stroke="#666666" points="1001.5,-2097.17 894,-2097.17 894,-2076.42 1001.5,-2076.42 1001.5,-2097.17"/>
 <text xml:space="preserve" text-anchor="middle" x="947.75" y="-2083.67" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokedynamic</text>
 </a>
@@ -2128,7 +2128,7 @@ var sectionId = 'dynsection-0';
 <!-- Node165 -->
 <g id="Node000165" class="node">
 <title>Node165</title>
-<g id="a_Node000165"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca, D19).">
+<g id="a_Node000165"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca).">
 <polygon fill="white" stroke="#666666" points="702.5,-1813.17 605.5,-1813.17 605.5,-1792.42 702.5,-1792.42 702.5,-1813.17"/>
 <text xml:space="preserve" text-anchor="middle" x="654" y="-1799.67" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokevirtual</text>
 </a>
@@ -2992,7 +2992,7 @@ var sectionId = 'dynsection-0';
 <!-- Node192 -->
 <g id="Node000192" class="node">
 <title>Node192</title>
-<g id="a_Node000192"><a xlink:href="exec__object_8c_a8b8096824f3d3f040e8acd9027f15cf4.html#a8b8096824f3d3f040e8acd9027f15cf4" target="_top" xlink:title="monitorenter/monitorexit: sem efeito (monothread, D9).">
+<g id="a_Node000192"><a xlink:href="exec__object_8c_a8b8096824f3d3f040e8acd9027f15cf4.html#a8b8096824f3d3f040e8acd9027f15cf4" target="_top" xlink:title="monitorenter/monitorexit: sem efeito (monothread).">
 <polygon fill="white" stroke="#666666" points="689.75,-2238.17 618.25,-2238.17 618.25,-2217.42 689.75,-2217.42 689.75,-2238.17"/>
 <text xml:space="preserve" text-anchor="middle" x="654" y="-2224.67" font-family="Helvetica,sans-Serif" font-size="10.00">op_monitor</text>
 </a>

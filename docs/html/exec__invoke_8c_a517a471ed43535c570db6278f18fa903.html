@@ -145,7 +145,7 @@ $(function(){initNavTree('exec__invoke_8c_a517a471ed43535c570db6278f18fa903.html
 <p><b>Algoritmo:</b> virtual: a partir da classe do receptor (arrays usam <span class="tt">java/lang/Object</span>); especial e estático: a partir da classe do <span class="tt">Methodref</span>. Ser estático (<span class="tt"><a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a881208cf77b17d32dfc923ff4541c1fe">ACC_STATIC</a></span> ou nativo estático) precisa combinar com o tipo de invocação.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução (JVMS §2.6).">Frame</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">kind</td><td>Tipo de invocação. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">class_name</td><td>Classe do <span class="tt">Methodref</span>. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">receiver</td><td>Receptor (não NULL nas invocações de instância). </td></tr>
@@ -157,11 +157,11 @@ $(function(){initNavTree('exec__invoke_8c_a517a471ed43535c570db6278f18fa903.html
 </dl>
 <dl class="section return"><dt>Retorna</dt><dd><span class="tt">true</span> se encontrou (senão já houve erro fatal). </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="exec__invoke_8c_source.html#l00074">74</a> do arquivo <a class="el" href="exec__invoke_8c_source.html">exec_invoke.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__invoke_8c_source.html#l00073">73</a> do arquivo <a class="el" href="exec__invoke_8c_source.html">exec_invoke.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="class__hierarchy_8c_source.html#l00070">class_find_method()</a>, <a class="el" href="class__loader_8c_source.html#l00233">class_load()</a>, <a class="el" href="runtime_8h_source.html#l00071">Object::class_ref</a>, <a class="el" href="exec__invoke_8c_source.html#l00022">INVOKE_STATIC</a>, <a class="el" href="exec__invoke_8c_source.html#l00020">INVOKE_VIRTUAL</a>, <a class="el" href="runtime_8h_source.html#l00164">MethodRef::is_static</a>, <a class="el" href="runtime_8h_source.html#l00070">Object::kind</a>, <a class="el" href="runtime_8h_source.html#l00048">OBJECT_ARRAY</a>, <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a>.</p>
+<p class="reference">Referencias <a class="el" href="class__hierarchy_8c_source.html#l00070">class_find_method()</a>, <a class="el" href="class__loader_8c_source.html#l00233">class_load()</a>, <a class="el" href="runtime_8h_source.html#l00071">Object::class_ref</a>, <a class="el" href="exec__invoke_8c_source.html#l00021">INVOKE_STATIC</a>, <a class="el" href="exec__invoke_8c_source.html#l00019">INVOKE_VIRTUAL</a>, <a class="el" href="runtime_8h_source.html#l00164">MethodRef::is_static</a>, <a class="el" href="runtime_8h_source.html#l00070">Object::kind</a>, <a class="el" href="runtime_8h_source.html#l00048">OBJECT_ARRAY</a>, <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__invoke_8c_source.html#l00115">invoke()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__invoke_8c_source.html#l00114">invoke()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

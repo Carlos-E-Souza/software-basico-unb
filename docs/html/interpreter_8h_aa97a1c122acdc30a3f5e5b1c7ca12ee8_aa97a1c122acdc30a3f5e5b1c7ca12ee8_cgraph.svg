@@ -193,7 +193,7 @@ var sectionId = 'dynsection-0';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa (D23) com mensagem opcional.">
+<g id="a_Node000013"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa com mensagem opcional.">
 <polygon fill="white" stroke="#666666" points="960.62,-671.38 870.38,-671.38 870.38,-650.63 960.62,-650.63 960.62,-671.38"/>
 <text xml:space="preserve" text-anchor="middle" x="915.5" y="-657.88" font-family="Helvetica,sans-Serif" font-size="10.00">vm_throw_new</text>
 </a>
@@ -428,7 +428,7 @@ var sectionId = 'dynsection-0';
 <!-- Node199 -->
 <g id="Node000199" class="node">
 <title>Node199</title>
-<g id="a_Node000199"><a xlink:href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697" target="_top" xlink:title="Instrução sem implementação: erro fatal com nome e offset (D18).">
+<g id="a_Node000199"><a xlink:href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697" target="_top" xlink:title="Instrução sem implementação: erro fatal com nome e offset.">
 <polygon fill="white" stroke="#666666" points="499.38,-1257.38 388.88,-1257.38 388.88,-1236.63 499.38,-1236.63 499.38,-1257.38"/>
 <text xml:space="preserve" text-anchor="middle" x="444.12" y="-1243.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_unimplemented</text>
 </a>
@@ -698,7 +698,7 @@ var sectionId = 'dynsection-0';
 <!-- Node81 -->
 <g id="Node000081" class="node">
 <title>Node81</title>
-<g id="a_Node000081"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000081"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="1700.25,-762.38 1599.5,-762.38 1599.5,-741.63 1700.25,-741.63 1700.25,-762.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1649.88" y="-748.88" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>
@@ -1157,7 +1157,7 @@ var sectionId = 'dynsection-0';
 <!-- Node79 -->
 <g id="Node000079" class="node">
 <title>Node79</title>
-<g id="a_Node000079"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000079"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="1265.25,-743.38 1166.75,-743.38 1166.75,-722.63 1265.25,-722.63 1265.25,-743.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1216" y="-729.88" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -1274,7 +1274,7 @@ var sectionId = 'dynsection-0';
 <!-- Node99 -->
 <g id="Node000099" class="node">
 <title>Node99</title>
-<g id="a_Node000099"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits, D6).">
+<g id="a_Node000099"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits).">
 <polygon fill="white" stroke="#666666" points="961.75,-834.38 869.25,-834.38 869.25,-813.63 961.75,-813.63 961.75,-834.38"/>
 <text xml:space="preserve" text-anchor="middle" x="915.5" y="-820.88" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push_ref</text>
 </a>
@@ -1544,7 +1544,7 @@ var sectionId = 'dynsection-0';
 <!-- Node117 -->
 <g id="Node000117" class="node">
 <title>Node117</title>
-<g id="a_Node000117"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina (D10).">
+<g id="a_Node000117"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina.">
 <polygon fill="#fff0f0" stroke="red" points="790.88,-1484.38 745.62,-1484.38 745.62,-1463.63 790.88,-1463.63 790.88,-1484.38"/>
 <text xml:space="preserve" text-anchor="middle" x="768.25" y="-1470.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_jsr</text>
 </a>
@@ -1562,7 +1562,7 @@ var sectionId = 'dynsection-0';
 <!-- Node118 -->
 <g id="Node000118" class="node">
 <title>Node118</title>
-<g id="a_Node000118"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local (D10).">
+<g id="a_Node000118"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local.">
 <polygon fill="#fff0f0" stroke="red" points="791.62,-1832.38 744.88,-1832.38 744.88,-1811.63 791.62,-1811.63 791.62,-1832.38"/>
 <text xml:space="preserve" text-anchor="middle" x="768.25" y="-1818.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_ret</text>
 </a>
@@ -2012,7 +2012,7 @@ var sectionId = 'dynsection-0';
 <!-- Node143 -->
 <g id="Node000143" class="node">
 <title>Node143</title>
-<g id="a_Node000143"><a xlink:href="exec__invoke_8c_a4dc2d598335209ee0c908f7b0a7fa0ba.html#a4dc2d598335209ee0c908f7b0a7fa0ba" target="_top" xlink:title="invokedynamic: fora do escopo (D9), erro fatal.">
+<g id="a_Node000143"><a xlink:href="exec__invoke_8c_a4dc2d598335209ee0c908f7b0a7fa0ba.html#a4dc2d598335209ee0c908f7b0a7fa0ba" target="_top" xlink:title="invokedynamic: fora do escopo, erro fatal.">
 <polygon fill="white" stroke="#666666" points="1408.75,-2390.38 1301.25,-2390.38 1301.25,-2369.63 1408.75,-2369.63 1408.75,-2390.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1355" y="-2376.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokedynamic</text>
 </a>
@@ -2066,7 +2066,7 @@ var sectionId = 'dynsection-0';
 <!-- Node158 -->
 <g id="Node000158" class="node">
 <title>Node158</title>
-<g id="a_Node000158"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca, D19).">
+<g id="a_Node000158"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca).">
 <polygon fill="#fff0f0" stroke="red" points="656.75,-2086.38 559.75,-2086.38 559.75,-2065.63 656.75,-2065.63 656.75,-2086.38"/>
 <text xml:space="preserve" text-anchor="middle" x="608.25" y="-2072.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokevirtual</text>
 </a>
@@ -2552,7 +2552,7 @@ var sectionId = 'dynsection-0';
 <!-- Node187 -->
 <g id="Node000187" class="node">
 <title>Node187</title>
-<g id="a_Node000187"><a xlink:href="exec__object_8c_a8b8096824f3d3f040e8acd9027f15cf4.html#a8b8096824f3d3f040e8acd9027f15cf4" target="_top" xlink:title="monitorenter/monitorexit: sem efeito (monothread, D9).">
+<g id="a_Node000187"><a xlink:href="exec__object_8c_a8b8096824f3d3f040e8acd9027f15cf4.html#a8b8096824f3d3f040e8acd9027f15cf4" target="_top" xlink:title="monitorenter/monitorexit: sem efeito (monothread).">
 <polygon fill="white" stroke="#666666" points="804,-794.38 732.5,-794.38 732.5,-773.63 804,-773.63 804,-794.38"/>
 <text xml:space="preserve" text-anchor="middle" x="768.25" y="-780.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_monitor</text>
 </a>

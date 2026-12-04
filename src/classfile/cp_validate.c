@@ -4,7 +4,7 @@
  *
  * @details Depois de lido por cp_parse(), o pool é conferido por
  * cp_validate(): cada índice guardado em uma entrada deve apontar para uma
- * entrada do tipo exigido pela JVMS §4.4.
+ * entrada do tipo exigido pela especificação.
  */
 #include "classfile/constant_pool.h"
 
@@ -38,7 +38,7 @@ static CfStatus check_ref(const ClassFile *class_file, uint16_t owner,
  * @brief Verifica se a referência de um MethodHandle tem o tipo exigido pelo `reference_kind`.
  *
  * @details
- * **Algoritmo (JVMS 4.4.8):**
+ * **Algoritmo:**
  * 1. `reference_kind` 1–4 (get/put field/static) exige Fieldref;
  * 2. 5 e 8 (invokeVirtual, newInvokeSpecial) exigem Methodref;
  * 3. 6 e 7 (invokeStatic, invokeSpecial) aceitam Methodref ou InterfaceMethodref;

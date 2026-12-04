@@ -50,7 +50,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="attribute__info_8h.html" target="_top" xlink:title="Estruturas dos atributos (attribute_info, JVMS §4.7) já interpretados.">
+<g id="a_Node000003"><a xlink:href="attribute__info_8h.html" target="_top" xlink:title="Estruturas dos atributos (attribute_info) já interpretados.">
 <polygon fill="white" stroke="#666666" points="115.35,-90.25 14.6,-90.25 14.6,-56.75 115.35,-56.75 115.35,-90.25"/>
 <text xml:space="preserve" text-anchor="start" x="22.6" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">classfile/attribute</text>
 <text xml:space="preserve" text-anchor="middle" x="64.97" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">_info.h</text>
@@ -87,7 +87,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="cp__info_8h.html" target="_top" xlink:title="Estruturas das entradas do pool de constantes (cp_info, JVMS §4.4).">
+<g id="a_Node000006"><a xlink:href="cp__info_8h.html" target="_top" xlink:title="Estruturas das entradas do pool de constantes (cp_info).">
 <polygon fill="white" stroke="#666666" points="236.47,-83.88 133.47,-83.88 133.47,-63.12 236.47,-63.12 236.47,-83.88"/>
 <text xml:space="preserve" text-anchor="middle" x="184.97" y="-70.38" font-family="Helvetica,sans-Serif" font-size="10.00">classfile/cp_info.h</text>
 </a>

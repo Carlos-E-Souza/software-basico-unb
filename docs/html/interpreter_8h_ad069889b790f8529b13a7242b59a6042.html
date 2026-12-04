@@ -113,7 +113,7 @@ $(function(){initNavTree('interpreter_8h_ad069889b790f8529b13a7242b59a6042.html'
       </table>
 </div><div class="memdoc">
 
-<p>Cria e lança uma exceção nativa (D23) com mensagem opcional. </p>
+<p>Cria e lança uma exceção nativa com mensagem opcional. </p>
 <p><b>Algoritmo:</b> carrega a classe, cria o objeto, grava a mensagem no campo de <span class="tt">Throwable</span> e chama <a class="el" href="interpreter_8h_ab80b2de34b0341293e70850f30591258.html#ab80b2de34b0341293e70850f30591258" title="Lança uma exceção já criada.">vm_throw()</a>.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
@@ -128,7 +128,7 @@ $(function(){initNavTree('interpreter_8h_ad069889b790f8529b13a7242b59a6042.html'
 
 <p class="reference">Referencias <a class="el" href="class__loader_8c_source.html#l00233">class_load()</a>, <a class="el" href="runtime_8h_source.html#l00099">RuntimeClass::fields</a>, <a class="el" href="heap_8c_source.html#l00079">heap_new_object()</a>, <a class="el" href="heap_8c_source.html#l00167">heap_new_string_utf8()</a>, <a class="el" href="heap_8c_source.html#l00215">object_field()</a>, <a class="el" href="runtime_8h_source.html#l00042">Field::value</a> e <a class="el" href="vm_8c_source.html#l00054">vm_throw()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="native__string_8c_source.html#l00022">arg_text()</a>, <a class="el" href="exec__array_8c_source.html#l00031">check_length()</a>, <a class="el" href="exec__array_8c_source.html#l00194">element_address()</a>, <a class="el" href="interpreter_8c_source.html#l00160">interpreter_call()</a>, <a class="el" href="exec__invoke_8c_source.html#l00115">invoke()</a>, <a class="el" href="exec__array_8c_source.html#l00165">op_arraylength()</a>, <a class="el" href="exec__object_8c_source.html#l00258">op_athrow()</a>, <a class="el" href="exec__object_8c_source.html#l00130">op_field()</a>, <a class="el" href="exec__object_8c_source.html#l00279">op_monitor()</a>, <a class="el" href="exec__object_8c_source.html#l00225">op_type_check()</a>, <a class="el" href="native__string_8c_source.html#l00054">string_init()</a>, <a class="el" href="exec__int_8c_source.html#l00025">throw_div_by_zero()</a> e <a class="el" href="native__string_8c_source.html#l00038">throw_index()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="native__string_8c_source.html#l00022">arg_text()</a>, <a class="el" href="exec__array_8c_source.html#l00031">check_length()</a>, <a class="el" href="exec__array_8c_source.html#l00194">element_address()</a>, <a class="el" href="interpreter_8c_source.html#l00160">interpreter_call()</a>, <a class="el" href="exec__invoke_8c_source.html#l00114">invoke()</a>, <a class="el" href="exec__array_8c_source.html#l00165">op_arraylength()</a>, <a class="el" href="exec__object_8c_source.html#l00258">op_athrow()</a>, <a class="el" href="exec__object_8c_source.html#l00130">op_field()</a>, <a class="el" href="exec__object_8c_source.html#l00279">op_monitor()</a>, <a class="el" href="exec__object_8c_source.html#l00225">op_type_check()</a>, <a class="el" href="native__string_8c_source.html#l00054">string_init()</a>, <a class="el" href="exec__int_8c_source.html#l00025">throw_div_by_zero()</a> e <a class="el" href="native__string_8c_source.html#l00038">throw_index()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

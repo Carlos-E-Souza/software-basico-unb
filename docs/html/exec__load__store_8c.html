@@ -93,7 +93,7 @@ $(function(){initNavTree('exec__load__store_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Instruções de constantes, loads, stores, <span class="tt">iinc</span> e <span class="tt">wide</span> (I-03, D18).  
+<p>Instruções de constantes, loads, stores, <span class="tt">iinc</span> e <span class="tt">wide</span>.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="constant__pool_8h_source.html">classfile/constant_pool.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="frame_8h_source.html">vm/frame.h</a>&quot;</code><br />
@@ -144,15 +144,15 @@ Funções</h2></td></tr>
 <tr class="memitem:ac2f9c5c61cadb9877e6f47a5f34ee924" id="r_ac2f9c5c61cadb9877e6f47a5f34ee924"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__load__store_8c_ac2f9c5c61cadb9877e6f47a5f34ee924.html#ac2f9c5c61cadb9877e6f47a5f34ee924">op_wide</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
 <tr class="memdesc:ac2f9c5c61cadb9877e6f47a5f34ee924"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">wide</span>: versão de 16 bits do índice de load/store/<span class="tt">ret</span>/<span class="tt">iinc</span>.  <br /></td></tr>
 <tr class="memitem:a58d9c342a3902a46eeffd26f370e8285" id="r_a58d9c342a3902a46eeffd26f370e8285"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__load__store_8c_a58d9c342a3902a46eeffd26f370e8285.html#a58d9c342a3902a46eeffd26f370e8285">exec_load_store_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
-<tr class="memdesc:a58d9c342a3902a46eeffd26f370e8285"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche as posições da tabela de despacho de constantes, loads, stores e <span class="tt">wide</span> (<a class="el" href="exec__load__store_8c.html" title="Instruções de constantes, loads, stores, iinc e wide (I-03, D18).">exec_load_store.c</a>).  <br /></td></tr>
+<tr class="memdesc:a58d9c342a3902a46eeffd26f370e8285"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche as posições da tabela de despacho de constantes, loads, stores e <span class="tt">wide</span> (<a class="el" href="exec__load__store_8c.html" title="Instruções de constantes, loads, stores, iinc e wide.">exec_load_store.c</a>).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variáveis</h2></td></tr>
 <tr class="memitem:aa9364929ac7e287851b4ac1aa8596595" id="r_aa9364929ac7e287851b4ac1aa8596595"><td class="memItemLeft" align="right" valign="top">static const char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__load__store_8c_aa9364929ac7e287851b4ac1aa8596595.html#aa9364929ac7e287851b4ac1aa8596595">LOAD_STORE_TYPES</a> [] = &quot;IJFDA&quot;</td></tr>
-<tr class="memdesc:aa9364929ac7e287851b4ac1aa8596595"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipos das famílias de load/store, na ordem dos opcodes (JVMS §6.5).  <br /></td></tr>
+<tr class="memdesc:aa9364929ac7e287851b4ac1aa8596595"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipos das famílias de load/store, na ordem dos opcodes.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Instruções de constantes, loads, stores, <span class="tt">iinc</span> e <span class="tt">wide</span> (I-03, D18). </p>
+<div class="textblock"><p>Instruções de constantes, loads, stores, <span class="tt">iinc</span> e <span class="tt">wide</span>. </p>
 <p>As famílias em que o opcode codifica o tipo e o índice (<span class="tt">iload_0</span> ... <span class="tt">aload_3</span>, <span class="tt">istore_0</span> ... <span class="tt">astore_3</span>, <span class="tt">iconst_m1</span> ... <span class="tt">iconst_5</span>) são tratadas por uma função por família, que calcula tipo e índice a partir do opcode. </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="exec__load__store_8c_source.html">exec_load_store.c</a>.</p>

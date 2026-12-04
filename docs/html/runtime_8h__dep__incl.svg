@@ -67,7 +67,7 @@ var sectionId = 'dynsection-1';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="class__loader_8h.html" target="_top" xlink:title="Carregador de classes (do usuário e nativas), inicialização (&lt;clinit&gt;) e consultas à hierarquia (I&#45;02...">
+<g id="a_Node000002"><a xlink:href="class__loader_8h.html" target="_top" xlink:title="Carregador de classes (do usuário e nativas), inicialização (&lt;clinit&gt;) e consultas à hierarquia.">
 <polygon fill="white" stroke="#666666" points="873.25,-77.5 731.25,-77.5 731.25,-56.75 873.25,-56.75 873.25,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="802.25" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/class_loader.h</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-1';
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="heap_8h.html" target="_top" xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8,...">
+<g id="a_Node000021"><a xlink:href="heap_8h.html" target="_top" xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (sem...">
 <polygon fill="white" stroke="#666666" points="997.25,-77.5 891.25,-77.5 891.25,-56.75 997.25,-56.75 997.25,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="944.25" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/heap.h</text>
 </a>
@@ -121,7 +121,7 @@ var sectionId = 'dynsection-1';
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="interpreter_8h.html" target="_top" xlink:title="Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço fetch–decode–execute (D18...">
+<g id="a_Node000023"><a xlink:href="interpreter_8h.html" target="_top" xlink:title="Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço fetch–decode–execute e ch...">
 <polygon fill="white" stroke="#666666" points="1283.75,-77.5 1150.75,-77.5 1150.75,-56.75 1283.75,-56.75 1283.75,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="1217.25" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/interpreter.h</text>
 </a>
@@ -139,7 +139,7 @@ var sectionId = 'dynsection-1';
 <!-- Node26 -->
 <g id="Node000026" class="node">
 <title>Node26</title>
-<g id="a_Node000026"><a xlink:href="natives_8h.html" target="_top" xlink:title="Classes e métodos nativos da biblioteca simulada em C (D7, D23): Object, String, StringBuilder/String...">
+<g id="a_Node000026"><a xlink:href="natives_8h.html" target="_top" xlink:title="Classes e métodos nativos da biblioteca simulada em C: Object, String, StringBuilder/StringBuffer,...">
 <polygon fill="white" stroke="#666666" points="617.25,-77.5 499.25,-77.5 499.25,-56.75 617.25,-56.75 617.25,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="558.25" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/natives.h</text>
 </a>
@@ -229,7 +229,7 @@ var sectionId = 'dynsection-1';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="heap_8c.html" target="_top" xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8,...">
+<g id="a_Node000007"><a xlink:href="heap_8c.html" target="_top" xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (sem...">
 <polygon fill="white" stroke="#666666" points="864.38,-20.75 780.12,-20.75 780.12,0 864.38,0 864.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="822.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/heap.c</text>
 </a>
@@ -247,7 +247,7 @@ var sectionId = 'dynsection-1';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256] (D18), chamada de métodos e desvio p...">
+<g id="a_Node000008"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256], chamada de métodos e desvio para tr...">
 <polygon fill="white" stroke="#666666" points="1405.88,-20.75 1294.62,-20.75 1294.62,0 1405.88,0 1405.88,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1350.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/interpreter.c</text>
 </a>
@@ -265,7 +265,7 @@ var sectionId = 'dynsection-1';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="natives_8c.html" target="_top" xlink:title="Tabela das classes nativas {nome, superclasse} (D7, D23), preparação dessas classes e busca de método...">
+<g id="a_Node000009"><a xlink:href="natives_8c.html" target="_top" xlink:title="Tabela das classes nativas {nome, superclasse}, preparação dessas classes e busca de métodos nativos.">
 <polygon fill="white" stroke="#666666" points="248.38,-20.75 152.12,-20.75 152.12,0 248.38,0 248.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="200.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/natives.c</text>
 </a>
@@ -283,7 +283,7 @@ var sectionId = 'dynsection-1';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="vm_8c.html" target="_top" xlink:title="Estado da VM, erros fatais, lançamento de exceções nativas e execução do main (I&#45;03,...">
+<g id="a_Node000010"><a xlink:href="vm_8c.html" target="_top" xlink:title="Estado da VM, erros fatais, lançamento de exceções nativas e execução do main.">
 <polygon fill="white" stroke="#666666" points="342.25,-20.75 266.25,-20.75 266.25,0 342.25,0 342.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="304.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/vm.c</text>
 </a>
@@ -328,7 +328,7 @@ var sectionId = 'dynsection-1';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos (I&#45;07).">
+<g id="a_Node000012"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos.">
 <polygon fill="white" stroke="#666666" points="1916.25,-20.75 1804.25,-20.75 1804.25,0 1916.25,0 1916.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1860.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_array.c</text>
 </a>
@@ -346,7 +346,7 @@ var sectionId = 'dynsection-1';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="exec__branch_8c.html" target="_top" xlink:title="Desvios condicionais e incondicionais, tableswitch, lookupswitch, jsr/ret/jsr_w (D10) e *return (I&#45;05...">
+<g id="a_Node000013"><a xlink:href="exec__branch_8c.html" target="_top" xlink:title="Desvios condicionais e incondicionais, tableswitch, lookupswitch, jsr/ret/jsr_w e *return.">
 <polygon fill="white" stroke="#666666" points="2162.75,-20.75 2041.75,-20.75 2041.75,0 2162.75,0 2162.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2102.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_branch.c</text>
 </a>
@@ -382,7 +382,7 @@ var sectionId = 'dynsection-1';
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="exec__int_8c.html" target="_top" xlink:title="Aritmética e lógica de int e long (I&#45;04).">
+<g id="a_Node000015"><a xlink:href="exec__int_8c.html" target="_top" xlink:title="Aritmética e lógica de int e long.">
 <polygon fill="white" stroke="#666666" points="2408.62,-20.75 2307.88,-20.75 2307.88,0 2408.62,0 2408.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2358.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_int.c</text>
 </a>
@@ -400,7 +400,7 @@ var sectionId = 'dynsection-1';
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide (I&#45;03, D18).">
+<g id="a_Node000016"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide.">
 <polygon fill="white" stroke="#666666" points="1785.75,-20.75 1646.75,-20.75 1646.75,0 1785.75,0 1785.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1716.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_load_store.c</text>
 </a>
@@ -571,7 +571,7 @@ var sectionId = 'dynsection-1';
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="native__object_8c.html" target="_top" xlink:title="Métodos nativos de java/lang/Object e de java/lang/Throwable (herdados por todas as exceções,...">
+<g id="a_Node000022"><a xlink:href="native__object_8c.html" target="_top" xlink:title="Métodos nativos de java/lang/Object e de java/lang/Throwable (herdados por todas as exceções).">
 <polygon fill="white" stroke="#666666" points="762.38,-20.75 636.12,-20.75 636.12,0 762.38,0 762.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="699.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/native_object.c</text>
 </a>
@@ -769,7 +769,7 @@ var sectionId = 'dynsection-1';
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="native__print_8c.html" target="_top" xlink:title="Simulação de System.out.print/println (java/io/PrintStream) para todos os tipos (I&#45;05,...">
+<g id="a_Node000025"><a xlink:href="native__print_8c.html" target="_top" xlink:title="Simulação de System.out.print/println (java/io/PrintStream) para todos os tipos.">
 <polygon fill="white" stroke="#666666" points="617.62,-20.75 498.88,-20.75 498.88,0 617.62,0 617.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="558.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/native_print.c</text>
 </a>

@@ -58,7 +58,7 @@ var sectionId = 'dynsection-1';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="ret: volta ao returnAddress guardado em uma local (D10).">
+<g id="a_Node000001"><a xlink:title="ret: volta ao returnAddress guardado em uma local.">
 <polygon fill="#999999" stroke="#666666" points="1311.25,-67.38 1264.5,-67.38 1264.5,-46.62 1311.25,-46.62 1311.25,-67.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1287.88" y="-53.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_ret</text>
 </a>
@@ -103,7 +103,7 @@ var sectionId = 'dynsection-1';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes, I&#45;10).">
+<g id="a_Node000004"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes).">
 <polygon fill="white" stroke="#666666" points="949.75,-125.38 840,-125.38 840,-104.62 949.75,-104.62 949.75,-125.38"/>
 <text xml:space="preserve" text-anchor="middle" x="894.88" y="-111.88" font-family="Helvetica,sans-Serif" font-size="10.00">interpreter_handler</text>
 </a>
@@ -157,7 +157,7 @@ var sectionId = 'dynsection-1';
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa (JVMS §5.5).">
+<g id="a_Node000007"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa.">
 <polygon fill="white" stroke="#666666" points="658.25,-117.38 570.25,-117.38 570.25,-96.62 658.25,-96.62 658.25,-117.38"/>
 <text xml:space="preserve" text-anchor="middle" x="614.25" y="-103.88" font-family="Helvetica,sans-Serif" font-size="10.00">class_initialize</text>
 </a>
@@ -328,7 +328,7 @@ var sectionId = 'dynsection-1';
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca, D19).">
+<g id="a_Node000012"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca).">
 <polygon fill="white" stroke="#666666" points="345,-188.38 248,-188.38 248,-167.62 345,-167.62 345,-188.38"/>
 <text xml:space="preserve" text-anchor="middle" x="296.5" y="-174.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokevirtual</text>
 </a>

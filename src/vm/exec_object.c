@@ -2,11 +2,11 @@
  * @file exec_object.c
  * @brief Objetos e campos: `new`, `getfield`, `putfield`, `getstatic`,
  *        `putstatic`, `instanceof`, `checkcast`, `athrow`, `monitorenter`
- *        e `monitorexit` (I-06, I-09, I-10).
+ *        e `monitorexit`.
  *
  * @details Campos são localizados por nome + descritor subindo a
- * hierarquia a cada execução (D19, D21). Os monitores não têm efeito
- * (sem threads, D9).
+ * hierarquia a cada execução. Os monitores não têm efeito
+ * (sem threads).
  */
 #include <string.h>
 
@@ -87,7 +87,7 @@ static void pop_field(Frame *frame, const char *descriptor, Slot *value)
  * @brief `new`: cria uma instância da classe do operando.
  *
  * @details **Algoritmo:** carrega a classe (arrays, interfaces e classes
- * abstratas são erro fatal), inicializa-a (`<clinit>`, I-02), cria o
+ * abstratas são erro fatal), inicializa-a (`<clinit>`), cria o
  * objeto com os campos zerados e empilha a referência.
  *
  * @param[in,out] frame Frame.
@@ -272,7 +272,7 @@ static void op_athrow(Frame *frame)
 }
 
 /**
- * @brief `monitorenter`/`monitorexit`: sem efeito (monothread, D9).
+ * @brief `monitorenter`/`monitorexit`: sem efeito (monothread).
  * @details **Algoritmo:** desempilha a referência; `null` → `NullPointerException`.
  * @param[in,out] frame Frame.
  */

@@ -157,7 +157,7 @@ var sectionId = 'dynsection-0';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits, D6).">
+<g id="a_Node000011"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits).">
 <polygon fill="white" stroke="#666666" points="224,-20.75 131.5,-20.75 131.5,0 224,0 224,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="177.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push_ref</text>
 </a>
@@ -211,7 +211,7 @@ var sectionId = 'dynsection-0';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="class__hierarchy_8c_aa398ab9d47023fab87b578e2473e4656.html#aa398ab9d47023fab87b578e2473e4656" target="_top" xlink:title="Indica se um objeto é instância de um tipo (instanceof, checkcast, catch), incluindo arrays (JVMS §6....">
+<g id="a_Node000014"><a xlink:href="class__hierarchy_8c_aa398ab9d47023fab87b578e2473e4656.html#aa398ab9d47023fab87b578e2473e4656" target="_top" xlink:title="Indica se um objeto é instância de um tipo (instanceof, checkcast, catch), incluindo arrays.">
 <polygon fill="white" stroke="#666666" points="230.75,-433.75 124.75,-433.75 124.75,-413 230.75,-413 230.75,-433.75"/>
 <text xml:space="preserve" text-anchor="middle" x="177.75" y="-420.25" font-family="Helvetica,sans-Serif" font-size="10.00">object_is_instance</text>
 </a>
@@ -247,7 +247,7 @@ var sectionId = 'dynsection-0';
 <!-- Node90 -->
 <g id="Node000090" class="node">
 <title>Node90</title>
-<g id="a_Node000090"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa (D23) com mensagem opcional.">
+<g id="a_Node000090"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa com mensagem opcional.">
 <polygon fill="white" stroke="#666666" points="650,-252.75 559.75,-252.75 559.75,-232 650,-232 650,-252.75"/>
 <text xml:space="preserve" text-anchor="middle" x="604.88" y="-239.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_throw_new</text>
 </a>
@@ -2879,7 +2879,7 @@ var sectionId = 'dynsection-0';
 <!-- Node79 -->
 <g id="Node000079" class="node">
 <title>Node79</title>
-<g id="a_Node000079"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000079"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="1789,-345.75 1690.5,-345.75 1690.5,-325 1789,-325 1789,-345.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1739.75" y="-332.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -2942,7 +2942,7 @@ var sectionId = 'dynsection-0';
 <!-- Node81 -->
 <g id="Node000081" class="node">
 <title>Node81</title>
-<g id="a_Node000081"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000081"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="1948.25,-290.75 1847.5,-290.75 1847.5,-270 1948.25,-270 1948.25,-290.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1897.88" y="-277.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>

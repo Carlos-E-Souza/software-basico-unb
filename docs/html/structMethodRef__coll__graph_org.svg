@@ -27,7 +27,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structRuntimeClass.html" target="_top" xlink:title="Classe carregada (do usuário ou nativa, D7).">
+<g id="a_Node000002"><a xlink:href="structRuntimeClass.html" target="_top" xlink:title="Classe carregada (do usuário ou nativa).">
 <polygon fill="white" stroke="none" points="829.5,-682.75 741.75,-682.75 741.75,-561.5 829.5,-561.5 829.5,-682.75"/>
 <text xml:space="preserve" text-anchor="start" x="751.88" y="-669.25" font-family="Helvetica,sans-Serif" font-size="10.00">RuntimeClass</text>
 <text xml:space="preserve" text-anchor="start" x="745.75" y="-652.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -72,7 +72,7 @@
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="structVm.html" target="_top" xlink:title="Estado global da máquina virtual (monothread, D9).">
+<g id="a_Node000022"><a xlink:href="structVm.html" target="_top" xlink:title="Estado global da máquina virtual (monothread).">
 <polygon fill="white" stroke="none" points="793.12,-314 700.12,-314 700.12,-109 793.12,-109 793.12,-314"/>
 <text xml:space="preserve" text-anchor="start" x="738.38" y="-300.5" font-family="Helvetica,sans-Serif" font-size="10.00">Vm</text>
 <text xml:space="preserve" text-anchor="start" x="704.12" y="-283.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -765,7 +765,7 @@
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="structField.html" target="_top" xlink:title="Campo de instância ou estático: nome, descritor e valor (D21).">
+<g id="a_Node000021"><a xlink:href="structField.html" target="_top" xlink:title="Campo de instância ou estático: nome, descritor e valor.">
 <polygon fill="white" stroke="none" points="707.12,-917.38 638.12,-917.38 638.12,-829.62 707.12,-829.62 707.12,-917.38"/>
 <text xml:space="preserve" text-anchor="start" x="661" y="-903.88" font-family="Helvetica,sans-Serif" font-size="10.00">Field</text>
 <text xml:space="preserve" text-anchor="start" x="642.12" y="-887.12" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -838,7 +838,7 @@
 <!-- Node24 -->
 <g id="Node000024" class="node">
 <title>Node24</title>
-<g id="a_Node000024"><a xlink:href="structArray.html" target="_top" xlink:title="Conteúdo de um array (JVMS §2.4).">
+<g id="a_Node000024"><a xlink:href="structArray.html" target="_top" xlink:title="Conteúdo de um array.">
 <polygon fill="white" stroke="none" points="575.5,-674.38 505.75,-674.38 505.75,-569.88 575.5,-569.88 575.5,-674.38"/>
 <text xml:space="preserve" text-anchor="start" x="527.5" y="-660.88" font-family="Helvetica,sans-Serif" font-size="10.00">Array</text>
 <text xml:space="preserve" text-anchor="start" x="509.75" y="-644.12" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -870,7 +870,7 @@
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="structText.html" target="_top" xlink:title="Conteúdo de uma String ou de um StringBuilder/StringBuffer (D22).">
+<g id="a_Node000025"><a xlink:href="structText.html" target="_top" xlink:title="Conteúdo de uma String ou de um StringBuilder/StringBuffer.">
 <polygon fill="white" stroke="none" points="644.12,-657.62 593.12,-657.62 593.12,-586.62 644.12,-586.62 644.12,-657.62"/>
 <text xml:space="preserve" text-anchor="start" x="608.5" y="-644.12" font-family="Helvetica,sans-Serif" font-size="10.00">Text</text>
 <text xml:space="preserve" text-anchor="start" x="597.12" y="-627.38" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>

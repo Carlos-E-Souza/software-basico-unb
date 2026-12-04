@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Conteúdo de uma String ou de um StringBuilder/StringBuffer (D22).">
+<g id="a_Node000001"><a xlink:title="Conteúdo de uma String ou de um StringBuilder/StringBuffer.">
 <polygon fill="#999999" stroke="none" points="51,-71 0,-71 0,0 51,0 51,-71"/>
 <text xml:space="preserve" text-anchor="start" x="15.38" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">Text</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>

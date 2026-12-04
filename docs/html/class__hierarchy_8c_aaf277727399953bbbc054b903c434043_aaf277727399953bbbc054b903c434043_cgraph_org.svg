@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Procura um método subindo a hierarquia (D19).">
+<g id="a_Node000001"><a xlink:title="Procura um método subindo a hierarquia.">
 <polygon fill="#999999" stroke="#666666" points="106.75,-39.75 0,-39.75 0,-19 106.75,-19 106.75,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="53.38" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">class_find_method</text>
 </a>

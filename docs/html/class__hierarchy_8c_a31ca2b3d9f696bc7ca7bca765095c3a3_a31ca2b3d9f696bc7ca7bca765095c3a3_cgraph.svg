@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Procura um campo estático na classe, nas superinterfaces e nas superclasses (JVMS §5....">
+<g id="a_Node000001"><a xlink:title="Procura um campo estático na classe, nas superinterfaces e nas superclasses.">
 <polygon fill="#999999" stroke="#666666" points="96.25,-483.73 0,-483.73 0,-462.98 96.25,-462.98 96.25,-483.73"/>
 <text xml:space="preserve" text-anchor="middle" x="48.12" y="-470.23" font-family="Helvetica,sans-Serif" font-size="10.00">class_find_static</text>
 </a>
@@ -2582,7 +2582,7 @@ var sectionId = 'dynsection-0';
 <!-- Node68 -->
 <g id="Node000068" class="node">
 <title>Node68</title>
-<g id="a_Node000068"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000068"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="1332.25,-218.73 1233.75,-218.73 1233.75,-197.98 1332.25,-197.98 1332.25,-218.73"/>
 <text xml:space="preserve" text-anchor="middle" x="1283" y="-205.23" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -2654,7 +2654,7 @@ var sectionId = 'dynsection-0';
 <!-- Node71 -->
 <g id="Node000071" class="node">
 <title>Node71</title>
-<g id="a_Node000071"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000071"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="1491.5,-143.73 1390.75,-143.73 1390.75,-122.98 1491.5,-122.98 1491.5,-143.73"/>
 <text xml:space="preserve" text-anchor="middle" x="1441.12" y="-130.23" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>

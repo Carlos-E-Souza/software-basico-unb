@@ -4,7 +4,7 @@
  *
  * @details A JVM é uma máquina de 32 bits: slots da pilha de operandos e das
  * variáveis locais, referências e `returnAddress` ocupam 32 bits. O projeto
- * é compilado com `-m32` (requisito R10) para que um ponteiro de C caiba em
+ * é compilado com `-m32` para que um ponteiro de C caiba em
  * um slot. Este header faz a compilação falhar se isso não for verdade, por
  * exemplo quando alguém compila sem `-m32`.
  */

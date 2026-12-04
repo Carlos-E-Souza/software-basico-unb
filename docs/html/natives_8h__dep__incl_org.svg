@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Classes e métodos nativos da biblioteca simulada em C (D7, D23): Object, String, StringBuilder/String...">
+<g id="a_Node000001"><a xlink:title="Classes e métodos nativos da biblioteca simulada em C: Object, String, StringBuilder/StringBuffer,...">
 <polygon fill="#999999" stroke="#666666" points="622.25,-77.5 504.25,-77.5 504.25,-56.75 622.25,-56.75 622.25,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="563.25" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/natives.h</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="native__object_8c.html" target="_top" xlink:title="Métodos nativos de java/lang/Object e de java/lang/Throwable (herdados por todas as exceções,...">
+<g id="a_Node000004"><a xlink:href="native__object_8c.html" target="_top" xlink:title="Métodos nativos de java/lang/Object e de java/lang/Throwable (herdados por todas as exceções).">
 <polygon fill="white" stroke="#666666" points="416.38,-20.75 290.12,-20.75 290.12,0 416.38,0 416.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="353.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/native_object.c</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="native__print_8c.html" target="_top" xlink:title="Simulação de System.out.print/println (java/io/PrintStream) para todos os tipos (I&#45;05,...">
+<g id="a_Node000005"><a xlink:href="native__print_8c.html" target="_top" xlink:title="Simulação de System.out.print/println (java/io/PrintStream) para todos os tipos.">
 <polygon fill="white" stroke="#666666" points="553.62,-20.75 434.88,-20.75 434.88,0 553.62,0 553.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="494.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/native_print.c</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="natives_8c.html" target="_top" xlink:title="Tabela das classes nativas {nome, superclasse} (D7, D23), preparação dessas classes e busca de método...">
+<g id="a_Node000008"><a xlink:href="natives_8c.html" target="_top" xlink:title="Tabela das classes nativas {nome, superclasse}, preparação dessas classes e busca de métodos nativos.">
 <polygon fill="white" stroke="#666666" points="943.38,-20.75 847.12,-20.75 847.12,0 943.38,0 943.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="895.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/natives.c</text>
 </a>
@@ -146,7 +146,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="vm_8c.html" target="_top" xlink:title="Estado da VM, erros fatais, lançamento de exceções nativas e execução do main (I&#45;03,...">
+<g id="a_Node000009"><a xlink:href="vm_8c.html" target="_top" xlink:title="Estado da VM, erros fatais, lançamento de exceções nativas e execução do main.">
 <polygon fill="white" stroke="#666666" points="1037.25,-20.75 961.25,-20.75 961.25,0 1037.25,0 1037.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="999.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/vm.c</text>
 </a>

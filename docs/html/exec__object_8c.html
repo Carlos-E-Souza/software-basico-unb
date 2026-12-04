@@ -93,7 +93,7 @@ $(function(){initNavTree('exec__object_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Objetos e campos: <span class="tt">new</span>, <span class="tt">getfield</span>, <span class="tt">putfield</span>, <span class="tt">getstatic</span>, <span class="tt">putstatic</span>, <span class="tt">instanceof</span>, <span class="tt">checkcast</span>, <span class="tt">athrow</span>, <span class="tt">monitorenter</span> e <span class="tt">monitorexit</span> (I-06, I-09, I-10).  
+<p>Objetos e campos: <span class="tt">new</span>, <span class="tt">getfield</span>, <span class="tt">putfield</span>, <span class="tt">getstatic</span>, <span class="tt">putstatic</span>, <span class="tt">instanceof</span>, <span class="tt">checkcast</span>, <span class="tt">athrow</span>, <span class="tt">monitorenter</span> e <span class="tt">monitorexit</span>.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &lt;string.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="constant__pool_8h_source.html">classfile/constant_pool.h</a>&quot;</code><br />
@@ -136,13 +136,13 @@ Funções</h2></td></tr>
 <tr class="memitem:a6b7440b4d2dd997f8f6d5e0d2af7c6a0" id="r_a6b7440b4d2dd997f8f6d5e0d2af7c6a0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a6b7440b4d2dd997f8f6d5e0d2af7c6a0.html#a6b7440b4d2dd997f8f6d5e0d2af7c6a0">op_athrow</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
 <tr class="memdesc:a6b7440b4d2dd997f8f6d5e0d2af7c6a0"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">athrow</span>: lança a exceção do topo da pilha.  <br /></td></tr>
 <tr class="memitem:a8b8096824f3d3f040e8acd9027f15cf4" id="r_a8b8096824f3d3f040e8acd9027f15cf4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a8b8096824f3d3f040e8acd9027f15cf4.html#a8b8096824f3d3f040e8acd9027f15cf4">op_monitor</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
-<tr class="memdesc:a8b8096824f3d3f040e8acd9027f15cf4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">monitorenter</span>/<span class="tt">monitorexit</span>: sem efeito (monothread, D9).  <br /></td></tr>
+<tr class="memdesc:a8b8096824f3d3f040e8acd9027f15cf4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">monitorenter</span>/<span class="tt">monitorexit</span>: sem efeito (monothread).  <br /></td></tr>
 <tr class="memitem:a4747bc07b893c50e8af06b80eeb1e065" id="r_a4747bc07b893c50e8af06b80eeb1e065"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__object_8c_a4747bc07b893c50e8af06b80eeb1e065.html#a4747bc07b893c50e8af06b80eeb1e065">exec_object_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
 <tr class="memdesc:a4747bc07b893c50e8af06b80eeb1e065"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com objetos, campos, tipos, <span class="tt">athrow</span> e monitores (<a class="el" href="exec__object_8c.html" title="Objetos e campos: new, getfield, putfield, getstatic, putstatic, instanceof, checkcast,...">exec_object.c</a>).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Objetos e campos: <span class="tt">new</span>, <span class="tt">getfield</span>, <span class="tt">putfield</span>, <span class="tt">getstatic</span>, <span class="tt">putstatic</span>, <span class="tt">instanceof</span>, <span class="tt">checkcast</span>, <span class="tt">athrow</span>, <span class="tt">monitorenter</span> e <span class="tt">monitorexit</span> (I-06, I-09, I-10). </p>
-<p>Campos são localizados por nome + descritor subindo a hierarquia a cada execução (D19, D21). Os monitores não têm efeito (sem threads, D9). </p>
+<div class="textblock"><p>Objetos e campos: <span class="tt">new</span>, <span class="tt">getfield</span>, <span class="tt">putfield</span>, <span class="tt">getstatic</span>, <span class="tt">putstatic</span>, <span class="tt">instanceof</span>, <span class="tt">checkcast</span>, <span class="tt">athrow</span>, <span class="tt">monitorenter</span> e <span class="tt">monitorexit</span>. </p>
+<p>Campos são localizados por nome + descritor subindo a hierarquia a cada execução. Os monitores não têm efeito (sem threads). </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="exec__object_8c_source.html">exec_object.c</a>.</p>
 </div></div><!-- contents -->

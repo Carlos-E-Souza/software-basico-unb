@@ -1,7 +1,7 @@
 /**
  * @file heap.c
  * @brief Heap da VM: criação de objetos, arrays e strings; lista de
- *        alocações liberada no fim da execução (D8, sem GC).
+ *        alocações liberada no fim da execução (sem GC).
  */
 #include <stdlib.h>
 #include <string.h>

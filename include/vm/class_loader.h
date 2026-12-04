@@ -1,10 +1,10 @@
 /**
  * @file class_loader.h
  * @brief Carregador de classes (do usuário e nativas), inicialização
- *        (`<clinit>`) e consultas à hierarquia (I-02, I-06, D19).
+ *        (`<clinit>`) e consultas à hierarquia.
  *
  * @details As classes ficam em uma lista ligada; toda busca é linear por
- * nome, sem *cache* nem *vtable* (D19). Métodos e campos são procurados
+ * nome, sem *cache* nem *vtable*. Métodos e campos são procurados
  * subindo a hierarquia a cada uso.
  */
 #ifndef JVM_CLASS_LOADER_H
@@ -49,7 +49,7 @@ RuntimeClass *class_load(Vm *vm, const char *name);
 RuntimeClass *class_define(Vm *vm, ClassFile *class_file);
 
 /**
- * @brief Inicializa a classe na primeira utilização ativa (JVMS §5.5).
+ * @brief Inicializa a classe na primeira utilização ativa.
  *
  * @details **Algoritmo:** se a classe já foi (ou está sendo) inicializada,
  * não faz nada; senão marca "inicializando", inicializa a superclasse e
@@ -72,7 +72,7 @@ bool class_initialize(Vm *vm, RuntimeClass *class_ref);
 void class_free_all(Vm *vm);
 
 /**
- * @brief Procura um método subindo a hierarquia (D19).
+ * @brief Procura um método subindo a hierarquia.
  *
  * @details **Algoritmo:** para cada classe, da inicial até `Object`:
  * procura nome + descritor nos métodos do `.class` ou, se a classe for
@@ -103,7 +103,7 @@ const Field *class_find_field(const RuntimeClass *class_ref, const char *name,
 
 /**
  * @brief Procura um campo estático na classe, nas superinterfaces e nas
- *        superclasses (JVMS §5.4.3.2).
+ *        superclasses.
  *
  * @details **Algoritmo:** compara nome e descritor com os estáticos da
  * classe; depois procura nas interfaces (carregando-as) e na superclasse.
@@ -134,7 +134,7 @@ bool class_is_assignable(Vm *vm, const RuntimeClass *class_ref, const char *targ
 
 /**
  * @brief Indica se um objeto é instância de um tipo (`instanceof`,
- *        `checkcast`, `catch`), incluindo arrays (JVMS §6.5 checkcast).
+ *        `checkcast`, `catch`), incluindo arrays.
  *
  * @details **Algoritmo:** objetos usam class_is_assignable(); arrays são
  * atribuíveis a `java/lang/Object` e a arrays de mesmo tipo primitivo ou

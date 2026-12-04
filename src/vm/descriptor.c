@@ -1,7 +1,7 @@
 /**
  * @file descriptor.c
- * @brief Leitura de descritores de campos e métodos (JVMS §4.3), usada para
- *        contar argumentos e tipos de retorno nas invocações (I-05, D6).
+ * @brief Leitura de descritores de campos e métodos, usada para
+ *        contar argumentos e tipos de retorno nas invocações.
  */
 #include <string.h>
 

@@ -308,7 +308,7 @@
 <!-- Node43 -->
 <g id="Node000043" class="node">
 <title>Node43</title>
-<g id="a_Node000043"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000043"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="2000.38,-1083.38 1901.88,-1083.38 1901.88,-1062.62 2000.38,-1062.62 2000.38,-1083.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1951.12" y="-1069.88" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -326,7 +326,7 @@
 <!-- Node50 -->
 <g id="Node000050" class="node">
 <title>Node50</title>
-<g id="a_Node000050"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa (D23) com mensagem opcional.">
+<g id="a_Node000050"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa com mensagem opcional.">
 <polygon fill="white" stroke="#666666" points="1687.5,-619.38 1597.25,-619.38 1597.25,-598.62 1687.5,-598.62 1687.5,-619.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1642.38" y="-605.88" font-family="Helvetica,sans-Serif" font-size="10.00">vm_throw_new</text>
 </a>
@@ -416,7 +416,7 @@
 <!-- Node36 -->
 <g id="Node000036" class="node">
 <title>Node36</title>
-<g id="a_Node000036"><a xlink:href="class__hierarchy_8c_aa398ab9d47023fab87b578e2473e4656.html#aa398ab9d47023fab87b578e2473e4656" target="_top" xlink:title="Indica se um objeto é instância de um tipo (instanceof, checkcast, catch), incluindo arrays (JVMS §6....">
+<g id="a_Node000036"><a xlink:href="class__hierarchy_8c_aa398ab9d47023fab87b578e2473e4656.html#aa398ab9d47023fab87b578e2473e4656" target="_top" xlink:title="Indica se um objeto é instância de um tipo (instanceof, checkcast, catch), incluindo arrays.">
 <polygon fill="white" stroke="#666666" points="1541.75,-315.38 1435.75,-315.38 1435.75,-294.62 1541.75,-294.62 1541.75,-315.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1488.75" y="-301.88" font-family="Helvetica,sans-Serif" font-size="10.00">object_is_instance</text>
 </a>
@@ -497,7 +497,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa (JVMS §5.5).">
+<g id="a_Node000012"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa.">
 <polygon fill="white" stroke="#666666" points="641.75,-276.38 553.75,-276.38 553.75,-255.62 641.75,-255.62 641.75,-276.38"/>
 <text xml:space="preserve" text-anchor="middle" x="597.75" y="-262.88" font-family="Helvetica,sans-Serif" font-size="10.00">class_initialize</text>
 </a>
@@ -650,7 +650,7 @@
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca, D19).">
+<g id="a_Node000019"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca).">
 <polygon fill="white" stroke="#666666" points="336.75,-144.38 239.75,-144.38 239.75,-123.62 336.75,-123.62 336.75,-144.38"/>
 <text xml:space="preserve" text-anchor="middle" x="288.25" y="-130.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokevirtual</text>
 </a>
@@ -713,7 +713,7 @@
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes, I&#45;10).">
+<g id="a_Node000017"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes).">
 <polygon fill="white" stroke="#666666" points="933.25,-687.38 823.5,-687.38 823.5,-666.62 933.25,-666.62 933.25,-687.38"/>
 <text xml:space="preserve" text-anchor="middle" x="878.38" y="-673.88" font-family="Helvetica,sans-Serif" font-size="10.00">interpreter_handler</text>
 </a>
@@ -1038,7 +1038,7 @@
 <!-- Node41 -->
 <g id="Node000041" class="node">
 <title>Node41</title>
-<g id="a_Node000041"><a xlink:href="class__hierarchy_8c_a31ca2b3d9f696bc7ca7bca765095c3a3.html#a31ca2b3d9f696bc7ca7bca765095c3a3" target="_top" xlink:title="Procura um campo estático na classe, nas superinterfaces e nas superclasses (JVMS §5....">
+<g id="a_Node000041"><a xlink:href="class__hierarchy_8c_a31ca2b3d9f696bc7ca7bca765095c3a3.html#a31ca2b3d9f696bc7ca7bca765095c3a3" target="_top" xlink:title="Procura um campo estático na classe, nas superinterfaces e nas superclasses.">
 <polygon fill="white" stroke="#666666" points="1844.5,-200.38 1748.25,-200.38 1748.25,-179.62 1844.5,-179.62 1844.5,-200.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1796.38" y="-186.88" font-family="Helvetica,sans-Serif" font-size="10.00">class_find_static</text>
 </a>
@@ -1452,7 +1452,7 @@
 <!-- Node65 -->
 <g id="Node000065" class="node">
 <title>Node65</title>
-<g id="a_Node000065"><a xlink:href="exec__object_8c_a8b8096824f3d3f040e8acd9027f15cf4.html#a8b8096824f3d3f040e8acd9027f15cf4" target="_top" xlink:title="monitorenter/monitorexit: sem efeito (monothread, D9).">
+<g id="a_Node000065"><a xlink:href="exec__object_8c_a8b8096824f3d3f040e8acd9027f15cf4.html#a8b8096824f3d3f040e8acd9027f15cf4" target="_top" xlink:title="monitorenter/monitorexit: sem efeito (monothread).">
 <polygon fill="white" stroke="#666666" points="1524.5,-581.38 1453,-581.38 1453,-560.62 1524.5,-560.62 1524.5,-581.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1488.75" y="-567.88" font-family="Helvetica,sans-Serif" font-size="10.00">op_monitor</text>
 </a>

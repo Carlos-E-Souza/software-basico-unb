@@ -93,7 +93,7 @@ $(function(){initNavTree('exec__array_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Arrays: <span class="tt">newarray</span>, <span class="tt">anewarray</span>, <span class="tt">multianewarray</span>, <span class="tt">arraylength</span>, <span class="tt">*aload</span> e <span class="tt">*astore</span> de todos os tipos (I-07).  
+<p>Arrays: <span class="tt">newarray</span>, <span class="tt">anewarray</span>, <span class="tt">multianewarray</span>, <span class="tt">arraylength</span>, <span class="tt">*aload</span> e <span class="tt">*astore</span> de todos os tipos.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
@@ -135,7 +135,7 @@ Funções</h2></td></tr>
 <tr class="memitem:ae26e315676cfb054123d2fe67068f366" id="r_ae26e315676cfb054123d2fe67068f366"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__array_8c_ae26e315676cfb054123d2fe67068f366.html#ae26e315676cfb054123d2fe67068f366">op_astore</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
 <tr class="memdesc:ae26e315676cfb054123d2fe67068f366"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">iastore</span>, <span class="tt">lastore</span>, <span class="tt">fastore</span>, <span class="tt">dastore</span>, <span class="tt">aastore</span>, <span class="tt">bastore</span>, <span class="tt">castore</span>, <span class="tt">sastore</span>.  <br /></td></tr>
 <tr class="memitem:a872692ef6bab162677bb25641acb4e07" id="r_a872692ef6bab162677bb25641acb4e07"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__array_8c_a872692ef6bab162677bb25641acb4e07.html#a872692ef6bab162677bb25641acb4e07">exec_array_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
-<tr class="memdesc:a872692ef6bab162677bb25641acb4e07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com as instruções de arrays (<a class="el" href="exec__array_8c.html" title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos (I-07).">exec_array.c</a>).  <br /></td></tr>
+<tr class="memdesc:a872692ef6bab162677bb25641acb4e07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com as instruções de arrays (<a class="el" href="exec__array_8c.html" title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos.">exec_array.c</a>).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variáveis</h2></td></tr>
@@ -143,8 +143,8 @@ Variáveis</h2></td></tr>
 <tr class="memdesc:a4b1c6a2d6bb6fa0e4470c7616a604259"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipos dos elementos das famílias <span class="tt">*aload</span>/<span class="tt">*astore</span>, na ordem dos opcodes.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Arrays: <span class="tt">newarray</span>, <span class="tt">anewarray</span>, <span class="tt">multianewarray</span>, <span class="tt">arraylength</span>, <span class="tt">*aload</span> e <span class="tt">*astore</span> de todos os tipos (I-07). </p>
-<p>Cada array guarda os elementos com o tamanho real do tipo (<span class="tt">byte</span>/<span class="tt">boolean</span> = 1 byte, <span class="tt">char</span>/<span class="tt">short</span> = 2, <span class="tt">int</span>/<span class="tt">float</span>/referência = 4, <span class="tt">long</span>/<span class="tt">double</span> = 8). O acesso confere <span class="tt">null</span>, os limites e se a instrução combina com o tipo do array (I-10). </p>
+<div class="textblock"><p>Arrays: <span class="tt">newarray</span>, <span class="tt">anewarray</span>, <span class="tt">multianewarray</span>, <span class="tt">arraylength</span>, <span class="tt">*aload</span> e <span class="tt">*astore</span> de todos os tipos. </p>
+<p>Cada array guarda os elementos com o tamanho real do tipo (<span class="tt">byte</span>/<span class="tt">boolean</span> = 1 byte, <span class="tt">char</span>/<span class="tt">short</span> = 2, <span class="tt">int</span>/<span class="tt">float</span>/referência = 4, <span class="tt">long</span>/<span class="tt">double</span> = 8). O acesso confere <span class="tt">null</span>, os limites e se a instrução combina com o tipo do array. </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="exec__array_8c_source.html">exec_array.c</a>.</p>
 </div></div><!-- contents -->

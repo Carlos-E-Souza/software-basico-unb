@@ -1,12 +1,11 @@
 /**
  * @file exec_invoke.c
  * @brief Invocação de métodos: `invokevirtual`, `invokespecial`,
- *        `invokestatic`, `invokeinterface` e `invokedynamic` (sem suporte,
- *        D9) (I-05, I-06).
+ *        `invokestatic`, `invokeinterface` e `invokedynamic` (sem suporte).
  *
  * @details `invokevirtual` e `invokeinterface` usam a mesma busca: sobem a
- * hierarquia a partir da classe real do objeto procurando nome + descritor
- * (D19). `invokestatic` e `invokespecial` procuram a partir da classe do
+ * hierarquia a partir da classe real do objeto procurando nome + descritor.
+ * `invokestatic` e `invokespecial` procuram a partir da classe do
  * `Methodref`.
  */
 #include "classfile/constant_pool.h"
@@ -27,7 +26,7 @@ typedef enum InvokeKind {
  *
  * @details **Algoritmo:** o receptor (se houver) e cada parâmetro de tipo
  * referência devem ter etiqueta #TAG_REF; isso garante que nenhum inteiro
- * chegue a um método como ponteiro (I-10).
+ * chegue a um método como ponteiro.
  *
  * @param[in] descriptor   Descritor do método.
  * @param[in] tags         Etiquetas dos argumentos.
@@ -171,7 +170,7 @@ static void invoke(Frame *frame, InvokeKind kind)
 }
 
 /**
- * @brief `invokevirtual` e `invokeinterface` (mesma busca, D19).
+ * @brief `invokevirtual` e `invokeinterface` (mesma busca).
  * @details **Algoritmo:** invoke() com #INVOKE_VIRTUAL.
  * @param[in,out] frame Frame.
  */
@@ -201,13 +200,13 @@ static void op_invokestatic(Frame *frame)
 }
 
 /**
- * @brief `invokedynamic`: fora do escopo (D9), erro fatal.
+ * @brief `invokedynamic`: fora do escopo, erro fatal.
  * @details **Algoritmo:** vm_fatal() com a mensagem "não suportado".
  * @param[in,out] frame Frame.
  */
 static void op_invokedynamic(Frame *frame)
 {
-    vm_fatal(frame->vm, "invokedynamic nao suportado (lambdas e afins estao fora do escopo, D9)");
+    vm_fatal(frame->vm, "invokedynamic nao suportado (lambdas e afins estao fora do escopo)");
 }
 
 void exec_invoke_register(OpcodeHandler *table)

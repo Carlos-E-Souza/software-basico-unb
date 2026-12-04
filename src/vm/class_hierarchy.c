@@ -2,7 +2,7 @@
  * @file class_hierarchy.c
  * @brief Consultas à hierarquia de classes: inicialização (`<clinit>`),
  *        busca de métodos e campos e compatibilidade de tipos
- *        (I-02, I-06, D19: busca linear, sem *cache* nem *vtable*).
+ *        (busca linear, sem *cache* nem *vtable*).
  */
 #include <string.h>
 

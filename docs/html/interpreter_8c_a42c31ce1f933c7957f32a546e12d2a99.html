@@ -117,10 +117,10 @@ $(function(){initNavTree('interpreter_8c_a42c31ce1f933c7957f32a546e12d2a99.html'
 </div><div class="memdoc">
 
 <p>Procura, no método do frame, o tratador da exceção pendente. </p>
-<p><b>Algoritmo (JVMS §2.10):</b> percorre a <span class="tt">exception_table</span> em ordem; a primeira entrada cuja faixa <span class="tt">[start_pc, end_pc)</span> contém <code class="param">pc</code> e cujo <span class="tt">catch_type</span> é 0 (<span class="tt">finally</span>) ou uma superclasse da exceção é escolhida: esvazia a pilha, empilha a exceção e desvia para <span class="tt">handler_pc</span>.</p>
+<p><b>Algoritmo:</b> percorre a <span class="tt">exception_table</span> em ordem; a primeira entrada cuja faixa <span class="tt">[start_pc, end_pc)</span> contém <code class="param">pc</code> e cujo <span class="tt">catch_type</span> é 0 (<span class="tt">finally</span>) ou uma superclasse da exceção é escolhida: esvazia a pilha, empilha a exceção e desvia para <span class="tt">handler_pc</span>.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução (JVMS §2.6).">Frame</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">pc</td><td>Offset da instrução que lançou a exceção. </td></tr>
   </table>
   </dd>

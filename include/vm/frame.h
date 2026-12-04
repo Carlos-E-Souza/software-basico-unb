@@ -1,11 +1,11 @@
 /**
  * @file frame.h
  * @brief Frames: criação, pilha de operandos (cat. 1 e cat. 2), variáveis
- *        locais e leitura dos operandos do bytecode (I-01, D6).
+ *        locais e leitura dos operandos do bytecode.
  *
  * @details Toda operação inválida (pilha cheia/vazia, local fora de
  * `max_locals`, referência esperada e não encontrada) é um erro fatal
- * (vm_fatal()), nunca um acesso fora da memória (I-10). Depois de um erro
+ * (vm_fatal()), nunca um acesso fora da memória. Depois de um erro
  * fatal as funções devolvem 0/NULL e o laço do interpretador para.
  */
 #ifndef JVM_FRAME_H
@@ -128,7 +128,7 @@ void frame_push_double(Frame *frame, double value);
 double frame_pop_double(Frame *frame);
 
 /**
- * @brief Empilha uma referência (ponteiro de 32 bits, D6).
+ * @brief Empilha uma referência (ponteiro de 32 bits).
  * @details **Algoritmo:** grava o ponteiro no slot com etiqueta #TAG_REF.
  * @param[in,out] frame Frame.
  * @param[in]     ref   Objeto ou NULL.

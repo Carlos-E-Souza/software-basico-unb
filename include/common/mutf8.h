@@ -3,7 +3,7 @@
  * @brief Validação e decodificação de UTF-8 modificado (MUTF-8) da JVM.
  *
  * @details As strings do pool de constantes (`CONSTANT_Utf8`) usam o
- * "UTF-8 modificado" da especificação Java (JVMS §4.4.7):
+ * "UTF-8 modificado" da especificação Java:
  * - o caractere U+0000 é codificado em dois bytes (`C0 80`), logo nunca há
  *   byte zero na string;
  * - caracteres fora do plano básico são codificados como dois *surrogates*

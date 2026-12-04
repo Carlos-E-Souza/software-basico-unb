@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Procura um campo estático na classe, nas superinterfaces e nas superclasses (JVMS §5....">
+<g id="a_Node000001"><a xlink:title="Procura um campo estático na classe, nas superinterfaces e nas superclasses.">
 <polygon fill="#999999" stroke="#666666" points="1437.5,-393.12 1341.25,-393.12 1341.25,-372.38 1437.5,-372.38 1437.5,-393.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1389.38" y="-379.62" font-family="Helvetica,sans-Serif" font-size="10.00">class_find_static</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes, I&#45;10).">
+<g id="a_Node000005"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes).">
 <polygon fill="white" stroke="#666666" points="933.25,-336.12 823.5,-336.12 823.5,-315.38 933.25,-315.38 933.25,-336.12"/>
 <text xml:space="preserve" text-anchor="middle" x="878.38" y="-322.62" font-family="Helvetica,sans-Serif" font-size="10.00">interpreter_handler</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa (JVMS §5.5).">
+<g id="a_Node000008"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa.">
 <polygon fill="white" stroke="#666666" points="641.75,-242.12 553.75,-242.12 553.75,-221.38 641.75,-221.38 641.75,-242.12"/>
 <text xml:space="preserve" text-anchor="middle" x="597.75" y="-228.62" font-family="Helvetica,sans-Serif" font-size="10.00">class_initialize</text>
 </a>
@@ -290,7 +290,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca, D19).">
+<g id="a_Node000013"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca).">
 <polygon fill="white" stroke="#666666" points="336.75,-260.12 239.75,-260.12 239.75,-239.38 336.75,-239.38 336.75,-260.12"/>
 <text xml:space="preserve" text-anchor="middle" x="288.25" y="-246.62" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokevirtual</text>
 </a>

@@ -1,6 +1,6 @@
 /**
  * @file cp_info.h
- * @brief Estruturas das entradas do pool de constantes (`cp_info`, JVMS §4.4).
+ * @brief Estruturas das entradas do pool de constantes (`cp_info`).
  *
  * @details Incluído por class_file.h. As funções de leitura e consulta do
  * pool estão em constant_pool.h.

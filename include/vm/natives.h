@@ -1,10 +1,10 @@
 /**
  * @file natives.h
- * @brief Classes e métodos nativos da biblioteca simulada em C (D7, D23):
+ * @brief Classes e métodos nativos da biblioteca simulada em C:
  *        `Object`, `String`, `StringBuilder`/`StringBuffer`, `System.out`/
  *        `PrintStream`, `Throwable` e as exceções padrão.
  *
- * @details Nenhum `.class` da biblioteca é lido (R2). As classes nativas são
+ * @details Nenhum `.class` da biblioteca é lido. As classes nativas são
  * linhas de uma tabela `{nome, superclasse}` e os métodos, linhas de uma
  * tabela `{classe, método, descritor, função}` (natives.c).
  */
@@ -13,7 +13,7 @@
 
 #include "vm/runtime.h"
 
-/** @brief Nome do campo de mensagem de `Throwable` (D23). */
+/** @brief Nome do campo de mensagem de `Throwable`. */
 #define THROWABLE_MESSAGE_FIELD "detailMessage"
 
 /**
@@ -86,7 +86,7 @@ Text *natives_text(Vm *vm, Object *object);
  * @brief Acrescenta unidades UTF-16 ao fim de um texto.
  *
  * @details **Algoritmo:** realoca o vetor com o novo tamanho (sem
- * capacidade extra, D17) e copia as unidades.
+ * capacidade extra) e copia as unidades.
  *
  * @param[in,out] vm     Máquina virtual.
  * @param[in,out] text   Texto de destino.
@@ -118,7 +118,7 @@ void natives_write_utf16(FILE *out, const uint16_t *chars, int32_t length);
  */
 Field *natives_message_field(Object *exception);
 
-/** @brief Linha da tabela de métodos nativos `{classe, método, descritor, função}` (D7). */
+/** @brief Linha da tabela de métodos nativos `{classe, método, descritor, função}`. */
 typedef struct NativeEntry {
     const char *class_name; /**< Classe nativa. */
     const char *name;       /**< Nome do método. */

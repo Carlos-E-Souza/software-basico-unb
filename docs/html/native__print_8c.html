@@ -93,7 +93,7 @@ $(function(){initNavTree('native__print_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Simulação de <span class="tt">System.out.print</span>/<span class="tt"><a class="el" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8" title="PrintStream.println()V e PrintStream.println(x)V.">println</a></span> (<span class="tt">java/io/PrintStream</span>) para todos os tipos (I-05, I-08).  
+<p>Simulação de <span class="tt">System.out.print</span>/<span class="tt"><a class="el" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8" title="PrintStream.println()V e PrintStream.println(x)V.">println</a></span> (<span class="tt">java/io/PrintStream</span>) para todos os tipos.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="interpreter_8h_source.html">vm/interpreter.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="natives_8h_source.html">vm/natives.h</a>&quot;</code><br />
@@ -122,10 +122,10 @@ Funções</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variáveis</h2></td></tr>
 <tr class="memitem:a0460f333e39f2fc684034a30177d8c68" id="r_a0460f333e39f2fc684034a30177d8c68"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structNativeEntry.html">NativeEntry</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="native__print_8c_a0460f333e39f2fc684034a30177d8c68.html#a0460f333e39f2fc684034a30177d8c68">native_print_methods</a> []</td></tr>
-<tr class="memdesc:a0460f333e39f2fc684034a30177d8c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nativos de <span class="tt">PrintStream</span> (<a class="el" href="native__print_8c.html" title="Simulação de System.out.print/println (java/io/PrintStream) para todos os tipos (I-05,...">native_print.c</a>), terminada por <span class="tt">{NULL}</span>.  <br /></td></tr>
+<tr class="memdesc:a0460f333e39f2fc684034a30177d8c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nativos de <span class="tt">PrintStream</span> (<a class="el" href="native__print_8c.html" title="Simulação de System.out.print/println (java/io/PrintStream) para todos os tipos.">native_print.c</a>), terminada por <span class="tt">{NULL}</span>.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Simulação de <span class="tt">System.out.print</span>/<span class="tt"><a class="el" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8" title="PrintStream.println()V e PrintStream.println(x)V.">println</a></span> (<span class="tt">java/io/PrintStream</span>) para todos os tipos (I-05, I-08). </p>
+<div class="textblock"><p>Simulação de <span class="tt">System.out.print</span>/<span class="tt"><a class="el" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8" title="PrintStream.println()V e PrintStream.println(x)V.">println</a></span> (<span class="tt">java/io/PrintStream</span>) para todos os tipos. </p>
 <p>O texto de cada valor vem de <a class="el" href="native__text_8c_a2b51837d2bb16aa0ab3358289054e3e5.html#a2b51837d2bb16aa0ab3358289054e3e5" title="Converte um valor qualquer para String (como String.valueOf).">natives_to_string()</a> (as mesmas regras de <span class="tt">String.valueOf</span>), e é escrito em UTF-8 em <span class="tt">vm-&gt;out</span>. </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="native__print_8c_source.html">native_print.c</a>.</p>

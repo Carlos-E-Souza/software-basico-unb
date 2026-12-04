@@ -2,7 +2,7 @@
  * @file test_vm_exec.c
  * @brief Testes unitários de instruções isoladas: todas as formas de
  *        `dup*`/`pop*`/`swap`, casos-limite da aritmética e das conversões,
- *        `jsr`/`ret` montado à mão e `wide` (I-03, I-04, I-05, D10).
+ *        `jsr`/`ret` montado à mão e `wide`.
  *
  * @details Cada teste monta um bytecode pequeno, executa-o com
  * interpreter_step() em um frame sem classe e confere a pilha.
@@ -80,7 +80,7 @@ static void check_stack_op(uint8_t opcode, const char *expected)
     finish(&env);
 }
 
-/** @brief Formas de categoria 1 de `pop`, `pop2`, `dup*` e `swap` (JVMS §6.5). */
+/** @brief Formas de categoria 1 de `pop`, `pop2`, `dup*` e `swap`. */
 static void test_stack_ops_cat1(void)
 {
     check_stack_op(0x57, "012");     /* pop */
@@ -239,7 +239,7 @@ static void test_conversions(void)
     check_int(dcmpg, sizeof dcmpg, 1);
 }
 
-/** @brief `jsr`/`ret` montado à mão (D10) e `wide iinc`/`wide iload`. */
+/** @brief `jsr`/`ret` montado à mão e `wide iinc`/`wide iload`. */
 static void test_jsr_ret_wide(void)
 {
     /* 0: jsr +8 ; 3: iconst_2 ; 4: goto +7 ; 7: nop ; 8: astore_1 ; 9: ret 1 ; 11: nop */
@@ -258,7 +258,7 @@ static void test_jsr_ret_wide(void)
     check_int(wide, sizeof wide, 1000);
 }
 
-/** @brief Desvio para fora do código e opcode inválido são erros fatais (I-10). */
+/** @brief Desvio para fora do código e opcode inválido são erros fatais. */
 static void test_invalid_code(void)
 {
     static const uint8_t jump_out[] = {0xA7, 0x00, 0x10, 0x00};

@@ -90,7 +90,7 @@ var sectionId = 'dynsection-0';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structRuntimeClass.html" target="_top" xlink:title="Classe carregada (do usuário ou nativa, D7).">
+<g id="a_Node000002"><a xlink:href="structRuntimeClass.html" target="_top" xlink:title="Classe carregada (do usuário ou nativa).">
 <polygon fill="white" stroke="none" points="775.88,-280.5 688.12,-280.5 688.12,-159.25 775.88,-159.25 775.88,-280.5"/>
 <text xml:space="preserve" text-anchor="start" x="698.25" y="-267" font-family="Helvetica,sans-Serif" font-size="10.00">RuntimeClass</text>
 <text xml:space="preserve" text-anchor="start" x="692.12" y="-250.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -742,7 +742,7 @@ var sectionId = 'dynsection-0';
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="structField.html" target="_top" xlink:title="Campo de instância ou estático: nome, descritor e valor (D21).">
+<g id="a_Node000021"><a xlink:href="structField.html" target="_top" xlink:title="Campo de instância ou estático: nome, descritor e valor.">
 <polygon fill="white" stroke="none" points="907.5,-515.12 838.5,-515.12 838.5,-427.38 907.5,-427.38 907.5,-515.12"/>
 <text xml:space="preserve" text-anchor="start" x="861.38" y="-501.62" font-family="Helvetica,sans-Serif" font-size="10.00">Field</text>
 <text xml:space="preserve" text-anchor="start" x="842.5" y="-484.88" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -783,7 +783,7 @@ var sectionId = 'dynsection-0';
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="structArray.html" target="_top" xlink:title="Conteúdo de um array (JVMS §2.4).">
+<g id="a_Node000022"><a xlink:href="structArray.html" target="_top" xlink:title="Conteúdo de um array.">
 <polygon fill="white" stroke="none" points="1030.88,-272.12 961.12,-272.12 961.12,-167.62 1030.88,-167.62 1030.88,-272.12"/>
 <text xml:space="preserve" text-anchor="start" x="982.88" y="-258.62" font-family="Helvetica,sans-Serif" font-size="10.00">Array</text>
 <text xml:space="preserve" text-anchor="start" x="965.12" y="-241.88" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -815,7 +815,7 @@ var sectionId = 'dynsection-0';
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="structText.html" target="_top" xlink:title="Conteúdo de uma String ou de um StringBuilder/StringBuffer (D22).">
+<g id="a_Node000023"><a xlink:href="structText.html" target="_top" xlink:title="Conteúdo de uma String ou de um StringBuilder/StringBuffer.">
 <polygon fill="white" stroke="none" points="1099.5,-255.38 1048.5,-255.38 1048.5,-184.38 1099.5,-184.38 1099.5,-255.38"/>
 <text xml:space="preserve" text-anchor="start" x="1063.88" y="-241.88" font-family="Helvetica,sans-Serif" font-size="10.00">Text</text>
 <text xml:space="preserve" text-anchor="start" x="1052.5" y="-225.12" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>

@@ -1766,7 +1766,7 @@
 <!-- Node266 -->
 <g id="Node000266" class="node">
 <title>Node266</title>
-<g id="a_Node000266"><a xlink:href="vm_8c_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644" target="_top" xlink:title="Libera tudo o que a VM alocou (heap e classes, D8).">
+<g id="a_Node000266"><a xlink:href="vm_8c_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644" target="_top" xlink:title="Libera tudo o que a VM alocou (heap e classes).">
 <polygon fill="white" stroke="#666666" points="274.88,-614.75 218.38,-614.75 218.38,-594 274.88,-594 274.88,-614.75"/>
 <text xml:space="preserve" text-anchor="middle" x="246.62" y="-601.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_free</text>
 </a>
@@ -2045,7 +2045,7 @@
 <!-- Node131 -->
 <g id="Node000131" class="node">
 <title>Node131</title>
-<g id="a_Node000131"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000131"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="#fff0f0" stroke="red" points="1223.62,-250.75 1122.88,-250.75 1122.88,-230 1223.62,-230 1223.62,-250.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1173.25" y="-237.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>
@@ -2171,7 +2171,7 @@
 <!-- Node142 -->
 <g id="Node000142" class="node">
 <title>Node142</title>
-<g id="a_Node000142"><a xlink:href="class__hierarchy_8c_aaf277727399953bbbc054b903c434043.html#aaf277727399953bbbc054b903c434043" target="_top" xlink:title="Procura um método subindo a hierarquia (D19).">
+<g id="a_Node000142"><a xlink:href="class__hierarchy_8c_aaf277727399953bbbc054b903c434043.html#aaf277727399953bbbc054b903c434043" target="_top" xlink:title="Procura um método subindo a hierarquia.">
 <polygon fill="white" stroke="#666666" points="444.25,-575.75 337.5,-575.75 337.5,-555 444.25,-555 444.25,-575.75"/>
 <text xml:space="preserve" text-anchor="middle" x="390.88" y="-562.25" font-family="Helvetica,sans-Serif" font-size="10.00">class_find_method</text>
 </a>
@@ -2189,7 +2189,7 @@
 <!-- Node146 -->
 <g id="Node000146" class="node">
 <title>Node146</title>
-<g id="a_Node000146"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa (JVMS §5.5).">
+<g id="a_Node000146"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa.">
 <polygon fill="white" stroke="#666666" points="434.88,-518.75 346.88,-518.75 346.88,-498 434.88,-498 434.88,-518.75"/>
 <text xml:space="preserve" text-anchor="middle" x="390.88" y="-505.25" font-family="Helvetica,sans-Serif" font-size="10.00">class_initialize</text>
 </a>
@@ -2432,7 +2432,7 @@
 <!-- Node158 -->
 <g id="Node000158" class="node">
 <title>Node158</title>
-<g id="a_Node000158"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa (D23) com mensagem opcional.">
+<g id="a_Node000158"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa com mensagem opcional.">
 <polygon fill="#fff0f0" stroke="red" points="758.62,-249.75 668.38,-249.75 668.38,-229 758.62,-229 758.62,-249.75"/>
 <text xml:space="preserve" text-anchor="middle" x="713.5" y="-236.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_throw_new</text>
 </a>
@@ -2549,7 +2549,7 @@
 <!-- Node268 -->
 <g id="Node000268" class="node">
 <title>Node268</title>
-<g id="a_Node000268"><a xlink:href="heap_8c_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4" target="_top" xlink:title="Libera todos os objetos do heap (D8).">
+<g id="a_Node000268"><a xlink:href="heap_8c_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4" target="_top" xlink:title="Libera todos os objetos do heap.">
 <polygon fill="white" stroke="#666666" points="431.88,-614.75 349.88,-614.75 349.88,-594 431.88,-594 431.88,-614.75"/>
 <text xml:space="preserve" text-anchor="middle" x="390.88" y="-601.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_free_all</text>
 </a>

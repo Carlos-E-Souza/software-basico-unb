@@ -344,7 +344,7 @@
 <!-- Node50 -->
 <g id="Node000050" class="node">
 <title>Node50</title>
-<g id="a_Node000050"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina (D10).">
+<g id="a_Node000050"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina.">
 <polygon fill="white" stroke="#666666" points="1360.38,-1210.42 1315.12,-1210.42 1315.12,-1189.67 1360.38,-1189.67 1360.38,-1210.42"/>
 <text xml:space="preserve" text-anchor="middle" x="1337.75" y="-1196.92" font-family="Helvetica,sans-Serif" font-size="10.00">op_jsr</text>
 </a>
@@ -506,7 +506,7 @@
 <!-- Node59 -->
 <g id="Node000059" class="node">
 <title>Node59</title>
-<g id="a_Node000059"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local (D10).">
+<g id="a_Node000059"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local.">
 <polygon fill="white" stroke="#666666" points="1361.12,-1171.42 1314.38,-1171.42 1314.38,-1150.67 1361.12,-1150.67 1361.12,-1171.42"/>
 <text xml:space="preserve" text-anchor="middle" x="1337.75" y="-1157.92" font-family="Helvetica,sans-Serif" font-size="10.00">op_ret</text>
 </a>
@@ -686,7 +686,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes, I&#45;10).">
+<g id="a_Node000005"><a xlink:href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3" target="_top" xlink:title="Devolve a função que executa um opcode (usada pelos testes).">
 <polygon fill="white" stroke="#666666" points="949.75,-606.42 840,-606.42 840,-585.67 949.75,-585.67 949.75,-606.42"/>
 <text xml:space="preserve" text-anchor="middle" x="894.88" y="-592.92" font-family="Helvetica,sans-Serif" font-size="10.00">interpreter_handler</text>
 </a>
@@ -740,7 +740,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa (JVMS §5.5).">
+<g id="a_Node000008"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa.">
 <polygon fill="white" stroke="#666666" points="658.25,-431.42 570.25,-431.42 570.25,-410.67 658.25,-410.67 658.25,-431.42"/>
 <text xml:space="preserve" text-anchor="middle" x="614.25" y="-417.92" font-family="Helvetica,sans-Serif" font-size="10.00">class_initialize</text>
 </a>
@@ -902,7 +902,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca, D19).">
+<g id="a_Node000013"><a xlink:href="exec__invoke_8c_acf4a744bf867ec1116d45b03c42cf3a3.html#acf4a744bf867ec1116d45b03c42cf3a3" target="_top" xlink:title="invokevirtual e invokeinterface (mesma busca).">
 <polygon fill="white" stroke="#666666" points="345,-508.42 248,-508.42 248,-487.67 345,-487.67 345,-508.42"/>
 <text xml:space="preserve" text-anchor="middle" x="296.5" y="-494.92" font-family="Helvetica,sans-Serif" font-size="10.00">op_invokevirtual</text>
 </a>

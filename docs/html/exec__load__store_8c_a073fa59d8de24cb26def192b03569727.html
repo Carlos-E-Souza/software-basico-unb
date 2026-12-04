@@ -113,10 +113,10 @@ $(function(){initNavTree('exec__load__store_8c_a073fa59d8de24cb26def192b03569727
 </div><div class="memdoc">
 
 <p><span class="tt">ldc</span>, <span class="tt">ldc_w</span>, <span class="tt">ldc2_w</span>: empilha uma constante do pool. </p>
-<p><b>Algoritmo:</b> lê o índice (u1 em <span class="tt">ldc</span>, u2 nos demais) e, conforme a tag: <span class="tt">Integer</span>/<span class="tt">Float</span> empilham os bits; <span class="tt">String</span> empilha o literal internado (I-08); <span class="tt">Long</span>/<span class="tt">Double</span> (só em <span class="tt">ldc2_w</span>) empilham os 2 slots. Qualquer outra tag é erro fatal.</p>
+<p><b>Algoritmo:</b> lê o índice (u1 em <span class="tt">ldc</span>, u2 nos demais) e, conforme a tag: <span class="tt">Integer</span>/<span class="tt">Float</span> empilham os bits; <span class="tt">String</span> empilha o literal internado; <span class="tt">Long</span>/<span class="tt">Double</span> (só em <span class="tt">ldc2_w</span>) empilham os 2 slots. Qualquer outra tag é erro fatal.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução (JVMS §2.6).">Frame</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
   </table>
   </dd>
 </dl>

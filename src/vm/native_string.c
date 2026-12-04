@@ -1,8 +1,8 @@
 /**
  * @file native_string.c
  * @brief Métodos nativos de `java/lang/String` e construtores,
- *        `length()` e `toString()` de `StringBuilder`/`StringBuffer`
- *        (I-08, D22). `append` e `valueOf` ficam em native_text.c.
+ *        `length()` e `toString()` de `StringBuilder`/`StringBuffer`.
+ *        `append` e `valueOf` ficam em native_text.c.
  */
 #include <stdio.h>
 #include <string.h>

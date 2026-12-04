@@ -1,6 +1,6 @@
 /**
  * @file attribute_info.h
- * @brief Estruturas dos atributos (`attribute_info`, JVMS §4.7) já interpretados.
+ * @brief Estruturas dos atributos (`attribute_info`) já interpretados.
  *
  * @details Incluído por class_file.h. As funções de leitura e liberação de
  * atributos estão em attributes.h.

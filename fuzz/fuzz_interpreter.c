@@ -1,6 +1,6 @@
 /**
  * @file fuzz_interpreter.c
- * @brief Alvo do libFuzzer para o interpretador (atividade I-10).
+ * @brief Alvo do libFuzzer para o interpretador.
  *
  * @details Cada entrada é tratada como o `.class` da classe principal. Só as
  * classes que o leitor aceita são executadas: a classe é registrada na VM

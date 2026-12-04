@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Leitura de descritores de campos e métodos (JVMS §4.3), usada para contar argumentos e tipos de retor...">
+<g id="a_Node000001"><a xlink:title="Leitura de descritores de campos e métodos, usada para contar argumentos e tipos de retorno nas invoc...">
 <polygon fill="#999999" stroke="#666666" points="389.12,-77.5 259.12,-77.5 259.12,-56.75 389.12,-56.75 389.12,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="324.12" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/descriptor.h</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="descriptor_8c.html" target="_top" xlink:title="Leitura de descritores de campos e métodos (JVMS §4.3), usada para contar argumentos e tipos de retor...">
+<g id="a_Node000003"><a xlink:href="descriptor_8c.html" target="_top" xlink:title="Leitura de descritores de campos e métodos, usada para contar argumentos e tipos de retorno nas invoc...">
 <polygon fill="white" stroke="#666666" points="246.25,-20.75 138,-20.75 138,0 246.25,0 246.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="192.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/descriptor.c</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256] (D18), chamada de métodos e desvio p...">
+<g id="a_Node000006"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256], chamada de métodos e desvio para tr...">
 <polygon fill="white" stroke="#666666" points="649.75,-20.75 538.5,-20.75 538.5,0 649.75,0 649.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="594.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/interpreter.c</text>
 </a>

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Frame de um método em execução (JVMS §2.6).">
+<g id="a_Node000001"><a xlink:title="Frame de um método em execução.">
 <polygon fill="#999999" stroke="none" points="942.75,-272 863.25,-272 863.25,0 942.75,0 942.75,-272"/>
 <text xml:space="preserve" text-anchor="start" x="887.62" y="-258.5" font-family="Helvetica,sans-Serif" font-size="10.00">Frame</text>
 <text xml:space="preserve" text-anchor="start" x="867.25" y="-241.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -53,7 +53,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="structVm.html" target="_top" xlink:title="Estado global da máquina virtual (monothread, D9).">
+<g id="a_Node000002"><a xlink:href="structVm.html" target="_top" xlink:title="Estado global da máquina virtual (monothread).">
 <polygon fill="white" stroke="none" points="792.5,-531.75 699.5,-531.75 699.5,-326.75 792.5,-326.75 792.5,-531.75"/>
 <text xml:space="preserve" text-anchor="start" x="737.75" y="-518.25" font-family="Helvetica,sans-Serif" font-size="10.00">Vm</text>
 <text xml:space="preserve" text-anchor="start" x="703.5" y="-501.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -97,7 +97,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="structRuntimeClass.html" target="_top" xlink:title="Classe carregada (do usuário ou nativa, D7).">
+<g id="a_Node000003"><a xlink:href="structRuntimeClass.html" target="_top" xlink:title="Classe carregada (do usuário ou nativa).">
 <polygon fill="white" stroke="none" points="576.88,-900.5 489.12,-900.5 489.12,-779.25 576.88,-779.25 576.88,-900.5"/>
 <text xml:space="preserve" text-anchor="start" x="499.25" y="-887" font-family="Helvetica,sans-Serif" font-size="10.00">RuntimeClass</text>
 <text xml:space="preserve" text-anchor="start" x="493.12" y="-870.25" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -811,7 +811,7 @@
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="structField.html" target="_top" xlink:title="Campo de instância ou estático: nome, descritor e valor (D21).">
+<g id="a_Node000022"><a xlink:href="structField.html" target="_top" xlink:title="Campo de instância ou estático: nome, descritor e valor.">
 <polygon fill="white" stroke="none" points="796.5,-1135.12 727.5,-1135.12 727.5,-1047.38 796.5,-1047.38 796.5,-1135.12"/>
 <text xml:space="preserve" text-anchor="start" x="750.38" y="-1121.62" font-family="Helvetica,sans-Serif" font-size="10.00">Field</text>
 <text xml:space="preserve" text-anchor="start" x="731.5" y="-1104.88" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -874,7 +874,7 @@
 <!-- Node24 -->
 <g id="Node000024" class="node">
 <title>Node24</title>
-<g id="a_Node000024"><a xlink:href="structArray.html" target="_top" xlink:title="Conteúdo de um array (JVMS §2.4).">
+<g id="a_Node000024"><a xlink:href="structArray.html" target="_top" xlink:title="Conteúdo de um array.">
 <polygon fill="white" stroke="none" points="901.88,-892.12 832.12,-892.12 832.12,-787.62 901.88,-787.62 901.88,-892.12"/>
 <text xml:space="preserve" text-anchor="start" x="853.88" y="-878.62" font-family="Helvetica,sans-Serif" font-size="10.00">Array</text>
 <text xml:space="preserve" text-anchor="start" x="836.12" y="-861.88" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
@@ -906,7 +906,7 @@
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="structText.html" target="_top" xlink:title="Conteúdo de uma String ou de um StringBuilder/StringBuffer (D22).">
+<g id="a_Node000025"><a xlink:href="structText.html" target="_top" xlink:title="Conteúdo de uma String ou de um StringBuilder/StringBuffer.">
 <polygon fill="white" stroke="none" points="735.5,-875.38 684.5,-875.38 684.5,-804.38 735.5,-804.38 735.5,-875.38"/>
 <text xml:space="preserve" text-anchor="start" x="699.88" y="-861.88" font-family="Helvetica,sans-Serif" font-size="10.00">Text</text>
 <text xml:space="preserve" text-anchor="start" x="688.5" y="-845.12" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>

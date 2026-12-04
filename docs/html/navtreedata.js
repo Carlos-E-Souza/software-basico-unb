@@ -27,11 +27,11 @@ var NAVTREE =
   [ "JVM Software Básico", "index.html", [
     [ "JVM Didática", "index.html", "index" ],
     [ "Principais estruturas de dados", "estruturas.html", [
-      [ "Leitor de <span class=\"tt\">.class</span> (Etapa 2)", "estruturas.html#autotoc_md6", [
+      [ "Leitor de <span class=\"tt\">.class</span>", "estruturas.html#autotoc_md6", [
         [ "Garantias do leitor", "estruturas.html#autotoc_md7", null ]
       ] ],
-      [ "Exibidor (Etapa 3)", "estruturas.html#autotoc_md8", null ],
-      [ "Interpretador (Etapa 5)", "estruturas.html#autotoc_md9", [
+      [ "Exibidor", "estruturas.html#autotoc_md8", null ],
+      [ "Interpretador", "estruturas.html#autotoc_md9", [
         [ "Execução", "estruturas.html#autotoc_md10", null ]
       ] ]
     ] ],

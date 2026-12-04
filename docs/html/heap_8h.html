@@ -93,7 +93,7 @@ $(function(){initNavTree('heap_8h.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8, sem GC).  
+<p>Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (sem GC).  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="runtime_8h_source.html">vm/runtime.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -119,11 +119,11 @@ Funções</h2></td></tr>
 <tr class="memitem:a061ca51db6dcb4ec4cc46a2813b14ecf" id="r_a061ca51db6dcb4ec4cc46a2813b14ecf"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf">heap_alloc</a> (<a class="el" href="structVm.html">Vm</a> *vm, size_t size)</td></tr>
 <tr class="memdesc:a061ca51db6dcb4ec4cc46a2813b14ecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aloca memória zerada contabilizada no heap.  <br /></td></tr>
 <tr class="memitem:a42028e9b47a2a4d0fd5790fbd4590d1f" id="r_a42028e9b47a2a4d0fd5790fbd4590d1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f">heap_new_object</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *class_ref)</td></tr>
-<tr class="memdesc:a42028e9b47a2a4d0fd5790fbd4590d1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma instância de uma classe com os campos zerados (D21).  <br /></td></tr>
+<tr class="memdesc:a42028e9b47a2a4d0fd5790fbd4590d1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma instância de uma classe com os campos zerados.  <br /></td></tr>
 <tr class="memitem:a4643ba3075b98b51e69badc11f9bbafb" id="r_a4643ba3075b98b51e69badc11f9bbafb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a4643ba3075b98b51e69badc11f9bbafb.html#a4643ba3075b98b51e69badc11f9bbafb">heap_new_array</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *type, int32_t length)</td></tr>
 <tr class="memdesc:a4643ba3075b98b51e69badc11f9bbafb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria um array com elementos zerados.  <br /></td></tr>
 <tr class="memitem:ac243578b06fdc01338e6945ea8e05291" id="r_ac243578b06fdc01338e6945ea8e05291"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291">heap_new_string</a> (<a class="el" href="structVm.html">Vm</a> *vm, const uint16_t *chars, int32_t length)</td></tr>
-<tr class="memdesc:ac243578b06fdc01338e6945ea8e05291"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma <span class="tt">String</span> com uma cópia das unidades UTF-16 (D22).  <br /></td></tr>
+<tr class="memdesc:ac243578b06fdc01338e6945ea8e05291"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma <span class="tt">String</span> com uma cópia das unidades UTF-16.  <br /></td></tr>
 <tr class="memitem:a1cdff2aeb223ef6635547472619477c4" id="r_a1cdff2aeb223ef6635547472619477c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a1cdff2aeb223ef6635547472619477c4.html#a1cdff2aeb223ef6635547472619477c4">heap_new_string_utf8</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *text)</td></tr>
 <tr class="memdesc:a1cdff2aeb223ef6635547472619477c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma <span class="tt">String</span> a partir de texto MUTF-8/ASCII.  <br /></td></tr>
 <tr class="memitem:a1ea11004f59afd29731ded63e0b5c520" id="r_a1ea11004f59afd29731ded63e0b5c520"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a1ea11004f59afd29731ded63e0b5c520.html#a1ea11004f59afd29731ded63e0b5c520">heap_intern</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *text)</td></tr>
@@ -131,10 +131,10 @@ Funções</h2></td></tr>
 <tr class="memitem:a216d8907c44fc48846fde9970bf507e2" id="r_a216d8907c44fc48846fde9970bf507e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structField.html">Field</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a216d8907c44fc48846fde9970bf507e2.html#a216d8907c44fc48846fde9970bf507e2">object_field</a> (<a class="el" href="structObject.html">Object</a> *object, const <a class="el" href="structField.html">Field</a> *decl)</td></tr>
 <tr class="memdesc:a216d8907c44fc48846fde9970bf507e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Procura em um objeto o campo correspondente a uma declaração.  <br /></td></tr>
 <tr class="memitem:a717655fd588175e8722be4b818b0cbb4" id="r_a717655fd588175e8722be4b818b0cbb4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4">heap_free_all</a> (<a class="el" href="structVm.html">Vm</a> *vm)</td></tr>
-<tr class="memdesc:a717655fd588175e8722be4b818b0cbb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera todos os objetos do heap (D8).  <br /></td></tr>
+<tr class="memdesc:a717655fd588175e8722be4b818b0cbb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera todos os objetos do heap.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8, sem GC). </p>
+<div class="textblock"><p>Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (sem GC). </p>
 <p>Toda alocação passa por <a class="el" href="heap_8h_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf" title="Aloca memória zerada contabilizada no heap.">heap_alloc()</a>, que soma os bytes e recusa passar de <a class="el" href="heap_8h_a6df2a37d1dd63f0edc58a6728a15f95b.html#a6df2a37d1dd63f0edc58a6728a15f95b" title="Limite total de bytes alocados no heap (256 MiB).">HEAP_LIMIT</a> (erro fatal "sem memória"), evitando que um programa (ou o fuzzer) esgote a memória da máquina. </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="heap_8h_source.html">heap.h</a>.</p>

@@ -39,7 +39,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="class__loader_8h.html" target="_top" xlink:title="Carregador de classes (do usuário e nativas), inicialização (&lt;clinit&gt;) e consultas à hierarquia (I&#45;02...">
+<g id="a_Node000012"><a xlink:href="class__loader_8h.html" target="_top" xlink:title="Carregador de classes (do usuário e nativas), inicialização (&lt;clinit&gt;) e consultas à hierarquia.">
 <polygon fill="white" stroke="#666666" points="367.75,-273.25 264,-273.25 264,-252.5 367.75,-252.5 367.75,-273.25"/>
 <text xml:space="preserve" text-anchor="middle" x="315.88" y="-259.75" font-family="Helvetica,sans-Serif" font-size="10.00">vm/class_loader.h</text>
 </a>
@@ -57,7 +57,7 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="descriptor_8h.html" target="_top" xlink:title="Leitura de descritores de campos e métodos (JVMS §4.3), usada para contar argumentos e tipos de retor...">
+<g id="a_Node000015"><a xlink:href="descriptor_8h.html" target="_top" xlink:title="Leitura de descritores de campos e métodos, usada para contar argumentos e tipos de retorno nas invoc...">
 <polygon fill="white" stroke="#666666" points="91.75,-210.12 0,-210.12 0,-189.38 91.75,-189.38 91.75,-210.12"/>
 <text xml:space="preserve" text-anchor="middle" x="45.88" y="-196.62" font-family="Helvetica,sans-Serif" font-size="10.00">vm/descriptor.h</text>
 </a>
@@ -93,7 +93,7 @@
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="interpreter_8h.html" target="_top" xlink:title="Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço fetch–decode–execute (D18...">
+<g id="a_Node000017"><a xlink:href="interpreter_8h.html" target="_top" xlink:title="Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço fetch–decode–execute e ch...">
 <polygon fill="white" stroke="#666666" points="571.25,-273.25 476.5,-273.25 476.5,-252.5 571.25,-252.5 571.25,-273.25"/>
 <text xml:space="preserve" text-anchor="middle" x="523.88" y="-259.75" font-family="Helvetica,sans-Serif" font-size="10.00">vm/interpreter.h</text>
 </a>
@@ -228,7 +228,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="attribute__info_8h.html" target="_top" xlink:title="Estruturas dos atributos (attribute_info, JVMS §4.7) já interpretados.">
+<g id="a_Node000008"><a xlink:href="attribute__info_8h.html" target="_top" xlink:title="Estruturas dos atributos (attribute_info) já interpretados.">
 <polygon fill="white" stroke="#666666" points="551.25,-90.25 450.5,-90.25 450.5,-56.75 551.25,-56.75 551.25,-90.25"/>
 <text xml:space="preserve" text-anchor="start" x="458.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">classfile/attribute</text>
 <text xml:space="preserve" text-anchor="middle" x="500.88" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">_info.h</text>
@@ -265,7 +265,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="cp__info_8h.html" target="_top" xlink:title="Estruturas das entradas do pool de constantes (cp_info, JVMS §4.4).">
+<g id="a_Node000010"><a xlink:href="cp__info_8h.html" target="_top" xlink:title="Estruturas das entradas do pool de constantes (cp_info).">
 <polygon fill="white" stroke="#666666" points="672.38,-83.88 569.38,-83.88 569.38,-63.12 672.38,-63.12 672.38,-83.88"/>
 <text xml:space="preserve" text-anchor="middle" x="620.88" y="-70.38" font-family="Helvetica,sans-Serif" font-size="10.00">classfile/cp_info.h</text>
 </a>

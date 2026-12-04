@@ -87,7 +87,7 @@ var sectionId = 'dynsection-1';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="attr__stack__map_8c.html" target="_top" xlink:title="Leitura do atributo StackMapTable (JVMS §4.7.4).">
+<g id="a_Node000003"><a xlink:href="attr__stack__map_8c.html" target="_top" xlink:title="Leitura do atributo StackMapTable.">
 <polygon fill="white" stroke="#666666" points="204.25,-33.5 111,-33.5 111,0 204.25,0 204.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="119" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">src/classfile/attr</text>
 <text xml:space="preserve" text-anchor="middle" x="157.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_stack_map.c</text>
@@ -271,7 +271,7 @@ var sectionId = 'dynsection-1';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos (I&#45;07).">
+<g id="a_Node000013"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos.">
 <polygon fill="white" stroke="#666666" points="1660.62,-27.12 1548.62,-27.12 1548.62,-6.38 1660.62,-6.38 1660.62,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1604.62" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_array.c</text>
 </a>
@@ -307,7 +307,7 @@ var sectionId = 'dynsection-1';
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide (I&#45;03, D18).">
+<g id="a_Node000015"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide.">
 <polygon fill="white" stroke="#666666" points="1956.12,-27.12 1817.12,-27.12 1817.12,-6.38 1956.12,-6.38 1956.12,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1886.62" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_load_store.c</text>
 </a>
@@ -343,7 +343,7 @@ var sectionId = 'dynsection-1';
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256] (D18), chamada de métodos e desvio p...">
+<g id="a_Node000017"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256], chamada de métodos e desvio para tr...">
 <polygon fill="white" stroke="#666666" points="2222.25,-27.12 2111,-27.12 2111,-6.38 2222.25,-6.38 2222.25,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="2166.62" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/interpreter.c</text>
 </a>

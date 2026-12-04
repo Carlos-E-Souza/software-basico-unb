@@ -93,7 +93,7 @@ $(function(){initNavTree('interpreter_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Laço <em>fetch–decode–execute</em> com a tabela de despacho <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (D18).">handlers</a>[256]</span> (D18), chamada de métodos e desvio para tratadores de exceção (I-03, I-09).  
+<p>Laço <em>fetch–decode–execute</em> com a tabela de despacho <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode.">handlers</a>[256]</span>, chamada de métodos e desvio para tratadores de exceção.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="opcodes_8h_source.html">bytecode/opcodes.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="constant__pool_8h_source.html">classfile/constant_pool.h</a>&quot;</code><br />
@@ -112,11 +112,11 @@ Gráfico de dependência de inclusões para interpreter.c:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funções</h2></td></tr>
 <tr class="memitem:a686b6b59a190e90189f18e8305666697" id="r_a686b6b59a190e90189f18e8305666697"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697">op_unimplemented</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
-<tr class="memdesc:a686b6b59a190e90189f18e8305666697"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instrução sem implementação: erro fatal com nome e <em>offset</em> (D18).  <br /></td></tr>
+<tr class="memdesc:a686b6b59a190e90189f18e8305666697"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instrução sem implementação: erro fatal com nome e <em>offset</em>.  <br /></td></tr>
 <tr class="memitem:a5c301e8904bfeb5564551bf328cc2bb7" id="r_a5c301e8904bfeb5564551bf328cc2bb7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8c_a5c301e8904bfeb5564551bf328cc2bb7.html#a5c301e8904bfeb5564551bf328cc2bb7">build_handlers</a> (void)</td></tr>
 <tr class="memdesc:a5c301e8904bfeb5564551bf328cc2bb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Monta a tabela de despacho na primeira utilização.  <br /></td></tr>
 <tr class="memitem:a308f4af71c554db1f6190f1c73a225f3" id="r_a308f4af71c554db1f6190f1c73a225f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8c_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3">interpreter_handler</a> (uint8_t opcode)</td></tr>
-<tr class="memdesc:a308f4af71c554db1f6190f1c73a225f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devolve a função que executa um opcode (usada pelos testes, I-10).  <br /></td></tr>
+<tr class="memdesc:a308f4af71c554db1f6190f1c73a225f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devolve a função que executa um opcode (usada pelos testes).  <br /></td></tr>
 <tr class="memitem:aee69fb1edae6eac00d7a8877febe5824" id="r_aee69fb1edae6eac00d7a8877febe5824"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8c_aee69fb1edae6eac00d7a8877febe5824.html#aee69fb1edae6eac00d7a8877febe5824">interpreter_is_unimplemented</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> handler)</td></tr>
 <tr class="memdesc:aee69fb1edae6eac00d7a8877febe5824"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se uma função da tabela é a de "opcode não implementado".  <br /></td></tr>
 <tr class="memitem:a42c31ce1f933c7957f32a546e12d2a99" id="r_a42c31ce1f933c7957f32a546e12d2a99"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8c_a42c31ce1f933c7957f32a546e12d2a99.html#a42c31ce1f933c7957f32a546e12d2a99">handle_exception</a> (<a class="el" href="structFrame.html">Frame</a> *frame, uint32_t pc)</td></tr>
@@ -133,12 +133,12 @@ Funções</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variáveis</h2></td></tr>
 <tr class="memitem:a36fbace314d40c4505b05a91aeebf871" id="r_a36fbace314d40c4505b05a91aeebf871"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871">handlers</a> [256]</td></tr>
-<tr class="memdesc:a36fbace314d40c4505b05a91aeebf871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tabela de despacho indexada pelo opcode (D18).  <br /></td></tr>
+<tr class="memdesc:a36fbace314d40c4505b05a91aeebf871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tabela de despacho indexada pelo opcode.  <br /></td></tr>
 <tr class="memitem:ab77a8e040139a8d365bd04d7a00fa932" id="r_ab77a8e040139a8d365bd04d7a00fa932"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interpreter_8c_ab77a8e040139a8d365bd04d7a00fa932.html#ab77a8e040139a8d365bd04d7a00fa932">handlers_ready</a> = false</td></tr>
 <tr class="memdesc:ab77a8e040139a8d365bd04d7a00fa932"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se a tabela já foi montada.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Laço <em>fetch–decode–execute</em> com a tabela de despacho <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (D18).">handlers</a>[256]</span> (D18), chamada de métodos e desvio para tratadores de exceção (I-03, I-09). </p>
+<div class="textblock"><p>Laço <em>fetch–decode–execute</em> com a tabela de despacho <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode.">handlers</a>[256]</span>, chamada de métodos e desvio para tratadores de exceção. </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="interpreter_8c_source.html">interpreter.c</a>.</p>
 </div></div><!-- contents -->

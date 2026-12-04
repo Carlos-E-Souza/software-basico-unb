@@ -139,7 +139,7 @@ var sectionId = 'dynsection-0';
 <!-- Node210 -->
 <g id="Node000210" class="node">
 <title>Node210</title>
-<g id="a_Node000210"><a xlink:href="vm_8c_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644" target="_top" xlink:title="Libera tudo o que a VM alocou (heap e classes, D8).">
+<g id="a_Node000210"><a xlink:href="vm_8c_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644" target="_top" xlink:title="Libera tudo o que a VM alocou (heap e classes).">
 <polygon fill="white" stroke="#666666" points="191.38,-275.75 134.88,-275.75 134.88,-255 191.38,-255 191.38,-275.75"/>
 <text xml:space="preserve" text-anchor="middle" x="163.12" y="-262.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_free</text>
 </a>
@@ -1057,7 +1057,7 @@ var sectionId = 'dynsection-0';
 <!-- Node67 -->
 <g id="Node000067" class="node">
 <title>Node67</title>
-<g id="a_Node000067"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000067"><a xlink:href="heap_8c_ac243578b06fdc01338e6945ea8e05291.html#ac243578b06fdc01338e6945ea8e05291" target="_top" xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="white" stroke="#666666" points="2384,-999.75 2285.5,-999.75 2285.5,-979 2384,-979 2384,-999.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2334.75" y="-986.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -1129,7 +1129,7 @@ var sectionId = 'dynsection-0';
 <!-- Node70 -->
 <g id="Node000070" class="node">
 <title>Node70</title>
-<g id="a_Node000070"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000070"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="2520.75,-944.75 2420,-944.75 2420,-924 2520.75,-924 2520.75,-944.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2470.38" y="-931.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>
@@ -1300,7 +1300,7 @@ var sectionId = 'dynsection-0';
 <!-- Node82 -->
 <g id="Node000082" class="node">
 <title>Node82</title>
-<g id="a_Node000082"><a xlink:href="class__hierarchy_8c_aaf277727399953bbbc054b903c434043.html#aaf277727399953bbbc054b903c434043" target="_top" xlink:title="Procura um método subindo a hierarquia (D19).">
+<g id="a_Node000082"><a xlink:href="class__hierarchy_8c_aaf277727399953bbbc054b903c434043.html#aaf277727399953bbbc054b903c434043" target="_top" xlink:title="Procura um método subindo a hierarquia.">
 <polygon fill="white" stroke="#666666" points="360.75,-413.75 254,-413.75 254,-393 360.75,-393 360.75,-413.75"/>
 <text xml:space="preserve" text-anchor="middle" x="307.38" y="-400.25" font-family="Helvetica,sans-Serif" font-size="10.00">class_find_method</text>
 </a>
@@ -1318,7 +1318,7 @@ var sectionId = 'dynsection-0';
 <!-- Node86 -->
 <g id="Node000086" class="node">
 <title>Node86</title>
-<g id="a_Node000086"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa (JVMS §5.5).">
+<g id="a_Node000086"><a xlink:href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" target="_top" xlink:title="Inicializa a classe na primeira utilização ativa.">
 <polygon fill="white" stroke="#666666" points="351.38,-707.75 263.38,-707.75 263.38,-687 351.38,-687 351.38,-707.75"/>
 <text xml:space="preserve" text-anchor="middle" x="307.38" y="-694.25" font-family="Helvetica,sans-Serif" font-size="10.00">class_initialize</text>
 </a>
@@ -1579,7 +1579,7 @@ var sectionId = 'dynsection-0';
 <!-- Node98 -->
 <g id="Node000098" class="node">
 <title>Node98</title>
-<g id="a_Node000098"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa (D23) com mensagem opcional.">
+<g id="a_Node000098"><a xlink:href="vm_8c_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042" target="_top" xlink:title="Cria e lança uma exceção nativa com mensagem opcional.">
 <polygon fill="white" stroke="#666666" points="1245.75,-942.75 1155.5,-942.75 1155.5,-922 1245.75,-922 1245.75,-942.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1200.62" y="-929.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_throw_new</text>
 </a>
@@ -1814,7 +1814,7 @@ var sectionId = 'dynsection-0';
 <!-- Node205 -->
 <g id="Node000205" class="node">
 <title>Node205</title>
-<g id="a_Node000205"><a xlink:href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697" target="_top" xlink:title="Instrução sem implementação: erro fatal com nome e offset (D18).">
+<g id="a_Node000205"><a xlink:href="interpreter_8c_a686b6b59a190e90189f18e8305666697.html#a686b6b59a190e90189f18e8305666697" target="_top" xlink:title="Instrução sem implementação: erro fatal com nome e offset.">
 <polygon fill="white" stroke="#666666" points="980.5,-424.75 870,-424.75 870,-404 980.5,-404 980.5,-424.75"/>
 <text xml:space="preserve" text-anchor="middle" x="925.25" y="-411.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_unimplemented</text>
 </a>
@@ -1958,7 +1958,7 @@ var sectionId = 'dynsection-0';
 <!-- Node110 -->
 <g id="Node000110" class="node">
 <title>Node110</title>
-<g id="a_Node000110"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits, D6).">
+<g id="a_Node000110"><a xlink:href="frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4" target="_top" xlink:title="Empilha uma referência (ponteiro de 32 bits).">
 <polygon fill="#fff0f0" stroke="red" points="2080.5,-713.75 1988,-713.75 1988,-693 2080.5,-693 2080.5,-713.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2034.25" y="-700.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push_ref</text>
 </a>
@@ -2255,7 +2255,7 @@ var sectionId = 'dynsection-0';
 <!-- Node128 -->
 <g id="Node000128" class="node">
 <title>Node128</title>
-<g id="a_Node000128"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina (D10).">
+<g id="a_Node000128"><a xlink:href="exec__branch_8c_a0c064bb5dbbbc143453449a28becf90b.html#a0c064bb5dbbbc143453449a28becf90b" target="_top" xlink:title="jsr (s2) e jsr_w (s4): sub&#45;rotina.">
 <polygon fill="#fff0f0" stroke="red" points="1097.38,-442.75 1052.12,-442.75 1052.12,-422 1097.38,-422 1097.38,-442.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1074.75" y="-429.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_jsr</text>
 </a>
@@ -2273,7 +2273,7 @@ var sectionId = 'dynsection-0';
 <!-- Node129 -->
 <g id="Node000129" class="node">
 <title>Node129</title>
-<g id="a_Node000129"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local (D10).">
+<g id="a_Node000129"><a xlink:href="exec__branch_8c_a3d36a078c74dbad771241b8e1fb6abda.html#a3d36a078c74dbad771241b8e1fb6abda" target="_top" xlink:title="ret: volta ao returnAddress guardado em uma local.">
 <polygon fill="#fff0f0" stroke="red" points="2493.75,-357.75 2447,-357.75 2447,-337 2493.75,-337 2493.75,-357.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2470.38" y="-344.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_ret</text>
 </a>
@@ -2444,7 +2444,7 @@ var sectionId = 'dynsection-0';
 <!-- Node212 -->
 <g id="Node000212" class="node">
 <title>Node212</title>
-<g id="a_Node000212"><a xlink:href="heap_8c_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4" target="_top" xlink:title="Libera todos os objetos do heap (D8).">
+<g id="a_Node000212"><a xlink:href="heap_8c_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4" target="_top" xlink:title="Libera todos os objetos do heap.">
 <polygon fill="white" stroke="#666666" points="348.38,-98.75 266.38,-98.75 266.38,-78 348.38,-78 348.38,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="307.38" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_free_all</text>
 </a>

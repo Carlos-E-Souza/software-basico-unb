@@ -108,7 +108,7 @@ $(function(){initNavTree('class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.
       </table>
 </div><div class="memdoc">
 
-<p>Inicializa a classe na primeira utilização ativa (JVMS §5.5). </p>
+<p>Inicializa a classe na primeira utilização ativa. </p>
 <p><b>Algoritmo:</b> se a classe já foi (ou está sendo) inicializada, não faz nada; senão marca "inicializando", inicializa a superclasse e executa <span class="tt">&lt;clinit&gt;</span>, se existir.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
@@ -123,7 +123,7 @@ $(function(){initNavTree('class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.
 
 <p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00095">RuntimeClass::class_file</a>, <a class="el" href="class__hierarchy_8c_source.html#l00044">class_initialize()</a>, <a class="el" href="runtime_8h_source.html#l00089">CLASS_INITIALIZED</a>, <a class="el" href="runtime_8h_source.html#l00088">CLASS_INITIALIZING</a>, <a class="el" href="runtime_8h_source.html#l00087">CLASS_LOADED</a>, <a class="el" href="class__hierarchy_8c_source.html#l00029">find_declared_method()</a>, <a class="el" href="interpreter_8c_source.html#l00160">interpreter_call()</a>, <a class="el" href="runtime_8h_source.html#l00164">MethodRef::is_static</a>, <a class="el" href="runtime_8h_source.html#l00162">MethodRef::method</a>, <a class="el" href="runtime_8h_source.html#l00163">MethodRef::native</a>, <a class="el" href="runtime_8h_source.html#l00161">MethodRef::owner</a>, <a class="el" href="runtime_8h_source.html#l00102">RuntimeClass::state</a> e <a class="el" href="runtime_8h_source.html#l00096">RuntimeClass::super_class</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="class__hierarchy_8c_source.html#l00044">class_initialize()</a>, <a class="el" href="exec__invoke_8c_source.html#l00115">invoke()</a>, <a class="el" href="exec__object_8c_source.html#l00095">op_new()</a>, <a class="el" href="exec__object_8c_source.html#l00175">op_static()</a> e <a class="el" href="vm_8c_source.html#l00134">vm_call_main()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="class__hierarchy_8c_source.html#l00044">class_initialize()</a>, <a class="el" href="exec__invoke_8c_source.html#l00114">invoke()</a>, <a class="el" href="exec__object_8c_source.html#l00095">op_new()</a>, <a class="el" href="exec__object_8c_source.html#l00175">op_static()</a> e <a class="el" href="vm_8c_source.html#l00134">vm_call_main()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

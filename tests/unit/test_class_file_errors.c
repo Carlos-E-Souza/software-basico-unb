@@ -178,7 +178,7 @@ static void build_method_handle_class(ByteBuf *b, uint8_t kind, uint16_t ref)
     bb_minimal_class_tail(b);
 }
 
-/** @brief MethodHandle: o tipo da referência depende de reference_kind (JVMS 4.4.8). */
+/** @brief MethodHandle: o tipo da referência depende de reference_kind. */
 static void test_method_handle(void)
 {
     ByteBuf b;

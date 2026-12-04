@@ -1,12 +1,12 @@
 /**
  * @file exec_stack.c
  * @brief Instruções de manipulação da pilha: `pop`, `pop2`, `dup`,
- *        `dup_x1`, `dup_x2`, `dup2`, `dup2_x1`, `dup2_x2`, `swap` (I-03).
+ *        `dup_x1`, `dup_x2`, `dup2`, `dup2_x1`, `dup2_x2`, `swap`.
  *
  * @details Todas operam sobre slots brutos (com as etiquetas), sem olhar o
  * tipo: as formas de categoria 1 e de categoria 2 da especificação (ex.:
  * `dup2` de dois `int` ou de um `long`) são a mesma operação sobre slots
- * de 32 bits (D6).
+ * de 32 bits.
  */
 #include "vm/frame.h"
 #include "vm/interpreter.h"
@@ -17,7 +17,7 @@ typedef struct StackShape {
     const char *pattern; /**< Slots empilhados, de baixo para cima (0 = antigo topo). */
 } StackShape;
 
-/** @brief Formas das instruções 0x57 (`pop`) a 0x5F (`swap`), JVMS §6.5. */
+/** @brief Formas das instruções 0x57 (`pop`) a 0x5F (`swap`). */
 static const StackShape SHAPES[] = {
     {1, ""},       /* pop:     v1 -> */
     {2, ""},       /* pop2:    v2 v1 -> */

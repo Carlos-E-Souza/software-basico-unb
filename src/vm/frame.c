@@ -1,7 +1,7 @@
 /**
  * @file frame.c
  * @brief Frames: criação, pilha de operandos (cat. 1 e cat. 2), variáveis
- *        locais e leitura dos operandos do bytecode (I-01, D6).
+ *        locais e leitura dos operandos do bytecode.
  */
 #include <stdlib.h>
 #include <string.h>

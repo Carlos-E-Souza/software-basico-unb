@@ -58,7 +58,7 @@ var sectionId = 'dynsection-0';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256] (D18), chamada de métodos e desvio p...">
+<g id="a_Node000001"><a xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256], chamada de métodos e desvio para tr...">
 <polygon fill="#999999" stroke="#666666" points="406.38,-330 295.12,-330 295.12,-309.25 406.38,-309.25 406.38,-330"/>
 <text xml:space="preserve" text-anchor="middle" x="350.75" y="-316.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/interpreter.c</text>
 </a>
@@ -104,7 +104,7 @@ var sectionId = 'dynsection-0';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="class__loader_8h.html" target="_top" xlink:title="Carregador de classes (do usuário e nativas), inicialização (&lt;clinit&gt;) e consultas à hierarquia (I&#45;02...">
+<g id="a_Node000013"><a xlink:href="class__loader_8h.html" target="_top" xlink:title="Carregador de classes (do usuário e nativas), inicialização (&lt;clinit&gt;) e consultas à hierarquia.">
 <polygon fill="white" stroke="#666666" points="442.62,-273.25 338.88,-273.25 338.88,-252.5 442.62,-252.5 442.62,-273.25"/>
 <text xml:space="preserve" text-anchor="middle" x="390.75" y="-259.75" font-family="Helvetica,sans-Serif" font-size="10.00">vm/class_loader.h</text>
 </a>
@@ -122,7 +122,7 @@ var sectionId = 'dynsection-0';
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="descriptor_8h.html" target="_top" xlink:title="Leitura de descritores de campos e métodos (JVMS §4.3), usada para contar argumentos e tipos de retor...">
+<g id="a_Node000016"><a xlink:href="descriptor_8h.html" target="_top" xlink:title="Leitura de descritores de campos e métodos, usada para contar argumentos e tipos de retorno nas invoc...">
 <polygon fill="white" stroke="#666666" points="196.62,-210.12 104.88,-210.12 104.88,-189.38 196.62,-189.38 196.62,-210.12"/>
 <text xml:space="preserve" text-anchor="middle" x="150.75" y="-196.62" font-family="Helvetica,sans-Serif" font-size="10.00">vm/descriptor.h</text>
 </a>
@@ -158,7 +158,7 @@ var sectionId = 'dynsection-0';
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="interpreter_8h.html" target="_top" xlink:title="Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço fetch–decode–execute (D18...">
+<g id="a_Node000018"><a xlink:href="interpreter_8h.html" target="_top" xlink:title="Máquina virtual e interpretador: estado da VM, erros fatais, exceções, laço fetch–decode–execute e ch...">
 <polygon fill="white" stroke="#666666" points="646.12,-273.25 551.38,-273.25 551.38,-252.5 646.12,-252.5 646.12,-273.25"/>
 <text xml:space="preserve" text-anchor="middle" x="598.75" y="-259.75" font-family="Helvetica,sans-Serif" font-size="10.00">vm/interpreter.h</text>
 </a>
@@ -311,7 +311,7 @@ var sectionId = 'dynsection-0';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="attribute__info_8h.html" target="_top" xlink:title="Estruturas dos atributos (attribute_info, JVMS §4.7) já interpretados.">
+<g id="a_Node000009"><a xlink:href="attribute__info_8h.html" target="_top" xlink:title="Estruturas dos atributos (attribute_info) já interpretados.">
 <polygon fill="white" stroke="#666666" points="613.12,-90.25 512.38,-90.25 512.38,-56.75 613.12,-56.75 613.12,-90.25"/>
 <text xml:space="preserve" text-anchor="start" x="520.38" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">classfile/attribute</text>
 <text xml:space="preserve" text-anchor="middle" x="562.75" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">_info.h</text>
@@ -348,7 +348,7 @@ var sectionId = 'dynsection-0';
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="cp__info_8h.html" target="_top" xlink:title="Estruturas das entradas do pool de constantes (cp_info, JVMS §4.4).">
+<g id="a_Node000011"><a xlink:href="cp__info_8h.html" target="_top" xlink:title="Estruturas das entradas do pool de constantes (cp_info).">
 <polygon fill="white" stroke="#666666" points="456.25,-83.88 353.25,-83.88 353.25,-63.12 456.25,-63.12 456.25,-83.88"/>
 <text xml:space="preserve" text-anchor="middle" x="404.75" y="-70.38" font-family="Helvetica,sans-Serif" font-size="10.00">classfile/cp_info.h</text>
 </a>

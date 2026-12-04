@@ -1,6 +1,6 @@
 /**
  * @file attr_stack_map.c
- * @brief Leitura do atributo StackMapTable (JVMS §4.7.4).
+ * @brief Leitura do atributo StackMapTable.
  *
  * @details Os quadros, em qualquer uma de suas formas compactas, são normalizados
  * na estrutura #StackMapFrame.
@@ -81,7 +81,7 @@ static CfStatus parse_verification_list(ByteReader *r, const ClassFile *class_fi
  * @brief Lê um quadro (`stack_map_frame`) e o normaliza em #StackMapFrame.
  *
  * @details
- * **Algoritmo (JVMS 4.7.4)**, conforme `frame_type`:
+ * **Algoritmo**, conforme `frame_type`:
  * - 0–63 *same*: `offset_delta = frame_type`;
  * - 64–127 *same_locals_1_stack_item*: `offset_delta = frame_type - 64`, 1 item de pilha;
  * - 128–246: reservados (erro);

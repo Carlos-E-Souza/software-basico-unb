@@ -1,7 +1,7 @@
 /**
  * @file vm.c
  * @brief Estado da VM, erros fatais, lançamento de exceções nativas e
- *        execução do `main` (I-03, I-09).
+ *        execução do `main`.
  */
 #include <stdarg.h>
 #include <stdlib.h>

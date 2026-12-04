@@ -1,7 +1,7 @@
 /**
  * @file native_print.c
  * @brief Simulação de `System.out.print`/`println` (`java/io/PrintStream`)
- *        para todos os tipos (I-05, I-08).
+ *        para todos os tipos.
  *
  * @details O texto de cada valor vem de natives_to_string() (as mesmas
  * regras de `String.valueOf`), e é escrito em UTF-8 em `vm->out`.

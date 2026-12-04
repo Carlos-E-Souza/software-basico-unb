@@ -93,7 +93,7 @@ $(function(){initNavTree('exec__int_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Aritmética e lógica de <span class="tt">int</span> e <span class="tt">long</span> (I-04).  
+<p>Aritmética e lógica de <span class="tt">int</span> e <span class="tt">long</span>.  
 <a href="#details">Mais...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="frame_8h_source.html">vm/frame.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="interpreter_8h_source.html">vm/interpreter.h</a>&quot;</code><br />
@@ -125,10 +125,10 @@ Funções</h2></td></tr>
 <tr class="memitem:af3d4d5b5521756cbb2f6e571d9aae343" id="r_af3d4d5b5521756cbb2f6e571d9aae343"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__int_8c_af3d4d5b5521756cbb2f6e571d9aae343.html#af3d4d5b5521756cbb2f6e571d9aae343">op_long_arith</a> (<a class="el" href="structFrame.html">Frame</a> *frame)</td></tr>
 <tr class="memdesc:af3d4d5b5521756cbb2f6e571d9aae343"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">ladd</span>, <span class="tt">lsub</span>, <span class="tt">lmul</span>, <span class="tt">ldiv</span>, <span class="tt">lrem</span>, <span class="tt">lneg</span>, <span class="tt">lshl</span>, <span class="tt">lshr</span>, <span class="tt">lushr</span>, <span class="tt">land</span>, <span class="tt">lor</span>, <span class="tt">lxor</span>.  <br /></td></tr>
 <tr class="memitem:a5b756c97b0ed09e9fc881daaeea24d9d" id="r_a5b756c97b0ed09e9fc881daaeea24d9d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec__int_8c_a5b756c97b0ed09e9fc881daaeea24d9d.html#a5b756c97b0ed09e9fc881daaeea24d9d">exec_int_register</a> (<a class="el" href="runtime_8h_a4f5dc165637de0786cfce88e5154dab7.html#a4f5dc165637de0786cfce88e5154dab7">OpcodeHandler</a> *table)</td></tr>
-<tr class="memdesc:a5b756c97b0ed09e9fc881daaeea24d9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com a aritmética de <span class="tt">int</span>/<span class="tt">long</span> (<a class="el" href="exec__int_8c.html" title="Aritmética e lógica de int e long (I-04).">exec_int.c</a>).  <br /></td></tr>
+<tr class="memdesc:a5b756c97b0ed09e9fc881daaeea24d9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preenche a tabela com a aritmética de <span class="tt">int</span>/<span class="tt">long</span> (<a class="el" href="exec__int_8c.html" title="Aritmética e lógica de int e long.">exec_int.c</a>).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
-<div class="textblock"><p>Aritmética e lógica de <span class="tt">int</span> e <span class="tt">long</span> (I-04). </p>
+<div class="textblock"><p>Aritmética e lógica de <span class="tt">int</span> e <span class="tt">long</span>. </p>
 <p>Toda conta é feita em <span class="tt">uint32_t</span>/<span class="tt">uint64_t</span>: o <em>wrap-around</em> do Java (complemento de dois) sai naturalmente e não há comportamento indefinido de <em>overflow</em> com sinal. Casos especiais tratados à mão: divisão por zero (<span class="tt">ArithmeticException</span>), <span class="tt">MIN / -1</span> e <span class="tt">MIN % -1</span>, máscara do deslocamento (<span class="tt">0x1F</span>/<span class="tt">0x3F</span>) e deslocamento aritmético de negativos (que em C depende da implementação). </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="exec__int_8c_source.html">exec_int.c</a>.</p>

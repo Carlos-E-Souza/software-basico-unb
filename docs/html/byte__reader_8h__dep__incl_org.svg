@@ -134,7 +134,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="attr__stack__map_8c.html" target="_top" xlink:title="Leitura do atributo StackMapTable (JVMS §4.7.4).">
+<g id="a_Node000005"><a xlink:href="attr__stack__map_8c.html" target="_top" xlink:title="Leitura do atributo StackMapTable.">
 <polygon fill="white" stroke="#666666" points="583.25,-33.5 490,-33.5 490,0 583.25,0 583.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="498" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">src/classfile/attr</text>
 <text xml:space="preserve" text-anchor="middle" x="536.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">_stack_map.c</text>
@@ -391,7 +391,7 @@
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos (I&#45;07).">
+<g id="a_Node000018"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos.">
 <polygon fill="white" stroke="#666666" points="962.62,-27.12 850.62,-27.12 850.62,-6.38 962.62,-6.38 962.62,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="906.62" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_array.c</text>
 </a>
@@ -427,7 +427,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide (I&#45;03, D18).">
+<g id="a_Node000020"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide.">
 <polygon fill="white" stroke="#666666" points="1258.12,-27.12 1119.12,-27.12 1119.12,-6.38 1258.12,-6.38 1258.12,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1188.62" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_load_store.c</text>
 </a>
@@ -463,7 +463,7 @@
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256] (D18), chamada de métodos e desvio p...">
+<g id="a_Node000022"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256], chamada de métodos e desvio para tr...">
 <polygon fill="white" stroke="#666666" points="1524.25,-27.12 1413,-27.12 1413,-6.38 1524.25,-6.38 1524.25,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1468.62" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/interpreter.c</text>
 </a>

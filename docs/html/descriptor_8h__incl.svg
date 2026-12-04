@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Leitura de descritores de campos e métodos (JVMS §4.3), usada para contar argumentos e tipos de retor...">
+<g id="a_Node000001"><a xlink:title="Leitura de descritores de campos e métodos, usada para contar argumentos e tipos de retorno nas invoc...">
 <polygon fill="#999999" stroke="#666666" points="130,-77.5 0,-77.5 0,-56.75 130,-56.75 130,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="65" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/descriptor.h</text>
 </a>

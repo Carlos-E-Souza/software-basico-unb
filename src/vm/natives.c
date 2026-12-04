@@ -1,11 +1,11 @@
 /**
  * @file natives.c
- * @brief Tabela das classes nativas `{nome, superclasse}` (D7, D23),
+ * @brief Tabela das classes nativas `{nome, superclasse}`,
  *        preparação dessas classes e busca de métodos nativos.
  *
  * @details Adicionar uma exceção da biblioteca = adicionar uma linha em
  * #NATIVE_CLASSES: todas herdam o campo de mensagem e os métodos de
- * `Throwable` (D23).
+ * `Throwable`.
  */
 #include <stdlib.h>
 #include <string.h>
@@ -21,7 +21,7 @@ typedef struct NativeClass {
     const char *super_name; /**< Superclasse (NULL só em `java/lang/Object`). */
 } NativeClass;
 
-/** @brief Classes da biblioteca simuladas em C (R2, D7, D23). */
+/** @brief Classes da biblioteca simuladas em C. */
 static const NativeClass NATIVE_CLASSES[] = {
     {"java/lang/Object", NULL},
     {"java/lang/String", "java/lang/Object"},
@@ -47,7 +47,7 @@ static const NativeClass NATIVE_CLASSES[] = {
     {NULL, NULL}
 };
 
-/** @brief Modelo do campo de mensagem de `Throwable` (D23). */
+/** @brief Modelo do campo de mensagem de `Throwable`. */
 static const Field THROWABLE_FIELD = {THROWABLE_MESSAGE_FIELD, "Ljava/lang/String;", {0, 0}};
 
 bool natives_class_super(const char *name, const char **super_name)

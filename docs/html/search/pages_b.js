@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['modos_20de_20operação_0',['Modos de operação',['../index.html#autotoc_md0',1,'']]]
+  ['principais_20estruturas_20de_20dados_0',['Principais estruturas de dados',['../estruturas.html',1,'']]]
 ];

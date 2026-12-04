@@ -1,7 +1,7 @@
 /**
  * @file native_object.c
  * @brief Métodos nativos de `java/lang/Object` e de `java/lang/Throwable`
- *        (herdados por todas as exceções, D23) (I-08, I-09).
+ *        (herdados por todas as exceções).
  */
 #include <stdio.h>
 #include <string.h>
@@ -62,7 +62,7 @@ static void object_equals(Vm *vm, const char *descriptor, const Slot *args, Slot
 
 /**
  * @brief `Object.hashCode()I`: identidade do objeto.
- * @details **Algoritmo:** usa o endereço do objeto (32 bits, D16).
+ * @details **Algoritmo:** usa o endereço do objeto (32 bits).
  * @param[in,out] vm         Máquina virtual.
  * @param[in]     descriptor Descritor.
  * @param[in]     args       `this`.
@@ -169,7 +169,7 @@ static void throwable_to_string(Vm *vm, const char *descriptor, const Slot *args
 /**
  * @brief `Throwable.printStackTrace()`: imprime `toString()` em `stderr`.
  * @details **Algoritmo:** chama o `toString()` virtual e escreve o texto
- * seguido de nova linha (sem a pilha de chamadas, D9).
+ * seguido de nova linha (sem a pilha de chamadas).
  * @param[in,out] vm         Máquina virtual.
  * @param[in]     descriptor Descritor.
  * @param[in]     args       `this`.

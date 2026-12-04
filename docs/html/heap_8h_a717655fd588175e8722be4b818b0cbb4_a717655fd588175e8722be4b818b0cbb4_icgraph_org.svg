@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Libera todos os objetos do heap (D8).">
+<g id="a_Node000001"><a xlink:title="Libera todos os objetos do heap.">
 <polygon fill="#999999" stroke="#666666" points="370,-20.75 288,-20.75 288,0 370,0 370,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="329" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">heap_free_all</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="vm_8c_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644" target="_top" xlink:title="Libera tudo o que a VM alocou (heap e classes, D8).">
+<g id="a_Node000002"><a xlink:href="vm_8c_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644" target="_top" xlink:title="Libera tudo o que a VM alocou (heap e classes).">
 <polygon fill="white" stroke="#666666" points="252,-20.75 195.5,-20.75 195.5,0 252,0 252,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="223.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_free</text>
 </a>

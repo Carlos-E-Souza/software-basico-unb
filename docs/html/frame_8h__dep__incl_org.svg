@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos (I&#45;07).">
+<g id="a_Node000002"><a xlink:href="exec__array_8c.html" target="_top" xlink:title="Arrays: newarray, anewarray, multianewarray, arraylength, *aload e *astore de todos os tipos.">
 <polygon fill="white" stroke="#666666" points="112,-20.75 0,-20.75 0,0 112,0 112,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="56" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_array.c</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="exec__branch_8c.html" target="_top" xlink:title="Desvios condicionais e incondicionais, tableswitch, lookupswitch, jsr/ret/jsr_w (D10) e *return (I&#45;05...">
+<g id="a_Node000003"><a xlink:href="exec__branch_8c.html" target="_top" xlink:title="Desvios condicionais e incondicionais, tableswitch, lookupswitch, jsr/ret/jsr_w e *return.">
 <polygon fill="white" stroke="#666666" points="251.5,-20.75 130.5,-20.75 130.5,0 251.5,0 251.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="191" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_branch.c</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="exec__int_8c.html" target="_top" xlink:title="Aritmética e lógica de int e long (I&#45;04).">
+<g id="a_Node000005"><a xlink:href="exec__int_8c.html" target="_top" xlink:title="Aritmética e lógica de int e long.">
 <polygon fill="white" stroke="#666666" points="497.38,-20.75 396.62,-20.75 396.62,0 497.38,0 497.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="447" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_int.c</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide (I&#45;03, D18).">
+<g id="a_Node000007"><a xlink:href="exec__load__store_8c.html" target="_top" xlink:title="Instruções de constantes, loads, stores, iinc e wide.">
 <polygon fill="white" stroke="#666666" points="793.5,-20.75 654.5,-20.75 654.5,0 793.5,0 793.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="724" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/exec_load_store.c</text>
 </a>
@@ -182,7 +182,7 @@
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256] (D18), chamada de métodos e desvio p...">
+<g id="a_Node000011"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256], chamada de métodos e desvio para tr...">
 <polygon fill="white" stroke="#666666" points="1298.62,-20.75 1187.38,-20.75 1187.38,0 1298.62,0 1298.62,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1243" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/interpreter.c</text>
 </a>

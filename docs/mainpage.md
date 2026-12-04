@@ -87,8 +87,8 @@ funções compartilhadas entre as partes são declaradas em um header interno
 | `bytecode` | `opcodes`, `instruction` | Tabela dos 202 opcodes e cálculo do tamanho de cada instrução. |
 | `vm` | `runtime.h` | Tipos de execução: `Slot`, `Field`, `Object` (instância, array ou texto), `RuntimeClass`, `Frame`, `Vm`. |
 | | `frame`, `heap`, `descriptor` | Pilha de operandos e locais (cat. 1/cat. 2, etiquetas de slot), heap sem GC e leitura de descritores. |
-| | `class_loader`, `class_hierarchy` | Carregamento de classes do usuário e nativas, `<clinit>`, busca de métodos/campos e compatibilidade de tipos (busca linear, D19). |
+| | `class_loader`, `class_hierarchy` | Carregamento de classes do usuário e nativas, `<clinit>`, busca de métodos/campos e compatibilidade de tipos (busca linear). |
 | | `vm`, `interpreter` | Estado da VM, erros fatais, exceções, `main`, laço de execução com a tabela `handlers[256]` e chamada de métodos. |
 | | `exec_*` | Instruções por família: constantes/loads/stores (`exec_load_store`), pilha (`exec_stack`), `int`/`long` (`exec_int`), ponto flutuante/conversões/comparações (`exec_float`), desvios/retornos (`exec_branch`), objetos/campos (`exec_object`), invocação (`exec_invoke`) e arrays (`exec_array`). |
-| | `natives`, `native_*` | Biblioteca simulada em C (D7): tabela de classes nativas, `Object`/`Throwable` (`native_object`), `String`/`StringBuilder` (`native_string`), conversão para texto, `valueOf` e `append` (`native_text`) e `System.out` (`native_print`). |
+| | `natives`, `native_*` | Biblioteca simulada em C: tabela de classes nativas, `Object`/`Throwable` (`native_object`), `String`/`StringBuilder` (`native_string`), conversão para texto, `valueOf` e `append` (`native_text`) e `System.out` (`native_print`). |
 | `viewer` | `printer`, `print_*`, `format`, `disassembler` (header interno `printer_internal.h`) | Exibidor: seções gerais, campos e métodos (`printer.c`), formatação geral — flags, MUTF-8, linhas `Rotulo: valor` (`format.c`), pool e representação das constantes (`print_constant_pool.c`), atributos (`print_attributes.c`), StackMapTable (`print_stack_map.c`) e desmontagem do bytecode (`disassembler.c`). |

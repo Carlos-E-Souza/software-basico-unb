@@ -3,16 +3,16 @@
  * @brief Tipos de tempo de execução do interpretador: slots, campos,
  *        objetos, arrays, strings, classes carregadas, frames e a VM.
  *
- * @details Desenho mínimo da seção 3.2.1 do plano:
- * - pilha de operandos e variáveis locais em slots de 32 bits (D6);
+ * @details Desenho mínimo:
+ * - pilha de operandos e variáveis locais em slots de 32 bits;
  *   `long`/`double` ocupam 2 slots (primeiro slot = 32 bits altos);
- * - uma referência cabe em um slot: o slot guarda o próprio ponteiro (D6, D16);
+ * - uma referência cabe em um slot: o slot guarda o próprio ponteiro;
  * - cada slot tem uma etiqueta (#SlotTag) que diz se ele guarda uma
  *   referência ou um `returnAddress`; é a verificação defensiva mínima
- *   (I-10) que impede que um inteiro seja usado como ponteiro;
- * - campos por nome com 2 slots (D21);
- * - `String` guarda `uint16_t *chars` + `length` (D22);
- * - sem GC: todo objeto entra na lista do heap e é liberado no fim (D8).
+ *   que impede que um inteiro seja usado como ponteiro;
+ * - campos por nome com 2 slots;
+ * - `String` guarda `uint16_t *chars` + `length`;
+ * - sem GC: todo objeto entra na lista do heap e é liberado no fim.
  */
 #ifndef JVM_RUNTIME_H
 #define JVM_RUNTIME_H
@@ -25,17 +25,17 @@
 #include "classfile/class_file.h"
 #include "common/platform.h"
 
-/** @brief Um slot de 32 bits da pilha de operandos ou das variáveis locais (D6). */
+/** @brief Um slot de 32 bits da pilha de operandos ou das variáveis locais. */
 typedef uint32_t Slot;
 
-/** @brief Etiqueta de um slot: o que ele guarda (verificação mínima, I-10). */
+/** @brief Etiqueta de um slot: o que ele guarda (verificação mínima). */
 typedef enum SlotTag {
     TAG_VALUE = 0,  /**< Valor primitivo (ou slot ainda não escrito). */
     TAG_REF = 1,    /**< Referência (ponteiro para #Object ou `null`). */
-    TAG_RETADDR = 2 /**< `returnAddress` empilhado por `jsr`/`jsr_w` (D10). */
+    TAG_RETADDR = 2 /**< `returnAddress` empilhado por `jsr`/`jsr_w`. */
 } SlotTag;
 
-/** @brief Campo de instância ou estático: nome, descritor e valor (D21). */
+/** @brief Campo de instância ou estático: nome, descritor e valor. */
 typedef struct Field {
     const char *name;       /**< Nome do campo (aponta para o pool da classe). */
     const char *descriptor; /**< Descritor (ex.: `I`, `J`, `Ljava/lang/String;`). */
@@ -46,12 +46,12 @@ typedef struct Field {
 typedef enum ObjectKind {
     OBJECT_INSTANCE, /**< Instância comum: vetor de #Field. */
     OBJECT_ARRAY,    /**< Array: tipo, tamanho e dados contíguos. */
-    OBJECT_TEXT      /**< `String`, `StringBuilder` ou `StringBuffer`: UTF-16 (D22). */
+    OBJECT_TEXT      /**< `String`, `StringBuilder` ou `StringBuffer`: UTF-16. */
 } ObjectKind;
 
 struct RuntimeClass;
 
-/** @brief Conteúdo de um array (JVMS §2.4). */
+/** @brief Conteúdo de um array. */
 typedef struct Array {
     char *type;           /**< Descritor do array (ex.: `[I`, `[[Ljava/lang/String;`). */
     int32_t length;       /**< Quantidade de elementos. */
@@ -59,7 +59,7 @@ typedef struct Array {
     void *data;           /**< Elementos contíguos (referências = ponteiros de 32 bits). */
 } Array;
 
-/** @brief Conteúdo de uma `String` ou de um `StringBuilder`/`StringBuffer` (D22). */
+/** @brief Conteúdo de uma `String` ou de um `StringBuilder`/`StringBuffer`. */
 typedef struct Text {
     uint16_t *chars; /**< Unidades UTF-16 (o `char` do Java). */
     int32_t length;  /**< Quantidade de unidades. */
@@ -69,10 +69,10 @@ typedef struct Text {
 typedef struct Object {
     ObjectKind kind;                /**< Tipo do objeto (define o membro válido de @c as). */
     struct RuntimeClass *class_ref; /**< Classe (instâncias e textos); NULL para arrays. */
-    struct Object *next;            /**< Próximo objeto na lista do heap (D8). */
+    struct Object *next;            /**< Próximo objeto na lista do heap. */
     /** @brief Dados conforme @c kind. */
     union {
-        /** @brief Campos de instância (da classe e das superclasses, D21). */
+        /** @brief Campos de instância (da classe e das superclasses). */
         struct {
             uint16_t count; /**< Quantidade de campos. */
             Field *items;   /**< Campos. */
@@ -82,14 +82,14 @@ typedef struct Object {
     } as;
 } Object;
 
-/** @brief Estado de inicialização de uma classe (`<clinit>`, JVMS §5.5). */
+/** @brief Estado de inicialização de uma classe (`<clinit>`). */
 typedef enum ClassState {
     CLASS_LOADED,       /**< Carregada, `<clinit>` ainda não executado. */
     CLASS_INITIALIZING, /**< `<clinit>` em execução (evita recursão). */
     CLASS_INITIALIZED   /**< Pronta para uso. */
 } ClassState;
 
-/** @brief Classe carregada (do usuário ou nativa, D7). */
+/** @brief Classe carregada (do usuário ou nativa). */
 typedef struct RuntimeClass {
     char *name;                       /**< Nome interno (ex.: `pkg/Classe`). */
     ClassFile *class_file;            /**< Estrutura lida do `.class`; NULL para nativas. */
@@ -98,14 +98,14 @@ typedef struct RuntimeClass {
     uint16_t field_count;             /**< Campos de instância declarados nesta classe. */
     Field *fields;                    /**< Modelos (valor zero) dos campos de instância declarados. */
     uint16_t static_count;            /**< Quantidade de campos estáticos. */
-    Field *statics;                   /**< Campos estáticos (D21). */
+    Field *statics;                   /**< Campos estáticos. */
     ClassState state;                 /**< Estado da inicialização. */
-    struct RuntimeClass *next;        /**< Próxima classe na lista de carregadas (D19). */
+    struct RuntimeClass *next;        /**< Próxima classe na lista de carregadas. */
 } RuntimeClass;
 
 struct Vm;
 
-/** @brief Frame de um método em execução (JVMS §2.6). */
+/** @brief Frame de um método em execução. */
 typedef struct Frame {
     struct Vm *vm;            /**< Máquina virtual. */
     RuntimeClass *class_ref;  /**< Classe dona do método. */
@@ -127,12 +127,12 @@ typedef struct Frame {
     uint8_t result_tag;       /**< Etiqueta do valor de retorno (#TAG_REF em `areturn`). */
 } Frame;
 
-/** @brief Estado global da máquina virtual (monothread, D9). */
+/** @brief Estado global da máquina virtual (monothread). */
 typedef struct Vm {
     const char *classpath;    /**< Diretório dos `.class`. */
     FILE *out;                /**< Saída de `System.out` (stdout; arquivo nos testes). */
-    RuntimeClass *classes;    /**< Lista de classes carregadas (D19). */
-    Object *heap;             /**< Lista de todos os objetos alocados (D8). */
+    RuntimeClass *classes;    /**< Lista de classes carregadas. */
+    Object *heap;             /**< Lista de todos os objetos alocados. */
     size_t heap_bytes;        /**< Bytes alocados no heap (limite contra falta de memória). */
     Object **interned;        /**< Literais `String` internados. */
     size_t interned_count;    /**< Quantidade de literais internados. */
@@ -145,11 +145,11 @@ typedef struct Vm {
     uint32_t steps;           /**< Instruções executadas. */
 } Vm;
 
-/** @brief Função que executa uma instrução (D18). */
+/** @brief Função que executa uma instrução. */
 typedef void (*OpcodeHandler)(Frame *frame);
 
 /**
- * @brief Método nativo (D7): recebe a VM, o descritor e os argumentos (com
+ * @brief Método nativo: recebe a VM, o descritor e os argumentos (com
  *        `this` em `args[0]` nos métodos de instância) e grava o retorno em
  *        @c result (cat. 2 usa os 2 slots). Lança exceções com vm_throw().
  */

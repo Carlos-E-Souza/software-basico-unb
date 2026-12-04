@@ -1,7 +1,7 @@
 /**
  * @file heap.h
  * @brief Heap da VM: criação de objetos, arrays e strings; lista de
- *        alocações liberada no fim da execução (D8, sem GC).
+ *        alocações liberada no fim da execução (sem GC).
  *
  * @details Toda alocação passa por heap_alloc(), que soma os bytes e recusa
  * passar de #HEAP_LIMIT (erro fatal "sem memória"), evitando que um
@@ -28,7 +28,7 @@
 void *heap_alloc(Vm *vm, size_t size);
 
 /**
- * @brief Cria uma instância de uma classe com os campos zerados (D21).
+ * @brief Cria uma instância de uma classe com os campos zerados.
  *
  * @details
  * **Algoritmo:**
@@ -59,7 +59,7 @@ Object *heap_new_object(Vm *vm, RuntimeClass *class_ref);
 Object *heap_new_array(Vm *vm, const char *type, int32_t length);
 
 /**
- * @brief Cria uma `String` com uma cópia das unidades UTF-16 (D22).
+ * @brief Cria uma `String` com uma cópia das unidades UTF-16.
  *
  * @details **Algoritmo:** heap_new_object() da classe `java/lang/String` e
  * cópia de @p length unidades.
@@ -110,7 +110,7 @@ Object *heap_intern(Vm *vm, const char *text);
 Field *object_field(Object *object, const Field *decl);
 
 /**
- * @brief Libera todos os objetos do heap (D8).
+ * @brief Libera todos os objetos do heap.
  *
  * @details **Algoritmo:** percorre a lista liberando campos, dados de
  * arrays, textos e o próprio objeto.

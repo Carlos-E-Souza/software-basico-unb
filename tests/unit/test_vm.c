@@ -2,7 +2,7 @@
  * @file test_vm.c
  * @brief Testes unitários das estruturas de execução: pilha de operandos
  *        (cat. 1 e cat. 2), locais, heap, carregador de classes e
- *        tabela de despacho (I-01, I-02, I-10).
+ *        tabela de despacho.
  */
 #include <string.h>
 
@@ -197,7 +197,7 @@ static void test_native_static_flag(void)
     vm_free(&vm);
 }
 
-/** @brief Todos os opcodes 0x00–0xC9 têm função na tabela; 0xCA–0xFF não (I-10). */
+/** @brief Todos os opcodes 0x00–0xC9 têm função na tabela; 0xCA–0xFF não. */
 static void test_handler_table(void)
 {
     int op;

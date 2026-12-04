@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Carregador de classes (do usuário e nativas), inicialização (&lt;clinit&gt;) e consultas à hierarquia (I&#45;02...">
+<g id="a_Node000001"><a xlink:title="Carregador de classes (do usuário e nativas), inicialização (&lt;clinit&gt;) e consultas à hierarquia.">
 <polygon fill="#999999" stroke="#666666" points="617.25,-77.5 475.25,-77.5 475.25,-56.75 617.25,-56.75 617.25,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="546.25" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">include/vm/class_loader.h</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="heap_8c.html" target="_top" xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (D8,...">
+<g id="a_Node000006"><a xlink:href="heap_8c.html" target="_top" xlink:title="Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (sem...">
 <polygon fill="white" stroke="#666666" points="648.38,-20.75 564.12,-20.75 564.12,0 648.38,0 648.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="606.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/heap.c</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256] (D18), chamada de métodos e desvio p...">
+<g id="a_Node000007"><a xlink:href="interpreter_8c.html" target="_top" xlink:title="Laço fetch–decode–execute com a tabela de despacho handlers[256], chamada de métodos e desvio para tr...">
 <polygon fill="white" stroke="#666666" points="777.88,-20.75 666.62,-20.75 666.62,0 777.88,0 777.88,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="722.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/interpreter.c</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="natives_8c.html" target="_top" xlink:title="Tabela das classes nativas {nome, superclasse} (D7, D23), preparação dessas classes e busca de método...">
+<g id="a_Node000008"><a xlink:href="natives_8c.html" target="_top" xlink:title="Tabela das classes nativas {nome, superclasse}, preparação dessas classes e busca de métodos nativos.">
 <polygon fill="white" stroke="#666666" points="892.38,-20.75 796.12,-20.75 796.12,0 892.38,0 892.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="844.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/natives.c</text>
 </a>
@@ -146,7 +146,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="vm_8c.html" target="_top" xlink:title="Estado da VM, erros fatais, lançamento de exceções nativas e execução do main (I&#45;03,...">
+<g id="a_Node000009"><a xlink:href="vm_8c.html" target="_top" xlink:title="Estado da VM, erros fatais, lançamento de exceções nativas e execução do main.">
 <polygon fill="white" stroke="#666666" points="986.25,-20.75 910.25,-20.75 910.25,0 986.25,0 986.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="948.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/vm/vm.c</text>
 </a>

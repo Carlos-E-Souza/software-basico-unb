@@ -34,7 +34,7 @@ check_tool python3                "python3 --version"
 check_tool javac                  "javac -version"
 check_tool java                   "java -version"
 
-# Bibliotecas de 32 bits (-m32, requisito R10): compila e executa um programa
+# Bibliotecas de 32 bits (-m32): compila e executa um programa
 # mínimo com GCC (normal e com sanitizers) e liga um alvo do libFuzzer com Clang.
 check_build() {
     local label="$1" hint="$2"; shift 2

@@ -1,7 +1,7 @@
 /**
  * @file exec_branch.c
  * @brief Desvios condicionais e incondicionais, `tableswitch`,
- *        `lookupswitch`, `jsr`/`ret`/`jsr_w` (D10) e `*return` (I-05).
+ *        `lookupswitch`, `jsr`/`ret`/`jsr_w` e `*return`.
  *
  * @details Um desvio só altera `frame->next_pc`; o destino é relativo ao
  * início da instrução (`frame->pc`). Um destino fora do código é detectado
@@ -109,7 +109,7 @@ static void op_goto(Frame *frame)
 }
 
 /**
- * @brief `jsr` (s2) e `jsr_w` (s4): sub-rotina (D10).
+ * @brief `jsr` (s2) e `jsr_w` (s4): sub-rotina.
  * @details **Algoritmo:** empilha o endereço da instrução seguinte como
  * `returnAddress` (#TAG_RETADDR) e desvia.
  * @param[in,out] frame Frame.
@@ -125,7 +125,7 @@ static void op_jsr(Frame *frame)
 }
 
 /**
- * @brief `ret`: volta ao `returnAddress` guardado em uma local (D10).
+ * @brief `ret`: volta ao `returnAddress` guardado em uma local.
  * @details **Algoritmo:** exige etiqueta #TAG_RETADDR na local e desvia.
  * @param[in,out] frame Frame.
  */

@@ -4,7 +4,7 @@ Esta página descreve as principais estruturas de dados da JVM didática.
 Ela é atualizada a cada etapa do projeto, conforme as estruturas são
 implementadas.
 
-## Leitor de `.class` (Etapa 2)
+## Leitor de `.class`
 
 O leitor transforma os bytes de um arquivo `.class` em uma árvore de
 estruturas C que segue fielmente o capítulo 4 da especificação da JVM. Os
@@ -42,7 +42,7 @@ ClassFile
 - Cada atributo deve consumir exatamente `attribute_length` bytes.
 - Versões aceitas: *major* 45 a 52 (Java 1.1 a Java 8).
 
-## Exibidor (Etapa 3)
+## Exibidor
 
 | Estrutura | Arquivo | Descrição |
 |-----------|---------|-----------|
@@ -54,27 +54,27 @@ Fluxo do exibidor: `main` → cli_parse() → cli_resolve_class_path() →
 class_file_load() → viewer_print_class() → disassemble_code() para cada
 atributo Code.
 
-## Interpretador (Etapa 5)
+## Interpretador
 
-Definidas em `include/vm/runtime.h` (desenho mínimo da seção 3.2.1 do plano):
+Definidas em `include/vm/runtime.h`:
 
 | Estrutura | Conteúdo | Observações |
 |-----------|----------|-------------|
-| `Slot` | `uint32_t` | Unidade da pilha de operandos e das locais (D6). `long`/`double` ocupam 2 slots (alto, baixo); uma referência ocupa 1 slot com o próprio ponteiro (`-m32`, D16). |
-| `SlotTag` | `TAG_VALUE`, `TAG_REF`, `TAG_RETADDR` | Etiqueta de cada slot da pilha e das locais. Só slots `TAG_REF` são usados como ponteiro; `ret` exige `TAG_RETADDR`. É a verificação mínima que impede um bytecode inválido de transformar um inteiro em ponteiro (D25). |
-| `Field` | nome, descritor, `Slot value[2]` | Campo de instância ou estático (D21). Os modelos ficam na `RuntimeClass`; cada objeto copia os modelos da classe e das superclasses. |
+| `Slot` | `uint32_t` | Unidade da pilha de operandos e das locais. `long`/`double` ocupam 2 slots (alto, baixo); uma referência ocupa 1 slot com o próprio ponteiro (`-m32`). |
+| `SlotTag` | `TAG_VALUE`, `TAG_REF`, `TAG_RETADDR` | Etiqueta de cada slot da pilha e das locais. Só slots `TAG_REF` são usados como ponteiro; `ret` exige `TAG_RETADDR`. É a verificação mínima que impede um bytecode inválido de transformar um inteiro em ponteiro. |
+| `Field` | nome, descritor, `Slot value[2]` | Campo de instância ou estático. Os modelos ficam na `RuntimeClass`; cada objeto copia os modelos da classe e das superclasses. |
 | `Object` | `kind`, classe, próximo da lista do heap, união | `OBJECT_INSTANCE` (vetor de `Field`), `OBJECT_ARRAY` (`Array`) ou `OBJECT_TEXT` (`Text`: `String`, `StringBuilder`, `StringBuffer`). |
 | `Array` | descritor (`[I`, `[[Ljava/lang/String;`...), tamanho, tamanho do elemento, dados | Elementos com o tamanho real do tipo (1, 2, 4 ou 8 bytes); multidimensional = array de referências. |
-| `Text` | `uint16_t *chars`, `length` | Texto UTF-16 sem `Array` interno (D22). |
-| `RuntimeClass` | nome, `ClassFile` (NULL nas nativas), superclasse, modelos de campos, estáticos, estado do `<clinit>` | Lista ligada na `Vm`; busca linear por nome (D19). |
-| `Frame` | classe, método, bytecode, `pc`/`next_pc`, locais, pilha, etiquetas, valor de retorno | Criado por `interpreter_call()`; uma chamada Java = uma chamada C (D26). |
-| `Vm` | *classpath*, saída, classes, heap, literais internados, exceção pendente, erro fatal, profundidade | Estado global monothread (D9). |
+| `Text` | `uint16_t *chars`, `length` | Texto UTF-16 sem `Array` interno. |
+| `RuntimeClass` | nome, `ClassFile` (NULL nas nativas), superclasse, modelos de campos, estáticos, estado do `<clinit>` | Lista ligada na `Vm`; busca linear por nome. |
+| `Frame` | classe, método, bytecode, `pc`/`next_pc`, locais, pilha, etiquetas, valor de retorno | Criado por `interpreter_call()`; uma chamada Java = uma chamada C. |
+| `Vm` | *classpath*, saída, classes, heap, literais internados, exceção pendente, erro fatal, profundidade | Estado global monothread. |
 | `MethodRef` | classe dona, `MethodInfo` ou função nativa | Resultado da busca de método na hierarquia. |
 
 ### Execução
 
 - **Despacho:** `interpreter_step()` valida o tamanho da instrução, define
-  `next_pc` e chama `handlers[opcode]` (D18). Desvios só alteram `next_pc`.
+  `next_pc` e chama `handlers[opcode]`. Desvios só alteram `next_pc`.
 - **Exceções:** a instrução que lança grava `vm->exception`; o laço procura
   na `exception_table` do método (faixa de `pc` + `catch_type` compatível
   por herança). Sem tratador, `interpreter_call()` retorna `false` e o

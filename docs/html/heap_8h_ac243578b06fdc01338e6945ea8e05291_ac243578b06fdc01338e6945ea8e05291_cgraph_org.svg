@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16 (D22).">
+<g id="a_Node000001"><a xlink:title="Cria uma String com uma cópia das unidades UTF&#45;16.">
 <polygon fill="#999999" stroke="#666666" points="98.5,-94.38 0,-94.38 0,-73.62 98.5,-73.62 98.5,-94.38"/>
 <text xml:space="preserve" text-anchor="middle" x="49.25" y="-80.88" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_string</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node72 -->
 <g id="Node000072" class="node">
 <title>Node72</title>
-<g id="a_Node000072"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados (D21).">
+<g id="a_Node000072"><a xlink:href="heap_8c_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f" target="_top" xlink:title="Cria uma instância de uma classe com os campos zerados.">
 <polygon fill="white" stroke="#666666" points="493,-143.38 392.25,-143.38 392.25,-122.62 493,-122.62 493,-143.38"/>
 <text xml:space="preserve" text-anchor="middle" x="442.62" y="-129.88" font-family="Helvetica,sans-Serif" font-size="10.00">heap_new_object</text>
 </a>

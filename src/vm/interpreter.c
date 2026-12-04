@@ -1,7 +1,7 @@
 /**
  * @file interpreter.c
- * @brief Laço *fetch–decode–execute* com a tabela de despacho `handlers[256]`
- *        (D18), chamada de métodos e desvio para tratadores de exceção (I-03, I-09).
+ * @brief Laço *fetch–decode–execute* com a tabela de despacho `handlers[256]`,
+ *        chamada de métodos e desvio para tratadores de exceção.
  */
 #include "bytecode/opcodes.h"
 #include "classfile/constant_pool.h"
@@ -10,13 +10,13 @@
 #include "vm/frame.h"
 #include "vm/interpreter.h"
 
-/** @brief Tabela de despacho indexada pelo opcode (D18). */
+/** @brief Tabela de despacho indexada pelo opcode. */
 static OpcodeHandler handlers[256];
 /** @brief Indica se a tabela já foi montada. */
 static bool handlers_ready = false;
 
 /**
- * @brief Instrução sem implementação: erro fatal com nome e *offset* (D18).
+ * @brief Instrução sem implementação: erro fatal com nome e *offset*.
  *
  * @details **Algoritmo:** consulta o mnemônico na tabela de opcodes e
  * chama vm_fatal().
@@ -73,7 +73,7 @@ bool interpreter_is_unimplemented(OpcodeHandler handler)
  * @brief Procura, no método do frame, o tratador da exceção pendente.
  *
  * @details
- * **Algoritmo (JVMS §2.10):** percorre a `exception_table` em ordem; a
+ * **Algoritmo:** percorre a `exception_table` em ordem; a
  * primeira entrada cuja faixa `[start_pc, end_pc)` contém @p pc e cujo
  * `catch_type` é 0 (`finally`) ou uma superclasse da exceção é escolhida:
  * esvazia a pilha, empilha a exceção e desvia para `handler_pc`.

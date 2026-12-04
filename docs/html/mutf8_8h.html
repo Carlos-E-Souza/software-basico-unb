@@ -120,7 +120,7 @@ Funções</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
 <div class="textblock"><p>Validação e decodificação de UTF-8 modificado (MUTF-8) da JVM. </p>
-<p>As strings do pool de constantes (<span class="tt"><a class="el" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed">CONSTANT_Utf8</a></span>) usam o "UTF-8 modificado" da especificação Java (JVMS §4.4.7):</p><ul>
+<p>As strings do pool de constantes (<span class="tt"><a class="el" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed">CONSTANT_Utf8</a></span>) usam o "UTF-8 modificado" da especificação Java:</p><ul>
 <li>o caractere U+0000 é codificado em dois bytes (<span class="tt">C0 80</span>), logo nunca há byte zero na string;</li>
 <li>caracteres fora do plano básico são codificados como dois <em>surrogates</em> UTF-16 de 3 bytes cada (não há sequências de 4 bytes).</li>
 </ul>

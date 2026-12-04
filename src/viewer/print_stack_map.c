@@ -55,7 +55,7 @@ static void print_verification_list(FILE *out, const ClassFile *cf,
 /**
  * @brief Retorna o nome da forma de um quadro do StackMapTable.
  *
- * @details **Algoritmo:** classifica `frame_type` nas faixas da JVMS §4.7.4.
+ * @details **Algoritmo:** classifica `frame_type` nas faixas definidas pela especificação.
  *
  * @param[in] type `frame_type`.
  * @return Nome da forma (ex.: "same", "append").

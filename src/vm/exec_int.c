@@ -1,6 +1,6 @@
 /**
  * @file exec_int.c
- * @brief Aritmética e lógica de `int` e `long` (I-04).
+ * @brief Aritmética e lógica de `int` e `long`.
  *
  * @details Toda conta é feita em `uint32_t`/`uint64_t`: o *wrap-around* do
  * Java (complemento de dois) sai naturalmente e não há comportamento

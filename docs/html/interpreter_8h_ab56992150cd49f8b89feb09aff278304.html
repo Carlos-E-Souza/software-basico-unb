@@ -107,12 +107,12 @@ $(function(){initNavTree('interpreter_8h_ab56992150cd49f8b89feb09aff278304.html'
 <p>Executa uma única instrução do frame (usado pelo laço e pelos testes). </p>
 <p><b>Algoritmo:</b></p><ol type="1">
 <li>Valida o tamanho da instrução em <span class="tt">pc</span> (<a class="el" href="instruction_8c_a63407a60e96bd18568b4b47e21d8a11f.html#a63407a60e96bd18568b4b47e21d8a11f" title="Calcula o tamanho (em bytes) da instrução que começa em pc.">bytecode_instruction_length()</a>);</li>
-<li>Define <span class="tt">next_pc</span>, chama <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (D18).">handlers</a>[opcode]</span> e avança <span class="tt">pc</span>;</li>
+<li>Define <span class="tt">next_pc</span>, chama <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode.">handlers</a>[opcode]</span> e avança <span class="tt">pc</span>;</li>
 <li>Com exceção pendente, procura o tratador na <span class="tt">exception_table</span>: se achar, limpa a pilha, empilha a exceção e desvia para o tratador.</li>
 </ol>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução (JVMS §2.6).">Frame</a> em execução. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a> em execução. </td></tr>
   </table>
   </dd>
 </dl>
