@@ -121,7 +121,7 @@ $(function(){initNavTree('class__file_8h_a8bc663930bdac699e4e19800697e9239.html'
 <p>Interpreta um <span class="tt">.class</span> a partir de um buffer em memória. </p>
 <p><b>Algoritmo:</b></p><ol type="1">
 <li>Lê e valida <span class="tt">magic</span>, <span class="tt">minor_version</span> e <span class="tt">major_version</span> (45 a 52);</li>
-<li>Lê o pool de constantes (<a class="el" href="constant__pool_8c_a392f6d95739757ff8ee1fe831dbe5d74.html#a392f6d95739757ff8ee1fe831dbe5d74" title="Lê constant_pool_count e todas as entradas do pool.">cp_parse()</a>) e valida as referências internas (<a class="el" href="cp__validate_8c_aa763bc3e8a17c72eef1d63de2de10644.html#aa763bc3e8a17c72eef1d63de2de10644" title="Verifica se todas as referências internas do pool apontam para entradas do tipo correto.">cp_validate()</a>);</li>
+<li>Lê o pool de constantes (<a class="el" href="constant__pool_8c_a392f6d95739757ff8ee1fe831dbe5d74.html#a392f6d95739757ff8ee1fe831dbe5d74" title="Lê constant_pool_count e todas as entradas do pool.">cp_parse()</a>); as referências entre entradas são conferidas só quando consultadas (<a class="el" href="cp__query_8c_a0979b368154271549a91f2a4f3617edb.html#a0979b368154271549a91f2a4f3617edb" title="Verifica se index é um índice válido do pool com a tag tag.">cp_check()</a>);</li>
 <li>Lê <span class="tt">access_flags</span>, <span class="tt">this_class</span>, <span class="tt">super_class</span> e as interfaces, validando os índices;</li>
 <li>Lê campos, métodos e atributos da classe (<a class="el" href="attributes_8c_a80986ff2b369119e188556945e236a45.html#a80986ff2b369119e188556945e236a45" title="Lê attributes_count seguido dos atributos.">attributes_parse()</a>);</li>
 <li>Verifica que não sobraram bytes no buffer;</li>
@@ -138,11 +138,11 @@ $(function(){initNavTree('class__file_8h_a8bc663930bdac699e4e19800697e9239.html'
 </dl>
 <dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8">CF_OK</a> ou o código do erro encontrado. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="class__file_8c_source.html#l00227">227</a> do arquivo <a class="el" href="class__file_8c_source.html">class_file.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="class__file_8c_source.html#l00175">175</a> do arquivo <a class="el" href="class__file_8c_source.html">class_file.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="byte__reader_8c_source.html#l00007">br_init()</a>, <a class="el" href="cf__error_8h_source.html#l00018">CF_ERR_MEMORY</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="class__file_8c_source.html#l00286">class_file_free()</a>, <a class="el" href="cf__error_8h_source.html#l00035">ClassFileError::message</a>, <a class="el" href="cf__error_8h_source.html#l00034">ClassFileError::offset</a>, <a class="el" href="class__file_8c_source.html#l00203">parse_all()</a> e <a class="el" href="cf__error_8h_source.html#l00033">ClassFileError::status</a>.</p>
+<p class="reference">Referencias <a class="el" href="byte__reader_8c_source.html#l00007">br_init()</a>, <a class="el" href="cf__error_8h_source.html#l00018">CF_ERR_MEMORY</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="class__file_8c_source.html#l00227">class_file_free()</a>, <a class="el" href="cf__error_8h_source.html#l00035">ClassFileError::message</a>, <a class="el" href="cf__error_8h_source.html#l00034">ClassFileError::offset</a>, <a class="el" href="class__file_8c_source.html#l00152">parse_all()</a> e <a class="el" href="cf__error_8h_source.html#l00033">ClassFileError::status</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="class__file_8c_source.html#l00254">class_file_load()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="class__file_8c_source.html#l00202">class_file_load()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

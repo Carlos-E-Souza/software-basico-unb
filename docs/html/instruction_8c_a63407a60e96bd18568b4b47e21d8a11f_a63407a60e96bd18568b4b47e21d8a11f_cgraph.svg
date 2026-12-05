@@ -50,7 +50,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="instruction_8c_a510fa60c0965273f392a65be19dadb37.html#a510fa60c0965273f392a65be19dadb37" target="_top" xlink:title="Calcula o tamanho de tableswitch ou lookupswitch.">
+<g id="a_Node000003"><a xlink:href="instruction_8c_a510fa60c0965273f392a65be19dadb37.html#a510fa60c0965273f392a65be19dadb37" target="_top" xlink:title="Calcula o tamanho de tableswitch/lookupswitch (operandos alinhados em múltiplo de 4; exige low &lt;= hig...">
 <polygon fill="white" stroke="#666666" points="237.5,-20.75 154,-20.75 154,0 237.5,0 237.5,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="195.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">switch_length</text>
 </a>

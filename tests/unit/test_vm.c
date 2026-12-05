@@ -8,21 +8,16 @@
 
 #include "test.h"
 #include "vm/class_loader.h"
+#include "vm/descriptor.h"
 #include "vm/frame.h"
 #include "vm/heap.h"
 #include "vm/interpreter.h"
+#include "vm/natives.h"
 
 /** @brief Bytecode mínimo usado para criar frames de teste. */
 static uint8_t dummy_code[1] = {0x00};
 
-/**
- * @brief Cria um frame de teste sem classe, com pilha e locais dados.
- * @details **Algoritmo:** monta um `CodeAttribute` estático e chama frame_create().
- * @param[in] vm         Máquina virtual.
- * @param[in] max_stack  Capacidade da pilha.
- * @param[in] max_locals Quantidade de locais.
- * @return Frame (liberar com frame_free()).
- */
+/** @brief Cria um frame de teste sem classe, com pilha e locais dados. */
 static Frame *test_frame(Vm *vm, uint16_t max_stack, uint16_t max_locals)
 {
     static CodeAttribute code;
@@ -76,7 +71,7 @@ static void test_push_pop_cat2(void)
     vm_free(&vm);
 }
 
-/** @brief Referências: ponteiro em 1 slot com etiqueta; int como referência é erro fatal. */
+/** @brief Referências: o ponteiro cabe em 1 slot. */
 static void test_push_pop_ref(void)
 {
     Vm vm;
@@ -86,13 +81,10 @@ static void test_push_pop_ref(void)
     f = test_frame(&vm, 2, 0);
     frame_push_ref(f, (Object *)&dummy);
     frame_push_ref(f, NULL);
-    ASSERT_EQ_INT(TAG_REF, f->stack_tags[1]);
+    ASSERT_EQ_INT(2, f->sp);
     ASSERT_TRUE(frame_pop_ref(f) == NULL);
     ASSERT_TRUE(frame_pop_ref(f) == (Object *)&dummy);
     ASSERT_TRUE(!vm.fatal);
-    frame_push_int(f, 12345);
-    ASSERT_TRUE(frame_pop_ref(f) == NULL);
-    ASSERT_TRUE(vm.fatal);
     frame_free(f);
     vm_free(&vm);
 }
@@ -113,9 +105,9 @@ static void test_stack_limits(void)
     frame_pop_int(f);
     ASSERT_TRUE(vm.fatal);
     vm.fatal = false;
-    frame_store(f, 0, 7, TAG_VALUE);
-    ASSERT_EQ_INT(7, frame_load(f, 0, NULL));
-    frame_store(f, 1, 7, TAG_VALUE);
+    frame_store(f, 0, 7);
+    ASSERT_EQ_INT(7, frame_load(f, 0));
+    frame_store(f, 1, 7);
     ASSERT_TRUE(vm.fatal);
     frame_free(f);
     vm_free(&vm);
@@ -139,7 +131,43 @@ static void test_heap(void)
     ASSERT_TRUE(string != NULL && string == same);
     ASSERT_EQ_INT(3, string->as.text.length);
     ASSERT_EQ_INT('o', string->as.text.chars[0]);
-    ASSERT_TRUE(heap_new_array(&vm, "[I", HEAP_LIMIT) == NULL);
+    vm_free(&vm);
+}
+
+/** @brief Nome interno com `/` vira nome com `.`, truncado no tamanho do destino. */
+static void test_dotted_name(void)
+{
+    char buf[32];
+    descriptor_dotted_name(buf, sizeof buf, "java/lang/String");
+    ASSERT_EQ_STR("java.lang.String", buf);
+    descriptor_dotted_name(buf, 5, "java/lang/String");
+    ASSERT_EQ_STR("java", buf);
+}
+
+/** @brief Só objetos de texto da classe `java/lang/String` são `String`. */
+static void test_is_string(void)
+{
+    Vm vm;
+    RuntimeClass *builder;
+    vm_init(&vm, NULL, stdout);
+    builder = class_load(&vm, "java/lang/StringBuilder");
+    ASSERT_TRUE(natives_is_string(heap_intern(&vm, "ola")));
+    ASSERT_TRUE(builder != NULL && !natives_is_string(heap_new_object(&vm, builder)));
+    ASSERT_TRUE(!natives_is_string(heap_new_array(&vm, "[C", 1)));
+    ASSERT_TRUE(!natives_is_string(NULL));
+    vm_free(&vm);
+}
+
+/** @brief Array grande demais (tamanho estoura 32 bits) é erro fatal, sem estouro na conta. */
+static void test_huge_array_fails_cleanly(void)
+{
+    Vm vm;
+    vm_init(&vm, NULL, stdout);
+    ASSERT_TRUE(heap_new_array(&vm, "[J", 0x7fffffff) == NULL);
+    ASSERT_TRUE(vm.fatal);
+    vm.fatal = false;
+    /* 0x20000001 * 8 = 2^32 + 8: multiplicado em 32 bits, viraria 8 bytes. */
+    ASSERT_TRUE(heap_new_array(&vm, "[J", 0x20000001) == NULL);
     ASSERT_TRUE(vm.fatal);
     vm_free(&vm);
 }
@@ -172,28 +200,22 @@ static void test_class_loader(void)
     object = heap_new_object(&vm, c);
     ASSERT_EQ_INT(2, object->as.fields.count);
     ASSERT_TRUE(object_is_instance(&vm, object, "Named"));
+    ASSERT_TRUE(class_of_object(&vm, object) == c);
+    ASSERT_TRUE(class_of_object(&vm, heap_new_array(&vm, "[I", 1)) == c->super_class->super_class);
+    {
+        RuntimeClass *consts = class_load(&vm, "AllConstants");
+        RuntimeClass *owner = NULL;
+        ASSERT_TRUE(consts != NULL);
+        if (consts != NULL) {
+            ASSERT_TRUE(class_find_static(&vm, consts, "BIG_INT", "I", &owner) != NULL);
+            ASSERT_TRUE(owner == consts);
+            ASSERT_TRUE(class_find_static(&vm, consts, "BIG_INT", "J", &owner) == NULL);
+            ASSERT_TRUE(class_find_static(&vm, c, "BIG_INT", "I", &owner) == NULL);
+        }
+    }
     ASSERT_TRUE(class_load(&vm, "NaoExiste") == NULL);
     ASSERT_TRUE(vm.fatal);
-    vm_free(&vm);
-}
-
-/**
- * @brief Nativos informam se são estáticos (regressão do fuzzing: `invokestatic`
- *        de `StringBuilder.append` passava o 1º argumento como `this`).
- */
-static void test_native_static_flag(void)
-{
-    Vm vm;
-    MethodRef ref;
-    RuntimeClass *builder, *string;
-    vm_init(&vm, NULL, stdout);
-    builder = class_load(&vm, "java/lang/StringBuilder");
-    string = class_load(&vm, "java/lang/String");
-    ASSERT_TRUE(builder != NULL && string != NULL);
-    ASSERT_TRUE(class_find_method(builder, "append", "(I)Ljava/lang/StringBuilder;", &ref));
-    ASSERT_TRUE(ref.native != NULL && !ref.is_static);
-    ASSERT_TRUE(class_find_method(string, "valueOf", "(I)Ljava/lang/String;", &ref));
-    ASSERT_TRUE(ref.native != NULL && ref.is_static);
+    ASSERT_EQ_INT(EXIT_CODE_CLASS_LOAD, vm.exit_code);
     vm_free(&vm);
 }
 
@@ -202,6 +224,7 @@ static void test_handler_table(void)
 {
     int op;
     int missing = 0;
+    interpreter_init();
     for (op = 0x00; op <= 0xC9; op++) {
         if (interpreter_is_unimplemented(interpreter_handler((uint8_t)op))) {
             fprintf(stderr, "    opcode sem funcao: 0x%02X\n", (unsigned)op);
@@ -222,7 +245,9 @@ void suite_vm(void)
     RUN_TEST(test_push_pop_ref);
     RUN_TEST(test_stack_limits);
     RUN_TEST(test_heap);
+    RUN_TEST(test_dotted_name);
+    RUN_TEST(test_is_string);
+    RUN_TEST(test_huge_array_fails_cleanly);
     RUN_TEST(test_class_loader);
-    RUN_TEST(test_native_static_flag);
     RUN_TEST(test_handler_table);
 }

@@ -122,26 +122,12 @@ $(function(){initNavTree('class__file_8c_a034c1f57e9901a3204428bb90fbf6f51.html'
 </div><div class="memdoc">
 
 <p>Lê e valida <span class="tt">magic</span>, <span class="tt">minor_version</span> e <span class="tt">major_version</span>. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Lê <span class="tt">magic</span> (u4) e exige <a class="el" href="class__file_8h_ac969475f5e69112ea4c586cf081973ce.html#ac969475f5e69112ea4c586cf081973ce" title="Número mágico que inicia todo arquivo .class.">CLASS_FILE_MAGIC</a>;</li>
-<li>Lê <span class="tt">minor_version</span> e <span class="tt">major_version</span> (u2);</li>
-<li>Exige <a class="el" href="class__file_8h_a9c3e20dac2dff4317a17e888de96db45.html#a9c3e20dac2dff4317a17e888de96db45" title="Menor major version aceita (45 = Java 1.0/1.1).">CLASS_FILE_MIN_MAJOR</a> ≤ major ≤ <a class="el" href="class__file_8h_a570262809f016e950721fcdf7d66b46d.html#a570262809f016e950721fcdf7d66b46d" title="Maior major version aceita (52 = Java 8).">CLASS_FILE_MAX_MAJOR</a>.</li>
-</ol>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">reader</td><td>Leitor no início do arquivo. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">class_file</td><td>Estrutura a preencher. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">err</td><td>Detalhes do erro (pode ser NULL). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8">CF_OK</a> ou código de erro. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="class__file_8c_source.html#l00042">42</a> do arquivo <a class="el" href="class__file_8c_source.html">class_file.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="class__file_8c_source.html#l00029">29</a> do arquivo <a class="el" href="class__file_8c_source.html">class_file.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="byte__reader_8c_source.html#l00047">br_read_u4()</a>, <a class="el" href="cf__error_8h_source.html#l00020">CF_ERR_BAD_MAGIC</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8h_source.html#l00021">CF_ERR_UNSUPPORTED_VERSION</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="class__file_8h_source.html#l00035">CLASS_FILE_MAGIC</a>, <a class="el" href="class__file_8h_source.html#l00039">CLASS_FILE_MAX_MAJOR</a>, <a class="el" href="class__file_8h_source.html#l00037">CLASS_FILE_MIN_MAJOR</a>, <a class="el" href="class__file_8h_source.html#l00095">ClassFile::magic</a>, <a class="el" href="class__file_8h_source.html#l00097">ClassFile::major_version</a> e <a class="el" href="class__file_8h_source.html#l00096">ClassFile::minor_version</a>.</p>
+<p class="reference">Referencias <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="byte__reader_8c_source.html#l00047">br_read_u4()</a>, <a class="el" href="cf__error_8h_source.html#l00020">CF_ERR_BAD_MAGIC</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8h_source.html#l00021">CF_ERR_UNSUPPORTED_VERSION</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="class__file_8h_source.html#l00034">CLASS_FILE_MAGIC</a>, <a class="el" href="class__file_8h_source.html#l00038">CLASS_FILE_MAX_MAJOR</a>, <a class="el" href="class__file_8h_source.html#l00036">CLASS_FILE_MIN_MAJOR</a>, <a class="el" href="class__file_8h_source.html#l00094">ClassFile::magic</a>, <a class="el" href="class__file_8h_source.html#l00096">ClassFile::major_version</a> e <a class="el" href="class__file_8h_source.html#l00095">ClassFile::minor_version</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="class__file_8c_source.html#l00203">parse_all()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="class__file_8c_source.html#l00152">parse_all()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

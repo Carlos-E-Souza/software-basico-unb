@@ -113,25 +113,12 @@ $(function(){initNavTree('main_8c_a714c1d3027c072d5bbcce8143e83996d.html','','')
 </div><div class="memdoc">
 
 <p>Executa o modo leitor/exibidor. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Monta o caminho do <span class="tt">.class</span> (<a class="el" href="cli_8c_a12d36940e22575ea3586a2bbd2f41068.html#a12d36940e22575ea3586a2bbd2f41068" title="Monta o caminho do arquivo .class a partir do alvo e do classpath.">cli_resolve_class_path()</a>);</li>
-<li>Lê a classe (<a class="el" href="class__file_8c_afca325cddcf76296ad1d4eca4a24314f.html#afca325cddcf76296ad1d4eca4a24314f" title="Lê um arquivo .class do disco e o interpreta.">class_file_load()</a>); em caso de erro, informa a mensagem e a posição no arquivo;</li>
-<li>Abre o arquivo de saída, se <span class="tt">--output</span> foi informado;</li>
-<li>Escreve as estruturas (<a class="el" href="printer_8c_aa453eb1202b7773ee69fcc00203aaa85.html#aa453eb1202b7773ee69fcc00203aaa85" title="Escreve, em formato legível, todas as estruturas de uma classe.">viewer_print_class()</a>) e libera a memória.</li>
-</ol>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">options</td><td>Opções da linha de comando. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cli_8h_ae6032b4b9390cdf8886f3b02ab488383.html#ae6032b4b9390cdf8886f3b02ab488383" title="Código de saída: sucesso.">EXIT_CODE_OK</a>, <a class="el" href="cli_8h_ac002d1fd0cac724ac0a4e2ef5cb26f21.html#ac002d1fd0cac724ac0a4e2ef5cb26f21" title="Código de saída: argumentos inválidos.">EXIT_CODE_USAGE</a> ou <a class="el" href="cli_8h_a6f87d18db7305a691b3a4e7b4598cabe.html#a6f87d18db7305a691b3a4e7b4598cabe" title="Código de saída: erro ao ler o .class ou ao gravar a saída.">EXIT_CODE_CLASS_ERROR</a>. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="main_8c_source.html#l00048">48</a> do arquivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="main_8c_source.html#l00030">30</a> do arquivo <a class="el" href="main_8c_source.html">main.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="cf__error_8c_source.html#l00025">cf_status_name()</a>, <a class="el" href="class__file_8c_source.html#l00286">class_file_free()</a>, <a class="el" href="class__file_8c_source.html#l00254">class_file_load()</a>, <a class="el" href="cli_8c_source.html#l00138">cli_resolve_class_path()</a>, <a class="el" href="cli_8h_source.html#l00020">EXIT_CODE_CLASS_ERROR</a>, <a class="el" href="cli_8h_source.html#l00014">EXIT_CODE_OK</a>, <a class="el" href="cli_8h_source.html#l00016">EXIT_CODE_USAGE</a>, <a class="el" href="cf__error_8h_source.html#l00035">ClassFileError::message</a>, <a class="el" href="cf__error_8h_source.html#l00034">ClassFileError::offset</a>, <a class="el" href="cli_8h_source.html#l00036">CliOptions::output</a>, <a class="el" href="main_8c_source.html#l00019">PATH_BUFFER_SIZE</a>, <a class="el" href="cf__error_8h_source.html#l00033">ClassFileError::status</a> e <a class="el" href="printer_8c_source.html#l00106">viewer_print_class()</a>.</p>
+<p class="reference">Referencias <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="cf__error_8c_source.html#l00025">cf_status_name()</a>, <a class="el" href="class__file_8c_source.html#l00227">class_file_free()</a>, <a class="el" href="class__file_8c_source.html#l00202">class_file_load()</a>, <a class="el" href="cli_8c_source.html#l00112">cli_resolve_class_path()</a>, <a class="el" href="cli_8h_source.html#l00020">EXIT_CODE_CLASS_ERROR</a>, <a class="el" href="cli_8h_source.html#l00014">EXIT_CODE_OK</a>, <a class="el" href="cli_8h_source.html#l00016">EXIT_CODE_USAGE</a>, <a class="el" href="cf__error_8h_source.html#l00035">ClassFileError::message</a>, <a class="el" href="cf__error_8h_source.html#l00034">ClassFileError::offset</a>, <a class="el" href="cli_8h_source.html#l00036">CliOptions::output</a>, <a class="el" href="main_8c_source.html#l00019">PATH_BUFFER_SIZE</a>, <a class="el" href="cf__error_8h_source.html#l00033">ClassFileError::status</a> e <a class="el" href="printer_8c_source.html#l00076">viewer_print_class()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="main_8c_source.html#l00102">main()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="main_8c_source.html#l00084">main()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

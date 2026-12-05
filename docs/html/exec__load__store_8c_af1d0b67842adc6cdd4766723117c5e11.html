@@ -121,35 +121,22 @@ $(function(){initNavTree('exec__load__store_8c_af1d0b67842adc6cdd4766723117c5e11
 </table>
 </div><div class="memdoc">
 
-<p>Copia o topo da pilha para uma variável local conforme o tipo. </p>
-<p><b>Algoritmo:</b></p><ul>
-<li><span class="tt">I</span>/<span class="tt">F</span>: desempilha 1 slot;</li>
-<li><span class="tt">J</span>/<span class="tt">D</span>: desempilha baixo e alto e grava em <span class="tt">index</span> (alto) e <span class="tt">index + 1</span>;</li>
-<li><span class="tt">A</span>: aceita referência ou <span class="tt">returnAddress</span> (<span class="tt">astore</span> depois de <span class="tt">jsr</span>).</li>
-</ul>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">type</td><td>Tipo (<span class="tt">I</span>, <span class="tt">J</span>, <span class="tt">F</span>, <span class="tt">D</span> ou <span class="tt">A</span>). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Índice da local. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Copia o topo da pilha para uma variável local conforme o tipo (<span class="tt">astore</span> também guarda o <span class="tt">returnAddress</span> de <span class="tt">jsr</span>). </p>
 
-<p class="definition">Definição na linha <a class="el" href="exec__load__store_8c_source.html#l00062">62</a> do arquivo <a class="el" href="exec__load__store_8c_source.html">exec_load_store.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__load__store_8c_source.html#l00031">31</a> do arquivo <a class="el" href="exec__load__store_8c_source.html">exec_load_store.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00064">frame_pop()</a>, <a class="el" href="frame_8c_source.html#l00185">frame_store()</a>, <a class="el" href="runtime_8h_source.html#l00034">TAG_REF</a>, <a class="el" href="runtime_8h_source.html#l00035">TAG_RETADDR</a>, <a class="el" href="runtime_8h_source.html#l00033">TAG_VALUE</a>, <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a>.</p>
+<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00053">frame_pop()</a> e <a class="el" href="frame_8c_source.html#l00154">frame_store()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__load__store_8c_source.html#l00216">op_store()</a>, <a class="el" href="exec__load__store_8c_source.html#l00226">op_store_n()</a> e <a class="el" href="exec__load__store_8c_source.html#l00265">op_wide()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__load__store_8c_source.html#l00134">op_store()</a>, <a class="el" href="exec__load__store_8c_source.html#l00140">op_store_n()</a> e <a class="el" href="exec__load__store_8c_source.html#l00163">op_wide()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__load__store_8c_af1d0b67842adc6cdd4766723117c5e11_af1d0b67842adc6cdd4766723117c5e11_cgraph.svg" width="379" height="140"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__load__store_8c_af1d0b67842adc6cdd4766723117c5e11_af1d0b67842adc6cdd4766723117c5e11_cgraph.svg" width="379" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__load__store_8c_af1d0b67842adc6cdd4766723117c5e11_af1d0b67842adc6cdd4766723117c5e11_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__load__store_8c_af1d0b67842adc6cdd4766723117c5e11_af1d0b67842adc6cdd4766723117c5e11_icgraph.svg" width="100%" height="407"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

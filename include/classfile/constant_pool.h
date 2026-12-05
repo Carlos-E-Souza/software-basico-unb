@@ -35,20 +35,6 @@
 CfStatus cp_parse(ByteReader *reader, ClassFile *class_file, ClassFileError *err);
 
 /**
- * @brief Verifica se todas as referências internas do pool apontam para entradas do tipo correto.
- *
- * @details
- * **Algoritmo:** para cada entrada, confere com cp_check() os índices que
- * ela contém (ex.: `Class.name_index` → Utf8; `Methodref.class_index` →
- * Class; `MethodHandle.reference_kind` entre 1 e 9 etc.).
- *
- * @param[in]  class_file Classe com o pool já lido.
- * @param[out] err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou #CF_ERR_BAD_INDEX / #CF_ERR_BAD_CONSTANT.
- */
-CfStatus cp_validate(const ClassFile *class_file, ClassFileError *err);
-
-/**
  * @brief Verifica se @p index é um índice válido do pool com a tag @p tag.
  *
  * @details **Algoritmo:** testa `1 <= index < constant_pool_count` e compara a tag.

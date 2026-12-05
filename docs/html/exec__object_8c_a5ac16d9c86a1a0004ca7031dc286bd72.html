@@ -113,23 +113,12 @@ $(function(){initNavTree('exec__object_8c_a5ac16d9c86a1a0004ca7031dc286bd72.html
 </div><div class="memdoc">
 
 <p><span class="tt">getfield</span>/<span class="tt">putfield</span>: lê ou escreve um campo de instância. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Resolve o <span class="tt">Fieldref</span> e procura a declaração na hierarquia;</li>
-<li><span class="tt">putfield</span> desempilha o valor; ambos desempilham o objeto (<span class="tt">null</span> → <span class="tt">NullPointerException</span>);</li>
-<li>Localiza o campo no objeto (<a class="el" href="heap_8c_a216d8907c44fc48846fde9970bf507e2.html#a216d8907c44fc48846fde9970bf507e2" title="Procura em um objeto o campo correspondente a uma declaração.">object_field()</a>) e lê/escreve o valor.</li>
-</ol>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definição na linha <a class="el" href="exec__object_8c_source.html#l00130">130</a> do arquivo <a class="el" href="exec__object_8c_source.html">exec_object.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__object_8c_source.html#l00065">65</a> do arquivo <a class="el" href="exec__object_8c_source.html">exec_object.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="class__hierarchy_8c_source.html#l00093">class_find_field()</a>, <a class="el" href="runtime_8h_source.html#l00140">Vm::fatal</a>, <a class="el" href="frame_8c_source.html#l00156">frame_pop_ref()</a>, <a class="el" href="frame_8c_source.html#l00196">frame_u1()</a>, <a class="el" href="heap_8c_source.html#l00215">object_field()</a>, <a class="el" href="exec__object_8c_source.html#l00074">pop_field()</a>, <a class="el" href="exec__object_8c_source.html#l00055">push_field()</a>, <a class="el" href="exec__object_8c_source.html#l00034">resolve_field()</a>, <a class="el" href="runtime_8h_source.html#l00042">Field::value</a>, <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a>, <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a> e <a class="el" href="vm_8c_source.html#l00059">vm_throw_new()</a>.</p>
+<p class="reference">Referencias <a class="el" href="class__hierarchy_8c_source.html#l00080">class_find_field()</a>, <a class="el" href="runtime_8h_source.html#l00122">Vm::fatal</a>, <a class="el" href="frame_8c_source.html#l00139">frame_pop_ref()</a>, <a class="el" href="frame_8c_source.html#l00164">frame_u1()</a>, <a class="el" href="heap_8c_source.html#l00176">object_field()</a>, <a class="el" href="exec__object_8c_source.html#l00041">pop_field()</a>, <a class="el" href="exec__object_8c_source.html#l00032">push_field()</a>, <a class="el" href="exec__object_8c_source.html#l00024">resolve_field()</a>, <a class="el" href="runtime_8h_source.html#l00032">Field::value</a>, <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a>, <a class="el" href="vm_8c_source.html#l00036">vm_fatal()</a> e <a class="el" href="vm_8c_source.html#l00058">vm_throw_new()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__object_8c_source.html#l00286">exec_object_register()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__object_8c_source.html#l00168">exec_object_register()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -138,7 +127,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__object_8c_a5ac16d9c86a1a0004ca7031dc286bd72_a5ac16d9c86a1a0004ca7031dc286bd72_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__object_8c_a5ac16d9c86a1a0004ca7031dc286bd72_a5ac16d9c86a1a0004ca7031dc286bd72_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

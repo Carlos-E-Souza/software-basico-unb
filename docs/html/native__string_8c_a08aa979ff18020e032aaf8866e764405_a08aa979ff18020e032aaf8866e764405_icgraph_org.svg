@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="native__string_8c_ac3fc71439205497edc4d5fb044282738.html#ac3fc71439205497edc4d5fb044282738" target="_top" xlink:title="String.substring(I) e String.substring(II).">
+<g id="a_Node000003"><a xlink:href="native__string_8c_ac3fc71439205497edc4d5fb044282738.html#ac3fc71439205497edc4d5fb044282738" target="_top" xlink:title="String.substring(I) e String.substring(II), com as exceções do Java 8.">
 <polygon fill="white" stroke="#666666" points="94,-20.75 0,-20.75 0,0 94,0 94,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="47" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">string_substring</text>
 </a>

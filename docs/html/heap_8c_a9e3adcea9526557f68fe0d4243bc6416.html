@@ -121,23 +121,13 @@ $(function(){initNavTree('heap_8c_a9e3adcea9526557f68fe0d4243bc6416.html','','')
 </table>
 </div><div class="memdoc">
 
-<p>Copia os modelos de campos de uma classe e das superclasses. </p>
-<p><b>Algoritmo:</b> recursão até a raiz; depois copia os modelos da classe a partir de <code class="param">next</code>, de modo que os campos da superclasse ficam antes dos da subclasse.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">class_ref</td><td>Classe atual (pode ser NULL). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">items</td><td>Vetor de destino. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">next</td><td>Próxima posição livre. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd>Próxima posição livre depois da cópia. </dd></dl>
+<p>Copia os modelos de campos da classe e das superclasses, com os da superclasse primeiro. </p>
 
-<p class="definition">Definição na linha <a class="el" href="heap_8c_source.html#l00067">67</a> do arquivo <a class="el" href="heap_8c_source.html">heap.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="heap_8c_source.html#l00044">44</a> do arquivo <a class="el" href="heap_8c_source.html">heap.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="heap_8c_source.html#l00067">copy_fields()</a>, <a class="el" href="runtime_8h_source.html#l00098">RuntimeClass::field_count</a>, <a class="el" href="runtime_8h_source.html#l00099">RuntimeClass::fields</a> e <a class="el" href="runtime_8h_source.html#l00096">RuntimeClass::super_class</a>.</p>
+<p class="reference">Referencias <a class="el" href="heap_8c_source.html#l00044">copy_fields()</a>, <a class="el" href="runtime_8h_source.html#l00088">RuntimeClass::field_count</a>, <a class="el" href="runtime_8h_source.html#l00089">RuntimeClass::fields</a> e <a class="el" href="runtime_8h_source.html#l00086">RuntimeClass::super_class</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="heap_8c_source.html#l00067">copy_fields()</a> e <a class="el" href="heap_8c_source.html#l00079">heap_new_object()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="heap_8c_source.html#l00044">copy_fields()</a> e <a class="el" href="heap_8c_source.html#l00056">heap_new_object()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

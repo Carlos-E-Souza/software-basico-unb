@@ -127,27 +127,12 @@ $(function(){initNavTree('constant__pool_8c_ab66f0a8bbdaf0ea715661ae7dbc8f692.ht
 </div><div class="memdoc">
 
 <p>Lê o conteúdo de uma entrada <span class="tt"><a class="el" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed">CONSTANT_Utf8</a></span>. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Lê <span class="tt">length</span> e obtém os bytes;</li>
-<li>Valida o MUTF-8 (<a class="el" href="mutf8_8c_aa16cc57ebb1677e180b517e060881094.html#aa16cc57ebb1677e180b517e060881094" title="Verifica se uma sequência de bytes é MUTF-8 bem formado.">mutf8_is_valid()</a>);</li>
-<li>Copia os bytes para memória própria, acrescentando '\0'.</li>
-</ol>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">reader</td><td>Leitor posicionado após a tag. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">entry</td><td>Entrada a preencher. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Índice da entrada (para mensagens de erro). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">err</td><td>Detalhes do erro (pode ser NULL). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8">CF_OK</a> ou código de erro. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="constant__pool_8c_source.html#l00029">29</a> do arquivo <a class="el" href="constant__pool_8c_source.html">constant_pool.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="constant__pool_8c_source.html#l00015">15</a> do arquivo <a class="el" href="constant__pool_8c_source.html">constant_pool.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00060">br_read_bytes()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="cp__info_8h_source.html#l00035">CpUtf8::bytes</a>, <a class="el" href="cf__error_8h_source.html#l00022">CF_ERR_BAD_CONSTANT</a>, <a class="el" href="cf__error_8h_source.html#l00018">CF_ERR_MEMORY</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="structCpInfo.html#a9c6c6483729db50ee6e586d5e23fe046">CpInfo::info</a>, <a class="el" href="cp__info_8h_source.html#l00034">CpUtf8::length</a>, <a class="el" href="mutf8_8c_source.html#l00020">mutf8_is_valid()</a> e <a class="el" href="cp__info_8h_source.html#l00077">CpInfo::utf8</a>.</p>
+<p class="reference">Referencias <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00060">br_read_bytes()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="cp__info_8h_source.html#l00035">CpUtf8::bytes</a>, <a class="el" href="cf__error_8h_source.html#l00022">CF_ERR_BAD_CONSTANT</a>, <a class="el" href="cf__error_8h_source.html#l00018">CF_ERR_MEMORY</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="structCpInfo.html#a9c6c6483729db50ee6e586d5e23fe046">CpInfo::info</a>, <a class="el" href="cp__info_8h_source.html#l00034">CpUtf8::length</a>, <a class="el" href="mutf8_8c_source.html#l00013">mutf8_is_valid()</a> e <a class="el" href="cp__info_8h_source.html#l00077">CpInfo::utf8</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="constant__pool_8c_source.html#l00072">parse_entry()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="constant__pool_8c_source.html#l00045">parse_entry()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

@@ -14,13 +14,9 @@
 #include "vm/interpreter.h"
 #include "vm/natives.h"
 
-Text *natives_text(Vm *vm, Object *object)
+Text *natives_this_text(const Slot *args)
 {
-    if (object->kind != OBJECT_TEXT) {
-        vm_fatal(vm, "objeto de texto esperado");
-        return NULL;
-    }
-    return &object->as.text;
+    return &((Object *)(uintptr_t)args[0])->as.text;
 }
 
 void natives_text_append(Vm *vm, Text *text, const uint16_t *chars, int32_t length)
@@ -29,9 +25,7 @@ void natives_text_append(Vm *vm, Text *text, const uint16_t *chars, int32_t leng
     if (length <= 0) {
         return;
     }
-    if (text->length > INT32_MAX - length ||
-        (size_t)(text->length + length) > HEAP_LIMIT / sizeof(uint16_t) ||
-        vm->heap_bytes > HEAP_LIMIT - (size_t)length * sizeof(uint16_t)) {
+    if (text->length > INT32_MAX - length) {
         vm_fatal(vm, "memoria insuficiente para o texto");
         return;
     }
@@ -43,7 +37,6 @@ void natives_text_append(Vm *vm, Text *text, const uint16_t *chars, int32_t leng
     memcpy(grown + text->length, chars, (size_t)length * sizeof(uint16_t));
     text->chars = grown;
     text->length += length;
-    vm->heap_bytes += (size_t)length * sizeof(uint16_t);
 }
 
 void natives_write_utf16(FILE *out, const uint16_t *chars, int32_t length)
@@ -75,16 +68,8 @@ void natives_write_utf16(FILE *out, const uint16_t *chars, int32_t length)
 }
 
 /**
- * @brief Converte uma referência para `String` (`String.valueOf(Object)`).
- *
- * @details **Algoritmo:** `null` → "null"; `char[]` passado como `[C` →
- * o seu texto; uma `String` → ela mesma; demais → `toString()` virtual
- * (cujo resultado `null` também vira "null").
- *
- * @param[in,out] vm     Máquina virtual.
- * @param[in]     type   Descritor do tipo declarado.
- * @param[in]     object Objeto ou NULL.
- * @return Objeto `String`; NULL com exceção ou erro fatal.
+ * @brief Converte uma referência para `String` (`String.valueOf(Object)`): `null` → "null",
+ *        `char[]` → o texto, `String` → ela mesma, demais → `toString()` virtual.
  */
 static Object *ref_to_string(Vm *vm, const char *type, Object *object)
 {
@@ -96,17 +81,14 @@ static Object *ref_to_string(Vm *vm, const char *type, Object *object)
         strcmp(object->as.array.type, "[C") == 0) {
         return heap_new_string(vm, object->as.array.data, object->as.array.length);
     }
-    if (object->kind == OBJECT_TEXT && strcmp(object->class_ref->name, "java/lang/String") == 0) {
+    if (natives_is_string(object)) {
         return object;
     }
     if (!interpreter_call_virtual(vm, object, "toString", "()Ljava/lang/String;", result)) {
         return NULL;
     }
     object = (Object *)(uintptr_t)result[0];
-    if (object == NULL) {
-        return heap_new_string_utf8(vm, "null");
-    }
-    return natives_text(vm, object) != NULL ? object : NULL;
+    return object != NULL ? object : heap_new_string_utf8(vm, "null");
 }
 
 Object *natives_to_string(Vm *vm, const char *type, const Slot *value)
@@ -144,33 +126,18 @@ Object *natives_to_string(Vm *vm, const char *type, const Slot *value)
     return heap_new_string_utf8(vm, buffer);
 }
 
-/**
- * @brief `String.valueOf(x)` (estático) para todos os tipos.
- * @details **Algoritmo:** natives_to_string() com o tipo do parâmetro.
- * @param[in,out] vm         Máquina virtual.
- * @param[in]     descriptor Descritor (define o tipo de `x`).
- * @param[in]     args       Valor.
- * @param[out]    result     `String`.
- */
+/** @brief `String.valueOf(x)` (estático) para todos os tipos. */
 static void string_value_of(Vm *vm, const char *descriptor, const Slot *args, Slot *result)
 {
     result[0] = (Slot)(uintptr_t)natives_to_string(vm, descriptor + 1, args);
 }
 
-/**
- * @brief `append(x)` de `StringBuilder`/`StringBuffer` para todos os tipos.
- * @details **Algoritmo:** converte `x` com natives_to_string(), acrescenta
- * o texto ao de `this` e devolve `this` (permite encadear chamadas).
- * @param[in,out] vm         Máquina virtual.
- * @param[in]     descriptor Descritor (define o tipo de `x`).
- * @param[in]     args       `this` e o valor.
- * @param[out]    result     `this`.
- */
+/** @brief `append(x)` de `StringBuilder`/`StringBuffer` para todos os tipos. */
 static void builder_append(Vm *vm, const char *descriptor, const Slot *args, Slot *result)
 {
-    Text *self = natives_text(vm, (Object *)(uintptr_t)args[0]);
-    Object *text = self != NULL ? natives_to_string(vm, descriptor + 1, args + 1) : NULL;
-    if (text == NULL || natives_text(vm, text) == NULL) {
+    Text *self = natives_this_text(args);
+    const Object *text = natives_to_string(vm, descriptor + 1, args + 1);
+    if (text == NULL) {
         return;
     }
     natives_text_append(vm, self, text->as.text.chars, text->as.text.length);
@@ -179,9 +146,9 @@ static void builder_append(Vm *vm, const char *descriptor, const Slot *args, Slo
 
 /** @brief Gera as linhas `append` e `valueOf` para um tipo de parâmetro. */
 #define TEXT_TYPE_ENTRIES(type)                                                          \
-    {"java/lang/StringBuilder", "append", "(" type ")Ljava/lang/StringBuilder;", builder_append, false}, \
-    {"java/lang/StringBuffer", "append", "(" type ")Ljava/lang/StringBuffer;", builder_append, false},   \
-    {"java/lang/String", "valueOf", "(" type ")Ljava/lang/String;", string_value_of, true}
+    {"java/lang/StringBuilder", "append", "(" type ")Ljava/lang/StringBuilder;", builder_append}, \
+    {"java/lang/StringBuffer", "append", "(" type ")Ljava/lang/StringBuffer;", builder_append},   \
+    {"java/lang/String", "valueOf", "(" type ")Ljava/lang/String;", string_value_of}
 
 const NativeEntry native_text_methods[] = {
     TEXT_TYPE_ENTRIES("I"),
@@ -192,8 +159,8 @@ const NativeEntry native_text_methods[] = {
     TEXT_TYPE_ENTRIES("Z"),
     TEXT_TYPE_ENTRIES("[C"),
     TEXT_TYPE_ENTRIES("Ljava/lang/Object;"),
-    {"java/lang/StringBuilder", "append", "(Ljava/lang/String;)Ljava/lang/StringBuilder;", builder_append, false},
-    {"java/lang/StringBuffer", "append", "(Ljava/lang/String;)Ljava/lang/StringBuffer;", builder_append, false},
-    {"java/lang/StringBuilder", "append", "(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;", builder_append, false},
-    {NULL, NULL, NULL, NULL, false}
+    {"java/lang/StringBuilder", "append", "(Ljava/lang/String;)Ljava/lang/StringBuilder;", builder_append},
+    {"java/lang/StringBuffer", "append", "(Ljava/lang/String;)Ljava/lang/StringBuffer;", builder_append},
+    {"java/lang/StringBuilder", "append", "(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;", builder_append},
+    {NULL, NULL, NULL, NULL}
 };

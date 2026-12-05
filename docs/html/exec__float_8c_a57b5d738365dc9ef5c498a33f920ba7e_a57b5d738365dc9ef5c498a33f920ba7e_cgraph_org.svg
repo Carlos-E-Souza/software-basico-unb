@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Conversões i2l ... i2s (0x85 a 0x93).">
+<g id="a_Node000001"><a xlink:title="Conversões i2l ... i2s (0x85 a 0x93); l2f converte direto (sem passar por double) e l2i fica com os 3...">
 <polygon fill="#999999" stroke="#666666" points="70,-248.75 0,-248.75 0,-228 70,-228 70,-248.75"/>
 <text xml:space="preserve" text-anchor="middle" x="35" y="-235.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_convert</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="exec__float_8c_a61504a49ffa48fcc760bba443fbb1ebe.html#a61504a49ffa48fcc760bba443fbb1ebe" target="_top" xlink:title="Converte double para int com as regras do Java.">
+<g id="a_Node000002"><a xlink:href="exec__float_8c_a61504a49ffa48fcc760bba443fbb1ebe.html#a61504a49ffa48fcc760bba443fbb1ebe" target="_top" xlink:title="Converte double para int com as regras do Java: NaN → 0, satura nos limites, senão trunca.">
 <polygon fill="white" stroke="#666666" points="203,-477.75 121,-477.75 121,-457 203,-457 203,-477.75"/>
 <text xml:space="preserve" text-anchor="middle" x="162" y="-464.25" font-family="Helvetica,sans-Serif" font-size="10.00">double_to_int</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="exec__float_8c_a6843c79b5648f82e4f8f5567ea87caa0.html#a6843c79b5648f82e4f8f5567ea87caa0" target="_top" xlink:title="Converte double para long com as regras do Java.">
+<g id="a_Node000003"><a xlink:href="exec__float_8c_a6843c79b5648f82e4f8f5567ea87caa0.html#a6843c79b5648f82e4f8f5567ea87caa0" target="_top" xlink:title="Converte double para long com as regras do Java: NaN → 0, satura nos limites, senão trunca.">
 <polygon fill="white" stroke="#666666" points="207.12,-438.75 116.88,-438.75 116.88,-418 207.12,-418 207.12,-438.75"/>
 <text xml:space="preserve" text-anchor="middle" x="162" y="-425.25" font-family="Helvetica,sans-Serif" font-size="10.00">double_to_long</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="frame_8c_ace786840fa8356a8f4f3ccfecd2f1f49.html#ace786840fa8356a8f4f3ccfecd2f1f49" target="_top" xlink:title="Desempilha um slot e a sua etiqueta.">
+<g id="a_Node000004"><a xlink:href="frame_8c_a70e1233af9ac80f97ab6a7d163be057a.html#a70e1233af9ac80f97ab6a7d163be057a" target="_top" xlink:title="Desempilha um slot.">
 <polygon fill="white" stroke="#666666" points="465.25,-134.75 396.75,-134.75 396.75,-114 465.25,-114 465.25,-134.75"/>
 <text xml:space="preserve" text-anchor="middle" x="431" y="-121.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_pop</text>
 </a>
@@ -146,7 +146,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="frame_8c_a3792a778f61a6f6849954d28c59513e7.html#a3792a778f61a6f6849954d28c59513e7" target="_top" xlink:title="Empilha um slot com a sua etiqueta.">
+<g id="a_Node000012"><a xlink:href="frame_8c_adafb8064c4d6e4d21f6f59140ae1a41d.html#adafb8064c4d6e4d21f6f59140ae1a41d" target="_top" xlink:title="Empilha um slot.">
 <polygon fill="white" stroke="#666666" points="467.88,-289.75 394.12,-289.75 394.12,-269 467.88,-269 467.88,-289.75"/>
 <text xml:space="preserve" text-anchor="middle" x="431" y="-276.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push</text>
 </a>

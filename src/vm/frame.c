@@ -20,20 +20,13 @@ Frame *frame_create(Vm *vm, RuntimeClass *class_ref, const MethodInfo *method,
     frame->class_ref = class_ref;
     frame->method = method;
     frame->code_attr = code;
-    frame->code = code->code;
-    frame->code_length = code->code_length;
-    frame->max_locals = code->max_locals;
-    frame->max_stack = code->max_stack;
-    /* +1: evita malloc(0) quando max_locals/max_stack valem 0. */
-    frame->locals = calloc((size_t)code->max_locals + 1, sizeof(Slot));
-    frame->local_tags = calloc((size_t)code->max_locals + 1, 1);
-    frame->stack = calloc((size_t)code->max_stack + 1, sizeof(Slot));
-    frame->stack_tags = calloc((size_t)code->max_stack + 1, 1);
-    if (frame->locals == NULL || frame->local_tags == NULL ||
-        frame->stack == NULL || frame->stack_tags == NULL) {
-        frame_free(frame);
+    /* Um bloco só: locais e, em seguida, a pilha (+1 evita calloc de 0). */
+    frame->locals = calloc((size_t)code->max_locals + code->max_stack + 1, sizeof(Slot));
+    if (frame->locals == NULL) {
+        free(frame);
         return NULL;
     }
+    frame->stack = frame->locals + code->max_locals;
     return frame;
 }
 
@@ -43,37 +36,27 @@ void frame_free(Frame *frame)
         return;
     }
     free(frame->locals);
-    free(frame->local_tags);
-    free(frame->stack);
-    free(frame->stack_tags);
     free(frame);
 }
 
-void frame_push(Frame *frame, Slot value, SlotTag tag)
+void frame_push(Frame *frame, Slot value)
 {
-    if (frame->sp >= frame->max_stack) {
+    if (frame->sp >= frame->code_attr->max_stack) {
         vm_fatal(frame->vm, "pilha de operandos cheia (max_stack = %u)",
-                 (unsigned)frame->max_stack);
+                 (unsigned)frame->code_attr->max_stack);
         return;
     }
     frame->stack[frame->sp] = value;
-    frame->stack_tags[frame->sp] = (uint8_t)tag;
     frame->sp++;
 }
 
-Slot frame_pop(Frame *frame, uint8_t *tag)
+Slot frame_pop(Frame *frame)
 {
     if (frame->sp == 0) {
         vm_fatal(frame->vm, "pilha de operandos vazia");
-        if (tag != NULL) {
-            *tag = TAG_VALUE;
-        }
         return 0;
     }
     frame->sp--;
-    if (tag != NULL) {
-        *tag = frame->stack_tags[frame->sp];
-    }
     return frame->stack[frame->sp];
 }
 
@@ -96,24 +79,24 @@ int64_t slots_to_long(Slot high, Slot low)
 
 void frame_push_int(Frame *frame, int32_t value)
 {
-    frame_push(frame, (Slot)value, TAG_VALUE);
+    frame_push(frame, (Slot)value);
 }
 
 int32_t frame_pop_int(Frame *frame)
 {
-    return slot_to_int(frame_pop(frame, NULL));
+    return slot_to_int(frame_pop(frame));
 }
 
 void frame_push_float(Frame *frame, float value)
 {
     Slot bits;
     memcpy(&bits, &value, sizeof bits);
-    frame_push(frame, bits, TAG_VALUE);
+    frame_push(frame, bits);
 }
 
 float frame_pop_float(Frame *frame)
 {
-    Slot bits = frame_pop(frame, NULL);
+    Slot bits = frame_pop(frame);
     float value;
     memcpy(&value, &bits, sizeof value);
     return value;
@@ -122,14 +105,14 @@ float frame_pop_float(Frame *frame)
 void frame_push_long(Frame *frame, int64_t value)
 {
     uint64_t bits = (uint64_t)value;
-    frame_push(frame, (Slot)(bits >> 32), TAG_VALUE);
-    frame_push(frame, (Slot)bits, TAG_VALUE);
+    frame_push(frame, (Slot)(bits >> 32));
+    frame_push(frame, (Slot)bits);
 }
 
 int64_t frame_pop_long(Frame *frame)
 {
-    Slot low = frame_pop(frame, NULL);
-    Slot high = frame_pop(frame, NULL);
+    Slot low = frame_pop(frame);
+    Slot high = frame_pop(frame);
     return slots_to_long(high, low);
 }
 
@@ -150,56 +133,41 @@ double frame_pop_double(Frame *frame)
 
 void frame_push_ref(Frame *frame, const Object *ref)
 {
-    frame_push(frame, (Slot)(uintptr_t)ref, TAG_REF);
+    frame_push(frame, (Slot)(uintptr_t)ref);
 }
 
 Object *frame_pop_ref(Frame *frame)
 {
-    uint8_t tag;
-    Slot value = frame_pop(frame, &tag);
-    if (tag != TAG_REF) {
-        if (!frame->vm->fatal) {
-            vm_fatal(frame->vm, "referencia esperada na pilha de operandos");
-        }
-        return NULL;
-    }
-    return (Object *)(uintptr_t)value;
+    return (Object *)(uintptr_t)frame_pop(frame);
 }
 
-Slot frame_load(Frame *frame, uint32_t index, uint8_t *tag)
+Slot frame_load(Frame *frame, uint32_t index)
 {
-    if (index >= frame->max_locals) {
+    if (index >= frame->code_attr->max_locals) {
         vm_fatal(frame->vm, "variavel local %lu fora de max_locals",
                  (unsigned long)index);
-        if (tag != NULL) {
-            *tag = TAG_VALUE;
-        }
         return 0;
-    }
-    if (tag != NULL) {
-        *tag = frame->local_tags[index];
     }
     return frame->locals[index];
 }
 
-void frame_store(Frame *frame, uint32_t index, Slot value, SlotTag tag)
+void frame_store(Frame *frame, uint32_t index, Slot value)
 {
-    if (index >= frame->max_locals) {
+    if (index >= frame->code_attr->max_locals) {
         vm_fatal(frame->vm, "variavel local %lu fora de max_locals",
                  (unsigned long)index);
         return;
     }
     frame->locals[index] = value;
-    frame->local_tags[index] = (uint8_t)tag;
 }
 
 uint8_t frame_u1(const Frame *frame, uint32_t offset)
 {
-    return frame->code[frame->pc + offset];
+    return frame->code_attr->code[frame->pc + offset];
 }
 
 uint16_t frame_u2(const Frame *frame, uint32_t offset)
 {
-    return (uint16_t)((frame->code[frame->pc + offset] << 8) |
-                      frame->code[frame->pc + offset + 1]);
+    const uint8_t *code = frame->code_attr->code;
+    return (uint16_t)((code[frame->pc + offset] << 8) | code[frame->pc + offset + 1]);
 }

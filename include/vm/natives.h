@@ -48,11 +48,10 @@ bool natives_setup_class(Vm *vm, RuntimeClass *class_ref);
  * @param[in]  class_name Classe nativa.
  * @param[in]  name       Nome do método.
  * @param[in]  descriptor Descritor.
- * @param[out] is_static  Se o método é estático (só escrito quando encontrado).
  * @return Função; NULL se não existe.
  */
 NativeMethod natives_find(const char *class_name, const char *name,
-                          const char *descriptor, bool *is_static);
+                          const char *descriptor);
 
 /**
  * @brief Converte um valor qualquer para `String` (como `String.valueOf`).
@@ -72,15 +71,26 @@ NativeMethod natives_find(const char *class_name, const char *name,
 Object *natives_to_string(Vm *vm, const char *type, const Slot *value);
 
 /**
- * @brief Devolve o texto de um objeto de texto, com verificação.
+ * @brief Devolve o texto do `this` de um nativo de `String`/`StringBuilder`/`StringBuffer`.
  *
- * @details **Algoritmo:** se o objeto não for #OBJECT_TEXT, erro fatal.
+ * @details **Algoritmo:** converte `args[0]` em ponteiro para #Object e
+ * devolve `&object->as.text`.
  *
- * @param[in,out] vm     Máquina virtual.
- * @param[in]     object Objeto (não NULL).
- * @return Texto; NULL em caso de erro fatal.
+ * @param[in] args Argumentos do nativo (`args[0]` é o `this`, não nulo).
+ * @return Texto do `this`.
  */
-Text *natives_text(Vm *vm, Object *object);
+Text *natives_this_text(const Slot *args);
+
+/**
+ * @brief Indica se um objeto é uma `String` (e não `StringBuilder`/`StringBuffer`).
+ *
+ * @details **Algoritmo:** objeto não nulo, de texto (#OBJECT_TEXT) e da
+ * classe `java/lang/String`.
+ *
+ * @param[in] object Objeto (pode ser NULL).
+ * @return `true` para `String`.
+ */
+bool natives_is_string(const Object *object);
 
 /**
  * @brief Acrescenta unidades UTF-16 ao fim de um texto.
@@ -124,7 +134,6 @@ typedef struct NativeEntry {
     const char *name;       /**< Nome do método. */
     const char *descriptor; /**< Descritor do método. */
     NativeMethod function;  /**< Implementação em C. */
-    bool is_static;         /**< Método estático (omitido = `false`, de instância). */
 } NativeEntry;
 
 /** @brief Nativos de `Object` e `Throwable` (native_object.c), terminada por `{NULL}`. */

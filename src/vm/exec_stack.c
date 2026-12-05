@@ -3,7 +3,7 @@
  * @brief Instruções de manipulação da pilha: `pop`, `pop2`, `dup`,
  *        `dup_x1`, `dup_x2`, `dup2`, `dup2_x1`, `dup2_x2`, `swap`.
  *
- * @details Todas operam sobre slots brutos (com as etiquetas), sem olhar o
+ * @details Todas operam sobre slots brutos, sem olhar o
  * tipo: as formas de categoria 1 e de categoria 2 da especificação (ex.:
  * `dup2` de dois `int` ou de um `long`) são a mesma operação sobre slots
  * de 32 bits.
@@ -30,28 +30,18 @@ static const StackShape SHAPES[] = {
     {2, "01"}      /* swap:    v2 v1 -> v1 v2 */
 };
 
-/**
- * @brief Executa `pop` ... `swap` conforme a tabela #SHAPES.
- *
- * @details
- * **Algoritmo:**
- * 1. Desempilha `count` slots (índice 0 = antigo topo) com as etiquetas;
- * 2. Empilha os slots na ordem do padrão, de baixo para cima.
- *
- * @param[in,out] frame Frame.
- */
+/** @brief Executa `pop` ... `swap` conforme a tabela #SHAPES. */
 static void op_stack(Frame *frame)
 {
     const StackShape *shape = &SHAPES[frame_u1(frame, 0) - 0x57];
     Slot values[4];
-    uint8_t tags[4];
     const char *p;
     int i;
     for (i = 0; i < shape->count; i++) {
-        values[i] = frame_pop(frame, &tags[i]);
+        values[i] = frame_pop(frame);
     }
     for (p = shape->pattern; *p != '\0'; p++) {
-        frame_push(frame, values[*p - '0'], (SlotTag)tags[*p - '0']);
+        frame_push(frame, values[*p - '0']);
     }
 }
 

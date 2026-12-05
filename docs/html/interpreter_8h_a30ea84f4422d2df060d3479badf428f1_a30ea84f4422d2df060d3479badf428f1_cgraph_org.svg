@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="exec__float_8c_a7b3c23bc3f2dbaebdd29c66e85809311.html#a7b3c23bc3f2dbaebdd29c66e85809311" target="_top" xlink:title="lcmp, fcmpl, fcmpg, dcmpl, dcmpg.">
+<g id="a_Node000002"><a xlink:href="exec__float_8c_a7b3c23bc3f2dbaebdd29c66e85809311.html#a7b3c23bc3f2dbaebdd29c66e85809311" target="_top" xlink:title="lcmp, fcmpl, fcmpg, dcmpl, dcmpg: empilha 1, 0 ou &#45;1; com NaN, *cmpl dá &#45;1 e *cmpg dá 1.">
 <polygon fill="white" stroke="#666666" points="229.25,-404.75 153.25,-404.75 153.25,-384 229.25,-384 229.25,-404.75"/>
 <text xml:space="preserve" text-anchor="middle" x="191.25" y="-391.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_compare</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="exec__float_8c_a57b5d738365dc9ef5c498a33f920ba7e.html#a57b5d738365dc9ef5c498a33f920ba7e" target="_top" xlink:title="Conversões i2l ... i2s (0x85 a 0x93).">
+<g id="a_Node000012"><a xlink:href="exec__float_8c_a57b5d738365dc9ef5c498a33f920ba7e.html#a57b5d738365dc9ef5c498a33f920ba7e" target="_top" xlink:title="Conversões i2l ... i2s (0x85 a 0x93); l2f converte direto (sem passar por double) e l2i fica com os 3...">
 <polygon fill="white" stroke="#666666" points="226.25,-269.75 156.25,-269.75 156.25,-249 226.25,-249 226.25,-269.75"/>
 <text xml:space="preserve" text-anchor="middle" x="191.25" y="-256.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_convert</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="exec__float_8c_adfba1f524d0471b0cb39986cc6420ced.html#adfba1f524d0471b0cb39986cc6420ced" target="_top" xlink:title="dadd, dsub, dmul, ddiv, drem, dneg.">
+<g id="a_Node000020"><a xlink:href="exec__float_8c_adfba1f524d0471b0cb39986cc6420ced.html#adfba1f524d0471b0cb39986cc6420ced" target="_top" xlink:title="dadd, dsub, dmul, ddiv, drem, dneg em precisão dupla; drem usa fmod.">
 <polygon fill="white" stroke="#666666" points="238.25,-365.75 144.25,-365.75 144.25,-345 238.25,-345 238.25,-365.75"/>
 <text xml:space="preserve" text-anchor="middle" x="191.25" y="-352.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_double_arith</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="exec__float_8c_ae5670d488865d09097bc5c3059384135.html#ae5670d488865d09097bc5c3059384135" target="_top" xlink:title="fadd, fsub, fmul, fdiv, frem, fneg.">
+<g id="a_Node000021"><a xlink:href="exec__float_8c_ae5670d488865d09097bc5c3059384135.html#ae5670d488865d09097bc5c3059384135" target="_top" xlink:title="fadd, fsub, fmul, fdiv, frem, fneg em precisão simples; frem usa fmodf (sinal do dividendo,...">
 <polygon fill="white" stroke="#666666" points="232.62,-461.75 149.88,-461.75 149.88,-441 232.62,-441 232.62,-461.75"/>
 <text xml:space="preserve" text-anchor="middle" x="191.25" y="-448.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_float_arith</text>
 </a>
@@ -191,7 +191,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="frame_8c_ace786840fa8356a8f4f3ccfecd2f1f49.html#ace786840fa8356a8f4f3ccfecd2f1f49" target="_top" xlink:title="Desempilha um slot e a sua etiqueta.">
+<g id="a_Node000005"><a xlink:href="frame_8c_a70e1233af9ac80f97ab6a7d163be057a.html#a70e1233af9ac80f97ab6a7d163be057a" target="_top" xlink:title="Desempilha um slot.">
 <polygon fill="white" stroke="#666666" points="632.75,-239.75 564.25,-239.75 564.25,-219 632.75,-219 632.75,-239.75"/>
 <text xml:space="preserve" text-anchor="middle" x="598.5" y="-226.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_pop</text>
 </a>
@@ -254,7 +254,7 @@
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="frame_8c_a3792a778f61a6f6849954d28c59513e7.html#a3792a778f61a6f6849954d28c59513e7" target="_top" xlink:title="Empilha um slot com a sua etiqueta.">
+<g id="a_Node000010"><a xlink:href="frame_8c_adafb8064c4d6e4d21f6f59140ae1a41d.html#adafb8064c4d6e4d21f6f59140ae1a41d" target="_top" xlink:title="Empilha um slot.">
 <polygon fill="white" stroke="#666666" points="635.38,-278.75 561.62,-278.75 561.62,-258 635.38,-258 635.38,-278.75"/>
 <text xml:space="preserve" text-anchor="middle" x="598.5" y="-265.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push</text>
 </a>
@@ -344,7 +344,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="exec__float_8c_a61504a49ffa48fcc760bba443fbb1ebe.html#a61504a49ffa48fcc760bba443fbb1ebe" target="_top" xlink:title="Converte double para int com as regras do Java.">
+<g id="a_Node000013"><a xlink:href="exec__float_8c_a61504a49ffa48fcc760bba443fbb1ebe.html#a61504a49ffa48fcc760bba443fbb1ebe" target="_top" xlink:title="Converte double para int com as regras do Java: NaN → 0, satura nos limites, senão trunca.">
 <polygon fill="white" stroke="#666666" points="371.25,-98.75 289.25,-98.75 289.25,-78 371.25,-78 371.25,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="330.25" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">double_to_int</text>
 </a>
@@ -362,7 +362,7 @@
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="exec__float_8c_a6843c79b5648f82e4f8f5567ea87caa0.html#a6843c79b5648f82e4f8f5567ea87caa0" target="_top" xlink:title="Converte double para long com as regras do Java.">
+<g id="a_Node000014"><a xlink:href="exec__float_8c_a6843c79b5648f82e4f8f5567ea87caa0.html#a6843c79b5648f82e4f8f5567ea87caa0" target="_top" xlink:title="Converte double para long com as regras do Java: NaN → 0, satura nos limites, senão trunca.">
 <polygon fill="white" stroke="#666666" points="375.38,-20.75 285.12,-20.75 285.12,0 375.38,0 375.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="330.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">double_to_long</text>
 </a>

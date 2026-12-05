@@ -23,16 +23,7 @@
 /** @brief Destino descartável da saída do exibidor (aberto uma única vez). */
 static FILE *sink_file = NULL;
 
-/**
- * @brief Percorre todas as entradas do pool chamando as funções de consulta.
- *
- * @details **Algoritmo:** para cada índice (inclusive inválidos 0 e
- * `constant_pool_count`), chama todas as funções `cp_get_*`; para Utf8,
- * também decodifica para UTF-16.
- *
- * @param[in] cf Classe lida com sucesso.
- * @return Valor acumulado (evita que o compilador elimine as chamadas).
- */
+/** @brief Percorre todas as entradas do pool chamando as funções de consulta. */
 static unsigned exercise_constant_pool(const ClassFile *cf)
 {
     unsigned acc = 0;

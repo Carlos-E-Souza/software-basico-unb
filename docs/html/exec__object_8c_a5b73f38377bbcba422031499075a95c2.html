@@ -113,19 +113,12 @@ $(function(){initNavTree('exec__object_8c_a5b73f38377bbcba422031499075a95c2.html
 </div><div class="memdoc">
 
 <p><span class="tt">instanceof</span>/<span class="tt">checkcast</span>: testa o tipo de uma referência. </p>
-<p><b>Algoritmo:</b> <span class="tt">instanceof</span> desempilha a referência e empilha 1 se não for <span class="tt">null</span> e for instância do tipo, senão 0. <span class="tt">checkcast</span> mantém a referência e lança <span class="tt">ClassCastException</span> (<span class="tt">A cannot be cast to B</span>) se ela não for <span class="tt">null</span> nem instância do tipo.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definição na linha <a class="el" href="exec__object_8c_source.html#l00225">225</a> do arquivo <a class="el" href="exec__object_8c_source.html">exec_object.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__object_8c_source.html#l00124">124</a> do arquivo <a class="el" href="exec__object_8c_source.html">exec_object.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="exec__object_8c_source.html#l00021">CAST_MESSAGE_SIZE</a>, <a class="el" href="runtime_8h_source.html#l00095">RuntimeClass::class_file</a>, <a class="el" href="runtime_8h_source.html#l00111">Frame::class_ref</a>, <a class="el" href="cp__query_8c_source.html#l00056">cp_get_class_name()</a>, <a class="el" href="exec__object_8c_source.html#l00205">dotted_name()</a>, <a class="el" href="runtime_8h_source.html#l00140">Vm::fatal</a>, <a class="el" href="frame_8c_source.html#l00156">frame_pop_ref()</a>, <a class="el" href="frame_8c_source.html#l00097">frame_push_int()</a>, <a class="el" href="frame_8c_source.html#l00151">frame_push_ref()</a>, <a class="el" href="frame_8c_source.html#l00196">frame_u1()</a>, <a class="el" href="frame_8c_source.html#l00201">frame_u2()</a>, <a class="el" href="class__hierarchy_8c_source.html#l00252">object_is_instance()</a>, <a class="el" href="class__hierarchy_8c_source.html#l00268">object_type_name()</a>, <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a>, <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a> e <a class="el" href="vm_8c_source.html#l00059">vm_throw_new()</a>.</p>
+<p class="reference">Referencias <a class="el" href="exec__object_8c_source.html#l00021">CAST_MESSAGE_SIZE</a>, <a class="el" href="runtime_8h_source.html#l00085">RuntimeClass::class_file</a>, <a class="el" href="runtime_8h_source.html#l00101">Frame::class_ref</a>, <a class="el" href="cp__query_8c_source.html#l00056">cp_get_class_name()</a>, <a class="el" href="descriptor_8c_source.html#l00066">descriptor_dotted_name()</a>, <a class="el" href="runtime_8h_source.html#l00122">Vm::fatal</a>, <a class="el" href="frame_8c_source.html#l00139">frame_pop_ref()</a>, <a class="el" href="frame_8c_source.html#l00080">frame_push_int()</a>, <a class="el" href="frame_8c_source.html#l00134">frame_push_ref()</a>, <a class="el" href="frame_8c_source.html#l00164">frame_u1()</a>, <a class="el" href="frame_8c_source.html#l00169">frame_u2()</a>, <a class="el" href="class__hierarchy_8c_source.html#l00218">object_is_instance()</a>, <a class="el" href="class__hierarchy_8c_source.html#l00234">object_type_name()</a>, <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00058">vm_throw_new()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__object_8c_source.html#l00286">exec_object_register()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__object_8c_source.html#l00168">exec_object_register()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -134,7 +127,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__object_8c_a5b73f38377bbcba422031499075a95c2_a5b73f38377bbcba422031499075a95c2_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__object_8c_a5b73f38377bbcba422031499075a95c2_a5b73f38377bbcba422031499075a95c2_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

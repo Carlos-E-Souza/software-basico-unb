@@ -117,21 +117,12 @@ $(function(){initNavTree('class__loader_8c_adb672a23d2f5c8e761198acef30af901.htm
 </div><div class="memdoc">
 
 <p>Monta os modelos de campos de instância e os campos estáticos. </p>
-<p><b>Algoritmo:</b> conta os campos de cada tipo, aloca os dois vetores e preenche nome e descritor (ponteiros para o pool); os estáticos recebem o <span class="tt">ConstantValue</span>, se houver.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">vm</td><td>Máquina virtual. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">class_ref</td><td>Classe com o <span class="tt"><a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a></span> já lido. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><span class="tt">true</span> em caso de sucesso. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="class__loader_8c_source.html#l00110">110</a> do arquivo <a class="el" href="class__loader_8c_source.html">class_loader.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="class__loader_8c_source.html#l00069">69</a> do arquivo <a class="el" href="class__loader_8c_source.html">class_loader.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="class__file_8h_source.html#l00050">ACC_STATIC</a>, <a class="el" href="class__file_8h_source.html#l00075">MemberInfo::access_flags</a>, <a class="el" href="class__loader_8c_source.html#l00057">apply_constant_value()</a>, <a class="el" href="runtime_8h_source.html#l00095">RuntimeClass::class_file</a>, <a class="el" href="cp__query_8c_source.html#l00048">cp_get_utf8()</a>, <a class="el" href="runtime_8h_source.html#l00041">Field::descriptor</a>, <a class="el" href="class__file_8h_source.html#l00077">MemberInfo::descriptor_index</a>, <a class="el" href="descriptor_8c_source.html#l00010">descriptor_skip_type()</a>, <a class="el" href="runtime_8h_source.html#l00098">RuntimeClass::field_count</a>, <a class="el" href="class__file_8h_source.html#l00106">ClassFile::fields</a>, <a class="el" href="runtime_8h_source.html#l00099">RuntimeClass::fields</a>, <a class="el" href="class__file_8h_source.html#l00105">ClassFile::fields_count</a>, <a class="el" href="runtime_8h_source.html#l00040">Field::name</a>, <a class="el" href="class__file_8h_source.html#l00076">MemberInfo::name_index</a>, <a class="el" href="runtime_8h_source.html#l00100">RuntimeClass::static_count</a> e <a class="el" href="runtime_8h_source.html#l00101">RuntimeClass::statics</a>.</p>
+<p class="reference">Referencias <a class="el" href="class__file_8h_source.html#l00049">ACC_STATIC</a>, <a class="el" href="class__file_8h_source.html#l00074">MemberInfo::access_flags</a>, <a class="el" href="class__loader_8c_source.html#l00031">apply_constant_value()</a>, <a class="el" href="runtime_8h_source.html#l00085">RuntimeClass::class_file</a>, <a class="el" href="cp__query_8c_source.html#l00048">cp_get_utf8()</a>, <a class="el" href="runtime_8h_source.html#l00031">Field::descriptor</a>, <a class="el" href="class__file_8h_source.html#l00076">MemberInfo::descriptor_index</a>, <a class="el" href="runtime_8h_source.html#l00088">RuntimeClass::field_count</a>, <a class="el" href="class__file_8h_source.html#l00105">ClassFile::fields</a>, <a class="el" href="runtime_8h_source.html#l00089">RuntimeClass::fields</a>, <a class="el" href="class__file_8h_source.html#l00104">ClassFile::fields_count</a>, <a class="el" href="runtime_8h_source.html#l00030">Field::name</a>, <a class="el" href="class__file_8h_source.html#l00075">MemberInfo::name_index</a>, <a class="el" href="runtime_8h_source.html#l00090">RuntimeClass::static_count</a>, <a class="el" href="runtime_8h_source.html#l00091">RuntimeClass::statics</a> e <a class="el" href="vm_8c_source.html#l00036">vm_fatal()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="class__loader_8c_source.html#l00155">prepare_user_class()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="class__loader_8c_source.html#l00101">prepare_user_class()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

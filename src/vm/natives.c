@@ -93,45 +93,31 @@ bool natives_setup_class(Vm *vm, RuntimeClass *class_ref)
     return true;
 }
 
-/**
- * @brief Procura um método em uma tabela de nativos.
- *
- * @details **Algoritmo:** busca linear por classe, nome e descritor até a
- * linha terminadora `{NULL}`.
- *
- * @param[in]  table      Tabela.
- * @param[in]  class_name Classe.
- * @param[in]  name       Nome do método.
- * @param[in]  descriptor Descritor.
- * @param[out] is_static  Se o método é estático (só escrito quando encontrado).
- * @return Função; NULL se não existe.
- */
+/** @brief Procura um método em uma tabela de nativos. */
 static NativeMethod find_in(const NativeEntry *table, const char *class_name,
-                            const char *name, const char *descriptor, bool *is_static)
+                            const char *name, const char *descriptor)
 {
     const NativeEntry *e;
     for (e = table; e->class_name != NULL; e++) {
         if (strcmp(e->class_name, class_name) == 0 && strcmp(e->name, name) == 0 &&
             strcmp(e->descriptor, descriptor) == 0) {
-            *is_static = e->is_static;
             return e->function;
         }
     }
     return NULL;
 }
 
-NativeMethod natives_find(const char *class_name, const char *name, const char *descriptor,
-                          bool *is_static)
+NativeMethod natives_find(const char *class_name, const char *name, const char *descriptor)
 {
-    NativeMethod found = find_in(native_object_methods, class_name, name, descriptor, is_static);
+    NativeMethod found = find_in(native_object_methods, class_name, name, descriptor);
     if (found == NULL) {
-        found = find_in(native_string_methods, class_name, name, descriptor, is_static);
+        found = find_in(native_string_methods, class_name, name, descriptor);
     }
     if (found == NULL) {
-        found = find_in(native_text_methods, class_name, name, descriptor, is_static);
+        found = find_in(native_text_methods, class_name, name, descriptor);
     }
     if (found == NULL) {
-        found = find_in(native_print_methods, class_name, name, descriptor, is_static);
+        found = find_in(native_print_methods, class_name, name, descriptor);
     }
     return found;
 }
@@ -148,4 +134,10 @@ Field *natives_message_field(Object *exception)
         }
     }
     return NULL;
+}
+
+bool natives_is_string(const Object *object)
+{
+    return object != NULL && object->kind == OBJECT_TEXT &&
+           strcmp(object->class_ref->name, "java/lang/String") == 0;
 }

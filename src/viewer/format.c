@@ -73,15 +73,7 @@ void print_indent(FILE *out, int count)
     fprintf(out, "%*s", count, "");
 }
 
-/**
- * @brief Escreve um código Unicode em UTF-8.
- *
- * @details **Algoritmo:** escolhe 1, 2, 3 ou 4 bytes conforme a faixa do
- * código (até 0x7F, 0x7FF, 0xFFFF ou acima) e distribui os bits.
- *
- * @param[in] out        Fluxo de saída.
- * @param[in] code_point Código Unicode (até 0x10FFFF).
- */
+/** @brief Escreve um código Unicode em UTF-8. */
 static void put_utf8(FILE *out, uint32_t code_point)
 {
     if (code_point < 0x80u) {

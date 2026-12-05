@@ -8,16 +8,7 @@
 #include "viewer/disassembler.h"
 #include "viewer/printer_internal.h"
 
-/**
- * @brief Escreve um operando que aponta para o pool: `#n <constante>`.
- *
- * @details **Algoritmo:** escreve o índice e a constante resolvida
- * (print_constant()) entre `<` e `>`.
- *
- * @param[in] out        Fluxo de saída.
- * @param[in] class_file Classe.
- * @param[in] index      Índice no pool.
- */
+/** @brief Escreve um operando que aponta para o pool: `#n <constante>`. */
 static void print_cp_operand(FILE *out, const ClassFile *class_file, uint16_t index)
 {
     fprintf(out, "#%u <", (unsigned)index);
@@ -26,40 +17,15 @@ static void print_cp_operand(FILE *out, const ClassFile *class_file, uint16_t in
 }
 
 /**
- * @brief Escreve o destino de um desvio: `alvo (+deslocamento)`.
- *
- * @details **Algoritmo:** o alvo absoluto é `pc + deslocamento`; o
- * deslocamento é escrito com sinal explícito, como no jclasslib.
- *
- * @param[in] out    Fluxo de saída.
- * @param[in] pc     Posição da instrução de desvio.
- * @param[in] offset Deslocamento relativo lido do bytecode.
+ * @brief Escreve o destino de um desvio: `alvo (+deslocamento)`, com sinal explícito como
+ *        no jclasslib.
  */
 static void print_branch(FILE *out, uint32_t pc, int32_t offset)
 {
     fprintf(out, "%" PRId64 " (%+" PRId32 ")", (int64_t)pc + offset, offset);
 }
 
-/**
- * @brief Escreve os casos de um `tableswitch` ou `lookupswitch`.
- *
- * @details
- * **Algoritmo:**
- * 1. Pula o alinhamento até o próximo múltiplo de 4 e lê `default`;
- * 2. `tableswitch`: lê `low`/`high`, escreve `low to high` na linha da
- *    instrução e uma linha `chave: destino (+deslocamento)` para cada chave;
- * 3. `lookupswitch`: lê `npairs`, escreve-o na linha da instrução e uma
- *    linha por par;
- * 4. Escreve a linha `default: destino (+deslocamento)`.
- *
- * O tamanho da instrução já foi validado por bytecode_instruction_length().
- *
- * @param[in] out    Fluxo de saída.
- * @param[in] code   Bytecode.
- * @param[in] pc     Posição do opcode.
- * @param[in] table  `true` para tableswitch.
- * @param[in] indent Indentação das linhas de casos.
- */
+/** @brief Escreve os casos de um `tableswitch` ou `lookupswitch`. */
 static void print_switch(FILE *out, const uint8_t *code, uint32_t pc, bool table,
                          int indent)
 {
@@ -94,22 +60,7 @@ static void print_switch(FILE *out, const uint8_t *code, uint32_t pc, bool table
     print_branch(out, pc, default_offset);
 }
 
-/**
- * @brief Escreve os operandos de uma instrução conforme o formato do opcode.
- *
- * @details **Algoritmo:** `switch` sobre o #OperandKind lendo os bytes que
- * seguem o opcode e escrevendo-os no formato do jclasslib: operandos do pool
- * como `#n <constante>`, desvios como `alvo (+deslocamento)`, `iinc` como
- * `índice by constante`, `newarray` como `código (tipo)`, `invokeinterface`
- * com `count` e `multianewarray` com `dim`.
- *
- * @param[in] out        Fluxo de saída.
- * @param[in] class_file Classe.
- * @param[in] code       Bytecode.
- * @param[in] pc         Posição do opcode.
- * @param[in] info       Descrição do opcode.
- * @param[in] indent     Indentação (usada pelos switches).
- */
+/** @brief Escreve os operandos de uma instrução conforme o formato do opcode. */
 static void print_operands(FILE *out, const ClassFile *class_file,
                            const uint8_t *code, uint32_t pc,
                            const OpcodeInfo *info, int indent)

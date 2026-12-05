@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Lê um vetor de verification_type_info.">
+<g id="a_Node000001"><a xlink:title="Lê um vetor de verification_type_info (gravado em out antes da leitura, para ser liberado mesmo com e...">
 <polygon fill="#999999" stroke="#666666" points="123.25,-53.75 0,-53.75 0,-33 123.25,-33 123.25,-53.75"/>
 <text xml:space="preserve" text-anchor="middle" x="61.62" y="-40.25" font-family="Helvetica,sans-Serif" font-size="10.00">parse_verification_list</text>
 </a>

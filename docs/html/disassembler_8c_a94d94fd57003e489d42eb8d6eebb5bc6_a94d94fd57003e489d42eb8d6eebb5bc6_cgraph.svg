@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="disassembler_8c_abc0e1efeab8a5f04fa38e9b072556bdf.html#abc0e1efeab8a5f04fa38e9b072556bdf" target="_top" xlink:title="Escreve o destino de um desvio: alvo (+deslocamento).">
+<g id="a_Node000003"><a xlink:href="disassembler_8c_abc0e1efeab8a5f04fa38e9b072556bdf.html#abc0e1efeab8a5f04fa38e9b072556bdf" target="_top" xlink:title="Escreve o destino de um desvio: alvo (+deslocamento), com sinal explícito como no jclasslib.">
 <polygon fill="white" stroke="#666666" points="201.88,-59.75 125.12,-59.75 125.12,-39 201.88,-39 201.88,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="163.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">print_branch</text>
 </a>

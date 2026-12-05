@@ -19,13 +19,14 @@
 
 /** @brief Código de saída: exceção não capturada. */
 #define EXIT_CODE_UNCAUGHT 4
-/** @brief Código de saída: erro fatal da VM (instrução inválida, sem suporte...). */
+/** @brief Código de saída: erro fatal da VM (instrução sem suporte, método não encontrado, sem memória...). */
 #define EXIT_CODE_VM_ERROR 5
 
 /**
  * @brief Inicializa o estado da VM.
  *
- * @details **Algoritmo:** zera a estrutura e guarda o *classpath* e a saída.
+ * @details **Algoritmo:** zera a estrutura, guarda o *classpath* e a saída
+ * e monta a tabela de despacho (interpreter_init()).
  *
  * @param[out] vm        Estrutura a inicializar.
  * @param[in]  classpath Diretório dos `.class` (NULL = diretório atual).
@@ -47,7 +48,7 @@ void vm_free(Vm *vm);
  * @brief Registra um erro fatal: imprime a mensagem e para a execução.
  *
  * @details **Algoritmo:** só a primeira mensagem é impressa (em `stderr`,
- * prefixada por "Erro: "; nada é impresso se `vm->quiet`); marca `vm->fatal` e o código
+ * prefixada por "Erro: "); marca `vm->fatal` e o código
  * #EXIT_CODE_VM_ERROR (se nenhum outro foi definido).
  *
  * @param[in,out] vm     Máquina virtual.
@@ -116,7 +117,7 @@ int vm_run_main(const char *classpath, const char *class_name);
  * **Algoritmo:**
  * 1. Nativo: chama a função C e retorna;
  * 2. Método abstrato ou sem `Code`: erro fatal;
- * 3. Cria o frame, copia @p arg_count slots (e etiquetas) para as locais;
+ * 3. Cria o frame, copia @p arg_count slots para as locais;
  * 4. Executa o laço até um `*return` ou até uma exceção não tratada;
  * 5. Copia o valor de retorno para @p result e libera o frame.
  *
@@ -124,14 +125,12 @@ int vm_run_main(const char *classpath, const char *class_name);
  * @param[in]     ref       Método resolvido.
  * @param[in]     descriptor Descritor do método.
  * @param[in]     args      Argumentos (`this` primeiro, se houver).
- * @param[in]     tags      Etiquetas dos argumentos.
  * @param[in]     arg_count Quantidade de slots de argumentos.
  * @param[out]    result    Valor de retorno (2 slots).
  * @return `true` se terminou normalmente; `false` com exceção pendente ou erro fatal.
  */
 bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
-                      const Slot *args, const uint8_t *tags, uint16_t arg_count,
-                      Slot *result);
+                      const Slot *args, uint16_t arg_count, Slot *result);
 
 /**
  * @brief Chama um método virtual sem argumentos além de `this` (usado
@@ -147,7 +146,7 @@ bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
  * @param[out]    result     Valor de retorno.
  * @return `true` se terminou normalmente.
  */
-bool interpreter_call_virtual(Vm *vm, Object *object, const char *name,
+bool interpreter_call_virtual(Vm *vm, const Object *object, const char *name,
                               const char *descriptor, Slot *result);
 
 /**
@@ -155,7 +154,7 @@ bool interpreter_call_virtual(Vm *vm, Object *object, const char *name,
  *
  * @details
  * **Algoritmo:**
- * 1. Valida o tamanho da instrução em `pc` (bytecode_instruction_length());
+ * 1. Calcula o tamanho da instrução em `pc` (bytecode_instruction_length());
  * 2. Define `next_pc`, chama `handlers[opcode]` e avança `pc`;
  * 3. Com exceção pendente, procura o tratador na `exception_table`: se
  *    achar, limpa a pilha, empilha a exceção e desvia para o tratador.
@@ -227,8 +226,17 @@ void exec_invoke_register(OpcodeHandler *table);
 void exec_array_register(OpcodeHandler *table);
 
 /**
+ * @brief Monta a tabela de despacho `handlers[256]` (chamada por vm_init()).
+ *
+ * @details **Algoritmo:** preenche as 256 posições com a função de
+ * "opcode não implementado" e chama a função de registro de cada família
+ * (`exec_*_register`).
+ */
+void interpreter_init(void);
+
+/**
  * @brief Devolve a função que executa um opcode (usada pelos testes).
- * @details **Algoritmo:** monta a tabela na primeira chamada e a indexa.
+ * @details **Algoritmo:** indexa a tabela montada por interpreter_init().
  * @param[in] opcode Opcode.
  * @return Função da tabela (`op_unimplemented` se não houver instrução).
  */

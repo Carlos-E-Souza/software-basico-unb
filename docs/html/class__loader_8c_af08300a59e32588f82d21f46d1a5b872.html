@@ -112,20 +112,13 @@ $(function(){initNavTree('class__loader_8c_af08300a59e32588f82d21f46d1a5b872.htm
 </table>
 </div><div class="memdoc">
 
-<p>Libera uma classe. </p>
-<p><b>Algoritmo:</b> libera o <span class="tt"><a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a></span>, os vetores de campos, o nome e a estrutura (os nomes dos campos pertencem ao pool ou são literais).</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">class_ref</td><td>Classe (pode ser NULL). </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Libera uma classe (os nomes dos campos pertencem ao pool ou são literais e não são liberados). </p>
 
-<p class="definition">Definição na linha <a class="el" href="class__loader_8c_source.html#l00221">221</a> do arquivo <a class="el" href="class__loader_8c_source.html">class_loader.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="class__loader_8c_source.html#l00144">144</a> do arquivo <a class="el" href="class__loader_8c_source.html">class_loader.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00095">RuntimeClass::class_file</a>, <a class="el" href="class__file_8c_source.html#l00286">class_file_free()</a>, <a class="el" href="runtime_8h_source.html#l00099">RuntimeClass::fields</a>, <a class="el" href="runtime_8h_source.html#l00094">RuntimeClass::name</a> e <a class="el" href="runtime_8h_source.html#l00101">RuntimeClass::statics</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00085">RuntimeClass::class_file</a>, <a class="el" href="class__file_8c_source.html#l00227">class_file_free()</a>, <a class="el" href="runtime_8h_source.html#l00089">RuntimeClass::fields</a>, <a class="el" href="runtime_8h_source.html#l00084">RuntimeClass::name</a> e <a class="el" href="runtime_8h_source.html#l00091">RuntimeClass::statics</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="class__loader_8c_source.html#l00277">class_define()</a>, <a class="el" href="class__loader_8c_source.html#l00306">class_free_all()</a> e <a class="el" href="class__loader_8c_source.html#l00233">class_load()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="class__loader_8c_source.html#l00197">class_free_all()</a> e <a class="el" href="class__loader_8c_source.html#l00156">class_load()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

@@ -2,29 +2,25 @@
  * @file test_class_file_errors.c
  * @brief Testes das validações estruturais do leitor que não são cobertas
  *        por test_class_file.c: super_class, interfaces, índices de
- *        campos e referências entre entradas do pool (incluindo MethodHandle).
+ *        campos; pool com referências cruzadas inválidas é aceito e exibido.
  *
  * @details As validações de atributos estão em test_attribute_errors.c.
  * Todas as classes são montadas byte a byte sobre a classe mínima
  * de test_util.h, cujo pool é: #1 Utf8 "Min", #2 Class #1,
  * #3 Utf8 "java/lang/Object", #4 Class #3, #5 Utf8 "Code".
  */
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "classfile/attributes.h"
 #include "classfile/class_file.h"
 #include "classfile/constant_pool.h"
+#include "viewer/viewer.h"
 #include "test.h"
 #include "test_util.h"
 
-/**
- * @brief Classe mínima com super_class e uma lista de interfaces escolhidas.
- * @param[out] b          Buffer.
- * @param[in]  super      Índice de super_class.
- * @param[in]  interfaces Índices das interfaces.
- * @param[in]  count      Quantidade de interfaces.
- */
+/** @brief Classe mínima com super_class e uma lista de interfaces escolhidas. */
 static void build_class_header(ByteBuf *b, uint16_t super, const uint16_t *interfaces,
                                uint16_t count)
 {
@@ -44,7 +40,10 @@ static void build_class_header(ByteBuf *b, uint16_t super, const uint16_t *inter
 
 /* ----------------------------------------------------------------- testes -- */
 
-/** @brief super_class 0 é aceito (caso de java/lang/Object); se não for 0, precisa ser Class. */
+/**
+ * @brief super_class 0 é aceito (caso de java/lang/Object); se não for 0, precisa ser
+ *        Class.
+ */
 static void test_super_class(void)
 {
     ByteBuf b;
@@ -108,9 +107,7 @@ static void test_member_indexes(void)
     ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
 }
 
-/**
- * @brief Monta uma classe com #6 NameAndType(1, 3) e #7 Methodref(@p cls, @p nat).
- */
+/** @brief Monta uma classe com #6 NameAndType(1, 3) e #7 Methodref(@p cls, @p nat). */
 static void build_methodref_class(ByteBuf *b, uint16_t cls, uint16_t nat)
 {
     bb_minimal_class_head(b, 2);
@@ -123,42 +120,9 @@ static void build_methodref_class(ByteBuf *b, uint16_t cls, uint16_t nat)
     bb_minimal_class_tail(b);
 }
 
-/** @brief Referências entre entradas do pool são conferidas pelo tipo esperado. */
-static void test_pool_references(void)
-{
-    ByteBuf b;
-
-    build_methodref_class(&b, 4, 6);
-    ASSERT_EQ_INT(CF_OK, bb_parse_status(&b));
-    build_methodref_class(&b, 1, 6); /* classe é Utf8 */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-    build_methodref_class(&b, 4, 4); /* NameAndType é Class */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-    build_methodref_class(&b, 4, 0); /* índice 0 */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-
-    bb_minimal_class_head(&b, 1);
-    bb_u1(&b, 8); /* #6 String -> #2 (Class) */
-    bb_u2(&b, 2);
-    bb_minimal_class_tail(&b);
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-
-    bb_minimal_class_head(&b, 1);
-    bb_u1(&b, 7); /* #6 Class -> #200 (fora do pool) */
-    bb_u2(&b, 200);
-    bb_minimal_class_tail(&b);
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-
-    bb_minimal_class_head(&b, 1);
-    bb_u1(&b, 16); /* #6 MethodType -> #2 (Class) */
-    bb_u2(&b, 2);
-    bb_minimal_class_tail(&b);
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-}
-
 /**
- * @brief Monta uma classe com #6 NameAndType, #7 Fieldref, #8 Methodref e
- *        #9 MethodHandle(@p kind, @p ref).
+ * @brief Monta uma classe com #6 NameAndType, #7 Fieldref, #8 Methodref e #9
+ *        MethodHandle(@p kind, @p ref).
  */
 static void build_method_handle_class(ByteBuf *b, uint8_t kind, uint16_t ref)
 {
@@ -178,31 +142,47 @@ static void build_method_handle_class(ByteBuf *b, uint8_t kind, uint16_t ref)
     bb_minimal_class_tail(b);
 }
 
-/** @brief MethodHandle: o tipo da referência depende de reference_kind. */
-static void test_method_handle(void)
+/**
+ * @brief Faz o parse de @p b, que deve ser aceito, e exibe a classe; sem crash, o exibidor
+ *        tratou as referências inválidas.
+ */
+static void parse_and_print(const ByteBuf *b)
+{
+    ClassFile *cf = NULL;
+    FILE *out = tmpfile();
+
+    ASSERT_EQ_INT(CF_OK, class_file_parse(b->data, b->size, &cf, NULL));
+    ASSERT_TRUE(out != NULL);
+    if (cf != NULL && out != NULL) {
+        viewer_print_class(out, cf, "x");
+    }
+    if (out != NULL) {
+        fclose(out);
+    }
+    class_file_free(cf);
+}
+
+/** @brief Pool com referência cruzada de tipo errado é carregado e o exibidor não quebra. */
+static void test_pool_bad_reference_is_loaded(void)
 {
     ByteBuf b;
-    uint8_t kind;
 
-    for (kind = 1; kind <= 4; kind++) { /* get/put field/static */
-        build_method_handle_class(&b, kind, 7);
-        ASSERT_EQ_INT(CF_OK, bb_parse_status(&b));
-        build_method_handle_class(&b, kind, 8);
-        ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-    }
-    for (kind = 5; kind <= 8; kind++) { /* invoke* e newInvokeSpecial */
-        build_method_handle_class(&b, kind, 8);
-        ASSERT_EQ_INT(CF_OK, bb_parse_status(&b));
-        build_method_handle_class(&b, kind, 7);
-        ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-    }
-    build_method_handle_class(&b, 9, 8); /* invokeInterface exige InterfaceMethodref */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
+    build_methodref_class(&b, 4, 4); /* NameAndType é Class */
+    ASSERT_EQ_INT(CF_OK, bb_parse_status(&b));
+    parse_and_print(&b);
 
-    build_method_handle_class(&b, 0, 7);
-    ASSERT_EQ_INT(CF_ERR_BAD_CONSTANT, bb_parse_status(&b));
-    build_method_handle_class(&b, 10, 7);
-    ASSERT_EQ_INT(CF_ERR_BAD_CONSTANT, bb_parse_status(&b));
+    build_methodref_class(&b, 1, 0); /* classe é Utf8, NameAndType é #0 */
+    parse_and_print(&b);
+
+    build_method_handle_class(&b, 10, 7); /* reference_kind fora da faixa */
+    parse_and_print(&b);
+    build_method_handle_class(&b, 1, 8); /* Fieldref esperado, Methodref dado */
+    parse_and_print(&b);
+
+    build_methodref_class(&b, 7, 6); /* classe é o próprio Methodref */
+    parse_and_print(&b);
+    build_method_handle_class(&b, 5, 9); /* MethodHandle aponta para si mesmo */
+    parse_and_print(&b);
 }
 
 /** @brief Registra os testes desta suíte. */
@@ -211,6 +191,5 @@ void suite_class_file_errors(void)
     RUN_TEST(test_super_class);
     RUN_TEST(test_interfaces);
     RUN_TEST(test_member_indexes);
-    RUN_TEST(test_pool_references);
-    RUN_TEST(test_method_handle);
+    RUN_TEST(test_pool_bad_reference_is_loaded);
 }

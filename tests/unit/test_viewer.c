@@ -18,10 +18,8 @@
 static char captured[CAPTURE_SIZE];
 
 /**
- * @brief Abre um arquivo temporário de leitura e escrita dentro de build/.
- *
- * @details Não usa `tmpfile()` porque, no Windows, ele tenta criar o arquivo
- * na raiz do disco, o que exige permissão de administrador.
+ * @brief Abre um arquivo temporário em build/ (no Windows, `tmpfile()` exige permissão de
+ *        administrador).
  */
 static FILE *open_temp(void)
 {
@@ -116,7 +114,10 @@ static void test_disassemble_rare_instructions(void)
     class_file_free(cf);
 }
 
-/** @brief Saída completa de um fixture: seções, rótulos e referências ao pool no estilo do jclasslib. */
+/**
+ * @brief Saída completa de um fixture: seções, rótulos e referências ao pool no estilo do
+ *        jclasslib.
+ */
 static void test_full_output_of_fixture(void)
 {
     ClassFile *cf = NULL;

@@ -26,27 +26,15 @@
  * 3. Senão lê `<classpath>/<nome>.class` e confere o nome de `this_class`;
  * 4. Carrega a superclasse (recursivamente) e monta os modelos dos campos
  *    de instância e os campos estáticos (com `ConstantValue`);
- * 5. Insere a classe na lista. Qualquer falha é erro fatal.
+ * 5. Insere a classe na lista. Qualquer falha é erro fatal: nome inválido
+ *    ou `.class` ausente/ilegível sai com #EXIT_CODE_CLASS_LOAD; falta de
+ *    memória, com o código de erro da VM.
  *
  * @param[in,out] vm   Máquina virtual.
  * @param[in]     name Nome interno (ex.: `pkg/Classe`).
  * @return Classe; NULL em caso de erro fatal.
  */
 RuntimeClass *class_load(Vm *vm, const char *name);
-
-/**
- * @brief Registra uma classe do usuário já lida (usado pelo fuzzing).
- *
- * @details **Algoritmo:** obtém o nome de `this_class` (não pode ser de
- * classe nativa nem já carregada), carrega a superclasse, monta os campos
- * e insere a classe na lista. A VM passa a ser dona de @p class_file
- * (liberado também em caso de erro).
- *
- * @param[in,out] vm         Máquina virtual.
- * @param[in]     class_file Classe lida por class_file_parse().
- * @return Classe; NULL em caso de erro fatal.
- */
-RuntimeClass *class_define(Vm *vm, ClassFile *class_file);
 
 /**
  * @brief Inicializa a classe na primeira utilização ativa.
@@ -131,6 +119,18 @@ Field *class_find_static(Vm *vm, RuntimeClass *class_ref, const char *name,
  * @return `true` se a atribuição é válida.
  */
 bool class_is_assignable(Vm *vm, const RuntimeClass *class_ref, const char *target);
+
+/**
+ * @brief Classe onde começa a busca de um método virtual em um objeto.
+ *
+ * @details **Algoritmo:** arrays usam `java/lang/Object` (carregada se
+ * preciso); os demais objetos, a própria classe.
+ *
+ * @param[in,out] vm     Máquina virtual.
+ * @param[in]     object Objeto (não NULL).
+ * @return Classe; NULL em caso de erro fatal.
+ */
+RuntimeClass *class_of_object(Vm *vm, const Object *object);
 
 /**
  * @brief Indica se um objeto é instância de um tipo (`instanceof`,

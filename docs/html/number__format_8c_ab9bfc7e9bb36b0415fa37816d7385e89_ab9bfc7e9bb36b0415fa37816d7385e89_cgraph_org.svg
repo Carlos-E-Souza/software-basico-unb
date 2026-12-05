@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="number__format_8c_a48b32867793f2423d288603c03fb8c50.html#a48b32867793f2423d288603c03fb8c50" target="_top" xlink:title="Monta o texto final a partir de sinal, dígitos e expoente.">
+<g id="a_Node000002"><a xlink:href="number__format_8c_a48b32867793f2423d288603c03fb8c50.html#a48b32867793f2423d288603c03fb8c50" target="_top" xlink:title="Monta o texto final a partir de sinal, dígitos e expoente: notação decimal se 10⁻³ ≤ |x| &lt; 10⁷,...">
 <polygon fill="white" stroke="#666666" points="187.62,-59.75 122.88,-59.75 122.88,-39 187.62,-39 187.62,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="155.25" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">build_text</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="number__format_8c_a573bad568f7582f6b00e95844563768b.html#a573bad568f7582f6b00e95844563768b" target="_top" xlink:title="Obtém os dígitos significativos mínimos e o expoente decimal de um valor finito e não nulo.">
+<g id="a_Node000003"><a xlink:href="number__format_8c_a573bad568f7582f6b00e95844563768b.html#a573bad568f7582f6b00e95844563768b" target="_top" xlink:title="Obtém os dígitos significativos mínimos (a menor precisão de e que reproduz o valor) e o expoente dec...">
 <polygon fill="white" stroke="#666666" points="199.25,-20.75 111.25,-20.75 111.25,0 199.25,0 199.25,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="155.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">shortest_digits</text>
 </a>

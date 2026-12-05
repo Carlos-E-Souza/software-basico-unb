@@ -109,15 +109,10 @@ Este grafo mostra quais arquivos estão direta ou indiretamente relacionados com
 </div>
 <p><a href="heap_8h_source.html">Ir para o código-fonte desse arquivo.</a></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Definições e Macros</h2></td></tr>
-<tr class="memitem:a6df2a37d1dd63f0edc58a6728a15f95b" id="r_a6df2a37d1dd63f0edc58a6728a15f95b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a6df2a37d1dd63f0edc58a6728a15f95b.html#a6df2a37d1dd63f0edc58a6728a15f95b">HEAP_LIMIT</a>&#160;&#160;&#160;(256u * 1024u * 1024u)</td></tr>
-<tr class="memdesc:a6df2a37d1dd63f0edc58a6728a15f95b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limite total de bytes alocados no heap (256 MiB).  <br /></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Funções</h2></td></tr>
-<tr class="memitem:a061ca51db6dcb4ec4cc46a2813b14ecf" id="r_a061ca51db6dcb4ec4cc46a2813b14ecf"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf">heap_alloc</a> (<a class="el" href="structVm.html">Vm</a> *vm, size_t size)</td></tr>
-<tr class="memdesc:a061ca51db6dcb4ec4cc46a2813b14ecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aloca memória zerada contabilizada no heap.  <br /></td></tr>
+<tr class="memitem:a5cd708ef09ae7e325e1d52bbec3a36f7" id="r_a5cd708ef09ae7e325e1d52bbec3a36f7"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a5cd708ef09ae7e325e1d52bbec3a36f7.html#a5cd708ef09ae7e325e1d52bbec3a36f7">heap_alloc</a> (<a class="el" href="structVm.html">Vm</a> *vm, size_t count, size_t size)</td></tr>
+<tr class="memdesc:a5cd708ef09ae7e325e1d52bbec3a36f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aloca memória zerada para <code class="param">count</code> elementos de <code class="param">size</code> bytes.  <br /></td></tr>
 <tr class="memitem:a42028e9b47a2a4d0fd5790fbd4590d1f" id="r_a42028e9b47a2a4d0fd5790fbd4590d1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a42028e9b47a2a4d0fd5790fbd4590d1f.html#a42028e9b47a2a4d0fd5790fbd4590d1f">heap_new_object</a> (<a class="el" href="structVm.html">Vm</a> *vm, <a class="el" href="structRuntimeClass.html">RuntimeClass</a> *class_ref)</td></tr>
 <tr class="memdesc:a42028e9b47a2a4d0fd5790fbd4590d1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cria uma instância de uma classe com os campos zerados.  <br /></td></tr>
 <tr class="memitem:a4643ba3075b98b51e69badc11f9bbafb" id="r_a4643ba3075b98b51e69badc11f9bbafb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structObject.html">Object</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8h_a4643ba3075b98b51e69badc11f9bbafb.html#a4643ba3075b98b51e69badc11f9bbafb">heap_new_array</a> (<a class="el" href="structVm.html">Vm</a> *vm, const char *type, int32_t length)</td></tr>
@@ -135,7 +130,7 @@ Funções</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
 <div class="textblock"><p>Heap da VM: criação de objetos, arrays e strings; lista de alocações liberada no fim da execução (sem GC). </p>
-<p>Toda alocação passa por <a class="el" href="heap_8h_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf" title="Aloca memória zerada contabilizada no heap.">heap_alloc()</a>, que soma os bytes e recusa passar de <a class="el" href="heap_8h_a6df2a37d1dd63f0edc58a6728a15f95b.html#a6df2a37d1dd63f0edc58a6728a15f95b" title="Limite total de bytes alocados no heap (256 MiB).">HEAP_LIMIT</a> (erro fatal "sem memória"), evitando que um programa (ou o fuzzer) esgote a memória da máquina. </p>
+<p>Toda alocação passa por <a class="el" href="heap_8h_a5cd708ef09ae7e325e1d52bbec3a36f7.html#a5cd708ef09ae7e325e1d52bbec3a36f7" title="Aloca memória zerada para count elementos de size bytes.">heap_alloc()</a>; falta de memória é erro fatal. </p>
 
 <p class="definition">Definição no arquivo <a class="el" href="heap_8h_source.html">heap.h</a>.</p>
 </div></div><!-- contents -->

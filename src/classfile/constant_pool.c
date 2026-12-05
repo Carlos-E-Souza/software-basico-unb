@@ -2,8 +2,8 @@
  * @file constant_pool.c
  * @brief Leitura e liberação do pool de constantes.
  *
- * @details A validação das referências entre entradas fica em cp_validate.c
- * e as funções de consulta em cp_query.c.
+ * @details As funções de consulta ficam em cp_query.c; cada consulta confere
+ * o índice e a tag com cp_check().
  */
 #include <stdlib.h>
 #include <string.h>
@@ -11,21 +11,7 @@
 #include "classfile/constant_pool.h"
 #include "common/mutf8.h"
 
-/**
- * @brief Lê o conteúdo de uma entrada `CONSTANT_Utf8`.
- *
- * @details
- * **Algoritmo:**
- * 1. Lê `length` e obtém os bytes;
- * 2. Valida o MUTF-8 (mutf8_is_valid());
- * 3. Copia os bytes para memória própria, acrescentando '\\0'.
- *
- * @param[in,out] reader Leitor posicionado após a tag.
- * @param[out]    entry  Entrada a preencher.
- * @param[in]     index  Índice da entrada (para mensagens de erro).
- * @param[out]    err    Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
- */
+/** @brief Lê o conteúdo de uma entrada `CONSTANT_Utf8`. */
 static CfStatus parse_utf8(ByteReader *reader, CpInfo *entry, uint16_t index,
                            ClassFileError *err)
 {
@@ -55,20 +41,7 @@ static CfStatus parse_utf8(ByteReader *reader, CpInfo *entry, uint16_t index,
     return CF_OK;
 }
 
-/**
- * @brief Lê o conteúdo de uma entrada do pool conforme sua tag.
- *
- * @details
- * **Algoritmo:** `switch` sobre a tag lendo os campos de tamanho fixo de cada
- * tipo (u1/u2/u4); Utf8 é delegado para parse_utf8(). Uma tag desconhecida
- * gera #CF_ERR_BAD_CONSTANT.
- *
- * @param[in,out] reader Leitor posicionado após a tag.
- * @param[in,out] entry  Entrada com a tag já preenchida.
- * @param[in]     index  Índice da entrada (para mensagens de erro).
- * @param[out]    err    Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
- */
+/** @brief Lê o conteúdo de uma entrada do pool conforme sua tag. */
 static CfStatus parse_entry(ByteReader *reader, CpInfo *entry, uint16_t index,
                             ClassFileError *err)
 {

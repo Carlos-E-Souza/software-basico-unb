@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['label_5fwidth_0',['LABEL_WIDTH',['../printer__internal_8h_a2dd60719f2d573cbe74c3ef5d3261adc.html#a2dd60719f2d573cbe74c3ef5d3261adc',1,'printer_internal.h']]],
-  ['long_5fmin_5fbits_1',['LONG_MIN_BITS',['../exec__int_8c_a1c8002517dd459488931d5fcd6e3dba8.html#a1c8002517dd459488931d5fcd6e3dba8',1,'exec_int.c']]]
+  ['main_5fname_5fsize_0',['MAIN_NAME_SIZE',['../vm_8c_a21169d935eb018b0857ab399cefd651a.html#a21169d935eb018b0857ab399cefd651a',1,'vm.c']]],
+  ['max_5finterface_5fdepth_1',['MAX_INTERFACE_DEPTH',['../class__hierarchy_8c_af2edb470d74596a848fe90f51ca7d503.html#af2edb470d74596a848fe90f51ca7d503',1,'class_hierarchy.c']]]
 ];

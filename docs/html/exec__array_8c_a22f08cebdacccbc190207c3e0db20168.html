@@ -127,23 +127,12 @@ $(function(){initNavTree('exec__array_8c_a22f08cebdacccbc190207c3e0db20168.html'
 </div><div class="memdoc">
 
 <p>Cria recursivamente um array multidimensional (array de arrays). </p>
-<p><b>Algoritmo:</b> cria o array externo com <span class="tt">lengths[0]</span>; se ainda há dimensões, cria cada elemento com o tipo sem o primeiro <span class="tt">[</span>.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">type</td><td>Descritor do array desta dimensão. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">lengths</td><td>Tamanhos das dimensões restantes. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">dims</td><td>Quantidade de dimensões restantes (&gt;= 1). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="structArray.html" title="Conteúdo de um array.">Array</a>; NULL em caso de erro fatal. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="exec__array_8c_source.html#l00109">109</a> do arquivo <a class="el" href="exec__array_8c_source.html">exec_array.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__array_8c_source.html#l00076">76</a> do arquivo <a class="el" href="exec__array_8c_source.html">exec_array.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00080">Object::array</a>, <a class="el" href="structObject.html#a4cb5589d87e201c4d50a76bf8b667e10">Object::as</a>, <a class="el" href="runtime_8h_source.html#l00059">Array::data</a>, <a class="el" href="heap_8c_source.html#l00121">heap_new_array()</a>, <a class="el" href="exec__array_8c_source.html#l00109">new_multi()</a> e <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00070">Object::array</a>, <a class="el" href="structObject.html#a4cb5589d87e201c4d50a76bf8b667e10">Object::as</a>, <a class="el" href="runtime_8h_source.html#l00049">Array::data</a>, <a class="el" href="heap_8c_source.html#l00086">heap_new_array()</a>, <a class="el" href="exec__array_8c_source.html#l00076">new_multi()</a> e <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__array_8c_source.html#l00109">new_multi()</a> e <a class="el" href="exec__array_8c_source.html#l00135">op_multianewarray()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__array_8c_source.html#l00076">new_multi()</a> e <a class="el" href="exec__array_8c_source.html#l00094">op_multianewarray()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -152,7 +141,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__array_8c_a22f08cebdacccbc190207c3e0db20168_a22f08cebdacccbc190207c3e0db20168_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__array_8c_a22f08cebdacccbc190207c3e0db20168_a22f08cebdacccbc190207c3e0db20168_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

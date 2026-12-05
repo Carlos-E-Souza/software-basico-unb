@@ -117,26 +117,12 @@ $(function(){initNavTree('exec__invoke_8c_abcd46a7527c31c77ebfd773cecf9885c.html
 </div><div class="memdoc">
 
 <p>Implementação comum das instruções <span class="tt">invoke*</span>. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Resolve o <span class="tt">Methodref</span>/<span class="tt">InterfaceMethodref</span> do operando;</li>
-<li>Conta os slots dos argumentos (+1 para <span class="tt">this</span>) e confere as etiquetas;</li>
-<li>Receptor <span class="tt">null</span> → <span class="tt">NullPointerException</span>;</li>
-<li>Procura o método (<a class="el" href="exec__invoke_8c_a517a471ed43535c570db6278f18fa903.html#a517a471ed43535c570db6278f18fa903" title="Procura o método a ser chamado conforme o tipo de invocação.">find_target()</a>); em <span class="tt">invokestatic</span>, inicializa a classe;</li>
-<li>Retira os argumentos da pilha, chama <a class="el" href="interpreter_8c_aa97a1c122acdc30a3f5e5b1c7ca12ee8.html#aa97a1c122acdc30a3f5e5b1c7ca12ee8" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a> e empilha o retorno conforme o descritor.</li>
-</ol>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">kind</td><td>Tipo de invocação. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definição na linha <a class="el" href="exec__invoke_8c_source.html#l00114">114</a> do arquivo <a class="el" href="exec__invoke_8c_source.html">exec_invoke.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__invoke_8c_source.html#l00039">39</a> do arquivo <a class="el" href="exec__invoke_8c_source.html">exec_invoke.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="exec__invoke_8c_source.html#l00036">check_arg_tags()</a>, <a class="el" href="runtime_8h_source.html#l00095">RuntimeClass::class_file</a>, <a class="el" href="class__hierarchy_8c_source.html#l00044">class_initialize()</a>, <a class="el" href="runtime_8h_source.html#l00111">Frame::class_ref</a>, <a class="el" href="cp__info_8h_source.html#l00025">CONSTANT_InterfaceMethodref</a>, <a class="el" href="cp__info_8h_source.html#l00024">CONSTANT_Methodref</a>, <a class="el" href="cp__query_8c_source.html#l00086">cp_get_ref()</a>, <a class="el" href="cp__query_8c_source.html#l00018">cp_tag()</a>, <a class="el" href="descriptor_8c_source.html#l00027">descriptor_arg_slots()</a>, <a class="el" href="descriptor_8c_source.html#l00061">descriptor_is_ref()</a>, <a class="el" href="descriptor_8c_source.html#l00046">descriptor_return()</a>, <a class="el" href="descriptor_8c_source.html#l00052">descriptor_type_slots()</a>, <a class="el" href="exec__invoke_8c_source.html#l00073">find_target()</a>, <a class="el" href="frame_8c_source.html#l00052">frame_push()</a>, <a class="el" href="frame_8c_source.html#l00201">frame_u2()</a>, <a class="el" href="interpreter_8c_source.html#l00160">interpreter_call()</a>, <a class="el" href="exec__invoke_8c_source.html#l00020">INVOKE_SPECIAL</a>, <a class="el" href="exec__invoke_8c_source.html#l00021">INVOKE_STATIC</a>, <a class="el" href="runtime_8h_source.html#l00161">MethodRef::owner</a>, <a class="el" href="runtime_8h_source.html#l00124">Frame::sp</a>, <a class="el" href="runtime_8h_source.html#l00121">Frame::stack</a>, <a class="el" href="runtime_8h_source.html#l00122">Frame::stack_tags</a>, <a class="el" href="runtime_8h_source.html#l00034">TAG_REF</a>, <a class="el" href="runtime_8h_source.html#l00033">TAG_VALUE</a>, <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a>, <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a> e <a class="el" href="vm_8c_source.html#l00059">vm_throw_new()</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00085">RuntimeClass::class_file</a>, <a class="el" href="class__hierarchy_8c_source.html#l00035">class_initialize()</a>, <a class="el" href="class__loader_8c_source.html#l00156">class_load()</a>, <a class="el" href="class__hierarchy_8c_source.html#l00239">class_of_object()</a>, <a class="el" href="runtime_8h_source.html#l00101">Frame::class_ref</a>, <a class="el" href="cp__query_8c_source.html#l00086">cp_get_ref()</a>, <a class="el" href="descriptor_8c_source.html#l00027">descriptor_arg_slots()</a>, <a class="el" href="descriptor_8c_source.html#l00046">descriptor_return()</a>, <a class="el" href="descriptor_8c_source.html#l00052">descriptor_type_slots()</a>, <a class="el" href="exec__invoke_8c_source.html#l00025">find_target()</a>, <a class="el" href="frame_8c_source.html#l00042">frame_push()</a>, <a class="el" href="frame_8c_source.html#l00169">frame_u2()</a>, <a class="el" href="interpreter_8c_source.html#l00115">interpreter_call()</a>, <a class="el" href="exec__invoke_8c_source.html#l00021">INVOKE_STATIC</a>, <a class="el" href="exec__invoke_8c_source.html#l00019">INVOKE_VIRTUAL</a>, <a class="el" href="runtime_8h_source.html#l00140">MethodRef::owner</a>, <a class="el" href="runtime_8h_source.html#l00108">Frame::sp</a>, <a class="el" href="runtime_8h_source.html#l00107">Frame::stack</a>, <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00058">vm_throw_new()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__invoke_8c_source.html#l00187">op_invokespecial()</a>, <a class="el" href="exec__invoke_8c_source.html#l00197">op_invokestatic()</a> e <a class="el" href="exec__invoke_8c_source.html#l00177">op_invokevirtual()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__invoke_8c_source.html#l00087">op_invokespecial()</a>, <a class="el" href="exec__invoke_8c_source.html#l00093">op_invokestatic()</a> e <a class="el" href="exec__invoke_8c_source.html#l00081">op_invokevirtual()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -145,7 +131,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__invoke_8c_abcd46a7527c31c77ebfd773cecf9885c_abcd46a7527c31c77ebfd773cecf9885c_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__invoke_8c_abcd46a7527c31c77ebfd773cecf9885c_abcd46a7527c31c77ebfd773cecf9885c_icgraph.svg" width="100%" height="407"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

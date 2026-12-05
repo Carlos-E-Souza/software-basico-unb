@@ -21,17 +21,7 @@ typedef struct ExecEnv {
     Frame *frame;        /**< Frame em execução. */
 } ExecEnv;
 
-/**
- * @brief Prepara o ambiente e executa o bytecode até o fim, um erro ou exceção.
- *
- * @details **Algoritmo:** cria VM, classe fictícia e frame (pilha 8,
- * locais 4) e chama interpreter_step() enquanto `pc` estiver no código.
- *
- * @param[out] env    Ambiente.
- * @param[in]  code   Bytecode.
- * @param[in]  length Tamanho do bytecode.
- * @return `true` se executou até o fim sem exceção nem erro fatal.
- */
+/** @brief Prepara o ambiente e executa o bytecode até o fim, um erro ou exceção. */
 static bool run_code(ExecEnv *env, const uint8_t *code, uint32_t length)
 {
     bool ok = true;
@@ -49,23 +39,14 @@ static bool run_code(ExecEnv *env, const uint8_t *code, uint32_t length)
     return ok;
 }
 
-/**
- * @brief Libera o ambiente de um teste.
- * @details **Algoritmo:** frame_free() e vm_free().
- * @param[in,out] env Ambiente.
- */
+/** @brief Libera o ambiente de um teste. */
 static void finish(ExecEnv *env)
 {
     frame_free(env->frame);
     vm_free(&env->vm);
 }
 
-/**
- * @brief Executa `iconst_0 iconst_1 iconst_2 iconst_3 <op>` e confere a pilha.
- * @details **Algoritmo:** compara slot a slot com @p expected (de baixo para cima).
- * @param[in] opcode   Instrução de pilha testada.
- * @param[in] expected Valores esperados (string de dígitos).
- */
+/** @brief Executa `iconst_0 iconst_1 iconst_2 iconst_3 <op>` e confere a pilha. */
 static void check_stack_op(uint8_t opcode, const char *expected)
 {
     uint8_t code[] = {0x03, 0x04, 0x05, 0x06, 0x00};
@@ -127,13 +108,7 @@ static void test_stack_ops_cat2(void)
     finish(&env);
 }
 
-/**
- * @brief Executa um bytecode que deixa um `int` na pilha e confere o valor.
- * @details **Algoritmo:** run_code() e frame_pop_int().
- * @param[in] code     Bytecode.
- * @param[in] length   Tamanho.
- * @param[in] expected Valor esperado.
- */
+/** @brief Executa um bytecode que deixa um `int` na pilha e confere o valor. */
 static void check_int(const uint8_t *code, uint32_t length, int32_t expected)
 {
     ExecEnv env;
@@ -142,13 +117,7 @@ static void check_int(const uint8_t *code, uint32_t length, int32_t expected)
     finish(&env);
 }
 
-/**
- * @brief Executa um bytecode que deixa um `long` na pilha e confere o valor.
- * @details **Algoritmo:** run_code() e frame_pop_long().
- * @param[in] code     Bytecode.
- * @param[in] length   Tamanho.
- * @param[in] expected Valor esperado.
- */
+/** @brief Executa um bytecode que deixa um `long` na pilha e confere o valor. */
 static void check_long(const uint8_t *code, uint32_t length, int64_t expected)
 {
     ExecEnv env;
@@ -252,25 +221,17 @@ static void test_jsr_ret_wide(void)
     ASSERT_TRUE(run_code(&env, jsr, sizeof jsr));
     ASSERT_EQ_INT(1, env.frame->sp);
     ASSERT_EQ_INT(2, frame_pop_int(env.frame));
-    ASSERT_EQ_INT(TAG_RETADDR, env.frame->local_tags[1]);
-    ASSERT_EQ_INT(3, env.frame->locals[1]);
+    ASSERT_EQ_INT(3, env.frame->locals[1]); /* next_pc do jsr */
     finish(&env);
     check_int(wide, sizeof wide, 1000);
 }
 
-/** @brief Desvio para fora do código e opcode inválido são erros fatais. */
+/** @brief Opcode fora do escopo (sem função na tabela) é erro fatal. */
 static void test_invalid_code(void)
 {
-    static const uint8_t jump_out[] = {0xA7, 0x00, 0x10, 0x00};
     static const uint8_t bad_opcode[] = {0xCA};
-    static const uint8_t aload_int[] = {0x03, 0x3B, 0x2A};
     ExecEnv env;
-    ASSERT_TRUE(run_code(&env, jump_out, sizeof jump_out));
-    ASSERT_TRUE(!interpreter_step(env.frame) && env.vm.fatal);
-    finish(&env);
     ASSERT_TRUE(!run_code(&env, bad_opcode, sizeof bad_opcode) && env.vm.fatal);
-    finish(&env);
-    ASSERT_TRUE(!run_code(&env, aload_int, sizeof aload_int) && env.vm.fatal);
     finish(&env);
 }
 

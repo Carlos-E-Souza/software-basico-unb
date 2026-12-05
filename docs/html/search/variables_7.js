@@ -13,6 +13,5 @@ var searchData=
   ['interned_10',['interned',['../structVm_a786696ed59e139183047a365dacfb7f6.html#a786696ed59e139183047a365dacfb7f6',1,'Vm']]],
   ['interned_5fcount_11',['interned_count',['../structVm_accb3eea1fed62f67d12f799827a6a417.html#accb3eea1fed62f67d12f799827a6a417',1,'Vm']]],
   ['invoke_5fdynamic_12',['invoke_dynamic',['../structCpInfo_ad573efcaf26dcc71f173cdfb2b7fe892.html#ad573efcaf26dcc71f173cdfb2b7fe892',1,'CpInfo']]],
-  ['is_5fstatic_13',['is_static',['../structNativeEntry_a56eee584a5a6042b0ff20bc4de532d10.html#a56eee584a5a6042b0ff20bc4de532d10',1,'NativeEntry::is_static'],['../structMethodRef_a7e82c914ea2d8ccf63cb0308124b9e26.html#a7e82c914ea2d8ccf63cb0308124b9e26',1,'MethodRef::is_static']]],
-  ['items_14',['items',['../structObject_aa19971f8de362c77b094c2ba632e8e5d.html#aa19971f8de362c77b094c2ba632e8e5d',1,'Object']]]
+  ['items_13',['items',['../structObject_aa19971f8de362c77b094c2ba632e8e5d.html#aa19971f8de362c77b094c2ba632e8e5d',1,'Object']]]
 ];

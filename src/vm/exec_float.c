@@ -13,13 +13,8 @@
 #include "vm/interpreter.h"
 
 /**
- * @brief `fadd`, `fsub`, `fmul`, `fdiv`, `frem`, `fneg`.
- *
- * @details **Algoritmo:** `fneg` troca o sinal do topo; as demais
- * desempilham `b` e `a` e empilham `a op b` em precisão simples; `frem`
- * usa `fmodf` (resto com o sinal do dividendo, como o Java).
- *
- * @param[in,out] frame Frame.
+ * @brief `fadd`, `fsub`, `fmul`, `fdiv`, `frem`, `fneg` em precisão simples; `frem` usa
+ *        `fmodf` (sinal do dividendo, como o Java).
  */
 static void op_float_arith(Frame *frame)
 {
@@ -42,12 +37,8 @@ static void op_float_arith(Frame *frame)
 }
 
 /**
- * @brief `dadd`, `dsub`, `dmul`, `ddiv`, `drem`, `dneg`.
- *
- * @details **Algoritmo:** igual a op_float_arith() em precisão dupla
- * (`fmod` no `drem`).
- *
- * @param[in,out] frame Frame.
+ * @brief `dadd`, `dsub`, `dmul`, `ddiv`, `drem`, `dneg` em precisão dupla; `drem` usa
+ *        `fmod`.
  */
 static void op_double_arith(Frame *frame)
 {
@@ -70,10 +61,8 @@ static void op_double_arith(Frame *frame)
 }
 
 /**
- * @brief Converte `double` para `int` com as regras do Java.
- * @details **Algoritmo:** NaN → 0; ≥ 2³¹−1 → MAX; ≤ −2³¹ → MIN; senão trunca.
- * @param[in] value Valor.
- * @return Valor convertido.
+ * @brief Converte `double` para `int` com as regras do Java: NaN → 0, satura nos limites,
+ *        senão trunca.
  */
 static int32_t double_to_int(double value)
 {
@@ -90,10 +79,8 @@ static int32_t double_to_int(double value)
 }
 
 /**
- * @brief Converte `double` para `long` com as regras do Java.
- * @details **Algoritmo:** NaN → 0; ≥ 2⁶³ → MAX; ≤ −2⁶³ → MIN; senão trunca.
- * @param[in] value Valor.
- * @return Valor convertido.
+ * @brief Converte `double` para `long` com as regras do Java: NaN → 0, satura nos limites,
+ *        senão trunca.
  */
 static int64_t double_to_long(double value)
 {
@@ -110,17 +97,8 @@ static int64_t double_to_long(double value)
 }
 
 /**
- * @brief Conversões `i2l` ... `i2s` (0x85 a 0x93).
- *
- * @details
- * **Algoritmo:** desempilha conforme o tipo de origem e empilha o valor
- * convertido: alargamentos são diretos (`l2f` converte do `long` direto
- * para `float`, sem passar por `double`); `l2i` fica com os 32 bits
- * baixos; `f2i`/`d2i`/`f2l`/`d2l` usam double_to_int()/double_to_long();
- * `i2b`/`i2s` estendem o sinal de 8/16 bits sem UB e `i2c` zera os 16
- * bits altos.
- *
- * @param[in,out] frame Frame.
+ * @brief Conversões `i2l` ... `i2s` (0x85 a 0x93); `l2f` converte direto (sem passar por
+ *        `double`) e `l2i` fica com os 32 bits baixos.
  */
 static void op_convert(Frame *frame)
 {
@@ -133,7 +111,7 @@ static void op_convert(Frame *frame)
     case 0x87: frame_push_double(frame, (double)frame_pop_int(frame)); break;
     case 0x88:
         l = frame_pop_long(frame);
-        frame_push(frame, (Slot)(uint64_t)l, TAG_VALUE);
+        frame_push(frame, (Slot)(uint64_t)l);
         break;
     case 0x89: frame_push_float(frame, (float)frame_pop_long(frame)); break;
     case 0x8A: frame_push_double(frame, (double)frame_pop_long(frame)); break;
@@ -144,24 +122,20 @@ static void op_convert(Frame *frame)
     case 0x8F: frame_push_long(frame, double_to_long(frame_pop_double(frame))); break;
     case 0x90: frame_push_float(frame, (float)frame_pop_double(frame)); break;
     case 0x91:
-        i = (int32_t)((frame_pop(frame, NULL) & 0xFFu) ^ 0x80u) - 0x80;
+        i = (int32_t)((frame_pop(frame) & 0xFFu) ^ 0x80u) - 0x80;
         frame_push_int(frame, i);
         break;
-    case 0x92: frame_push(frame, frame_pop(frame, NULL) & 0xFFFFu, TAG_VALUE); break;
+    case 0x92: frame_push(frame, frame_pop(frame) & 0xFFFFu); break;
     default:
-        i = (int32_t)((frame_pop(frame, NULL) & 0xFFFFu) ^ 0x8000u) - 0x8000;
+        i = (int32_t)((frame_pop(frame) & 0xFFFFu) ^ 0x8000u) - 0x8000;
         frame_push_int(frame, i);
         break;
     }
 }
 
 /**
- * @brief `lcmp`, `fcmpl`, `fcmpg`, `dcmpl`, `dcmpg`.
- *
- * @details **Algoritmo:** desempilha `b` e `a` e empilha 1 se `a > b`, 0
- * se iguais e -1 se `a < b`; com NaN, `*cmpl` empilha -1 e `*cmpg` empilha 1.
- *
- * @param[in,out] frame Frame.
+ * @brief `lcmp`, `fcmpl`, `fcmpg`, `dcmpl`, `dcmpg`: empilha 1, 0 ou -1; com NaN, `*cmpl`
+ *        dá -1 e `*cmpg` dá 1.
  */
 static void op_compare(Frame *frame)
 {

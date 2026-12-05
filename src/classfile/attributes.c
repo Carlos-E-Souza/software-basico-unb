@@ -72,14 +72,7 @@ static const AttributeName ATTRIBUTE_NAMES[] = {
     {"BootstrapMethods", ATTR_BOOTSTRAP_METHODS},
 };
 
-/**
- * @brief Converte o nome de um atributo no tipo correspondente.
- *
- * @details **Algoritmo:** busca linear em uma tabela nome → tipo.
- *
- * @param[in] name Nome do atributo (ex.: "Code").
- * @return Tipo reconhecido ou #ATTR_UNKNOWN.
- */
+/** @brief Converte o nome de um atributo no tipo correspondente. */
 static AttributeKind attribute_kind_from_name(const char *name)
 {
     size_t i;
@@ -103,20 +96,7 @@ const AttributeInfo *attribute_find(const AttributeInfo *attributes,
     return NULL;
 }
 
-/**
- * @brief Interpreta o conteúdo de um atributo conforme seu tipo.
- *
- * @details **Algoritmo:** `switch` sobre @c attr->kind, delegando para a
- * função `attr_parse_*` do tipo; Synthetic e Deprecated não têm conteúdo;
- * desconhecidos são copiados.
- *
- * @param[in,out] r          Sub-leitor limitado a `attribute_length`.
- * @param[in]     class_file Classe.
- * @param[in]     depth      Profundidade de aninhamento.
- * @param[in,out] attr       Atributo com nome, tamanho e tipo já preenchidos.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
- */
+/** @brief Interpreta o conteúdo de um atributo conforme seu tipo. */
 static CfStatus parse_attribute_body(ByteReader *r, const ClassFile *class_file,
                                      unsigned depth, AttributeInfo *attr,
                                      ClassFileError *err)
@@ -158,24 +138,7 @@ static CfStatus parse_attribute_body(ByteReader *r, const ClassFile *class_file,
     return attr_parse_unknown(r, attr, err);
 }
 
-/**
- * @brief Lê um atributo completo (cabeçalho + conteúdo).
- *
- * @details
- * **Algoritmo:**
- * 1. Lê `attribute_name_index` (Utf8) e `attribute_length`;
- * 2. Cria um sub-leitor com `attribute_length` bytes (erro de truncamento se
- *    o arquivo for menor);
- * 3. Identifica o tipo pelo nome (Code aninhado vira desconhecido);
- * 4. Interpreta o conteúdo e exige que todos os bytes tenham sido consumidos.
- *
- * @param[in,out] reader     Leitor posicionado no início do atributo.
- * @param[in]     class_file Classe.
- * @param[in]     depth      Profundidade de aninhamento.
- * @param[out]    attr       Atributo a preencher (zerado).
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
- */
+/** @brief Lê um atributo completo (cabeçalho + conteúdo). */
 static CfStatus parse_attribute(ByteReader *reader, const ClassFile *class_file,
                                 unsigned depth, AttributeInfo *attr,
                                 ClassFileError *err)

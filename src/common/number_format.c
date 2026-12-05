@@ -11,24 +11,8 @@
 #include "common/number_format.h"
 
 /**
- * @brief Obtém os dígitos significativos mínimos e o expoente decimal de um valor finito e não nulo.
- *
- * @details
- * **Algoritmo:**
- * 1. Para p = 1 até @p max_digits, formata |valor| com `%.{p-1}e` e converte
- *    de volta; para no primeiro p que reproduz o valor (em precisão simples
- *    se @p is_float);
- * 2. Copia os dígitos (ignorando o ponto) até o 'e' e lê o expoente;
- * 3. Remove zeros à direita dos dígitos (mantendo ao menos um).
- *
- * Como no Java, valores subnormais usam ao menos 2 dígitos
- * (ex.: `Double.MIN_VALUE` é `4.9E-324`, não `5.0E-324`).
- *
- * @param[in]  magnitude  Valor absoluto (finito, maior que zero).
- * @param[in]  max_digits 9 para float, 17 para double.
- * @param[in]  is_float   Se a comparação de ida e volta é em `float`.
- * @param[out] digits     Dígitos significativos (até 17 + '\\0').
- * @param[out] exponent   Expoente decimal do primeiro dígito.
+ * @brief Obtém os dígitos significativos mínimos (a menor precisão de `%e` que reproduz o
+ *        valor) e o expoente decimal de um valor finito e não nulo.
  */
 static void shortest_digits(double magnitude, int max_digits, int is_float,
                             char digits[20], int *exponent)
@@ -60,21 +44,8 @@ static void shortest_digits(double magnitude, int max_digits, int is_float,
 }
 
 /**
- * @brief Monta o texto final a partir de sinal, dígitos e expoente.
- *
- * @details
- * **Algoritmo:**
- * - se 10⁻³ ≤ |x| < 10⁷ (expoente de −3 a 6): notação decimal; com
- *   expoente ≥ 0 os primeiros (expoente + 1) dígitos formam a parte inteira
- *   (completada com zeros); com expoente < 0 escreve `0.` seguido de zeros e
- *   dígitos; a parte fracionária vazia vira `0`;
- * - caso contrário: `d.ddd` + `E` + expoente.
- *
- * @param[out] buffer   Destino.
- * @param[in]  size     Tamanho do destino.
- * @param[in]  negative Se o valor é negativo.
- * @param[in]  digits   Dígitos significativos.
- * @param[in]  exponent Expoente decimal do primeiro dígito.
+ * @brief Monta o texto final a partir de sinal, dígitos e expoente: notação decimal se 10⁻³
+ *        ≤ |x| < 10⁷, senão `d.ddd` + `E` + expoente (como o Java).
  */
 static void build_text(char *buffer, size_t size, int negative,
                        const char *digits, int exponent)
@@ -125,18 +96,7 @@ static void build_text(char *buffer, size_t size, int negative,
     snprintf(buffer, size, "%s", out);
 }
 
-/**
- * @brief Implementação comum de java_format_double() e java_format_float().
- *
- * @details **Algoritmo:** trata os casos especiais e combina
- * shortest_digits() com build_text().
- *
- * @param[out] buffer     Destino.
- * @param[in]  size       Tamanho do destino.
- * @param[in]  value      Valor (float promovido a double sem perda).
- * @param[in]  max_digits 9 para float, 17 para double.
- * @param[in]  is_float   Se a comparação é em precisão simples.
- */
+/** @brief Implementação comum de java_format_double() e java_format_float(). */
 static void format_java(char *buffer, size_t size, double value, int max_digits,
                         int is_float)
 {

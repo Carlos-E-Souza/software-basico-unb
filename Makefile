@@ -9,14 +9,9 @@
 #   make test-viewer   Compara o exibidor com o javap em todos os fixtures
 #   make check         test + test-viewer + test-integration
 #   make windows       Gera build/jvm.exe (32 bits) com MinGW-w64 (GCC i686)
-#   make test-windows  Testes de integração usando build/jvm.exe (via WSL)
 #   make fuzz          Compila e roda os alvos do libFuzzer (Clang), FUZZ_TIME=60 s
-#   make fuzz-checkpoint  Sessão de fuzzing dos checkpoints (10 min por alvo)
-#   make fuzz-smoke    Verifica se o libFuzzer encontra o bug proposital
 #   make docs          Gera a documentação Doxygen em docs/html
 #   make cppcheck      Análise estática com o cppcheck
-#   make dist          Pacote de entrega build/entrega.zip (jvm.exe, fontes, docs, exemplos)
-#   make check-env     Verifica as ferramentas instaladas
 #   make clean         Remove build/ e a documentação gerada (docs/html)
 # =============================================================================
 
@@ -68,13 +63,11 @@ FIXTURES_STAMP := $(FIXTURES_DIR)/.stamp
 
 # Fuzzing (Clang + libFuzzer, também em C99 e 32 bits).
 FUZZ_FLAGS   := $(ARCH) $(STD) -g -O1 -fsanitize=fuzzer,address,undefined $(CPPFLAGS)
-FUZZ_TARGETS := $(filter-out fuzz_smoke,$(basename $(notdir $(wildcard fuzz/fuzz_*.c))))
+FUZZ_TARGETS := $(basename $(notdir $(wildcard fuzz/fuzz_*.c)))
 FUZZ_TIME    ?= 60
-# Duração padrão das sessões de fuzzing dos checkpoints (10 minutos).
-FUZZ_CHECKPOINT_TIME ?= 600
 
-.PHONY: all debug test test-integration check windows test-windows \
-        fuzz fuzz-checkpoint fuzz-smoke docs check-env clean fixtures test-viewer cppcheck dist
+.PHONY: all debug test test-integration check windows \
+        fuzz docs clean fixtures test-viewer cppcheck
 
 all: $(BIN)
 
@@ -126,16 +119,6 @@ build/jvm.exe: $(SRC) $(shell find include -name '*.h') Makefile
 	$(MINGW) $(ARCH) $(CPPFLAGS) $(STD) $(WARN) $(WERROR) -O2 -D__USE_MINGW_ANSI_STDIO=1 \
 		$(SRC) -o $@ -static $(LDLIBS)
 
-build/unit_tests.exe: $(TEST_SRC) $(wildcard tests/unit/*.h) $(LIB_SRC) $(shell find include -name '*.h') Makefile
-	@mkdir -p build
-	$(MINGW) $(ARCH) $(CPPFLAGS) -Itests/unit -DFIXTURES_DIR=\"$(FIXTURES_DIR)\" $(STD) $(WARN) $(WERROR) \
-		-O2 -D__USE_MINGW_ANSI_STDIO=1 $(TEST_SRC) $(LIB_SRC) -o $@ -static $(LDLIBS)
-
-# Testes unitários e de integração executados no Windows (via WSL).
-test-windows: build/jvm.exe build/unit_tests.exe $(FIXTURES_STAMP)
-	./build/unit_tests.exe
-	JVM_CMD="./build/jvm.exe -i" tests/run_tests.sh
-
 # ---------------------------------------------------------------- fuzzing ---
 build/fuzz/%: fuzz/%.c $(LIB_SRC) Makefile
 	@mkdir -p $(dir $@)
@@ -143,7 +126,7 @@ build/fuzz/%: fuzz/%.c $(LIB_SRC) Makefile
 
 fuzz: $(addprefix build/fuzz/,$(FUZZ_TARGETS)) $(FIXTURES_STAMP)
 	@if [ -z "$(FUZZ_TARGETS)" ]; then \
-		echo "Nenhum alvo de fuzzing ainda (fuzz/fuzz_*.c). Use 'make fuzz-smoke'."; \
+		echo "Nenhum alvo de fuzzing (fuzz/fuzz_*.c)."; \
 	fi
 	@for t in $(FUZZ_TARGETS); do \
 		echo "== Fuzzing $$t por $(FUZZ_TIME)s =="; \
@@ -153,20 +136,6 @@ fuzz: $(addprefix build/fuzz/,$(FUZZ_TARGETS)) $(FIXTURES_STAMP)
 			-artifact_prefix=build/fuzz/artifacts/$$t/ \
 			build/fuzz/corpus/$$t fuzz/corpus/$$t $(FIXTURES_DIR) || exit 1; \
 	done
-
-fuzz-checkpoint:
-	$(MAKE) fuzz FUZZ_TIME=$(FUZZ_CHECKPOINT_TIME)
-
-fuzz-smoke: build/fuzz/fuzz_smoke
-	@mkdir -p build/fuzz/artifacts/fuzz_smoke
-	@if ./build/fuzz/fuzz_smoke -max_total_time=120 \
-		-artifact_prefix=build/fuzz/artifacts/fuzz_smoke/ \
-		> build/fuzz/fuzz_smoke.log 2>&1; then \
-		echo "ERRO: o libFuzzer NAO encontrou o bug proposital."; exit 1; \
-	else \
-		grep -m1 "ERROR: AddressSanitizer" build/fuzz/fuzz_smoke.log; \
-		echo "OK: libFuzzer encontrou o bug proposital (log em build/fuzz/fuzz_smoke.log)."; \
-	fi
 
 # ------------------------------------------------------- análise estática --
 # cppcheck em 32 bits (unix32, como -m32); falha com qualquer aviso.
@@ -184,8 +153,5 @@ docs:
 	@echo "Documentacao gerada em docs/html/index.html"
 
 # ----------------------------------------------------------------- outros ---
-check-env:
-	@tools/check_env.sh
-
 clean:
 	rm -rf build docs/html

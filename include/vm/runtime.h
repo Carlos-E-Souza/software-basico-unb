@@ -7,9 +7,6 @@
  * - pilha de operandos e variáveis locais em slots de 32 bits;
  *   `long`/`double` ocupam 2 slots (primeiro slot = 32 bits altos);
  * - uma referência cabe em um slot: o slot guarda o próprio ponteiro;
- * - cada slot tem uma etiqueta (#SlotTag) que diz se ele guarda uma
- *   referência ou um `returnAddress`; é a verificação defensiva mínima
- *   que impede que um inteiro seja usado como ponteiro;
  * - campos por nome com 2 slots;
  * - `String` guarda `uint16_t *chars` + `length`;
  * - sem GC: todo objeto entra na lista do heap e é liberado no fim.
@@ -27,13 +24,6 @@
 
 /** @brief Um slot de 32 bits da pilha de operandos ou das variáveis locais. */
 typedef uint32_t Slot;
-
-/** @brief Etiqueta de um slot: o que ele guarda (verificação mínima). */
-typedef enum SlotTag {
-    TAG_VALUE = 0,  /**< Valor primitivo (ou slot ainda não escrito). */
-    TAG_REF = 1,    /**< Referência (ponteiro para #Object ou `null`). */
-    TAG_RETADDR = 2 /**< `returnAddress` empilhado por `jsr`/`jsr_w`. */
-} SlotTag;
 
 /** @brief Campo de instância ou estático: nome, descritor e valor. */
 typedef struct Field {
@@ -110,21 +100,14 @@ typedef struct Frame {
     struct Vm *vm;            /**< Máquina virtual. */
     RuntimeClass *class_ref;  /**< Classe dona do método. */
     const MethodInfo *method; /**< Método em execução. */
-    const CodeAttribute *code_attr; /**< Atributo `Code` (tabela de exceções). */
-    const uint8_t *code;      /**< Bytecode do método. */
-    uint32_t code_length;     /**< Tamanho do bytecode. */
+    const CodeAttribute *code_attr; /**< Atributo `Code`: bytecode, limites e exceções. */
     uint32_t pc;              /**< Offset da instrução atual. */
     uint32_t next_pc;         /**< Offset da próxima instrução (desvios o alteram). */
-    Slot *locals;             /**< Variáveis locais. */
-    uint8_t *local_tags;      /**< Etiquetas (#SlotTag) das locais. */
-    uint16_t max_locals;      /**< Quantidade de variáveis locais. */
-    Slot *stack;              /**< Pilha de operandos. */
-    uint8_t *stack_tags;      /**< Etiquetas (#SlotTag) da pilha. */
-    uint16_t max_stack;       /**< Capacidade da pilha de operandos. */
+    Slot *locals;             /**< Variáveis locais (início do bloco único de slots). */
+    Slot *stack;              /**< Pilha de operandos (logo depois das locais). */
     uint16_t sp;              /**< Quantidade de slots na pilha. */
     bool returned;            /**< `true` depois de uma instrução `*return`. */
     Slot result[2];           /**< Valor de retorno (cat. 2 usa os 2 slots). */
-    uint8_t result_tag;       /**< Etiqueta do valor de retorno (#TAG_REF em `areturn`). */
 } Frame;
 
 /** @brief Estado global da máquina virtual (monothread). */
@@ -133,16 +116,12 @@ typedef struct Vm {
     FILE *out;                /**< Saída de `System.out` (stdout; arquivo nos testes). */
     RuntimeClass *classes;    /**< Lista de classes carregadas. */
     Object *heap;             /**< Lista de todos os objetos alocados. */
-    size_t heap_bytes;        /**< Bytes alocados no heap (limite contra falta de memória). */
     Object **interned;        /**< Literais `String` internados. */
     size_t interned_count;    /**< Quantidade de literais internados. */
     Object *exception;        /**< Exceção sendo propagada (NULL = nenhuma). */
     bool fatal;               /**< Erro fatal: a execução para. */
     int exit_code;            /**< Código de saída do erro fatal. */
-    bool quiet;               /**< Não imprime mensagens de erro fatal (fuzzing). */
     uint32_t depth;           /**< Profundidade atual da pilha de frames. */
-    uint32_t max_steps;       /**< Limite de instruções (0 = sem limite; usado no fuzzing). */
-    uint32_t steps;           /**< Instruções executadas. */
 } Vm;
 
 /** @brief Função que executa uma instrução. */
@@ -161,7 +140,6 @@ typedef struct MethodRef {
     RuntimeClass *owner;      /**< Classe que declara o método. */
     const MethodInfo *method; /**< Método do `.class` (NULL se nativo). */
     NativeMethod native;      /**< Função nativa (NULL se do `.class`). */
-    bool is_static;           /**< Método estático (`ACC_STATIC` ou nativo estático). */
 } MethodRef;
 
 #endif /* JVM_RUNTIME_H */

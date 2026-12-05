@@ -107,16 +107,16 @@ $(function(){initNavTree('exec__object_8c_a4747bc07b893c50e8af06b80eeb1e065.html
 <p>Preenche a tabela com objetos, campos, tipos, <span class="tt">athrow</span> e monitores (<a class="el" href="exec__object_8c.html" title="Objetos e campos: new, getfield, putfield, getstatic, putstatic, instanceof, checkcast,...">exec_object.c</a>). </p>
 <p><b>Algoritmo:</b> atribui cada <span class="tt">op_*</span> ao seu opcode. </p><dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">table</td><td>Tabela <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode.">handlers</a>[256]</span>. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">table</td><td>Tabela <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (montada por interpreter_init()).">handlers</a>[256]</span>. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definição na linha <a class="el" href="exec__object_8c_source.html#l00286">286</a> do arquivo <a class="el" href="exec__object_8c_source.html">exec_object.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__object_8c_source.html#l00168">168</a> do arquivo <a class="el" href="exec__object_8c_source.html">exec_object.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="exec__object_8c_source.html#l00258">op_athrow()</a>, <a class="el" href="exec__object_8c_source.html#l00130">op_field()</a>, <a class="el" href="exec__object_8c_source.html#l00279">op_monitor()</a>, <a class="el" href="exec__object_8c_source.html#l00095">op_new()</a>, <a class="el" href="exec__object_8c_source.html#l00175">op_static()</a> e <a class="el" href="exec__object_8c_source.html#l00225">op_type_check()</a>.</p>
+<p class="reference">Referencias <a class="el" href="exec__object_8c_source.html#l00147">op_athrow()</a>, <a class="el" href="exec__object_8c_source.html#l00065">op_field()</a>, <a class="el" href="exec__object_8c_source.html#l00161">op_monitor()</a>, <a class="el" href="exec__object_8c_source.html#l00050">op_new()</a>, <a class="el" href="exec__object_8c_source.html#l00100">op_static()</a> e <a class="el" href="exec__object_8c_source.html#l00124">op_type_check()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00041">build_handlers()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00026">interpreter_init()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -125,7 +125,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__object_8c_a4747bc07b893c50e8af06b80eeb1e065_a4747bc07b893c50e8af06b80eeb1e065_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__object_8c_a4747bc07b893c50e8af06b80eeb1e065_a4747bc07b893c50e8af06b80eeb1e065_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

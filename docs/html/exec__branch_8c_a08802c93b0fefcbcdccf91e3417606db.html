@@ -112,20 +112,13 @@ $(function(){initNavTree('exec__branch_8c_a08802c93b0fefcbcdccf91e3417606db.html
 </table>
 </div><div class="memdoc">
 
-<p><span class="tt">tableswitch</span> e <span class="tt">lookupswitch</span>. </p>
-<p><b>Algoritmo:</b> os operandos começam no primeiro múltiplo de 4 depois do opcode. <span class="tt">tableswitch</span>: se <span class="tt">low &lt;= chave &lt;= high</span>, usa o deslocamento <span class="tt">chave - low</span> da tabela; <span class="tt">lookupswitch</span>: busca linear pelo par com a chave. Sem correspondência, usa o deslocamento <span class="tt">default</span>. (O tamanho da instrução já foi validado pelo laço.)</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p><span class="tt">tableswitch</span> e <span class="tt">lookupswitch</span> (operandos a partir do primeiro múltiplo de 4; sem correspondência, usa <span class="tt">default</span>). </p>
 
-<p class="definition">Definição na linha <a class="el" href="exec__branch_8c_source.html#l00155">155</a> do arquivo <a class="el" href="exec__branch_8c_source.html">exec_branch.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__branch_8c_source.html#l00101">101</a> do arquivo <a class="el" href="exec__branch_8c_source.html">exec_branch.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="instruction_8c_source.html#l00020">bytecode_read_s4()</a>, <a class="el" href="runtime_8h_source.html#l00114">Frame::code</a>, <a class="el" href="frame_8c_source.html#l00102">frame_pop_int()</a>, <a class="el" href="frame_8c_source.html#l00196">frame_u1()</a>, <a class="el" href="runtime_8h_source.html#l00117">Frame::next_pc</a> e <a class="el" href="runtime_8h_source.html#l00116">Frame::pc</a>.</p>
+<p class="reference">Referencias <a class="el" href="instruction_8c_source.html#l00020">bytecode_read_s4()</a>, <a class="el" href="attribute__info_8h_source.html#l00047">CodeAttribute::code</a>, <a class="el" href="runtime_8h_source.html#l00103">Frame::code_attr</a>, <a class="el" href="frame_8c_source.html#l00085">frame_pop_int()</a>, <a class="el" href="frame_8c_source.html#l00164">frame_u1()</a>, <a class="el" href="runtime_8h_source.html#l00105">Frame::next_pc</a> e <a class="el" href="runtime_8h_source.html#l00104">Frame::pc</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__branch_8c_source.html#l00204">exec_branch_register()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__branch_8c_source.html#l00138">exec_branch_register()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -134,7 +127,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__branch_8c_a08802c93b0fefcbcdccf91e3417606db_a08802c93b0fefcbcdccf91e3417606db_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__branch_8c_a08802c93b0fefcbcdccf91e3417606db_a08802c93b0fefcbcdccf91e3417606db_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

@@ -112,20 +112,13 @@ $(function(){initNavTree('exec__float_8c_ae5670d488865d09097bc5c3059384135.html'
 </table>
 </div><div class="memdoc">
 
-<p><span class="tt">fadd</span>, <span class="tt">fsub</span>, <span class="tt">fmul</span>, <span class="tt">fdiv</span>, <span class="tt">frem</span>, <span class="tt">fneg</span>. </p>
-<p><b>Algoritmo:</b> <span class="tt">fneg</span> troca o sinal do topo; as demais desempilham <span class="tt">b</span> e <span class="tt">a</span> e empilham <span class="tt">a op b</span> em precisão simples; <span class="tt">frem</span> usa <span class="tt">fmodf</span> (resto com o sinal do dividendo, como o Java).</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p><span class="tt">fadd</span>, <span class="tt">fsub</span>, <span class="tt">fmul</span>, <span class="tt">fdiv</span>, <span class="tt">frem</span>, <span class="tt">fneg</span> em precisão simples; <span class="tt">frem</span> usa <span class="tt">fmodf</span> (sinal do dividendo, como o Java). </p>
 
-<p class="definition">Definição na linha <a class="el" href="exec__float_8c_source.html#l00024">24</a> do arquivo <a class="el" href="exec__float_8c_source.html">exec_float.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__float_8c_source.html#l00019">19</a> do arquivo <a class="el" href="exec__float_8c_source.html">exec_float.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00114">frame_pop_float()</a>, <a class="el" href="frame_8c_source.html#l00107">frame_push_float()</a> e <a class="el" href="frame_8c_source.html#l00196">frame_u1()</a>.</p>
+<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00097">frame_pop_float()</a>, <a class="el" href="frame_8c_source.html#l00090">frame_push_float()</a> e <a class="el" href="frame_8c_source.html#l00164">frame_u1()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__float_8c_source.html#l00190">exec_float_register()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__float_8c_source.html#l00164">exec_float_register()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -134,7 +127,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__float_8c_ae5670d488865d09097bc5c3059384135_ae5670d488865d09097bc5c3059384135_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__float_8c_ae5670d488865d09097bc5c3059384135_ae5670d488865d09097bc5c3059384135_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

@@ -25,20 +25,7 @@ const char *class_file_java_version_name(uint16_t major_version)
     }
 }
 
-/**
- * @brief Lê e valida `magic`, `minor_version` e `major_version`.
- *
- * @details
- * **Algoritmo:**
- * 1. Lê `magic` (u4) e exige #CLASS_FILE_MAGIC;
- * 2. Lê `minor_version` e `major_version` (u2);
- * 3. Exige #CLASS_FILE_MIN_MAJOR ≤ major ≤ #CLASS_FILE_MAX_MAJOR.
- *
- * @param[in,out] reader     Leitor no início do arquivo.
- * @param[out]    class_file Estrutura a preencher.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
- */
+/** @brief Lê e valida `magic`, `minor_version` e `major_version`. */
 static CfStatus parse_header(ByteReader *reader, ClassFile *class_file,
                              ClassFileError *err)
 {
@@ -67,20 +54,7 @@ static CfStatus parse_header(ByteReader *reader, ClassFile *class_file,
     return CF_OK;
 }
 
-/**
- * @brief Lê `access_flags`, `this_class`, `super_class` e as interfaces.
- *
- * @details
- * **Algoritmo:**
- * 1. Lê os três campos u2 e valida `this_class` (Class) e `super_class`
- *    (0 ou Class);
- * 2. Lê `interfaces_count`, aloca o vetor e valida cada índice (Class).
- *
- * @param[in,out] reader     Leitor posicionado após o pool de constantes.
- * @param[in,out] class_file Estrutura a preencher.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
- */
+/** @brief Lê `access_flags`, `this_class`, `super_class` e as interfaces. */
 static CfStatus parse_class_info(ByteReader *reader, ClassFile *class_file,
                                  ClassFileError *err)
 {
@@ -129,22 +103,8 @@ static CfStatus parse_class_info(ByteReader *reader, ClassFile *class_file,
 }
 
 /**
- * @brief Lê o vetor de campos ou de métodos (`field_info`/`method_info`).
- *
- * @details
- * **Algoritmo:**
- * 1. Lê a quantidade e aloca o vetor zerado (gravando-o em @p out/@p count
- *    para que seja liberado mesmo em caso de erro);
- * 2. Para cada membro, lê `access_flags`, `name_index` e `descriptor_index`
- *    (ambos devem ser Utf8) e os atributos (attributes_parse()).
- *
- * @param[in,out] reader     Leitor posicionado em `fields_count`/`methods_count`.
- * @param[in]     class_file Classe (pool já lido).
- * @param[in]     what       "campo" ou "metodo" (para mensagens).
- * @param[out]    count      Quantidade de membros.
- * @param[out]    out        Vetor alocado.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
+ * @brief Lê o vetor de campos ou de métodos (`field_info`/`method_info`), gravado em @p out
+ *        antes da leitura para ser liberado mesmo com erro.
  */
 static CfStatus parse_members(ByteReader *reader, const ClassFile *class_file,
                               const char *what, uint16_t *count,
@@ -188,25 +148,13 @@ static CfStatus parse_members(ByteReader *reader, const ClassFile *class_file,
     return CF_OK;
 }
 
-/**
- * @brief Executa todas as etapas de leitura sobre uma estrutura já alocada.
- *
- * @details **Algoritmo:** chama, em ordem, parse_header(), cp_parse(),
- * cp_validate(), parse_class_info(), parse_members() (campos e métodos),
- * attributes_parse() e verifica que não sobraram bytes. Para no primeiro erro.
- *
- * @param[in,out] reader     Leitor sobre o arquivo inteiro.
- * @param[in,out] class_file Estrutura zerada a preencher.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
- */
+/** @brief Executa todas as etapas de leitura sobre uma estrutura já alocada. */
 static CfStatus parse_all(ByteReader *reader, ClassFile *class_file,
                           ClassFileError *err)
 {
     CfStatus s;
     if ((s = parse_header(reader, class_file, err)) != CF_OK ||
         (s = cp_parse(reader, class_file, err)) != CF_OK ||
-        (s = cp_validate(class_file, err)) != CF_OK ||
         (s = parse_class_info(reader, class_file, err)) != CF_OK ||
         (s = parse_members(reader, class_file, "campo", &class_file->fields_count,
                            &class_file->fields, err)) != CF_OK ||
@@ -266,14 +214,7 @@ CfStatus class_file_load(const char *path, ClassFile **out, ClassFileError *err)
     return s;
 }
 
-/**
- * @brief Libera um vetor de campos ou métodos.
- *
- * @details **Algoritmo:** libera os atributos de cada membro e o vetor.
- *
- * @param[in] members Vetor de membros (pode ser NULL).
- * @param[in] count   Quantidade de membros.
- */
+/** @brief Libera um vetor de campos ou métodos. */
 static void members_free(MemberInfo *members, uint16_t count)
 {
     uint16_t i;

@@ -17,62 +17,39 @@
 /** @brief Menor `long` em bits sem sinal. */
 #define LONG_MIN_BITS 0x8000000000000000ull
 
-/**
- * @brief Lança `ArithmeticException: / by zero`.
- * @details **Algoritmo:** vm_throw_new() com a mensagem da JVM real.
- * @param[in,out] frame Frame.
- */
+/** @brief Lança `ArithmeticException: / by zero`. */
 static void throw_div_by_zero(Frame *frame)
 {
     vm_throw_new(frame->vm, "java/lang/ArithmeticException", "/ by zero");
 }
 
-/**
- * @brief Deslocamento aritmético à direita de 32 bits (preenche com o sinal).
- * @details **Algoritmo:** para negativos, `~(~a >> n)`; senão `a >> n`.
- * @param[in] a Bits do valor.
- * @param[in] n Quantidade (0 a 31).
- * @return Bits do resultado.
- */
+/** @brief Deslocamento aritmético à direita de 32 bits (preenche com o sinal). */
 static uint32_t shr32(uint32_t a, unsigned n)
 {
     return (a & INT_MIN_BITS) ? ~(~a >> n) : a >> n;
 }
 
-/**
- * @brief Deslocamento aritmético à direita de 64 bits (preenche com o sinal).
- * @details **Algoritmo:** para negativos, `~(~a >> n)`; senão `a >> n`.
- * @param[in] a Bits do valor.
- * @param[in] n Quantidade (0 a 63).
- * @return Bits do resultado.
- */
+/** @brief Deslocamento aritmético à direita de 64 bits (preenche com o sinal). */
 static uint64_t shr64(uint64_t a, unsigned n)
 {
     return (a & LONG_MIN_BITS) ? ~(~a >> n) : a >> n;
 }
 
 /**
- * @brief `iadd`, `isub`, `imul`, `idiv`, `irem`, `ineg`, `ishl`, `ishr`,
- *        `iushr`, `iand`, `ior`, `ixor`.
- *
- * @details
- * **Algoritmo:** `ineg` desempilha um valor e empilha `0 - a`; as demais
- * desempilham `b` (topo) e `a` e empilham `a op b` calculado em `uint32_t`.
- * `idiv`/`irem` com `b = 0` lançam `ArithmeticException`; `MIN / -1 = MIN`
- * e `MIN % -1 = 0`; deslocamentos usam `b & 0x1F`.
- *
- * @param[in,out] frame Frame.
+ * @brief `iadd` ... `ixor` em `uint32_t` (sem UB): divisão por zero lança
+ *        `ArithmeticException`, `MIN / -1 = MIN`, `MIN % -1 = 0` e deslocamentos usam
+ *        `b & 0x1F`.
  */
 static void op_int_arith(Frame *frame)
 {
     uint8_t opcode = frame_u1(frame, 0);
     uint32_t a, b, r;
     if (opcode == 0x74) {
-        frame_push(frame, 0u - frame_pop(frame, NULL), TAG_VALUE);
+        frame_push(frame, 0u - frame_pop(frame));
         return;
     }
-    b = frame_pop(frame, NULL);
-    a = frame_pop(frame, NULL);
+    b = frame_pop(frame);
+    a = frame_pop(frame);
     if ((opcode == 0x6C || opcode == 0x70) && b == 0) {
         throw_div_by_zero(frame);
         return;
@@ -95,18 +72,12 @@ static void op_int_arith(Frame *frame)
     case 0x80: r = a | b; break;
     default:   r = a ^ b; break;
     }
-    frame_push(frame, r, TAG_VALUE);
+    frame_push(frame, r);
 }
 
 /**
- * @brief `ladd`, `lsub`, `lmul`, `ldiv`, `lrem`, `lneg`, `lshl`, `lshr`,
- *        `lushr`, `land`, `lor`, `lxor`.
- *
- * @details
- * **Algoritmo:** igual a op_int_arith() em `uint64_t`; nos deslocamentos a
- * quantidade é um `int` (1 slot) mascarado com `0x3F`.
- *
- * @param[in,out] frame Frame.
+ * @brief `ladd` ... `lxor` como op_int_arith(), em `uint64_t`; a quantidade dos
+ *        deslocamentos é um `int` mascarado com `0x3F`.
  */
 static void op_long_arith(Frame *frame)
 {
@@ -118,7 +89,7 @@ static void op_long_arith(Frame *frame)
         return;
     }
     if (opcode == 0x79 || opcode == 0x7B || opcode == 0x7D) {
-        unsigned n = frame_pop(frame, NULL) & 0x3Fu;
+        unsigned n = frame_pop(frame) & 0x3Fu;
         a = (uint64_t)frame_pop_long(frame);
         r = opcode == 0x79 ? a << n : opcode == 0x7B ? shr64(a, n) : a >> n;
         frame_push_long(frame, slots_to_long((Slot)(r >> 32), (Slot)r));

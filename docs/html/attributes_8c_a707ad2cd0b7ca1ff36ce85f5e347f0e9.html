@@ -132,29 +132,12 @@ $(function(){initNavTree('attributes_8c_a707ad2cd0b7ca1ff36ce85f5e347f0e9.html',
 </div><div class="memdoc">
 
 <p>Lê um atributo completo (cabeçalho + conteúdo). </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Lê <span class="tt">attribute_name_index</span> (Utf8) e <span class="tt">attribute_length</span>;</li>
-<li>Cria um sub-leitor com <span class="tt">attribute_length</span> bytes (erro de truncamento se o arquivo for menor);</li>
-<li>Identifica o tipo pelo nome (Code aninhado vira desconhecido);</li>
-<li>Interpreta o conteúdo e exige que todos os bytes tenham sido consumidos.</li>
-</ol>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">reader</td><td>Leitor posicionado no início do atributo. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">class_file</td><td>Classe. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">depth</td><td>Profundidade de aninhamento. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">attr</td><td>Atributo a preencher (zerado). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">err</td><td>Detalhes do erro (pode ser NULL). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8">CF_OK</a> ou código de erro. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="attributes_8c_source.html#l00179">179</a> do arquivo <a class="el" href="attributes_8c_source.html">attributes.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="attributes_8c_source.html#l00142">142</a> do arquivo <a class="el" href="attributes_8c_source.html">attributes.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="attribute__info_8h_source.html#l00017">ATTR_CODE</a>, <a class="el" href="attribute__info_8h_source.html#l00015">ATTR_UNKNOWN</a>, <a class="el" href="attributes_8c_source.html#l00083">attribute_kind_from_name()</a>, <a class="el" href="attribute__info_8h_source.html#l00127">AttributeInfo::attribute_length</a>, <a class="el" href="attribute__info_8h_source.html#l00126">AttributeInfo::attribute_name_index</a>, <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="byte__reader_8c_source.html#l00047">br_read_u4()</a>, <a class="el" href="byte__reader_8c_source.html#l00015">br_remaining()</a>, <a class="el" href="byte__reader_8c_source.html#l00070">br_sub_reader()</a>, <a class="el" href="cf__error_8h_source.html#l00024">CF_ERR_BAD_ATTRIBUTE</a>, <a class="el" href="cf__error_8h_source.html#l00023">CF_ERR_BAD_INDEX</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="cp__query_8c_source.html#l00048">cp_get_utf8()</a>, <a class="el" href="attribute__info_8h_source.html#l00128">AttributeInfo::kind</a> e <a class="el" href="attributes_8c_source.html#l00120">parse_attribute_body()</a>.</p>
+<p class="reference">Referencias <a class="el" href="attribute__info_8h_source.html#l00017">ATTR_CODE</a>, <a class="el" href="attribute__info_8h_source.html#l00015">ATTR_UNKNOWN</a>, <a class="el" href="attributes_8c_source.html#l00076">attribute_kind_from_name()</a>, <a class="el" href="attribute__info_8h_source.html#l00127">AttributeInfo::attribute_length</a>, <a class="el" href="attribute__info_8h_source.html#l00126">AttributeInfo::attribute_name_index</a>, <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="byte__reader_8c_source.html#l00047">br_read_u4()</a>, <a class="el" href="byte__reader_8c_source.html#l00015">br_remaining()</a>, <a class="el" href="byte__reader_8c_source.html#l00070">br_sub_reader()</a>, <a class="el" href="cf__error_8h_source.html#l00024">CF_ERR_BAD_ATTRIBUTE</a>, <a class="el" href="cf__error_8h_source.html#l00023">CF_ERR_BAD_INDEX</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="cp__query_8c_source.html#l00048">cp_get_utf8()</a>, <a class="el" href="attribute__info_8h_source.html#l00128">AttributeInfo::kind</a> e <a class="el" href="attributes_8c_source.html#l00100">parse_attribute_body()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="attributes_8c_source.html#l00220">attributes_parse()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="attributes_8c_source.html#l00183">attributes_parse()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

@@ -7,6 +7,7 @@
 #define JVM_DESCRIPTOR_H
 
 #include <stdbool.h>
+#include <stddef.h>
 
 /**
  * @brief Avança sobre um tipo de campo (`I`, `[[J`, `Lpkg/C;`...).
@@ -57,5 +58,17 @@ int descriptor_type_slots(const char *type);
  * @return `true` para referências.
  */
 bool descriptor_is_ref(const char *type);
+
+/**
+ * @brief Copia um nome interno trocando `/` por `.` (ex.: `java.lang.String`).
+ *
+ * @details **Algoritmo:** cópia caractere a caractere, truncada para caber
+ * em @p size bytes com o terminador.
+ *
+ * @param[out] buffer Destino.
+ * @param[in]  size   Tamanho do destino (maior que 0).
+ * @param[in]  name   Nome interno (`java/lang/String`).
+ */
+void descriptor_dotted_name(char *buffer, size_t size, const char *name);
 
 #endif /* JVM_DESCRIPTOR_H */

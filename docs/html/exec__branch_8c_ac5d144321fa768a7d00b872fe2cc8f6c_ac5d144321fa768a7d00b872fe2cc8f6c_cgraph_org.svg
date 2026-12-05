@@ -63,9 +63,9 @@
 </g>
 </g>
 <!-- Node1&#45;&gt;Node7 -->
-<g id="edge7_Node000001_Node000007" class="edge">
+<g id="edge6_Node000001_Node000007" class="edge">
 <title>Node1&#45;&gt;Node7</title>
-<g id="a_edge7_Node000001_Node000007"><a xlink:title=" ">
+<g id="a_edge6_Node000001_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M68.81,-38.51C81.34,-34.21 95.92,-29.22 109.28,-24.64"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="110.39,-27.96 118.71,-21.4 108.12,-21.33 110.39,-27.96"/>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="frame_8c_ace786840fa8356a8f4f3ccfecd2f1f49.html#ace786840fa8356a8f4f3ccfecd2f1f49" target="_top" xlink:title="Desempilha um slot e a sua etiqueta.">
+<g id="a_Node000005"><a xlink:href="frame_8c_a70e1233af9ac80f97ab6a7d163be057a.html#a70e1233af9ac80f97ab6a7d163be057a" target="_top" xlink:title="Desempilha um slot.">
 <polygon fill="white" stroke="#666666" points="300,-59.75 231.5,-59.75 231.5,-39 300,-39 300,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="265.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_pop</text>
 </a>
@@ -111,17 +111,8 @@
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="vm_8c_a962283904506136deb9f6a668347aca2.html#a962283904506136deb9f6a668347aca2" target="_top" xlink:title="Registra um erro fatal: imprime a mensagem e para a execução.">
-<polygon fill="white" stroke="#666666" points="395.5,-40.75 336,-40.75 336,-20 395.5,-20 395.5,-40.75"/>
-<text xml:space="preserve" text-anchor="middle" x="365.75" y="-27.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_fatal</text>
-</a>
-</g>
-</g>
-<!-- Node4&#45;&gt;Node6 -->
-<g id="edge6_Node000004_Node000006" class="edge">
-<title>Node4&#45;&gt;Node6</title>
-<g id="a_edge6_Node000004_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M189.74,-38.56C202.81,-35.23 217.69,-32.02 231.5,-30.38 262.38,-26.7 297.56,-26.88 324.02,-27.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="323.86,-31.38 334.01,-28.33 324.17,-24.39 323.86,-31.38"/>
+<polygon fill="white" stroke="#666666" points="395.5,-59.75 336,-59.75 336,-39 395.5,-39 395.5,-59.75"/>
+<text xml:space="preserve" text-anchor="middle" x="365.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">vm_fatal</text>
 </a>
 </g>
 </g>
@@ -129,8 +120,8 @@
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node5&#45;&gt;Node6</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M300.48,-42.84C308.14,-41.35 316.36,-39.76 324.27,-38.22"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="324.9,-41.67 334.05,-36.33 323.57,-34.79 324.9,-41.67"/>
+<path fill="none" stroke="#63b8ff" d="M300.48,-49.38C308.14,-49.38 316.36,-49.38 324.27,-49.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="324.03,-52.88 334.03,-49.38 324.03,-45.88 324.03,-52.88"/>
 </a>
 </g>
 </g>

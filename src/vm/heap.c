@@ -11,37 +11,22 @@
 #include "vm/heap.h"
 #include "vm/interpreter.h"
 
-void *heap_alloc(Vm *vm, size_t size)
+void *heap_alloc(Vm *vm, size_t count, size_t size)
 {
-    void *memory;
-    if (size > HEAP_LIMIT || vm->heap_bytes > HEAP_LIMIT - size) {
-        vm_fatal(vm, "memoria insuficiente (limite do heap: %lu bytes)",
-                 (unsigned long)HEAP_LIMIT);
-        return NULL;
+    void *memory = NULL;
+    if (count <= SIZE_MAX / size) { /* count * size cabe em size_t */
+        memory = calloc(count == 0 ? 1 : count, size);
     }
-    memory = calloc(1, size == 0 ? 1 : size);
     if (memory == NULL) {
         vm_fatal(vm, "memoria insuficiente");
-        return NULL;
     }
-    vm->heap_bytes += size;
     return memory;
 }
 
-/**
- * @brief Cria um objeto vazio e o insere na lista do heap.
- *
- * @details **Algoritmo:** aloca a estrutura com heap_alloc(), define o tipo
- * e a classe e a coloca no início da lista `vm->heap`.
- *
- * @param[in,out] vm        Máquina virtual.
- * @param[in]     kind      Tipo do objeto.
- * @param[in]     class_ref Classe (NULL para arrays).
- * @return Objeto; NULL em caso de erro fatal.
- */
+/** @brief Cria um objeto vazio e o insere na lista do heap. */
 static Object *new_header(Vm *vm, ObjectKind kind, RuntimeClass *class_ref)
 {
-    Object *object = heap_alloc(vm, sizeof *object);
+    Object *object = heap_alloc(vm, 1, sizeof *object);
     if (object == NULL) {
         return NULL;
     }
@@ -53,16 +38,8 @@ static Object *new_header(Vm *vm, ObjectKind kind, RuntimeClass *class_ref)
 }
 
 /**
- * @brief Copia os modelos de campos de uma classe e das superclasses.
- *
- * @details **Algoritmo:** recursão até a raiz; depois copia os modelos da
- * classe a partir de @p next, de modo que os campos da superclasse ficam
- * antes dos da subclasse.
- *
- * @param[in]  class_ref Classe atual (pode ser NULL).
- * @param[out] items     Vetor de destino.
- * @param[in]  next      Próxima posição livre.
- * @return Próxima posição livre depois da cópia.
+ * @brief Copia os modelos de campos da classe e das superclasses, com os da superclasse
+ *        primeiro.
  */
 static uint16_t copy_fields(const RuntimeClass *class_ref, Field *items, uint16_t next)
 {
@@ -87,11 +64,7 @@ Object *heap_new_object(Vm *vm, RuntimeClass *class_ref)
     for (c = class_ref; c != NULL; c = c->super_class) {
         count += c->field_count;
     }
-    if (count > UINT16_MAX) {
-        vm_fatal(vm, "classe '%s' com campos demais", class_ref->name);
-        return NULL;
-    }
-    object->as.fields.items = heap_alloc(vm, count * sizeof(Field));
+    object->as.fields.items = heap_alloc(vm, count, sizeof(Field));
     if (object->as.fields.items == NULL) {
         return NULL;
     }
@@ -99,15 +72,7 @@ Object *heap_new_object(Vm *vm, RuntimeClass *class_ref)
     return object;
 }
 
-/**
- * @brief Tamanho real de um elemento de array conforme o seu tipo.
- *
- * @details **Algoritmo:** `Z`/`B` = 1, `C`/`S` = 2, `J`/`D` = 8; `I`, `F`
- * e referências (`L`, `[`) = 4.
- *
- * @param[in] elem Primeiro caractere do tipo do elemento.
- * @return Tamanho em bytes.
- */
+/** @brief Tamanho real de um elemento de array conforme o seu tipo. */
 static uint32_t element_size(char elem)
 {
     switch (elem) {
@@ -123,16 +88,16 @@ Object *heap_new_array(Vm *vm, const char *type, int32_t length)
     size_t type_len = strlen(type);
     uint32_t size = element_size(type[1]);
     Object *object;
-    if (length < 0 || (size_t)length > HEAP_LIMIT / size) {
-        vm_fatal(vm, "memoria insuficiente para array de %ld elementos", (long)length);
+    if (length < 0) {
+        vm_fatal(vm, "array de tamanho negativo (%ld)", (long)length);
         return NULL;
     }
     object = new_header(vm, OBJECT_ARRAY, NULL);
     if (object == NULL) {
         return NULL;
     }
-    object->as.array.type = heap_alloc(vm, type_len + 1);
-    object->as.array.data = heap_alloc(vm, (size_t)length * size);
+    object->as.array.type = heap_alloc(vm, type_len + 1, 1);
+    object->as.array.data = heap_alloc(vm, (size_t)length, size);
     if (object->as.array.type == NULL || object->as.array.data == NULL) {
         return NULL;
     }
@@ -153,7 +118,7 @@ Object *heap_new_string(Vm *vm, const uint16_t *chars, int32_t length)
     if (object == NULL) {
         return NULL;
     }
-    object->as.text.chars = heap_alloc(vm, (size_t)length * sizeof(uint16_t));
+    object->as.text.chars = heap_alloc(vm, (size_t)length, sizeof(uint16_t));
     if (object->as.text.chars == NULL) {
         return NULL;
     }
@@ -185,10 +150,6 @@ Object *heap_intern(Vm *vm, const char *text)
     Object *created;
     Object **grown;
     size_t i;
-    if (text == NULL) {
-        vm_fatal(vm, "literal String invalido no pool de constantes");
-        return NULL;
-    }
     created = heap_new_string_utf8(vm, text);
     if (created == NULL) {
         return NULL;
@@ -247,5 +208,4 @@ void heap_free_all(Vm *vm)
         object = next;
     }
     vm->heap = NULL;
-    vm->heap_bytes = 0;
 }

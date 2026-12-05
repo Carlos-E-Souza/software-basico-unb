@@ -122,21 +122,12 @@ $(function(){initNavTree('print__stack__map_8c_ac673f70abb4c36d670ee6118aa903121
 </div><div class="memdoc">
 
 <p>Escreve um <span class="tt">verification_type_info</span> (ex.: <span class="tt">int</span>, <span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a> cp_info #5 &lt;[[I&gt;</span>). </p>
-<p><b>Algoritmo:</b> <span class="tt">switch</span> sobre a tag; ITEM_Object mostra a classe como referência ao pool e ITEM_Uninitialized o offset do <span class="tt">new</span>.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">out</td><td>Fluxo de saída. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">cf</td><td>Classe. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">info</td><td>Item a escrever. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definição na linha <a class="el" href="print__stack__map_8c_source.html#l00017">17</a> do arquivo <a class="el" href="print__stack__map_8c_source.html">print_stack_map.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="print__stack__map_8c_source.html#l00008">8</a> do arquivo <a class="el" href="print__stack__map_8c_source.html">print_stack_map.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="attribute__info_8h_source.html#l00086">ITEM_Object</a>, <a class="el" href="attribute__info_8h_source.html#l00087">ITEM_Uninitialized</a>, <a class="el" href="print__constant__pool_8c_source.html#l00153">print_cp_ref()</a>, <a class="el" href="attribute__info_8h_source.html#l00092">VerificationTypeInfo::tag</a> e <a class="el" href="attribute__info_8h_source.html#l00093">VerificationTypeInfo::value</a>.</p>
+<p class="reference">Referencias <a class="el" href="attribute__info_8h_source.html#l00086">ITEM_Object</a>, <a class="el" href="attribute__info_8h_source.html#l00087">ITEM_Uninitialized</a>, <a class="el" href="print__constant__pool_8c_source.html#l00145">print_cp_ref()</a>, <a class="el" href="attribute__info_8h_source.html#l00092">VerificationTypeInfo::tag</a> e <a class="el" href="attribute__info_8h_source.html#l00093">VerificationTypeInfo::value</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="print__stack__map_8c_source.html#l00043">print_verification_list()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="print__stack__map_8c_source.html#l00025">print_verification_list()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

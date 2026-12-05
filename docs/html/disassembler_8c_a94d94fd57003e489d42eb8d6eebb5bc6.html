@@ -132,29 +132,12 @@ $(function(){initNavTree('disassembler_8c_a94d94fd57003e489d42eb8d6eebb5bc6.html
 </div><div class="memdoc">
 
 <p>Escreve os casos de um <span class="tt">tableswitch</span> ou <span class="tt">lookupswitch</span>. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Pula o alinhamento até o próximo múltiplo de 4 e lê <span class="tt">default</span>;</li>
-<li><span class="tt">tableswitch</span>: lê <span class="tt">low</span>/<span class="tt">high</span>, escreve <span class="tt">low to high</span> na linha da instrução e uma linha <span class="tt">chave: destino (+deslocamento)</span> para cada chave;</li>
-<li><span class="tt">lookupswitch</span>: lê <span class="tt">npairs</span>, escreve-o na linha da instrução e uma linha por par;</li>
-<li>Escreve a linha <span class="tt">default: destino (+deslocamento)</span>.</li>
-</ol>
-<p>O tamanho da instrução já foi validado por <a class="el" href="instruction_8c_a63407a60e96bd18568b4b47e21d8a11f.html#a63407a60e96bd18568b4b47e21d8a11f" title="Calcula o tamanho (em bytes) da instrução que começa em pc.">bytecode_instruction_length()</a>.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">out</td><td>Fluxo de saída. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">code</td><td>Bytecode. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">pc</td><td>Posição do opcode. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">table</td><td><span class="tt">true</span> para tableswitch. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">indent</td><td>Indentação das linhas de casos. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definição na linha <a class="el" href="disassembler_8c_source.html#l00063">63</a> do arquivo <a class="el" href="disassembler_8c_source.html">disassembler.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="disassembler_8c_source.html#l00029">29</a> do arquivo <a class="el" href="disassembler_8c_source.html">disassembler.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="instruction_8c_source.html#l00020">bytecode_read_s4()</a>, <a class="el" href="disassembler_8c_source.html#l00038">print_branch()</a> e <a class="el" href="format_8c_source.html#l00071">print_indent()</a>.</p>
+<p class="reference">Referencias <a class="el" href="instruction_8c_source.html#l00020">bytecode_read_s4()</a>, <a class="el" href="disassembler_8c_source.html#l00023">print_branch()</a> e <a class="el" href="format_8c_source.html#l00071">print_indent()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="disassembler_8c_source.html#l00113">print_operands()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="disassembler_8c_source.html#l00064">print_operands()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="frame_8c_ace786840fa8356a8f4f3ccfecd2f1f49.html#ace786840fa8356a8f4f3ccfecd2f1f49" target="_top" xlink:title="Desempilha um slot e a sua etiqueta.">
+<g id="a_Node000002"><a xlink:href="frame_8c_a70e1233af9ac80f97ab6a7d163be057a.html#a70e1233af9ac80f97ab6a7d163be057a" target="_top" xlink:title="Desempilha um slot.">
 <polygon fill="white" stroke="#666666" points="166.62,-98.75 98.12,-98.75 98.12,-78 166.62,-78 166.62,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="132.38" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_pop</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="frame_8c_a3792a778f61a6f6849954d28c59513e7.html#a3792a778f61a6f6849954d28c59513e7" target="_top" xlink:title="Empilha um slot com a sua etiqueta.">
+<g id="a_Node000004"><a xlink:href="frame_8c_adafb8064c4d6e4d21f6f59140ae1a41d.html#adafb8064c4d6e4d21f6f59140ae1a41d" target="_top" xlink:title="Empilha um slot.">
 <polygon fill="white" stroke="#666666" points="169.25,-59.75 95.5,-59.75 95.5,-39 169.25,-39 169.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="132.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push</text>
 </a>

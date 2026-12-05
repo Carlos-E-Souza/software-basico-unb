@@ -4,14 +4,7 @@
  */
 #include "common/mutf8.h"
 
-/**
- * @brief Indica se um byte é de continuação (`10xxxxxx`).
- *
- * @details **Algoritmo:** testa se os dois bits mais altos valem `10`.
- *
- * @param[in] byte Byte a testar.
- * @return `true` se for byte de continuação.
- */
+/** @brief Indica se um byte é de continuação (`10xxxxxx`). */
 static bool is_continuation(uint8_t byte)
 {
     return (byte & 0xC0u) == 0x80u;

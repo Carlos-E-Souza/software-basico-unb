@@ -126,24 +126,13 @@ $(function(){initNavTree('class__hierarchy_8c_a7d3ef31420f71b91bdaff3912d5b4804.
 </table>
 </div><div class="memdoc">
 
-<p>Implementação de <a class="el" href="class__hierarchy_8c_a9539c587525fe3119a49b0dfd0ad6a56.html#a9539c587525fe3119a49b0dfd0ad6a56" title="Indica se uma classe é target, subclasse de target ou implementa a interface target (direta ou indire...">class_is_assignable()</a> com limite de profundidade. </p>
-<p><b>Algoritmo:</b> igual ao de <a class="el" href="class__hierarchy_8c_a9539c587525fe3119a49b0dfd0ad6a56.html#a9539c587525fe3119a49b0dfd0ad6a56" title="Indica se uma classe é target, subclasse de target ou implementa a interface target (direta ou indire...">class_is_assignable()</a>; a recursão pelas interfaces para em <a class="el" href="class__hierarchy_8c_af2edb470d74596a848fe90f51ca7d503.html#af2edb470d74596a848fe90f51ca7d503" title="Profundidade máxima de interfaces herdadas (protege contra ciclos).">MAX_INTERFACE_DEPTH</a> níveis, o que protege contra interfaces circulares em arquivos <span class="tt">.class</span> corrompidos.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">vm</td><td>Máquina virtual. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">class_ref</td><td>Classe. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">target</td><td>Nome interno do alvo. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">depth</td><td>Nível atual da recursão. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><span class="tt">true</span> se a atribuição é válida. </dd></dl>
+<p>Implementação recursiva de <a class="el" href="class__hierarchy_8c_a9539c587525fe3119a49b0dfd0ad6a56.html#a9539c587525fe3119a49b0dfd0ad6a56" title="Indica se uma classe é target, subclasse de target ou implementa a interface target (direta ou indire...">class_is_assignable()</a>; para em <a class="el" href="class__hierarchy_8c_af2edb470d74596a848fe90f51ca7d503.html#af2edb470d74596a848fe90f51ca7d503" title="Profundidade máxima de interfaces herdadas (protege contra ciclos).">MAX_INTERFACE_DEPTH</a> níveis de interfaces. </p>
 
-<p class="definition">Definição na linha <a class="el" href="class__hierarchy_8c_source.html#l00173">173</a> do arquivo <a class="el" href="class__hierarchy_8c_source.html">class_hierarchy.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="class__hierarchy_8c_source.html#l00141">141</a> do arquivo <a class="el" href="class__hierarchy_8c_source.html">class_hierarchy.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="class__hierarchy_8c_source.html#l00173">assignable()</a>, <a class="el" href="runtime_8h_source.html#l00095">RuntimeClass::class_file</a>, <a class="el" href="class__loader_8c_source.html#l00233">class_load()</a>, <a class="el" href="cp__query_8c_source.html#l00056">cp_get_class_name()</a>, <a class="el" href="class__file_8h_source.html#l00104">ClassFile::interfaces</a>, <a class="el" href="class__file_8h_source.html#l00103">ClassFile::interfaces_count</a>, <a class="el" href="class__hierarchy_8c_source.html#l00017">MAX_INTERFACE_DEPTH</a>, <a class="el" href="runtime_8h_source.html#l00094">RuntimeClass::name</a> e <a class="el" href="runtime_8h_source.html#l00096">RuntimeClass::super_class</a>.</p>
+<p class="reference">Referencias <a class="el" href="class__hierarchy_8c_source.html#l00141">assignable()</a>, <a class="el" href="runtime_8h_source.html#l00085">RuntimeClass::class_file</a>, <a class="el" href="class__loader_8c_source.html#l00150">class_load()</a>, <a class="el" href="cp__query_8c_source.html#l00056">cp_get_class_name()</a>, <a class="el" href="class__file_8h_source.html#l00103">ClassFile::interfaces</a>, <a class="el" href="class__file_8h_source.html#l00102">ClassFile::interfaces_count</a>, <a class="el" href="class__hierarchy_8c_source.html#l00017">MAX_INTERFACE_DEPTH</a>, <a class="el" href="runtime_8h_source.html#l00084">RuntimeClass::name</a> e <a class="el" href="runtime_8h_source.html#l00086">RuntimeClass::super_class</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="class__hierarchy_8c_source.html#l00173">assignable()</a> e <a class="el" href="class__hierarchy_8c_source.html#l00196">class_is_assignable()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="class__hierarchy_8c_source.html#l00141">assignable()</a> e <a class="el" href="class__hierarchy_8c_source.html#l00164">class_is_assignable()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

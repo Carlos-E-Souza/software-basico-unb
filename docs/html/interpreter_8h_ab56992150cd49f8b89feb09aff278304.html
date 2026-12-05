@@ -106,8 +106,8 @@ $(function(){initNavTree('interpreter_8h_ab56992150cd49f8b89feb09aff278304.html'
 
 <p>Executa uma única instrução do frame (usado pelo laço e pelos testes). </p>
 <p><b>Algoritmo:</b></p><ol type="1">
-<li>Valida o tamanho da instrução em <span class="tt">pc</span> (<a class="el" href="instruction_8c_a63407a60e96bd18568b4b47e21d8a11f.html#a63407a60e96bd18568b4b47e21d8a11f" title="Calcula o tamanho (em bytes) da instrução que começa em pc.">bytecode_instruction_length()</a>);</li>
-<li>Define <span class="tt">next_pc</span>, chama <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode.">handlers</a>[opcode]</span> e avança <span class="tt">pc</span>;</li>
+<li>Calcula o tamanho da instrução em <span class="tt">pc</span> (<a class="el" href="instruction_8c_a63407a60e96bd18568b4b47e21d8a11f.html#a63407a60e96bd18568b4b47e21d8a11f" title="Calcula o tamanho (em bytes) da instrução que começa em pc.">bytecode_instruction_length()</a>);</li>
+<li>Define <span class="tt">next_pc</span>, chama <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (montada por interpreter_init()).">handlers</a>[opcode]</span> e avança <span class="tt">pc</span>;</li>
 <li>Com exceção pendente, procura o tratador na <span class="tt">exception_table</span>: se achar, limpa a pilha, empilha a exceção e desvia para o tratador.</li>
 </ol>
 <dl class="params"><dt>Parâmetros</dt><dd>
@@ -118,11 +118,11 @@ $(function(){initNavTree('interpreter_8h_ab56992150cd49f8b89feb09aff278304.html'
 </dl>
 <dl class="section return"><dt>Retorna</dt><dd><span class="tt">true</span> se a execução do frame pode continuar; <span class="tt">false</span> com exceção não tratada neste frame ou erro fatal. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="interpreter_8c_source.html#l00115">115</a> do arquivo <a class="el" href="interpreter_8c_source.html">interpreter.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="interpreter_8c_source.html#l00086">86</a> do arquivo <a class="el" href="interpreter_8c_source.html">interpreter.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="interpreter_8c_source.html#l00041">build_handlers()</a>, <a class="el" href="instruction_8c_source.html#l00074">bytecode_instruction_length()</a>, <a class="el" href="runtime_8h_source.html#l00114">Frame::code</a>, <a class="el" href="runtime_8h_source.html#l00115">Frame::code_length</a>, <a class="el" href="runtime_8h_source.html#l00139">Vm::exception</a>, <a class="el" href="runtime_8h_source.html#l00140">Vm::fatal</a>, <a class="el" href="interpreter_8c_source.html#l00085">handle_exception()</a>, <a class="el" href="interpreter_8c_source.html#l00014">handlers</a>, <a class="el" href="runtime_8h_source.html#l00144">Vm::max_steps</a>, <a class="el" href="runtime_8h_source.html#l00117">Frame::next_pc</a>, <a class="el" href="runtime_8h_source.html#l00116">Frame::pc</a>, <a class="el" href="runtime_8h_source.html#l00145">Vm::steps</a>, <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a>.</p>
+<p class="reference">Referencias <a class="el" href="instruction_8c_source.html#l00059">bytecode_instruction_length()</a>, <a class="el" href="attribute__info_8h_source.html#l00047">CodeAttribute::code</a>, <a class="el" href="runtime_8h_source.html#l00103">Frame::code_attr</a>, <a class="el" href="attribute__info_8h_source.html#l00046">CodeAttribute::code_length</a>, <a class="el" href="runtime_8h_source.html#l00121">Vm::exception</a>, <a class="el" href="runtime_8h_source.html#l00122">Vm::fatal</a>, <a class="el" href="interpreter_8c_source.html#l00056">handle_exception()</a>, <a class="el" href="interpreter_8c_source.html#l00014">handlers</a>, <a class="el" href="runtime_8h_source.html#l00105">Frame::next_pc</a>, <a class="el" href="runtime_8h_source.html#l00104">Frame::pc</a> e <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00160">interpreter_call()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00115">interpreter_call()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

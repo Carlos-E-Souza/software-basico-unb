@@ -122,25 +122,12 @@ $(function(){initNavTree('class__file_8c_ae64ab53f317f70b5bafe094a0c305e66.html'
 </div><div class="memdoc">
 
 <p>Lê <span class="tt">access_flags</span>, <span class="tt">this_class</span>, <span class="tt">super_class</span> e as interfaces. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Lê os três campos u2 e valida <span class="tt">this_class</span> (Class) e <span class="tt">super_class</span> (0 ou Class);</li>
-<li>Lê <span class="tt">interfaces_count</span>, aloca o vetor e valida cada índice (Class).</li>
-</ol>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">reader</td><td>Leitor posicionado após o pool de constantes. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">class_file</td><td>Estrutura a preencher. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">err</td><td>Detalhes do erro (pode ser NULL). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8">CF_OK</a> ou código de erro. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="class__file_8c_source.html#l00084">84</a> do arquivo <a class="el" href="class__file_8c_source.html">class_file.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="class__file_8c_source.html#l00058">58</a> do arquivo <a class="el" href="class__file_8c_source.html">class_file.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="class__file_8h_source.html#l00100">ClassFile::access_flags</a>, <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="cf__error_8h_source.html#l00023">CF_ERR_BAD_INDEX</a>, <a class="el" href="cf__error_8h_source.html#l00018">CF_ERR_MEMORY</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="cp__info_8h_source.html#l00021">CONSTANT_Class</a>, <a class="el" href="cp__query_8c_source.html#l00012">cp_check()</a>, <a class="el" href="class__file_8h_source.html#l00104">ClassFile::interfaces</a>, <a class="el" href="class__file_8h_source.html#l00103">ClassFile::interfaces_count</a>, <a class="el" href="class__file_8h_source.html#l00102">ClassFile::super_class</a> e <a class="el" href="class__file_8h_source.html#l00101">ClassFile::this_class</a>.</p>
+<p class="reference">Referencias <a class="el" href="class__file_8h_source.html#l00099">ClassFile::access_flags</a>, <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="cf__error_8h_source.html#l00023">CF_ERR_BAD_INDEX</a>, <a class="el" href="cf__error_8h_source.html#l00018">CF_ERR_MEMORY</a>, <a class="el" href="cf__error_8h_source.html#l00019">CF_ERR_TRUNCATED</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="cp__info_8h_source.html#l00021">CONSTANT_Class</a>, <a class="el" href="cp__query_8c_source.html#l00012">cp_check()</a>, <a class="el" href="class__file_8h_source.html#l00103">ClassFile::interfaces</a>, <a class="el" href="class__file_8h_source.html#l00102">ClassFile::interfaces_count</a>, <a class="el" href="class__file_8h_source.html#l00101">ClassFile::super_class</a> e <a class="el" href="class__file_8h_source.html#l00100">ClassFile::this_class</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="class__file_8c_source.html#l00203">parse_all()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="class__file_8c_source.html#l00152">parse_all()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

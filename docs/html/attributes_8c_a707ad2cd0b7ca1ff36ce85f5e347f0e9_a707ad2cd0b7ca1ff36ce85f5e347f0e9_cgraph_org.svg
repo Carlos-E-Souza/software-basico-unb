@@ -1086,7 +1086,7 @@
 <!-- Node28 -->
 <g id="Node000028" class="node">
 <title>Node28</title>
-<g id="a_Node000028"><a xlink:href="attr__stack__map_8c_ae73f980837b0f7025f1a0e4bcdec4659.html#ae73f980837b0f7025f1a0e4bcdec4659" target="_top" xlink:title="Lê um quadro (stack_map_frame) e o normaliza em StackMapFrame.">
+<g id="a_Node000028"><a xlink:href="attr__stack__map_8c_ae73f980837b0f7025f1a0e4bcdec4659.html#ae73f980837b0f7025f1a0e4bcdec4659" target="_top" xlink:title="Lê um quadro (stack_map_frame) e o normaliza em StackMapFrame; a forma vem da faixa de frame_type (12...">
 <polygon fill="white" stroke="#666666" points="604,-860.25 468,-860.25 468,-839.5 604,-839.5 604,-860.25"/>
 <text xml:space="preserve" text-anchor="middle" x="536" y="-846.75" font-family="Helvetica,sans-Serif" font-size="10.00">parse_stack_map_frame</text>
 </a>
@@ -1158,7 +1158,7 @@
 <!-- Node30 -->
 <g id="Node000030" class="node">
 <title>Node30</title>
-<g id="a_Node000030"><a xlink:href="attr__stack__map_8c_a1f793f1d27a696a7225264b88702b317.html#a1f793f1d27a696a7225264b88702b317" target="_top" xlink:title="Lê um vetor de verification_type_info.">
+<g id="a_Node000030"><a xlink:href="attr__stack__map_8c_a1f793f1d27a696a7225264b88702b317.html#a1f793f1d27a696a7225264b88702b317" target="_top" xlink:title="Lê um vetor de verification_type_info (gravado em out antes da leitura, para ser liberado mesmo com e...">
 <polygon fill="white" stroke="#666666" points="763.25,-898.25 640,-898.25 640,-877.5 763.25,-877.5 763.25,-898.25"/>
 <text xml:space="preserve" text-anchor="middle" x="701.62" y="-884.75" font-family="Helvetica,sans-Serif" font-size="10.00">parse_verification_list</text>
 </a>

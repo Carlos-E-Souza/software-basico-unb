@@ -7,17 +7,7 @@
 
 #include "cli/cli.h"
 
-/**
- * @brief Registra uma mensagem de erro (se houver buffer) e retorna `false`.
- *
- * @details **Algoritmo:** formata com `snprintf` as duas partes da mensagem.
- *
- * @param[out] error      Buffer de erro (pode ser NULL).
- * @param[in]  error_size Tamanho do buffer.
- * @param[in]  message    Texto do erro.
- * @param[in]  detail     Detalhe (ex.: a opção problemática).
- * @return Sempre `false`.
- */
+/** @brief Registra uma mensagem de erro (se houver buffer) e retorna `false`. */
 static bool fail(char *error, size_t error_size, const char *message,
                  const char *detail)
 {
@@ -27,15 +17,7 @@ static bool fail(char *error, size_t error_size, const char *message,
     return false;
 }
 
-/**
- * @brief Define o modo de operação, recusando um segundo modo diferente.
- *
- * @details **Algoritmo:** aceita se ainda não há modo ou se é o mesmo.
- *
- * @param[in,out] options Opções.
- * @param[in]     mode    Modo pedido.
- * @return `true` se o modo foi aceito.
- */
+/** @brief Define o modo de operação, recusando um segundo modo diferente. */
 static bool set_mode(CliOptions *options, CliMode mode)
 {
     if (options->mode != CLI_MODE_NONE && options->mode != mode) {
@@ -120,15 +102,7 @@ bool cli_parse(int argc, char **argv, CliOptions *options, char *error,
     return true;
 }
 
-/**
- * @brief Indica se @p text termina com @p suffix.
- *
- * @details **Algoritmo:** compara os últimos `strlen(suffix)` caracteres.
- *
- * @param[in] text   Texto.
- * @param[in] suffix Sufixo.
- * @return `true` se @p text termina com @p suffix.
- */
+/** @brief Indica se @p text termina com @p suffix. */
 static bool ends_with(const char *text, const char *suffix)
 {
     size_t n = strlen(text), m = strlen(suffix);

@@ -112,20 +112,13 @@ $(function(){initNavTree('exec__float_8c_a57b5d738365dc9ef5c498a33f920ba7e.html'
 </table>
 </div><div class="memdoc">
 
-<p>Conversões <span class="tt">i2l</span> ... <span class="tt">i2s</span> (0x85 a 0x93). </p>
-<p><b>Algoritmo:</b> desempilha conforme o tipo de origem e empilha o valor convertido: alargamentos são diretos (<span class="tt">l2f</span> converte do <span class="tt">long</span> direto para <span class="tt">float</span>, sem passar por <span class="tt">double</span>); <span class="tt">l2i</span> fica com os 32 bits baixos; <span class="tt">f2i</span>/<span class="tt">d2i</span>/<span class="tt">f2l</span>/<span class="tt">d2l</span> usam <a class="el" href="exec__float_8c_a61504a49ffa48fcc760bba443fbb1ebe.html#a61504a49ffa48fcc760bba443fbb1ebe" title="Converte double para int com as regras do Java.">double_to_int()</a>/double_to_long(); <span class="tt">i2b</span>/<span class="tt">i2s</span> estendem o sinal de 8/16 bits sem UB e <span class="tt">i2c</span> zera os 16 bits altos.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Conversões <span class="tt">i2l</span> ... <span class="tt">i2s</span> (0x85 a 0x93); <span class="tt">l2f</span> converte direto (sem passar por <span class="tt">double</span>) e <span class="tt">l2i</span> fica com os 32 bits baixos. </p>
 
-<p class="definition">Definição na linha <a class="el" href="exec__float_8c_source.html#l00125">125</a> do arquivo <a class="el" href="exec__float_8c_source.html">exec_float.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__float_8c_source.html#l00103">103</a> do arquivo <a class="el" href="exec__float_8c_source.html">exec_float.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="exec__float_8c_source.html#l00078">double_to_int()</a>, <a class="el" href="exec__float_8c_source.html#l00098">double_to_long()</a>, <a class="el" href="frame_8c_source.html#l00064">frame_pop()</a>, <a class="el" href="frame_8c_source.html#l00143">frame_pop_double()</a>, <a class="el" href="frame_8c_source.html#l00114">frame_pop_float()</a>, <a class="el" href="frame_8c_source.html#l00102">frame_pop_int()</a>, <a class="el" href="frame_8c_source.html#l00129">frame_pop_long()</a>, <a class="el" href="frame_8c_source.html#l00052">frame_push()</a>, <a class="el" href="frame_8c_source.html#l00136">frame_push_double()</a>, <a class="el" href="frame_8c_source.html#l00107">frame_push_float()</a>, <a class="el" href="frame_8c_source.html#l00097">frame_push_int()</a>, <a class="el" href="frame_8c_source.html#l00122">frame_push_long()</a>, <a class="el" href="frame_8c_source.html#l00196">frame_u1()</a> e <a class="el" href="runtime_8h_source.html#l00033">TAG_VALUE</a>.</p>
+<p class="reference">Referencias <a class="el" href="exec__float_8c_source.html#l00067">double_to_int()</a>, <a class="el" href="exec__float_8c_source.html#l00085">double_to_long()</a>, <a class="el" href="frame_8c_source.html#l00053">frame_pop()</a>, <a class="el" href="frame_8c_source.html#l00126">frame_pop_double()</a>, <a class="el" href="frame_8c_source.html#l00097">frame_pop_float()</a>, <a class="el" href="frame_8c_source.html#l00085">frame_pop_int()</a>, <a class="el" href="frame_8c_source.html#l00112">frame_pop_long()</a>, <a class="el" href="frame_8c_source.html#l00042">frame_push()</a>, <a class="el" href="frame_8c_source.html#l00119">frame_push_double()</a>, <a class="el" href="frame_8c_source.html#l00090">frame_push_float()</a>, <a class="el" href="frame_8c_source.html#l00080">frame_push_int()</a>, <a class="el" href="frame_8c_source.html#l00105">frame_push_long()</a> e <a class="el" href="frame_8c_source.html#l00164">frame_u1()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__float_8c_source.html#l00190">exec_float_register()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__float_8c_source.html#l00164">exec_float_register()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -134,7 +127,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__float_8c_a57b5d738365dc9ef5c498a33f920ba7e_a57b5d738365dc9ef5c498a33f920ba7e_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__float_8c_a57b5d738365dc9ef5c498a33f920ba7e_a57b5d738365dc9ef5c498a33f920ba7e_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

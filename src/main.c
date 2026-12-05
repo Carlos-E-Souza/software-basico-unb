@@ -18,12 +18,7 @@
 /** @brief Tamanho máximo do caminho de um arquivo `.class`. */
 #define PATH_BUFFER_SIZE 4096
 
-/**
- * @brief Configura o terminal do Windows para exibir UTF-8 corretamente.
- *
- * @details **Algoritmo:** no Windows, troca a página de código de saída do
- * console para UTF-8 (65001); nos demais sistemas não faz nada.
- */
+/** @brief Configura o terminal do Windows para exibir UTF-8 corretamente. */
 static void setup_console(void)
 {
 #ifdef _WIN32
@@ -31,20 +26,7 @@ static void setup_console(void)
 #endif
 }
 
-/**
- * @brief Executa o modo leitor/exibidor.
- *
- * @details
- * **Algoritmo:**
- * 1. Monta o caminho do `.class` (cli_resolve_class_path());
- * 2. Lê a classe (class_file_load()); em caso de erro, informa a mensagem e
- *    a posição no arquivo;
- * 3. Abre o arquivo de saída, se `--output` foi informado;
- * 4. Escreve as estruturas (viewer_print_class()) e libera a memória.
- *
- * @param[in] options Opções da linha de comando.
- * @return #EXIT_CODE_OK, #EXIT_CODE_USAGE ou #EXIT_CODE_CLASS_ERROR.
- */
+/** @brief Executa o modo leitor/exibidor. */
 static int run_viewer(const CliOptions *options)
 {
     char path[PATH_BUFFER_SIZE];

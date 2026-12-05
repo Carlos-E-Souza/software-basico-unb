@@ -2,7 +2,7 @@ var heap_8c =
 [
     [ "copy_fields", "heap_8c_a9e3adcea9526557f68fe0d4243bc6416.html#a9e3adcea9526557f68fe0d4243bc6416", null ],
     [ "element_size", "heap_8c_afcc863d7afc5917bad9c0dbceaed5db8.html#afcc863d7afc5917bad9c0dbceaed5db8", null ],
-    [ "heap_alloc", "heap_8c_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf", null ],
+    [ "heap_alloc", "heap_8c_a5cd708ef09ae7e325e1d52bbec3a36f7.html#a5cd708ef09ae7e325e1d52bbec3a36f7", null ],
     [ "heap_free_all", "heap_8c_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4", null ],
     [ "heap_intern", "heap_8c_a1ea11004f59afd29731ded63e0b5c520.html#a1ea11004f59afd29731ded63e0b5c520", null ],
     [ "heap_new_array", "heap_8c_a4643ba3075b98b51e69badc11f9bbafb.html#a4643ba3075b98b51e69badc11f9bbafb", null ],

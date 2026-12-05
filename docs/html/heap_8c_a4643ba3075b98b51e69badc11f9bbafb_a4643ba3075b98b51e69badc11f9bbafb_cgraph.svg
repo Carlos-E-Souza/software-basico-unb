@@ -49,7 +49,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="heap_8c_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf" target="_top" xlink:title="Aloca memória zerada contabilizada no heap.">
+<g id="a_Node000003"><a xlink:href="heap_8c_a5cd708ef09ae7e325e1d52bbec3a36f7.html#a5cd708ef09ae7e325e1d52bbec3a36f7" target="_top" xlink:title="Aloca memória zerada para count elementos de size bytes.">
 <polygon fill="white" stroke="#666666" points="318,-39.91 249.5,-39.91 249.5,-19.16 318,-19.16 318,-39.91"/>
 <text xml:space="preserve" text-anchor="middle" x="283.75" y="-26.41" font-family="Helvetica,sans-Serif" font-size="10.00">heap_alloc</text>
 </a>

@@ -16,8 +16,7 @@
  *
  * Organização da leitura:
  * - class_file.c: estrutura principal, interfaces, campos e métodos;
- * - constant_pool.c, cp_validate.c, cp_query.c: pool de constantes
- *   (leitura, validação e consulta);
+ * - constant_pool.c, cp_query.c: pool de constantes (leitura e consulta);
  * - attributes.c e attr_*.c: atributos (Code, ConstantValue, StackMapTable, ...).
  */
 #ifndef JVM_CLASS_FILE_H
@@ -120,8 +119,8 @@ typedef struct ClassFile {
  * @details
  * **Algoritmo:**
  * 1. Lê e valida `magic`, `minor_version` e `major_version` (45 a 52);
- * 2. Lê o pool de constantes (cp_parse()) e valida as referências internas
- *    (cp_validate());
+ * 2. Lê o pool de constantes (cp_parse()); as referências entre entradas
+ *    são conferidas só quando consultadas (cp_check());
  * 3. Lê `access_flags`, `this_class`, `super_class` e as interfaces,
  *    validando os índices;
  * 4. Lê campos, métodos e atributos da classe (attributes_parse());

@@ -9,6 +9,5 @@ var dir_69abeb231f15e3e4c7ddf0345199b26a =
     [ "cf_error.c", "cf__error_8c.html", "cf__error_8c" ],
     [ "class_file.c", "class__file_8c.html", "class__file_8c" ],
     [ "constant_pool.c", "constant__pool_8c.html", "constant__pool_8c" ],
-    [ "cp_query.c", "cp__query_8c.html", "cp__query_8c" ],
-    [ "cp_validate.c", "cp__validate_8c.html", "cp__validate_8c" ]
+    [ "cp_query.c", "cp__query_8c.html", "cp__query_8c" ]
 ];

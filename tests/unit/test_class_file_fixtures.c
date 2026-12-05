@@ -52,7 +52,10 @@ static const MemberInfo *find_member(const ClassFile *cf, const MemberInfo *memb
     return NULL;
 }
 
-/** @brief Indica se algum byte do bytecode é igual a @p opcode (aproximação suficiente para os fixtures). */
+/**
+ * @brief Indica se algum byte do bytecode é igual a @p opcode (aproximação suficiente para
+ *        os fixtures).
+ */
 static int code_contains(const CodeAttribute *code, uint8_t opcode)
 {
     uint32_t i;

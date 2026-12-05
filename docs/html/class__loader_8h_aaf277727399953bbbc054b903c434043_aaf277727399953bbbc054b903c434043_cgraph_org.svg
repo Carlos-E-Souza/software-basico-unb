@@ -38,7 +38,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="natives_8c_a0bd0c3dafc95b56015d84251948ef864.html#a0bd0c3dafc95b56015d84251948ef864" target="_top" xlink:title="Procura um método nativo.">
+<g id="a_Node000005"><a xlink:href="natives_8c_aaac798b330be4a79e1f02caa7586290b.html#aaac798b330be4a79e1f02caa7586290b" target="_top" xlink:title="Procura um método nativo.">
 <polygon fill="white" stroke="#666666" points="242.38,-20.75 167.12,-20.75 167.12,0 242.38,0 242.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="204.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">natives_find</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="natives_8c_ac4f74cfb7b26c038933e6d74fa29d16c.html#ac4f74cfb7b26c038933e6d74fa29d16c" target="_top" xlink:title="Procura um método em uma tabela de nativos.">
+<g id="a_Node000006"><a xlink:href="natives_8c_a162ef8dad0cc2961f71eddc5dcfcfaba.html#a162ef8dad0cc2961f71eddc5dcfcfaba" target="_top" xlink:title="Procura um método em uma tabela de nativos.">
 <polygon fill="white" stroke="#666666" points="363.38,-20.75 315.12,-20.75 315.12,0 363.38,0 363.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="339.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">find_in</text>
 </a>

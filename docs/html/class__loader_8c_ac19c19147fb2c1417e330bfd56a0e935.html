@@ -117,21 +117,12 @@ $(function(){initNavTree('class__loader_8c_ac19c19147fb2c1417e330bfd56a0e935.htm
 </div><div class="memdoc">
 
 <p>Prepara uma classe do usuário cujo <span class="tt"><a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a></span> já foi lido. </p>
-<p><b>Algoritmo:</b> carrega a superclasse (todas as classes do usuário têm uma; só <span class="tt">java/lang/Object</span>, nativa, não tem) e monta os campos de instância e estáticos.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">vm</td><td>Máquina virtual. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">class_ref</td><td>Classe com nome e <span class="tt"><a class="el" href="structClassFile.html" title="Representação em memória de um arquivo .class (estrutura ClassFile).">ClassFile</a></span> preenchidos. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><span class="tt">true</span> em caso de sucesso (senão já houve <a class="el" href="vm_8c_a962283904506136deb9f6a668347aca2.html#a962283904506136deb9f6a668347aca2" title="Registra um erro fatal: imprime a mensagem e para a execução.">vm_fatal()</a>). </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="class__loader_8c_source.html#l00155">155</a> do arquivo <a class="el" href="class__loader_8c_source.html">class_loader.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="class__loader_8c_source.html#l00101">101</a> do arquivo <a class="el" href="class__loader_8c_source.html">class_loader.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="class__loader_8c_source.html#l00110">build_fields()</a>, <a class="el" href="runtime_8h_source.html#l00095">RuntimeClass::class_file</a>, <a class="el" href="class__loader_8c_source.html#l00233">class_load()</a>, <a class="el" href="cp__query_8c_source.html#l00056">cp_get_class_name()</a>, <a class="el" href="runtime_8h_source.html#l00140">Vm::fatal</a>, <a class="el" href="runtime_8h_source.html#l00094">RuntimeClass::name</a>, <a class="el" href="class__file_8h_source.html#l00102">ClassFile::super_class</a>, <a class="el" href="runtime_8h_source.html#l00096">RuntimeClass::super_class</a> e <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a>.</p>
+<p class="reference">Referencias <a class="el" href="class__loader_8c_source.html#l00069">build_fields()</a>, <a class="el" href="runtime_8h_source.html#l00085">RuntimeClass::class_file</a>, <a class="el" href="class__loader_8c_source.html#l00156">class_load()</a>, <a class="el" href="cp__query_8c_source.html#l00056">cp_get_class_name()</a>, <a class="el" href="class__file_8h_source.html#l00101">ClassFile::super_class</a> e <a class="el" href="runtime_8h_source.html#l00086">RuntimeClass::super_class</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="class__loader_8c_source.html#l00277">class_define()</a> e <a class="el" href="class__loader_8c_source.html#l00189">load_user_class()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="class__loader_8c_source.html#l00113">load_user_class()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

@@ -1,7 +1,6 @@
 var heap_8h =
 [
-    [ "HEAP_LIMIT", "heap_8h_a6df2a37d1dd63f0edc58a6728a15f95b.html#a6df2a37d1dd63f0edc58a6728a15f95b", null ],
-    [ "heap_alloc", "heap_8h_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf", null ],
+    [ "heap_alloc", "heap_8h_a5cd708ef09ae7e325e1d52bbec3a36f7.html#a5cd708ef09ae7e325e1d52bbec3a36f7", null ],
     [ "heap_free_all", "heap_8h_a717655fd588175e8722be4b818b0cbb4.html#a717655fd588175e8722be4b818b0cbb4", null ],
     [ "heap_intern", "heap_8h_a1ea11004f59afd29731ded63e0b5c520.html#a1ea11004f59afd29731ded63e0b5c520", null ],
     [ "heap_new_array", "heap_8h_a4643ba3075b98b51e69badc11f9bbafb.html#a4643ba3075b98b51e69badc11f9bbafb", null ],

@@ -18,6 +18,7 @@ var annotated_dup =
     [ "CpWide", "structCpWide.html", "structCpWide" ],
     [ "ExceptionTableEntry", "structExceptionTableEntry.html", "structExceptionTableEntry" ],
     [ "Field", "structField.html", "structField" ],
+    [ "FieldKey", "structFieldKey.html", "structFieldKey" ],
     [ "FlagName", "structFlagName.html", "structFlagName" ],
     [ "Frame", "structFrame.html", "structFrame" ],
     [ "InnerClassEntry", "structInnerClassEntry.html", "structInnerClassEntry" ],

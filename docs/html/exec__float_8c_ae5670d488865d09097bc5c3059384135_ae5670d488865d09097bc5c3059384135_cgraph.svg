@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="fadd, fsub, fmul, fdiv, frem, fneg.">
+<g id="a_Node000001"><a xlink:title="fadd, fsub, fmul, fdiv, frem, fneg em precisão simples; frem usa fmodf (sinal do dividendo,...">
 <polygon fill="#999999" stroke="#666666" points="82.75,-59.75 0,-59.75 0,-39 82.75,-39 82.75,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="41.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">op_float_arith</text>
 </a>
@@ -85,7 +85,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="frame_8c_ace786840fa8356a8f4f3ccfecd2f1f49.html#ace786840fa8356a8f4f3ccfecd2f1f49" target="_top" xlink:title="Desempilha um slot e a sua etiqueta.">
+<g id="a_Node000003"><a xlink:href="frame_8c_a70e1233af9ac80f97ab6a7d163be057a.html#a70e1233af9ac80f97ab6a7d163be057a" target="_top" xlink:title="Desempilha um slot.">
 <polygon fill="white" stroke="#666666" points="326.62,-98.75 258.12,-98.75 258.12,-78 326.62,-78 326.62,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="292.38" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_pop</text>
 </a>
@@ -121,7 +121,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="frame_8c_a3792a778f61a6f6849954d28c59513e7.html#a3792a778f61a6f6849954d28c59513e7" target="_top" xlink:title="Empilha um slot com a sua etiqueta.">
+<g id="a_Node000006"><a xlink:href="frame_8c_adafb8064c4d6e4d21f6f59140ae1a41d.html#adafb8064c4d6e4d21f6f59140ae1a41d" target="_top" xlink:title="Empilha um slot.">
 <polygon fill="white" stroke="#666666" points="329.25,-59.75 255.5,-59.75 255.5,-39 329.25,-39 329.25,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="292.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">frame_push</text>
 </a>

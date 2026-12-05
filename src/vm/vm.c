@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "vm/class_loader.h"
+#include "vm/descriptor.h"
 #include "vm/heap.h"
 #include "vm/interpreter.h"
 #include "vm/natives.h"
@@ -20,6 +21,7 @@ void vm_init(Vm *vm, const char *classpath, FILE *out)
     memset(vm, 0, sizeof *vm);
     vm->classpath = classpath;
     vm->out = out;
+    interpreter_init();
 }
 
 void vm_free(Vm *vm)
@@ -41,9 +43,6 @@ void vm_fatal(Vm *vm, const char *format, ...)
     if (vm->exit_code == 0) {
         vm->exit_code = EXIT_CODE_VM_ERROR;
     }
-    if (vm->quiet) {
-        return;
-    }
     fprintf(stderr, "Erro: ");
     va_start(args, format);
     vfprintf(stderr, format, args);
@@ -59,17 +58,16 @@ void vm_throw(Vm *vm, Object *exception)
 void vm_throw_new(Vm *vm, const char *class_name, const char *message)
 {
     RuntimeClass *class_ref = class_load(vm, class_name);
-    RuntimeClass *throwable = class_load(vm, "java/lang/Throwable");
     Object *exception;
     Field *field;
-    if (class_ref == NULL || throwable == NULL) {
+    if (class_ref == NULL) {
         return;
     }
     exception = heap_new_object(vm, class_ref);
     if (exception == NULL) {
         return;
     }
-    field = object_field(exception, &throwable->fields[0]);
+    field = natives_message_field(exception);
     if (message != NULL && field != NULL) {
         const Object *text = heap_new_string_utf8(vm, message);
         if (text == NULL) {
@@ -80,23 +78,14 @@ void vm_throw_new(Vm *vm, const char *class_name, const char *message)
     vm_throw(vm, exception);
 }
 
-/**
- * @brief Imprime uma exceção não capturada como a JVM real.
- *
- * @details **Algoritmo:** escreve em `stderr`
- * `Exception in thread "main" <classe com pontos>[: <mensagem>]`.
- *
- * @param[in] exception Objeto da exceção.
- */
+/** @brief Imprime uma exceção não capturada como a JVM real. */
 static void print_uncaught(Object *exception)
 {
-    const char *p;
+    char name[512];
     Field *field = natives_message_field(exception);
     const Object *message = field != NULL ? (Object *)(uintptr_t)field->value[0] : NULL;
-    fprintf(stderr, "Exception in thread \"main\" ");
-    for (p = exception->class_ref->name; *p != '\0'; p++) {
-        fputc(*p == '/' ? '.' : *p, stderr);
-    }
+    descriptor_dotted_name(name, sizeof name, exception->class_ref->name);
+    fprintf(stderr, "Exception in thread \"main\" %s", name);
     if (message != NULL && message->kind == OBJECT_TEXT) {
         fprintf(stderr, ": ");
         natives_write_utf16(stderr, message->as.text.chars, message->as.text.length);
@@ -104,16 +93,7 @@ static void print_uncaught(Object *exception)
     fprintf(stderr, "\n");
 }
 
-/**
- * @brief Converte o nome da classe da linha de comando para o nome interno.
- *
- * @details **Algoritmo:** remove o sufixo `.class` e troca `.` por `/`.
- *
- * @param[in]  class_name Nome informado (ex.: `pkg.Exemplo`).
- * @param[out] buffer     Destino.
- * @param[in]  size       Tamanho do destino.
- * @return `true` se coube no destino.
- */
+/** @brief Converte o nome da classe da linha de comando para o nome interno. */
 static bool internal_name(const char *class_name, char *buffer, size_t size)
 {
     size_t length = strlen(class_name);
@@ -137,7 +117,6 @@ void vm_call_main(Vm *vm, RuntimeClass *main_class)
     MethodRef ref;
     const Object *args_array;
     Slot arg, result[2];
-    uint8_t tag = TAG_REF;
     if (main_class == NULL) {
         return;
     }
@@ -155,7 +134,7 @@ void vm_call_main(Vm *vm, RuntimeClass *main_class)
         return;
     }
     arg = (Slot)(uintptr_t)args_array;
-    interpreter_call(vm, &ref, main_desc, &arg, &tag, 1, result);
+    interpreter_call(vm, &ref, main_desc, &arg, 1, result);
 }
 
 int vm_run_main(const char *classpath, const char *class_name)

@@ -121,21 +121,13 @@ $(function(){initNavTree('exec__load__store_8c_a89a929388d58b7a6fa78e1f510eb7845
 </table>
 </div><div class="memdoc">
 
-<p>Soma uma constante a uma local <span class="tt">int</span> (base de <span class="tt">iinc</span> e <span class="tt">wide iinc</span>). </p>
-<p><b>Algoritmo:</b> soma em <span class="tt">uint32_t</span> (<em>wrap-around</em> sem UB). </p><dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Índice da local. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">delta</td><td>Constante com sinal. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Soma uma constante a uma local <span class="tt">int</span> em <span class="tt">uint32_t</span>, sem UB (base de <span class="tt">iinc</span> e <span class="tt">wide iinc</span>). </p>
 
-<p class="definition">Definição na linha <a class="el" href="exec__load__store_8c_source.html#l00239">239</a> do arquivo <a class="el" href="exec__load__store_8c_source.html">exec_load_store.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__load__store_8c_source.html#l00150">150</a> do arquivo <a class="el" href="exec__load__store_8c_source.html">exec_load_store.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00169">frame_load()</a>, <a class="el" href="frame_8c_source.html#l00185">frame_store()</a> e <a class="el" href="runtime_8h_source.html#l00033">TAG_VALUE</a>.</p>
+<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00144">frame_load()</a> e <a class="el" href="frame_8c_source.html#l00154">frame_store()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__load__store_8c_source.html#l00250">op_iinc()</a> e <a class="el" href="exec__load__store_8c_source.html#l00265">op_wide()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__load__store_8c_source.html#l00157">op_iinc()</a> e <a class="el" href="exec__load__store_8c_source.html#l00163">op_wide()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -144,7 +136,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__load__store_8c_a89a929388d58b7a6fa78e1f510eb7845_a89a929388d58b7a6fa78e1f510eb7845_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__load__store_8c_a89a929388d58b7a6fa78e1f510eb7845_a89a929388d58b7a6fa78e1f510eb7845_icgraph.svg" width="100%" height="368"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

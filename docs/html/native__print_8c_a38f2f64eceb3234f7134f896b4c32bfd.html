@@ -127,22 +127,12 @@ $(function(){initNavTree('native__print_8c_a38f2f64eceb3234f7134f896b4c32bfd.htm
 </div><div class="memdoc">
 
 <p>Escreve o valor do parâmetro (se houver) e, opcionalmente, <span class="tt">\n</span>. </p>
-<p><b>Algoritmo:</b> se o descritor tem parâmetro, converte-o com <a class="el" href="native__text_8c_a2b51837d2bb16aa0ab3358289054e3e5.html#a2b51837d2bb16aa0ab3358289054e3e5" title="Converte um valor qualquer para String (como String.valueOf).">natives_to_string()</a> e escreve o texto; depois escreve a quebra de linha se <code class="param">newline</code> for verdadeiro.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">vm</td><td>Máquina virtual. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">descriptor</td><td>Descritor (<span class="tt">()V</span> ou <span class="tt">(x)V</span>). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td><span class="tt">this</span> (o <span class="tt">PrintStream</span>) e o valor. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">newline</td><td><span class="tt">true</span> em <span class="tt"><a class="el" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8" title="PrintStream.println()V e PrintStream.println(x)V.">println</a></span>. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definição na linha <a class="el" href="native__print_8c_source.html#l00024">24</a> do arquivo <a class="el" href="native__print_8c_source.html">native_print.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="native__print_8c_source.html#l00013">13</a> do arquivo <a class="el" href="native__print_8c_source.html">native_print.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="structObject.html#a4cb5589d87e201c4d50a76bf8b667e10">Object::as</a>, <a class="el" href="runtime_8h_source.html#l00064">Text::chars</a>, <a class="el" href="runtime_8h_source.html#l00065">Text::length</a>, <a class="el" href="native__text_8c_source.html#l00017">natives_text()</a>, <a class="el" href="native__text_8c_source.html#l00112">natives_to_string()</a>, <a class="el" href="native__text_8c_source.html#l00049">natives_write_utf16()</a>, <a class="el" href="runtime_8h_source.html#l00133">Vm::out</a> e <a class="el" href="runtime_8h_source.html#l00081">Object::text</a>.</p>
+<p class="reference">Referencias <a class="el" href="structObject.html#a4cb5589d87e201c4d50a76bf8b667e10">Object::as</a>, <a class="el" href="runtime_8h_source.html#l00054">Text::chars</a>, <a class="el" href="runtime_8h_source.html#l00055">Text::length</a>, <a class="el" href="native__text_8c_source.html#l00094">natives_to_string()</a>, <a class="el" href="native__text_8c_source.html#l00042">natives_write_utf16()</a>, <a class="el" href="runtime_8h_source.html#l00116">Vm::out</a> e <a class="el" href="runtime_8h_source.html#l00071">Object::text</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="native__print_8c_source.html#l00046">print()</a> e <a class="el" href="native__print_8c_source.html#l00060">println()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="native__print_8c_source.html#l00028">print()</a> e <a class="el" href="native__print_8c_source.html#l00035">println()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

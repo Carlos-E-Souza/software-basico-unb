@@ -3,8 +3,7 @@
  * @brief Frames: criação, pilha de operandos (cat. 1 e cat. 2), variáveis
  *        locais e leitura dos operandos do bytecode.
  *
- * @details Toda operação inválida (pilha cheia/vazia, local fora de
- * `max_locals`, referência esperada e não encontrada) é um erro fatal
+ * @details Pilha cheia/vazia e local fora de `max_locals` são erro fatal
  * (vm_fatal()), nunca um acesso fora da memória. Depois de um erro
  * fatal as funções devolvem 0/NULL e o laço do interpretador para.
  */
@@ -16,9 +15,9 @@
 /**
  * @brief Cria o frame de um método com locais e pilha do atributo `Code`.
  *
- * @details **Algoritmo:** aloca a estrutura, as locais (`max_locals`) e a
- * pilha (`max_stack`), com as etiquetas zeradas (#TAG_VALUE), e posiciona
- * o `pc` em 0.
+ * @details **Algoritmo:** aloca a estrutura e um bloco único de slots
+ * zerados: as locais (`max_locals`) e, logo depois, a pilha (`max_stack`);
+ * o `pc` começa em 0.
  *
  * @param[in] vm        Máquina virtual.
  * @param[in] class_ref Classe dona do método.
@@ -32,35 +31,33 @@ Frame *frame_create(Vm *vm, RuntimeClass *class_ref, const MethodInfo *method,
 /**
  * @brief Libera um frame.
  *
- * @details **Algoritmo:** libera locais, pilha, etiquetas e a estrutura.
+ * @details **Algoritmo:** libera o bloco de slots e a estrutura.
  *
  * @param[in] frame Frame (pode ser NULL).
  */
 void frame_free(Frame *frame);
 
 /**
- * @brief Empilha um slot com a sua etiqueta.
+ * @brief Empilha um slot.
  *
  * @details **Algoritmo:** se `sp == max_stack`, erro fatal; senão grava
- * valor e etiqueta no topo e incrementa `sp`.
+ * o valor no topo e incrementa `sp`.
  *
  * @param[in,out] frame Frame.
  * @param[in]     value Valor.
- * @param[in]     tag   Etiqueta (#SlotTag).
  */
-void frame_push(Frame *frame, Slot value, SlotTag tag);
+void frame_push(Frame *frame, Slot value);
 
 /**
- * @brief Desempilha um slot e a sua etiqueta.
+ * @brief Desempilha um slot.
  *
  * @details **Algoritmo:** se a pilha está vazia, erro fatal e devolve 0;
  * senão decrementa `sp` e devolve o topo.
  *
  * @param[in,out] frame Frame.
- * @param[out]    tag   Etiqueta do slot (pode ser NULL).
  * @return Valor do slot.
  */
-Slot frame_pop(Frame *frame, uint8_t *tag);
+Slot frame_pop(Frame *frame);
 
 /**
  * @brief Empilha um `int` (cat. 1).
@@ -129,7 +126,7 @@ double frame_pop_double(Frame *frame);
 
 /**
  * @brief Empilha uma referência (ponteiro de 32 bits).
- * @details **Algoritmo:** grava o ponteiro no slot com etiqueta #TAG_REF.
+ * @details **Algoritmo:** grava o ponteiro no slot.
  * @param[in,out] frame Frame.
  * @param[in]     ref   Objeto ou NULL.
  */
@@ -138,8 +135,7 @@ void frame_push_ref(Frame *frame, const Object *ref);
 /**
  * @brief Desempilha uma referência.
  *
- * @details **Algoritmo:** desempilha um slot; se a etiqueta não for
- * #TAG_REF, erro fatal (o slot não guarda um ponteiro válido) e devolve NULL.
+ * @details **Algoritmo:** desempilha um slot e o converte em ponteiro.
  *
  * @param[in,out] frame Frame.
  * @return Objeto ou NULL.
@@ -149,28 +145,26 @@ Object *frame_pop_ref(Frame *frame);
 /**
  * @brief Lê uma variável local.
  *
- * @details **Algoritmo:** se `index >= max_locals`, erro fatal; senão
- * devolve valor e etiqueta.
+ * @details **Algoritmo:** se `index >= max_locals`, erro fatal e devolve 0;
+ * senão devolve o valor.
  *
  * @param[in,out] frame Frame.
  * @param[in]     index Índice da local.
- * @param[out]    tag   Etiqueta (pode ser NULL).
  * @return Valor da local.
  */
-Slot frame_load(Frame *frame, uint32_t index, uint8_t *tag);
+Slot frame_load(Frame *frame, uint32_t index);
 
 /**
  * @brief Escreve uma variável local.
  *
  * @details **Algoritmo:** se `index >= max_locals`, erro fatal; senão grava
- * valor e etiqueta.
+ * o valor.
  *
  * @param[in,out] frame Frame.
  * @param[in]     index Índice da local.
  * @param[in]     value Valor.
- * @param[in]     tag   Etiqueta (#SlotTag).
  */
-void frame_store(Frame *frame, uint32_t index, Slot value, SlotTag tag);
+void frame_store(Frame *frame, uint32_t index, Slot value);
 
 /**
  * @brief Lê um byte sem sinal do bytecode em `pc + offset`.

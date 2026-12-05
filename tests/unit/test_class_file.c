@@ -19,7 +19,10 @@
 
 /* ------------------------------------------------------------ auxiliares -- */
 
-/** @brief Monta uma classe com um método estático `m()V` cujo Code tem @p extra bytes a mais. */
+/**
+ * @brief Monta uma classe com um método estático `m()V` cujo Code tem @p extra bytes a
+ *        mais.
+ */
 static void build_class_with_code(ByteBuf *b, uint32_t code_length, int extra)
 {
     uint32_t i;
@@ -117,7 +120,10 @@ static void test_truncation_and_trailing(void)
     ASSERT_EQ_INT(CF_ERR_TRAILING_BYTES, bb_parse_status(&b));
 }
 
-/** @brief Erros no pool: tag desconhecida, Long na última posição, índice para a 2ª metade de Long, MUTF-8 inválido. */
+/**
+ * @brief Pool: tag desconhecida, Long na última posição e MUTF-8 inválido são erros; índice
+ *        para a 2ª metade de Long só é conferido na consulta.
+ */
 static void test_constant_pool_errors(void)
 {
     ByteBuf b;
@@ -142,7 +148,7 @@ static void test_constant_pool_errors(void)
     bb_u1(&b, 8); /* #8 String -> #7 (inutilizável) */
     bb_u2(&b, 7);
     bb_minimal_class_tail(&b);
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
+    ASSERT_EQ_INT(CF_OK, bb_parse_status(&b));
 
     bb_minimal_class_head(&b, 1);
     bb_u1(&b, 1); /* Utf8 com byte zero */

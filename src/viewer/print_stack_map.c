@@ -4,16 +4,7 @@
  */
 #include "viewer/printer_internal.h"
 
-/**
- * @brief Escreve um `verification_type_info` (ex.: `int`, `Object cp_info #5 <[[I>`).
- *
- * @details **Algoritmo:** `switch` sobre a tag; ITEM_Object mostra a classe
- * como referência ao pool e ITEM_Uninitialized o offset do `new`.
- *
- * @param[in] out  Fluxo de saída.
- * @param[in] cf   Classe.
- * @param[in] info Item a escrever.
- */
+/** @brief Escreve um `verification_type_info` (ex.: `int`, `Object cp_info #5 <[[I>`). */
 static void print_verification_type(FILE *out, const ClassFile *cf,
                                     const VerificationTypeInfo *info)
 {
@@ -30,16 +21,7 @@ static void print_verification_type(FILE *out, const ClassFile *cf,
     }
 }
 
-/**
- * @brief Escreve uma lista de `verification_type_info` entre colchetes.
- *
- * @details **Algoritmo:** escreve os itens separados por vírgula.
- *
- * @param[in] out   Fluxo de saída.
- * @param[in] cf    Classe.
- * @param[in] items Itens.
- * @param[in] count Quantidade de itens.
- */
+/** @brief Escreve uma lista de `verification_type_info` entre colchetes. */
 static void print_verification_list(FILE *out, const ClassFile *cf,
                                     const VerificationTypeInfo *items, uint16_t count)
 {
@@ -52,14 +34,7 @@ static void print_verification_list(FILE *out, const ClassFile *cf,
     fputs("]", out);
 }
 
-/**
- * @brief Retorna o nome da forma de um quadro do StackMapTable.
- *
- * @details **Algoritmo:** classifica `frame_type` nas faixas definidas pela especificação.
- *
- * @param[in] type `frame_type`.
- * @return Nome da forma (ex.: "same", "append").
- */
+/** @brief Retorna o nome da forma de um quadro do StackMapTable. */
 static const char *frame_type_name(uint8_t type)
 {
     if (type <= 63) return "same";

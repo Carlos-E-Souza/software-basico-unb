@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Lê um quadro (stack_map_frame) e o normaliza em StackMapFrame.">
+<g id="a_Node000001"><a xlink:title="Lê um quadro (stack_map_frame) e o normaliza em StackMapFrame; a forma vem da faixa de frame_type (12...">
 <polygon fill="#999999" stroke="#666666" points="136,-135.75 0,-135.75 0,-115 136,-115 136,-135.75"/>
 <text xml:space="preserve" text-anchor="middle" x="68" y="-122.25" font-family="Helvetica,sans-Serif" font-size="10.00">parse_stack_map_frame</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="attr__stack__map_8c_a1f793f1d27a696a7225264b88702b317.html#a1f793f1d27a696a7225264b88702b317" target="_top" xlink:title="Lê um vetor de verification_type_info.">
+<g id="a_Node000008"><a xlink:href="attr__stack__map_8c_a1f793f1d27a696a7225264b88702b317.html#a1f793f1d27a696a7225264b88702b317" target="_top" xlink:title="Lê um vetor de verification_type_info (gravado em out antes da leitura, para ser liberado mesmo com e...">
 <polygon fill="white" stroke="#666666" points="295.25,-173.75 172,-173.75 172,-153 295.25,-153 295.25,-173.75"/>
 <text xml:space="preserve" text-anchor="middle" x="233.62" y="-160.25" font-family="Helvetica,sans-Serif" font-size="10.00">parse_verification_list</text>
 </a>

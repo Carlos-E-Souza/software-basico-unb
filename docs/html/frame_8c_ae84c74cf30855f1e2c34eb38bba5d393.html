@@ -105,7 +105,7 @@ $(function(){initNavTree('frame_8c_ae84c74cf30855f1e2c34eb38bba5d393.html','',''
 </div><div class="memdoc">
 
 <p>Desempilha uma referência. </p>
-<p><b>Algoritmo:</b> desempilha um slot; se a etiqueta não for <a class="el" href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9eeaddd63c7f94be4ef40b21f8c8a6ded5cc">TAG_REF</a>, erro fatal (o slot não guarda um ponteiro válido) e devolve NULL.</p>
+<p><b>Algoritmo:</b> desempilha um slot e o converte em ponteiro.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
@@ -114,15 +114,15 @@ $(function(){initNavTree('frame_8c_ae84c74cf30855f1e2c34eb38bba5d393.html','',''
 </dl>
 <dl class="section return"><dt>Retorna</dt><dd>Objeto ou NULL. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="frame_8c_source.html#l00156">156</a> do arquivo <a class="el" href="frame_8c_source.html">frame.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="frame_8c_source.html#l00139">139</a> do arquivo <a class="el" href="frame_8c_source.html">frame.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00140">Vm::fatal</a>, <a class="el" href="frame_8c_source.html#l00064">frame_pop()</a>, <a class="el" href="runtime_8h_source.html#l00034">TAG_REF</a>, <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00034">vm_fatal()</a>.</p>
+<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00053">frame_pop()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__array_8c_source.html#l00228">op_aload()</a>, <a class="el" href="exec__array_8c_source.html#l00165">op_arraylength()</a>, <a class="el" href="exec__array_8c_source.html#l00268">op_astore()</a>, <a class="el" href="exec__object_8c_source.html#l00258">op_athrow()</a>, <a class="el" href="exec__object_8c_source.html#l00130">op_field()</a>, <a class="el" href="exec__branch_8c_source.html#l00075">op_if_acmp()</a>, <a class="el" href="exec__branch_8c_source.html#l00089">op_ifnull()</a>, <a class="el" href="exec__object_8c_source.html#l00279">op_monitor()</a>, <a class="el" href="exec__branch_8c_source.html#l00188">op_return()</a>, <a class="el" href="exec__object_8c_source.html#l00225">op_type_check()</a> e <a class="el" href="exec__object_8c_source.html#l00074">pop_field()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__array_8c_source.html#l00152">op_aload()</a>, <a class="el" href="exec__array_8c_source.html#l00116">op_arraylength()</a>, <a class="el" href="exec__array_8c_source.html#l00187">op_astore()</a>, <a class="el" href="exec__object_8c_source.html#l00147">op_athrow()</a>, <a class="el" href="exec__object_8c_source.html#l00065">op_field()</a>, <a class="el" href="exec__branch_8c_source.html#l00052">op_if_acmp()</a>, <a class="el" href="exec__branch_8c_source.html#l00062">op_ifnull()</a>, <a class="el" href="exec__object_8c_source.html#l00161">op_monitor()</a> e <a class="el" href="exec__object_8c_source.html#l00124">op_type_check()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="frame_8c_ae84c74cf30855f1e2c34eb38bba5d393_ae84c74cf30855f1e2c34eb38bba5d393_cgraph.svg" width="394" height="64"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="frame_8c_ae84c74cf30855f1e2c34eb38bba5d393_ae84c74cf30855f1e2c34eb38bba5d393_cgraph.svg" width="394" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>

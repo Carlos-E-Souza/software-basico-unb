@@ -126,23 +126,13 @@ $(function(){initNavTree('print__attributes_8c_ad00a00c9d371ed07c3b6747b8b6410ff
 </table>
 </div><div class="memdoc">
 
-<p>Escreve o conteúdo específico de um atributo Code. </p>
-<p><b>Algoritmo:</b> escreve <span class="tt">max_stack</span>, <span class="tt">max_locals</span> e <span class="tt">code_length</span>, o bytecode desmontado (<a class="el" href="disassembler_8c_ab64bb0619bdae0f748ae088401932496.html#ab64bb0619bdae0f748ae088401932496" title="Escreve o bytecode de um atributo Code, uma instrução por linha.">disassemble_code()</a>), a tabela de exceções (tipo <span class="tt">any</span> quando <span class="tt">catch_type</span> é 0, isto é, <span class="tt">finally</span>) e os atributos aninhados.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">out</td><td>Fluxo de saída. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">cf</td><td>Classe. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">code</td><td>Atributo Code. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">indent</td><td>Indentação. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Escreve um atributo Code: limites, bytecode desmontado, tabela de exceções (<span class="tt">any</span> quando <span class="tt">catch_type</span> é 0) e atributos aninhados. </p>
 
-<p class="definition">Definição na linha <a class="el" href="print__attributes_8c_source.html#l00028">28</a> do arquivo <a class="el" href="print__attributes_8c_source.html">print_attributes.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="print__attributes_8c_source.html#l00020">20</a> do arquivo <a class="el" href="print__attributes_8c_source.html">print_attributes.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="attribute__info_8h_source.html#l00051">CodeAttribute::attributes</a>, <a class="el" href="attribute__info_8h_source.html#l00050">CodeAttribute::attributes_count</a>, <a class="el" href="attribute__info_8h_source.html#l00039">ExceptionTableEntry::catch_type</a>, <a class="el" href="attribute__info_8h_source.html#l00046">CodeAttribute::code_length</a>, <a class="el" href="disassembler_8c_source.html#l00187">disassemble_code()</a>, <a class="el" href="attribute__info_8h_source.html#l00037">ExceptionTableEntry::end_pc</a>, <a class="el" href="attribute__info_8h_source.html#l00049">CodeAttribute::exception_table</a>, <a class="el" href="attribute__info_8h_source.html#l00048">CodeAttribute::exception_table_length</a>, <a class="el" href="attribute__info_8h_source.html#l00038">ExceptionTableEntry::handler_pc</a>, <a class="el" href="attribute__info_8h_source.html#l00045">CodeAttribute::max_locals</a>, <a class="el" href="attribute__info_8h_source.html#l00044">CodeAttribute::max_stack</a>, <a class="el" href="print__attributes_8c_source.html#l00225">print_attributes()</a>, <a class="el" href="print__constant__pool_8c_source.html#l00153">print_cp_ref()</a>, <a class="el" href="format_8c_source.html#l00071">print_indent()</a>, <a class="el" href="format_8c_source.html#l00157">print_number_line()</a> e <a class="el" href="attribute__info_8h_source.html#l00036">ExceptionTableEntry::start_pc</a>.</p>
+<p class="reference">Referencias <a class="el" href="attribute__info_8h_source.html#l00051">CodeAttribute::attributes</a>, <a class="el" href="attribute__info_8h_source.html#l00050">CodeAttribute::attributes_count</a>, <a class="el" href="attribute__info_8h_source.html#l00039">ExceptionTableEntry::catch_type</a>, <a class="el" href="attribute__info_8h_source.html#l00046">CodeAttribute::code_length</a>, <a class="el" href="disassembler_8c_source.html#l00138">disassemble_code()</a>, <a class="el" href="attribute__info_8h_source.html#l00037">ExceptionTableEntry::end_pc</a>, <a class="el" href="attribute__info_8h_source.html#l00049">CodeAttribute::exception_table</a>, <a class="el" href="attribute__info_8h_source.html#l00048">CodeAttribute::exception_table_length</a>, <a class="el" href="attribute__info_8h_source.html#l00038">ExceptionTableEntry::handler_pc</a>, <a class="el" href="attribute__info_8h_source.html#l00045">CodeAttribute::max_locals</a>, <a class="el" href="attribute__info_8h_source.html#l00044">CodeAttribute::max_stack</a>, <a class="el" href="print__attributes_8c_source.html#l00189">print_attributes()</a>, <a class="el" href="print__constant__pool_8c_source.html#l00145">print_cp_ref()</a>, <a class="el" href="format_8c_source.html#l00071">print_indent()</a>, <a class="el" href="format_8c_source.html#l00149">print_number_line()</a> e <a class="el" href="attribute__info_8h_source.html#l00036">ExceptionTableEntry::start_pc</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="print__attributes_8c_source.html#l00138">print_attribute_body()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="print__attributes_8c_source.html#l00102">print_attribute_body()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

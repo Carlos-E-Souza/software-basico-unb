@@ -6,14 +6,7 @@
 
 #include "classfile/attributes.h"
 
-/**
- * @brief Libera o conteúdo de um atributo Code.
- *
- * @details **Algoritmo:** libera o bytecode, a tabela de exceções, os
- * atributos aninhados (recursivamente) e a estrutura.
- *
- * @param[in] code Atributo Code (pode ser NULL).
- */
+/** @brief Libera o conteúdo de um atributo Code. */
 static void code_free(CodeAttribute *code)
 {
     if (code == NULL) {

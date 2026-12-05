@@ -37,8 +37,13 @@ ClassFile
 ### Garantias do leitor
 
 - Nenhuma leitura ultrapassa o buffer: arquivos truncados geram `CF_ERR_TRUNCATED`.
-- Todos os índices para o pool são validados (tipo e limites) antes do uso;
-  as funções `cp_get_*` retornam `NULL`/`false` para índices inválidos.
+- Os índices da estrutura principal (`this_class`, `super_class`,
+  interfaces, nomes e descritores de membros e atributos) são validados na
+  leitura; as referências entre entradas do pool são conferidas (tipo e
+  limites) na consulta: as funções `cp_get_*` retornam `NULL`/`false` para
+  índices inválidos e o exibidor escreve `invalido`.
+- O interpretador confia no bytecode gerado pelo `javac`: não há
+  verificador, e bytecode malformado tem comportamento indefinido.
 - Cada atributo deve consumir exatamente `attribute_length` bytes.
 - Versões aceitas: *major* 45 a 52 (Java 1.1 a Java 8).
 
@@ -61,13 +66,12 @@ Definidas em `include/vm/runtime.h`:
 | Estrutura | Conteúdo | Observações |
 |-----------|----------|-------------|
 | `Slot` | `uint32_t` | Unidade da pilha de operandos e das locais. `long`/`double` ocupam 2 slots (alto, baixo); uma referência ocupa 1 slot com o próprio ponteiro (`-m32`). |
-| `SlotTag` | `TAG_VALUE`, `TAG_REF`, `TAG_RETADDR` | Etiqueta de cada slot da pilha e das locais. Só slots `TAG_REF` são usados como ponteiro; `ret` exige `TAG_RETADDR`. É a verificação mínima que impede um bytecode inválido de transformar um inteiro em ponteiro. |
 | `Field` | nome, descritor, `Slot value[2]` | Campo de instância ou estático. Os modelos ficam na `RuntimeClass`; cada objeto copia os modelos da classe e das superclasses. |
 | `Object` | `kind`, classe, próximo da lista do heap, união | `OBJECT_INSTANCE` (vetor de `Field`), `OBJECT_ARRAY` (`Array`) ou `OBJECT_TEXT` (`Text`: `String`, `StringBuilder`, `StringBuffer`). |
 | `Array` | descritor (`[I`, `[[Ljava/lang/String;`...), tamanho, tamanho do elemento, dados | Elementos com o tamanho real do tipo (1, 2, 4 ou 8 bytes); multidimensional = array de referências. |
 | `Text` | `uint16_t *chars`, `length` | Texto UTF-16 sem `Array` interno. |
 | `RuntimeClass` | nome, `ClassFile` (NULL nas nativas), superclasse, modelos de campos, estáticos, estado do `<clinit>` | Lista ligada na `Vm`; busca linear por nome. |
-| `Frame` | classe, método, bytecode, `pc`/`next_pc`, locais, pilha, etiquetas, valor de retorno | Criado por `interpreter_call()`; uma chamada Java = uma chamada C. |
+| `Frame` | classe, método, bytecode, `pc`/`next_pc`, locais, pilha, valor de retorno | Criado por `interpreter_call()`; uma chamada Java = uma chamada C. |
 | `Vm` | *classpath*, saída, classes, heap, literais internados, exceção pendente, erro fatal, profundidade | Estado global monothread. |
 | `MethodRef` | classe dona, `MethodInfo` ou função nativa | Resultado da busca de método na hierarquia. |
 

@@ -5,8 +5,8 @@
  *
  * @details Cada array guarda os elementos com o tamanho real do tipo
  * (`byte`/`boolean` = 1 byte, `char`/`short` = 2, `int`/`float`/referência
- * = 4, `long`/`double` = 8). O acesso confere `null`, os limites e se a
- * instrução combina com o tipo do array.
+ * = 4, `long`/`double` = 8). O acesso confere `null` e os limites do
+ * índice.
  */
 #include <stdio.h>
 #include <string.h>
@@ -22,11 +22,8 @@
 static const char ACCESS_TYPES[] = "IJFDABCS";
 
 /**
- * @brief Lança `NegativeArraySizeException` se o tamanho for negativo.
- * @details **Algoritmo:** sem mensagem, como a JVM do Java 8.
- * @param[in,out] frame  Frame.
- * @param[in]     length Tamanho pedido.
- * @return `true` se o tamanho é válido.
+ * @brief Lança `NegativeArraySizeException` (sem mensagem, como o Java 8) se o tamanho for
+ *        negativo.
  */
 static bool check_length(Frame *frame, int32_t length)
 {
@@ -37,22 +34,13 @@ static bool check_length(Frame *frame, int32_t length)
     return false;
 }
 
-/**
- * @brief `newarray`: array de tipo primitivo.
- * @details **Algoritmo:** converte o código `atype` (4 a 11) no descritor
- * (`[Z`, `[C`, `[F`, `[D`, `[B`, `[S`, `[I`, `[J`) e cria o array.
- * @param[in,out] frame Frame.
- */
+/** @brief `newarray`: array de tipo primitivo. */
 static void op_newarray(Frame *frame)
 {
     static const char *const TYPES[] = {"[Z", "[C", "[F", "[D", "[B", "[S", "[I", "[J"};
     uint8_t atype = frame_u1(frame, 1);
     int32_t length = frame_pop_int(frame);
     const Object *array;
-    if (atype < 4 || atype > 11) {
-        vm_fatal(frame->vm, "newarray com tipo invalido %u", (unsigned)atype);
-        return;
-    }
     if (!check_length(frame, length)) {
         return;
     }
@@ -62,24 +50,14 @@ static void op_newarray(Frame *frame)
     }
 }
 
-/**
- * @brief `anewarray`: array de referências.
- * @details **Algoritmo:** o tipo é `[` + descritor do elemento (`[L<classe>;`
- * ou `[` + o descritor, se o elemento já for array).
- * @param[in,out] frame Frame.
- */
+/** @brief `anewarray`: array de referências. */
 static void op_anewarray(Frame *frame)
 {
     const char *name = cp_get_class_name(frame->class_ref->class_file, frame_u2(frame, 1));
     char type[ARRAY_TYPE_SIZE];
     int32_t length = frame_pop_int(frame);
     const Object *array;
-    int n;
-    if (name == NULL) {
-        vm_fatal(frame->vm, "anewarray com classe invalida");
-        return;
-    }
-    n = name[0] == '[' ? snprintf(type, sizeof type, "[%s", name)
+    int n = name[0] == '[' ? snprintf(type, sizeof type, "[%s", name)
                        : snprintf(type, sizeof type, "[L%s;", name);
     if (n < 0 || (size_t)n >= sizeof type) {
         vm_fatal(frame->vm, "tipo de array muito longo");
@@ -94,18 +72,7 @@ static void op_anewarray(Frame *frame)
     }
 }
 
-/**
- * @brief Cria recursivamente um array multidimensional (array de arrays).
- *
- * @details **Algoritmo:** cria o array externo com `lengths[0]`; se ainda
- * há dimensões, cria cada elemento com o tipo sem o primeiro `[`.
- *
- * @param[in,out] frame   Frame.
- * @param[in]     type    Descritor do array desta dimensão.
- * @param[in]     lengths Tamanhos das dimensões restantes.
- * @param[in]     dims    Quantidade de dimensões restantes (>= 1).
- * @return Array; NULL em caso de erro fatal.
- */
+/** @brief Cria recursivamente um array multidimensional (array de arrays). */
 static Object *new_multi(Frame *frame, const char *type, const int32_t *lengths, int dims)
 {
     Object *array = heap_new_array(frame->vm, type, lengths[0]);
@@ -123,15 +90,7 @@ static Object *new_multi(Frame *frame, const char *type, const int32_t *lengths,
     return array;
 }
 
-/**
- * @brief `multianewarray`: array com várias dimensões.
- *
- * @details **Algoritmo:** desempilha os tamanhos (o último está no topo);
- * qualquer negativo lança `NegativeArraySizeException`; o número de
- * dimensões não pode passar das do descritor.
- *
- * @param[in,out] frame Frame.
- */
+/** @brief `multianewarray`: array com várias dimensões. */
 static void op_multianewarray(Frame *frame)
 {
     const char *type = cp_get_class_name(frame->class_ref->class_file, frame_u2(frame, 1));
@@ -139,10 +98,6 @@ static void op_multianewarray(Frame *frame)
     int32_t lengths[255];
     const Object *array;
     int i;
-    if (type == NULL || dims == 0 || (int)strspn(type, "[") < dims) {
-        vm_fatal(frame->vm, "multianewarray invalido");
-        return;
-    }
     for (i = dims - 1; i >= 0; i--) {
         lengths[i] = frame_pop_int(frame);
     }
@@ -157,11 +112,7 @@ static void op_multianewarray(Frame *frame)
     }
 }
 
-/**
- * @brief `arraylength`: tamanho do array do topo.
- * @details **Algoritmo:** `null` → `NullPointerException`; não-array → erro fatal.
- * @param[in,out] frame Frame.
- */
+/** @brief `arraylength`: tamanho do array do topo. */
 static void op_arraylength(Frame *frame)
 {
     const Object *array = frame_pop_ref(frame);
@@ -170,41 +121,19 @@ static void op_arraylength(Frame *frame)
     }
     if (array == NULL) {
         vm_throw_new(frame->vm, "java/lang/NullPointerException", NULL);
-    } else if (array->kind != OBJECT_ARRAY) {
-        vm_fatal(frame->vm, "arraylength de objeto que nao e array");
     } else {
         frame_push_int(frame, array->as.array.length);
     }
 }
 
-/**
- * @brief Valida referência, tipo e índice de um acesso a array.
- *
- * @details **Algoritmo:** `null` → `NullPointerException`; tipo do array
- * diferente do da instrução → erro fatal (`A` aceita `L` e `[`, `B` aceita
- * `Z`); índice fora de `[0, length)` → `ArrayIndexOutOfBoundsException`
- * com o índice como mensagem.
- *
- * @param[in,out] frame Frame.
- * @param[in]     array Array desempilhado.
- * @param[in]     index Índice.
- * @param[in]     type  Tipo da instrução (`I`, `J`, `F`, `D`, `A`, `B`, `C`, `S`).
- * @return Endereço do elemento; NULL se houve exceção ou erro.
- */
-static uint8_t *element_address(Frame *frame, Object *array, int32_t index, char type)
+/** @brief Valida referência e índice de um acesso a array. */
+static uint8_t *element_address(Frame *frame, Object *array, int32_t index)
 {
-    char elem;
     if (frame->vm->fatal) {
         return NULL;
     }
     if (array == NULL) {
         vm_throw_new(frame->vm, "java/lang/NullPointerException", NULL);
-        return NULL;
-    }
-    elem = array->kind == OBJECT_ARRAY ? array->as.array.type[1] : '?';
-    if (!(elem == type || (type == 'A' && (elem == 'L' || elem == '[')) ||
-          (type == 'B' && elem == 'Z'))) {
-        vm_fatal(frame->vm, "instrucao de array incompativel com o tipo do array");
         return NULL;
     }
     if (index < 0 || index >= array->as.array.length) {
@@ -217,19 +146,14 @@ static uint8_t *element_address(Frame *frame, Object *array, int32_t index, char
 }
 
 /**
- * @brief `iaload`, `laload`, `faload`, `daload`, `aaload`, `baload`, `caload`, `saload`.
- *
- * @details **Algoritmo:** desempilha índice e array, valida (element_address())
- * e empilha o elemento: `byte`/`short` com extensão de sinal, `char` sem
- * sinal, `long`/`double` em 2 slots, referência com #TAG_REF.
- *
- * @param[in,out] frame Frame.
+ * @brief `iaload` ... `saload`: `byte`/`short` com extensão de sinal, `char` sem sinal,
+ *        `long`/`double` em 2 slots.
  */
 static void op_aload(Frame *frame)
 {
     char type = ACCESS_TYPES[frame_u1(frame, 0) - 0x2E];
     int32_t index = frame_pop_int(frame);
-    const uint8_t *p = element_address(frame, frame_pop_ref(frame), index, type);
+    const uint8_t *p = element_address(frame, frame_pop_ref(frame), index);
     uint16_t u16;
     uint32_t u32;
     uint64_t u64;
@@ -246,24 +170,19 @@ static void op_aload(Frame *frame)
     case 'J':
     case 'D':
         memcpy(&u64, p, 8);
-        frame_push(frame, (Slot)(u64 >> 32), TAG_VALUE);
-        frame_push(frame, (Slot)u64, TAG_VALUE);
+        frame_push(frame, (Slot)(u64 >> 32));
+        frame_push(frame, (Slot)u64);
         break;
     default:
         memcpy(&u32, p, 4);
-        frame_push(frame, u32, type == 'A' ? TAG_REF : TAG_VALUE);
+        frame_push(frame, u32);
         break;
     }
 }
 
 /**
- * @brief `iastore`, `lastore`, `fastore`, `dastore`, `aastore`, `bastore`, `castore`, `sastore`.
- *
- * @details **Algoritmo:** desempilha o valor (2 slots em `long`/`double`;
- * referência verificada em `aastore`), o índice e o array; valida e grava
- * o valor truncado para o tamanho do elemento.
- *
- * @param[in,out] frame Frame.
+ * @brief `iastore`, `lastore`, `fastore`, `dastore`, `aastore`, `bastore`, `castore`,
+ *        `sastore`.
  */
 static void op_astore(Frame *frame)
 {
@@ -274,15 +193,15 @@ static void op_astore(Frame *frame)
     uint16_t u16;
     uint32_t u32;
     if (type == 'J' || type == 'D') {
-        Slot low = frame_pop(frame, NULL);
-        value = ((uint64_t)frame_pop(frame, NULL) << 32) | low;
+        Slot low = frame_pop(frame);
+        value = ((uint64_t)frame_pop(frame) << 32) | low;
     } else if (type == 'A') {
         value = (uintptr_t)frame_pop_ref(frame);
     } else {
-        value = frame_pop(frame, NULL);
+        value = frame_pop(frame);
     }
     index = frame_pop_int(frame);
-    p = element_address(frame, frame_pop_ref(frame), index, type);
+    p = element_address(frame, frame_pop_ref(frame), index);
     if (p == NULL) {
         return;
     }

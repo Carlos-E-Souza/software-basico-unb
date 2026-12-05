@@ -126,29 +126,13 @@ $(function(){initNavTree('instruction_8c_a510fa60c0965273f392a65be19dadb37.html'
 </table>
 </div><div class="memdoc">
 
-<p>Calcula o tamanho de <span class="tt">tableswitch</span> ou <span class="tt">lookupswitch</span>. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Calcula o <em>padding</em> de 0 a 3 bytes após o opcode, para que os operandos comecem em posição múltipla de 4;</li>
-<li><span class="tt">tableswitch</span>: lê <span class="tt">low</span> e <span class="tt">high</span> (exige <span class="tt">low &lt;= high</span>); tamanho = 1 + padding + 12 + 4·(high − low + 1);</li>
-<li><span class="tt">lookupswitch</span>: lê <span class="tt">npairs</span> (exige <span class="tt">npairs &gt;= 0</span>); tamanho = 1 + padding + 8 + 8·npairs;</li>
-<li>Retorna 0 se os campos fixos ou a tabela ultrapassarem o código.</li>
-</ol>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">code</td><td>Bytecode. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">code_length</td><td>Tamanho do bytecode. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">pc</td><td>Posição do opcode. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">table</td><td><span class="tt">true</span> para tableswitch, <span class="tt">false</span> para lookupswitch. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd>Tamanho da instrução ou 0 se inválida. </dd></dl>
+<p>Calcula o tamanho de <span class="tt">tableswitch</span>/<span class="tt">lookupswitch</span> (operandos alinhados em múltiplo de 4; exige <span class="tt">low &lt;= high</span> e <span class="tt">npairs &gt;= 0</span>). </p>
 
-<p class="definition">Definição na linha <a class="el" href="instruction_8c_source.html#l00046">46</a> do arquivo <a class="el" href="instruction_8c_source.html">instruction.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="instruction_8c_source.html#l00031">31</a> do arquivo <a class="el" href="instruction_8c_source.html">instruction.c</a>.</p>
 
 <p class="reference">Referencias <a class="el" href="instruction_8c_source.html#l00020">bytecode_read_s4()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="instruction_8c_source.html#l00074">bytecode_instruction_length()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="instruction_8c_source.html#l00059">bytecode_instruction_length()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

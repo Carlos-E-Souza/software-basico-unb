@@ -126,20 +126,11 @@ $(function(){initNavTree('native__string_8c_ac3fc71439205497edc4d5fb044282738.ht
 </table>
 </div><div class="memdoc">
 
-<p><span class="tt">String.substring(I)</span> e <span class="tt">String.substring(II)</span>. </p>
-<p><b>Algoritmo:</b> valida como o Java 8 (<span class="tt">begin &lt; 0</span>, <span class="tt">end &gt; length</span>, <span class="tt">begin &gt; end</span> lançam <span class="tt">StringIndexOutOfBoundsException</span>) e copia a faixa. </p><dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">vm</td><td>Máquina virtual. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">descriptor</td><td>Descritor (com 1 ou 2 parâmetros). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">args</td><td><span class="tt">this</span>, início e, opcionalmente, fim. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">result</td><td>Nova <span class="tt">String</span>. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p><span class="tt">String.substring(I)</span> e <span class="tt">String.substring(II)</span>, com as exceções do Java 8. </p>
 
-<p class="definition">Definição na linha <a class="el" href="native__string_8c_source.html#l00176">176</a> do arquivo <a class="el" href="native__string_8c_source.html">native_string.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="native__string_8c_source.html#l00117">117</a> do arquivo <a class="el" href="native__string_8c_source.html">native_string.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00064">Text::chars</a>, <a class="el" href="heap_8c_source.html#l00145">heap_new_string()</a>, <a class="el" href="runtime_8h_source.html#l00065">Text::length</a>, <a class="el" href="native__text_8c_source.html#l00017">natives_text()</a>, <a class="el" href="frame_8c_source.html#l00080">slot_to_int()</a> e <a class="el" href="native__string_8c_source.html#l00038">throw_index()</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00054">Text::chars</a>, <a class="el" href="heap_8c_source.html#l00110">heap_new_string()</a>, <a class="el" href="runtime_8h_source.html#l00055">Text::length</a>, <a class="el" href="native__text_8c_source.html#l00017">natives_this_text()</a>, <a class="el" href="frame_8c_source.html#l00063">slot_to_int()</a> e <a class="el" href="native__string_8c_source.html#l00027">throw_index()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

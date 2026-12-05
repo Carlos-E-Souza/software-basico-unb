@@ -119,7 +119,7 @@ $(function(){initNavTree('attr__parsers_8h_af76a8d44e918c37a5269e1216a3ec368.htm
 </div><div class="memdoc">
 
 <p>Interpreta o atributo StackMapTable. </p>
-<p><b>Algoritmo:</b> lê <span class="tt">number_of_entries</span>, aloca os quadros e lê cada um com <a class="el" href="attr__stack__map_8c_ae73f980837b0f7025f1a0e4bcdec4659.html#ae73f980837b0f7025f1a0e4bcdec4659" title="Lê um quadro (stack_map_frame) e o normaliza em StackMapFrame.">parse_stack_map_frame()</a>.</p>
+<p><b>Algoritmo:</b> lê <span class="tt">number_of_entries</span>, aloca os quadros e lê cada um com <a class="el" href="attr__stack__map_8c_ae73f980837b0f7025f1a0e4bcdec4659.html#ae73f980837b0f7025f1a0e4bcdec4659" title="Lê um quadro (stack_map_frame) e o normaliza em StackMapFrame; a forma vem da faixa de frame_type (12...">parse_stack_map_frame()</a>.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">r</td><td>Sub-leitor do atributo. </td></tr>
@@ -131,11 +131,11 @@ $(function(){initNavTree('attr__parsers_8h_af76a8d44e918c37a5269e1216a3ec368.htm
 </dl>
 <dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8">CF_OK</a> ou código de erro. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="attr__stack__map_8c_source.html#l00156">156</a> do arquivo <a class="el" href="attr__stack__map_8c_source.html">attr_stack_map.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="attr__stack__map_8c_source.html#l00120">120</a> do arquivo <a class="el" href="attr__stack__map_8c_source.html">attr_stack_map.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="attributes_8c_source.html#l00039">attr_alloc_array()</a>, <a class="el" href="attributes_8c_source.html#l00020">attr_too_short()</a>, <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="cf__error_8h_source.html#l00018">CF_ERR_MEMORY</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="attribute__info_8h_source.html#l00163">AttributeInfo::entries</a>, <a class="el" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">AttributeInfo::info</a>, <a class="el" href="attribute__info_8h_source.html#l00162">AttributeInfo::number_of_entries</a>, <a class="el" href="attr__stack__map_8c_source.html#l00099">parse_stack_map_frame()</a> e <a class="el" href="structAttributeInfo.html#ae241e7a36c3e309df5fb44aeb87f7844">AttributeInfo::stack_map_table</a>.</p>
+<p class="reference">Referencias <a class="el" href="attributes_8c_source.html#l00039">attr_alloc_array()</a>, <a class="el" href="attributes_8c_source.html#l00020">attr_too_short()</a>, <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="cf__error_8h_source.html#l00018">CF_ERR_MEMORY</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="attribute__info_8h_source.html#l00163">AttributeInfo::entries</a>, <a class="el" href="structAttributeInfo.html#a4cc841f681750a56c1d34bba1fc58abd">AttributeInfo::info</a>, <a class="el" href="attribute__info_8h_source.html#l00162">AttributeInfo::number_of_entries</a>, <a class="el" href="attr__stack__map_8c_source.html#l00063">parse_stack_map_frame()</a> e <a class="el" href="structAttributeInfo.html#ae241e7a36c3e309df5fb44aeb87f7844">AttributeInfo::stack_map_table</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="attributes_8c_source.html#l00120">parse_attribute_body()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="attributes_8c_source.html#l00100">parse_attribute_body()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

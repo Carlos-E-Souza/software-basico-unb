@@ -119,7 +119,7 @@ $(function(){initNavTree('frame_8h_a6d7a5e904281e49bbf67332784f51c58.html','',''
 </div><div class="memdoc">
 
 <p>Cria o frame de um método com locais e pilha do atributo <span class="tt">Code</span>. </p>
-<p><b>Algoritmo:</b> aloca a estrutura, as locais (<span class="tt">max_locals</span>) e a pilha (<span class="tt">max_stack</span>), com as etiquetas zeradas (<a class="el" href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9eea986d7651e0468f5e15513fe6731d0f69">TAG_VALUE</a>), e posiciona o <span class="tt">pc</span> em 0.</p>
+<p><b>Algoritmo:</b> aloca a estrutura e um bloco único de slots zerados: as locais (<span class="tt">max_locals</span>) e, logo depois, a pilha (<span class="tt">max_stack</span>); o <span class="tt">pc</span> começa em 0.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">vm</td><td>Máquina virtual. </td></tr>
@@ -133,14 +133,9 @@ $(function(){initNavTree('frame_8h_a6d7a5e904281e49bbf67332784f51c58.html','',''
 
 <p class="definition">Definição na linha <a class="el" href="frame_8c_source.html#l00012">12</a> do arquivo <a class="el" href="frame_8c_source.html">frame.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00111">Frame::class_ref</a>, <a class="el" href="attribute__info_8h_source.html#l00047">CodeAttribute::code</a>, <a class="el" href="runtime_8h_source.html#l00114">Frame::code</a>, <a class="el" href="runtime_8h_source.html#l00113">Frame::code_attr</a>, <a class="el" href="attribute__info_8h_source.html#l00046">CodeAttribute::code_length</a>, <a class="el" href="runtime_8h_source.html#l00115">Frame::code_length</a>, <a class="el" href="frame_8c_source.html#l00040">frame_free()</a>, <a class="el" href="runtime_8h_source.html#l00119">Frame::local_tags</a>, <a class="el" href="runtime_8h_source.html#l00118">Frame::locals</a>, <a class="el" href="attribute__info_8h_source.html#l00045">CodeAttribute::max_locals</a>, <a class="el" href="runtime_8h_source.html#l00120">Frame::max_locals</a>, <a class="el" href="attribute__info_8h_source.html#l00044">CodeAttribute::max_stack</a>, <a class="el" href="runtime_8h_source.html#l00123">Frame::max_stack</a>, <a class="el" href="runtime_8h_source.html#l00112">Frame::method</a>, <a class="el" href="runtime_8h_source.html#l00121">Frame::stack</a>, <a class="el" href="runtime_8h_source.html#l00122">Frame::stack_tags</a> e <a class="el" href="runtime_8h_source.html#l00110">Frame::vm</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00101">Frame::class_ref</a>, <a class="el" href="runtime_8h_source.html#l00103">Frame::code_attr</a>, <a class="el" href="runtime_8h_source.html#l00106">Frame::locals</a>, <a class="el" href="attribute__info_8h_source.html#l00045">CodeAttribute::max_locals</a>, <a class="el" href="attribute__info_8h_source.html#l00044">CodeAttribute::max_stack</a>, <a class="el" href="runtime_8h_source.html#l00102">Frame::method</a>, <a class="el" href="runtime_8h_source.html#l00107">Frame::stack</a> e <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00160">interpreter_call()</a>.</p>
-<div class="dynheader">
-Este é o diagrama das funções utilizadas por essa função:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="frame_8h_a6d7a5e904281e49bbf67332784f51c58_a6d7a5e904281e49bbf67332784f51c58_cgraph.svg" width="260" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
+<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00115">interpreter_call()</a>.</p>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">

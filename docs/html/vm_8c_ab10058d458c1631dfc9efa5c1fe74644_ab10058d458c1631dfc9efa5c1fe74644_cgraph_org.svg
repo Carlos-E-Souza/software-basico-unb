@@ -56,7 +56,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="class__loader_8c_af08300a59e32588f82d21f46d1a5b872.html#af08300a59e32588f82d21f46d1a5b872" target="_top" xlink:title="Libera uma classe.">
+<g id="a_Node000003"><a xlink:href="class__loader_8c_af08300a59e32588f82d21f46d1a5b872.html#af08300a59e32588f82d21f46d1a5b872" target="_top" xlink:title="Libera uma classe (os nomes dos campos pertencem ao pool ou são literais e não são liberados).">
 <polygon fill="white" stroke="#666666" points="276.75,-59.75 211.25,-59.75 211.25,-39 276.75,-39 276.75,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="244" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">free_class</text>
 </a>

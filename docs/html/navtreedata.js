@@ -39,8 +39,8 @@ var NAVTREE =
       [ "Estruturas de Dados", "annotated.html", "annotated_dup" ],
       [ "Índice das Estruturas de Dados", "classes.html", null ],
       [ "Campos de Dados", "functions.html", [
-        [ "Todos", "functions.html", "functions_dup" ],
-        [ "Variáveis", "functions_vars.html", "functions_vars" ]
+        [ "Todos", "functions.html", null ],
+        [ "Variáveis", "functions_vars.html", null ]
       ] ]
     ] ],
     [ "Arquivos", "files.html", [
@@ -61,10 +61,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"cli_8h_ae6032b4b9390cdf8886f3b02ab488383.html#ae6032b4b9390cdf8886f3b02ab488383",
-"frame_8c_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4",
-"native__text_8c_a7b35ef708a050ed8c86350825cc7099a.html#a7b35ef708a050ed8c86350825cc7099a",
-"structCpInfo_a4c5df4f30cd4b7c6d47510ae2acf27ac.html#a4c5df4f30cd4b7c6d47510ae2acf27ac"
+"cli_8h_aaef5273466ab82020ce2c832dd55ea31.html#aaef5273466ab82020ce2c832dd55ea31a56ab61d1c518d0406c6c4a6d13f28bda",
+"frame_8c_adafb8064c4d6e4d21f6f59140ae1a41d.html#adafb8064c4d6e4d21f6f59140ae1a41d",
+"opcodes_8c_ab52b3afade2468c69be5cc9623c6c272.html#ab52b3afade2468c69be5cc9623c6c272",
+"structFrame_a8d27c42d04d34aa9e1514e2bf8c81899.html#a8d27c42d04d34aa9e1514e2bf8c81899"
 ];
 
 var SYNCONMSG = 'clique para desativar a sincronização do painel';

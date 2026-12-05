@@ -131,27 +131,13 @@ $(function(){initNavTree('number__format_8c_a48b32867793f2423d288603c03fb8c50.ht
 </table>
 </div><div class="memdoc">
 
-<p>Monta o texto final a partir de sinal, dígitos e expoente. </p>
-<p><b>Algoritmo:</b></p><ul>
-<li>se 10⁻³ ≤ |x| &lt; 10⁷ (expoente de −3 a 6): notação decimal; com expoente ≥ 0 os primeiros (expoente + 1) dígitos formam a parte inteira (completada com zeros); com expoente &lt; 0 escreve <span class="tt">0.</span> seguido de zeros e dígitos; a parte fracionária vazia vira <span class="tt">0</span>;</li>
-<li>caso contrário: <span class="tt">d.ddd</span> + <span class="tt">E</span> + expoente.</li>
-</ul>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">buffer</td><td>Destino. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">size</td><td>Tamanho do destino. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">negative</td><td>Se o valor é negativo. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">digits</td><td>Dígitos significativos. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">exponent</td><td>Expoente decimal do primeiro dígito. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Monta o texto final a partir de sinal, dígitos e expoente: notação decimal se 10⁻³ ≤ |x| &lt; 10⁷, senão <span class="tt">d.ddd</span> + <span class="tt">E</span> + expoente (como o Java). </p>
 
-<p class="definition">Definição na linha <a class="el" href="number__format_8c_source.html#l00079">79</a> do arquivo <a class="el" href="number__format_8c_source.html">number_format.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="number__format_8c_source.html#l00050">50</a> do arquivo <a class="el" href="number__format_8c_source.html">number_format.c</a>.</p>
 
 <p class="reference">Referencias <a class="el" href="number__format_8h_source.html#l00020">NUMBER_FORMAT_SIZE</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="number__format_8c_source.html#l00140">format_java()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="number__format_8c_source.html#l00100">format_java()</a>.</p>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">

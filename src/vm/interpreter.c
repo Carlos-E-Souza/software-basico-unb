@@ -10,40 +10,22 @@
 #include "vm/frame.h"
 #include "vm/interpreter.h"
 
-/** @brief Tabela de despacho indexada pelo opcode. */
+/** @brief Tabela de despacho indexada pelo opcode (montada por interpreter_init()). */
 static OpcodeHandler handlers[256];
-/** @brief Indica se a tabela já foi montada. */
-static bool handlers_ready = false;
 
-/**
- * @brief Instrução sem implementação: erro fatal com nome e *offset*.
- *
- * @details **Algoritmo:** consulta o mnemônico na tabela de opcodes e
- * chama vm_fatal().
- *
- * @param[in,out] frame Frame em execução.
- */
+/** @brief Instrução sem implementação: erro fatal com nome e *offset*. */
 static void op_unimplemented(Frame *frame)
 {
-    uint8_t opcode = frame->code[frame->pc];
+    uint8_t opcode = frame->code_attr->code[frame->pc];
     const char *mnemonic = opcode_info(opcode)->mnemonic;
     vm_fatal(frame->vm, "instrucao '%s' (0x%02X) nao suportada em pc=%lu",
              mnemonic != NULL ? mnemonic : "?", (unsigned)opcode,
              (unsigned long)frame->pc);
 }
 
-/**
- * @brief Monta a tabela de despacho na primeira utilização.
- *
- * @details **Algoritmo:** preenche as 256 posições com op_unimplemented()
- * e chama a função de registro de cada família (`exec_*_register`).
- */
-static void build_handlers(void)
+void interpreter_init(void)
 {
     int i;
-    if (handlers_ready) {
-        return;
-    }
     for (i = 0; i < 256; i++) {
         handlers[i] = op_unimplemented;
     }
@@ -55,12 +37,10 @@ static void build_handlers(void)
     exec_object_register(handlers);
     exec_invoke_register(handlers);
     exec_array_register(handlers);
-    handlers_ready = true;
 }
 
 OpcodeHandler interpreter_handler(uint8_t opcode)
 {
-    build_handlers();
     return handlers[opcode];
 }
 
@@ -70,17 +50,8 @@ bool interpreter_is_unimplemented(OpcodeHandler handler)
 }
 
 /**
- * @brief Procura, no método do frame, o tratador da exceção pendente.
- *
- * @details
- * **Algoritmo:** percorre a `exception_table` em ordem; a
- * primeira entrada cuja faixa `[start_pc, end_pc)` contém @p pc e cujo
- * `catch_type` é 0 (`finally`) ou uma superclasse da exceção é escolhida:
- * esvazia a pilha, empilha a exceção e desvia para `handler_pc`.
- *
- * @param[in,out] frame Frame.
- * @param[in]     pc    Offset da instrução que lançou a exceção.
- * @return `true` se encontrou um tratador.
+ * @brief Procura na `exception_table` a primeira entrada que cobre @p pc e aceita a exceção
+ *        pendente (`catch_type` 0 ou superclasse) e desvia para ela.
  */
 static bool handle_exception(Frame *frame, uint32_t pc)
 {
@@ -114,20 +85,11 @@ static bool handle_exception(Frame *frame, uint32_t pc)
 
 bool interpreter_step(Frame *frame)
 {
-    Vm *vm = frame->vm;
+    const Vm *vm = frame->vm;
     uint32_t pc = frame->pc;
-    uint32_t length = bytecode_instruction_length(frame->code, frame->code_length, pc);
-    build_handlers();
-    if (vm->max_steps != 0 && ++vm->steps > vm->max_steps) {
-        vm_fatal(vm, "limite de %lu instrucoes atingido", (unsigned long)vm->max_steps);
-        return false;
-    }
-    if (length == 0) {
-        vm_fatal(vm, "instrucao invalida ou fora do codigo em pc=%lu", (unsigned long)pc);
-        return false;
-    }
-    frame->next_pc = pc + length;
-    handlers[frame->code[pc]](frame);
+    const CodeAttribute *code = frame->code_attr;
+    frame->next_pc = pc + bytecode_instruction_length(code->code, code->code_length, pc);
+    handlers[code->code[pc]](frame);
     if (vm->fatal) {
         return false;
     }
@@ -138,14 +100,7 @@ bool interpreter_step(Frame *frame)
     return true;
 }
 
-/**
- * @brief Devolve o atributo `Code` de um método.
- *
- * @details **Algoritmo:** busca linear entre os atributos do método.
- *
- * @param[in] method Método.
- * @return Atributo `Code`; NULL se o método é abstrato ou nativo.
- */
+/** @brief Devolve o atributo `Code` de um método. */
 static const CodeAttribute *find_code(const MethodInfo *method)
 {
     uint16_t i;
@@ -158,8 +113,7 @@ static const CodeAttribute *find_code(const MethodInfo *method)
 }
 
 bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
-                      const Slot *args, const uint8_t *tags, uint16_t arg_count,
-                      Slot *result)
+                      const Slot *args, uint16_t arg_count, Slot *result)
 {
     const CodeAttribute *code;
     Frame *frame;
@@ -179,10 +133,6 @@ bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
         vm_throw_new(vm, "java/lang/StackOverflowError", NULL);
         return false;
     }
-    if (arg_count > code->max_locals) {
-        vm_fatal(vm, "argumentos demais para max_locals em '%s'", ref->owner->name);
-        return false;
-    }
     frame = frame_create(vm, ref->owner, ref->method, code);
     if (frame == NULL) {
         vm_fatal(vm, "memoria insuficiente para o frame");
@@ -190,18 +140,12 @@ bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
     }
     for (i = 0; i < arg_count; i++) {
         frame->locals[i] = args[i];
-        frame->local_tags[i] = tags[i];
     }
     vm->depth++;
     while (ok && !frame->returned) {
         ok = interpreter_step(frame);
     }
     vm->depth--;
-    if (ok && descriptor_is_ref(descriptor_return(descriptor)) &&
-        frame->result_tag != TAG_REF) {
-        vm_fatal(vm, "metodo de '%s' nao retornou uma referencia", ref->owner->name);
-        ok = false;
-    }
     if (ok) {
         result[0] = frame->result[0];
         result[1] = frame->result[1];
@@ -210,14 +154,12 @@ bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
     return ok;
 }
 
-bool interpreter_call_virtual(Vm *vm, Object *object, const char *name,
+bool interpreter_call_virtual(Vm *vm, const Object *object, const char *name,
                               const char *descriptor, Slot *result)
 {
-    RuntimeClass *start = object->kind == OBJECT_ARRAY ? class_load(vm, "java/lang/Object")
-                                                       : object->class_ref;
+    RuntimeClass *start = class_of_object(vm, object);
     MethodRef ref;
     Slot arg = (Slot)(uintptr_t)object;
-    uint8_t tag = TAG_REF;
     if (start == NULL) {
         return false;
     }
@@ -225,5 +167,5 @@ bool interpreter_call_virtual(Vm *vm, Object *object, const char *name,
         vm_fatal(vm, "metodo %s%s nao encontrado em '%s'", name, descriptor, start->name);
         return false;
     }
-    return interpreter_call(vm, &ref, descriptor, &arg, &tag, 1, result);
+    return interpreter_call(vm, &ref, descriptor, &arg, 1, result);
 }

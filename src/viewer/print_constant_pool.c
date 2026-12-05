@@ -11,16 +11,7 @@
 #include "common/number_format.h"
 #include "viewer/printer_internal.h"
 
-/**
- * @brief Escreve um texto Utf8 do pool a partir do seu índice.
- *
- * @details **Algoritmo:** obtém a entrada com cp_get_utf8() e a escreve com
- * print_mutf8(); índice inválido escreve "invalido".
- *
- * @param[in] out        Fluxo de saída.
- * @param[in] class_file Classe.
- * @param[in] index      Índice de um `CONSTANT_Utf8`.
- */
+/** @brief Escreve um texto Utf8 do pool a partir do seu índice. */
 static void print_utf8_at(FILE *out, const ClassFile *class_file, uint16_t index)
 {
     const char *text = cp_get_utf8(class_file, index);
@@ -31,16 +22,7 @@ static void print_utf8_at(FILE *out, const ClassFile *class_file, uint16_t index
     print_mutf8(out, text, class_file->constant_pool[index].info.utf8.length);
 }
 
-/**
- * @brief Escreve `nome : descritor` de um NameAndType.
- *
- * @details **Algoritmo:** escreve os dois Utf8 apontados pela entrada,
- * separados por " : ", como no jclasslib.
- *
- * @param[in] out        Fluxo de saída.
- * @param[in] class_file Classe.
- * @param[in] index      Índice de um NameAndType.
- */
+/** @brief Escreve `nome : descritor` de um NameAndType. */
 static void print_name_and_type(FILE *out, const ClassFile *class_file,
                                 uint16_t index)
 {
@@ -55,6 +37,16 @@ static void print_name_and_type(FILE *out, const ClassFile *class_file,
     print_utf8_at(out, class_file, nt->descriptor_index);
 }
 
+/** @brief Escreve o nome de uma entrada Class; outra tag escreve "invalido". */
+static void print_class_at(FILE *out, const ClassFile *class_file, uint16_t index)
+{
+    if (!cp_check(class_file, index, CONSTANT_Class)) {
+        fputs("invalido", out);
+        return;
+    }
+    print_utf8_at(out, class_file, class_file->constant_pool[index].info.class_name_index);
+}
+
 /** @brief Nomes de `reference_kind` de MethodHandle, indexados de 1 a 9. */
 static const char *const REFERENCE_KINDS[] = {
     "?", "REF_getField", "REF_getStatic", "REF_putField", "REF_putStatic",
@@ -62,14 +54,7 @@ static const char *const REFERENCE_KINDS[] = {
     "REF_newInvokeSpecial", "REF_invokeInterface"
 };
 
-/**
- * @brief Retorna o nome de um `reference_kind` de MethodHandle (ex.: "REF_invokeStatic").
- *
- * @details **Algoritmo:** tabela indexada de 1 a 9.
- *
- * @param[in] kind Valor de `reference_kind`.
- * @return Nome do tipo, ou "?" se @p kind estiver fora de 1–9.
- */
+/** @brief Retorna o nome de um `reference_kind` de MethodHandle (ex.: "REF_invokeStatic"). */
 static const char *method_handle_kind_name(uint8_t kind)
 {
     return REFERENCE_KINDS[(kind >= 1 && kind <= 9) ? kind : 0];
@@ -124,7 +109,7 @@ void print_constant(FILE *out, const ClassFile *class_file, uint16_t index)
     case CONSTANT_Fieldref:
     case CONSTANT_Methodref:
     case CONSTANT_InterfaceMethodref:
-        print_constant(out, class_file, e->info.ref.class_index);
+        print_class_at(out, class_file, e->info.ref.class_index);
         fputc('.', out);
         print_name_and_type(out, class_file, e->info.ref.name_and_type_index);
         break;
@@ -133,8 +118,15 @@ void print_constant(FILE *out, const ClassFile *class_file, uint16_t index)
         break;
     case CONSTANT_MethodHandle: {
         uint8_t kind = e->info.method_handle.reference_kind;
+        uint16_t ref = e->info.method_handle.reference_index;
+        ConstantTag ref_tag = cp_tag(class_file, ref);
         fprintf(out, "%s ", method_handle_kind_name(kind));
-        print_constant(out, class_file, e->info.method_handle.reference_index);
+        if (ref_tag == CONSTANT_Fieldref || ref_tag == CONSTANT_Methodref ||
+            ref_tag == CONSTANT_InterfaceMethodref) {
+            print_constant(out, class_file, ref); /* não volta a recursar */
+        } else {
+            fputs("invalido", out);
+        }
         break;
     }
     case CONSTANT_MethodType:
@@ -160,22 +152,7 @@ void print_cp_ref(FILE *out, const ClassFile *class_file, uint16_t index)
     }
 }
 
-/**
- * @brief Escreve os campos internos de uma entrada do pool.
- *
- * @details
- * **Algoritmo**, conforme a tag (rótulos do jclasslib):
- * - Utf8: tamanho em bytes, tamanho em caracteres (UTF-16) e o texto;
- * - Integer/Float: os 4 bytes em hexadecimal e o valor;
- * - Long/Double: `high_bytes`, `low_bytes` e o valor;
- * - entradas com referências: cada índice como `cp_info #n <constante>`;
- * - MethodHandle: o `reference_kind` com seu nome e a referência;
- * - InvokeDynamic: o índice no BootstrapMethods e o NameAndType.
- *
- * @param[in] out Fluxo de saída.
- * @param[in] cf  Classe.
- * @param[in] i   Índice da entrada.
- */
+/** @brief Escreve os campos internos de uma entrada do pool. */
 static void print_constant_details(FILE *out, const ClassFile *cf, uint16_t i)
 {
     const CpInfo *e = &cf->constant_pool[i];

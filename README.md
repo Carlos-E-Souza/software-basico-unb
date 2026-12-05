@@ -66,7 +66,7 @@ sudo apt install -y clang llvm libclang-rt-dev
 # Documentação
 sudo apt install -y doxygen graphviz
 
-# Análise estática e pacote de entrega
+# Análise estática
 sudo apt install -y cppcheck python3
 
 # Java 8 (para gerar os .class de teste)
@@ -106,15 +106,10 @@ javac -version   # deve mostrar 1.8.x
 | `make test-integration` | Roda os programas de `tests/java` na nossa JVM (Java 2, 6 e 8) e compara com a saída do `java` real |
 | `make test-viewer` | Compara o conteúdo exibido (pool de constantes, bytecode e valores das constantes nos argumentos) com o `javap` em todos os fixtures |
 | `make check` | `test` + `test-viewer` + `test-integration` |
-| `make fuzz` | Compila e executa os alvos do libFuzzer com Clang (`FUZZ_TIME=60` segundos por alvo) |
-| `make fuzz-checkpoint` | Sessão de fuzzing dos checkpoints: 10 minutos por alvo (`FUZZ_CHECKPOINT_TIME=600`) |
-| `make fuzz-smoke` | Confirma que o libFuzzer funciona (precisa encontrar um bug proposital) |
+| `make fuzz` | Compila e executa o alvo do libFuzzer (`fuzz_reader`, leitor + exibidor) com Clang (`FUZZ_TIME=60` segundos); sessão longa: `make fuzz FUZZ_TIME=600` |
 | `make docs` | Gera a documentação Doxygen em `docs/html/index.html` |
 | `make windows` | Gera `build/jvm.exe` (32 bits) para Windows (MinGW-w64 `i686`) |
-| `make test-windows` | Testes unitários (`unit_tests.exe`) e de integração (`jvm.exe`) executados no Windows a partir do WSL |
 | `make cppcheck` | Análise estática com o cppcheck em 32 bits; falha com qualquer aviso |
-| `make dist` | Gera o pacote de entrega `build/entrega.zip` (ver abaixo) |
-| `make check-env` | Verifica se todas as ferramentas estão instaladas e as versões de bytecode geradas |
 | `make clean` | Remove os artefatos de build (`build/`) e a documentação gerada (`docs/html/`) |
 
 ### Gerando `.class` de teste
@@ -142,11 +137,7 @@ tests/run_tests.sh strings                # roda só os testes cujo caminho cont
 JVM_CMD="java" tests/run_tests.sh         # valida os próprios testes contra o java real
 ```
 
-No Windows, depois de compilar os testes no Linux/WSL (`tests/run_tests.sh --compile-only`):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Jvm build\jvm.exe
-```
+Os testes rodam no Linux/WSL (`make check`). No Windows, roda-se o `jvm.exe` direto, como nos exemplos `.\jvm.exe -i ...` abaixo.
 
 ---
 
@@ -169,7 +160,7 @@ jvm --help
 
 A classe pode ser informada pelo nome (`Exemplo`, ou `pacote.Exemplo`, procurada em `<classpath>/pacote/Exemplo.class`) ou pelo caminho do arquivo (`out/java8/Exemplo.class`).
 
-Códigos de saída: `0` sucesso, `1` argumentos inválidos, `3` erro ao ler o `.class` (ou classe não encontrada) ou ao gravar a saída, `4` exceção não capturada (a mensagem `Exception in thread "main" ...` vai para `stderr`), `5` erro fatal do interpretador (instrução sem suporte, como `invokedynamic`, ou bytecode inválido).
+Códigos de saída: `0` sucesso, `1` argumentos inválidos, `3` erro ao ler o `.class` (ou classe não encontrada) ou ao gravar a saída, `4` exceção não capturada (a mensagem `Exception in thread "main" ...` vai para `stderr`), `5` erro fatal do interpretador (instrução sem suporte, como `invokedynamic`; método ou campo não encontrado; falta de memória). O interpretador confia no bytecode gerado pelo `javac`: não há verificador.
 
 ### Exemplos
 
@@ -193,22 +184,9 @@ No Windows, no PowerShell (que exige `.\` para executar programas da pasta atual
 
 No `cmd` (Prompt de Comando), o `.\` é opcional: `jvm.exe -v -cp out\java8 Exemplo`.
 
-### Pacote de entrega (Windows)
+### Windows
 
-`make dist` gera `build/entrega.zip` com o `jvm.exe` (32 bits), as fontes, o `Makefile`, a documentação HTML (`docs/html/index.html`), os relatórios (`plans/relatorios/`) e os programas de teste já compilados em `exemplos/<versão>/<tema>/<Nome>/`. No Windows não é preciso instalar nada: extraia o `.zip`, abra o PowerShell na pasta extraída e rode:
-
-```powershell
-# Exibir a estrutura de uma classe
-.\jvm.exe -v -cp exemplos\java8\print\PrintAll PrintAll
-
-# Executar programas de teste (Java 2, 6 e 8)
-.\jvm.exe -i -cp exemplos\java2\inheritance\Animals Animals
-.\jvm.exe -i -cp exemplos\java6\strings\StringOps StringOps
-.\jvm.exe -i -cp exemplos\java8\exceptions\TryCatch TryCatch
-
-# Rodar toda a bateria e comparar com as saídas esperadas do java real
-powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Jvm .\jvm.exe -ClassesDir exemplos
-```
+`make windows` gera `build/jvm.exe` (32 bits, sem dependências). No Windows não é preciso instalar nada: copie o `jvm.exe` e os `.class` (gerados no Linux/WSL) e rode-o como nos exemplos acima.
 
 Para ver acentos corretamente no `cmd`, use `chcp 65001` (o `jvm.exe` já configura o console para UTF-8).
 

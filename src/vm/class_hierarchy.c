@@ -13,19 +13,10 @@
 
 /** @brief Tamanho máximo do nome de uma classe extraído de um descritor. */
 #define TYPE_NAME_SIZE 512
-/** @brief Profundidade máxima de interfaces herdadas (protege contra ciclos). */
+/** @brief Profundidade máxima da busca recursiva pelas interfaces herdadas. */
 #define MAX_INTERFACE_DEPTH 32
 
-/**
- * @brief Procura um método declarado em um `.class` (sem subir a hierarquia).
- *
- * @details **Algoritmo:** compara nome e descritor de cada método.
- *
- * @param[in] cf         Classe lida.
- * @param[in] name       Nome.
- * @param[in] descriptor Descritor.
- * @return Método ou NULL.
- */
+/** @brief Procura um método declarado em um `.class` (sem subir a hierarquia). */
 static const MethodInfo *find_declared_method(const ClassFile *cf, const char *name,
                                               const char *descriptor)
 {
@@ -54,11 +45,10 @@ bool class_initialize(Vm *vm, RuntimeClass *class_ref)
     if (class_ref->class_file != NULL) {
         ref.owner = class_ref;
         ref.native = NULL;
-        ref.is_static = true;
         ref.method = find_declared_method(class_ref->class_file, "<clinit>", "()V");
         if (ref.method != NULL) {
             Slot result[2];
-            if (!interpreter_call(vm, &ref, "()V", NULL, NULL, 0, result)) {
+            if (!interpreter_call(vm, &ref, "()V", NULL, 0, result)) {
                 return false;
             }
         }
@@ -75,13 +65,10 @@ bool class_find_method(RuntimeClass *class_ref, const char *name,
         out->owner = c;
         out->method = NULL;
         out->native = NULL;
-        out->is_static = false;
         if (c->class_file != NULL) {
             out->method = find_declared_method(c->class_file, name, descriptor);
-            out->is_static = out->method != NULL &&
-                             (out->method->access_flags & ACC_STATIC) != 0;
         } else {
-            out->native = natives_find(c->name, name, descriptor, &out->is_static);
+            out->native = natives_find(c->name, name, descriptor);
         }
         if (out->method != NULL || out->native != NULL) {
             return true;
@@ -106,22 +93,15 @@ const Field *class_find_field(const RuntimeClass *class_ref, const char *name,
     return NULL;
 }
 
+/** @brief Critério de busca na hierarquia: `true` se a classe @p c serve. */
+typedef bool (*ClassMatch)(const RuntimeClass *c, const void *context);
+
 /**
- * @brief Implementação de class_find_static() com limite de profundidade.
- *
- * @details **Algoritmo:** igual ao de class_find_static(); a recursão
- * pelas interfaces para em #MAX_INTERFACE_DEPTH níveis.
- *
- * @param[in,out] vm         Máquina virtual.
- * @param[in]     class_ref  Classe inicial.
- * @param[in]     name       Nome do campo.
- * @param[in]     descriptor Descritor.
- * @param[out]    owner      Classe que declara o campo.
- * @param[in]     depth      Nível atual da recursão.
- * @return Campo; NULL se não existe.
+ * @brief Procura a primeira classe que satisfaz @p match subindo pelas superclasses e,
+ *        em cada uma, pelas interfaces (recursão limitada a #MAX_INTERFACE_DEPTH níveis).
  */
-static Field *find_static(Vm *vm, RuntimeClass *class_ref, const char *name,
-                          const char *descriptor, RuntimeClass **owner, int depth)
+static RuntimeClass *search_hierarchy(Vm *vm, RuntimeClass *class_ref, ClassMatch match,
+                                      const void *context, int depth)
 {
     RuntimeClass *c;
     uint16_t i;
@@ -130,88 +110,74 @@ static Field *find_static(Vm *vm, RuntimeClass *class_ref, const char *name,
     }
     for (c = class_ref; c != NULL; c = c->super_class) {
         const ClassFile *cf = c->class_file;
-        for (i = 0; i < c->static_count; i++) {
-            if (strcmp(c->statics[i].name, name) == 0 &&
-                strcmp(c->statics[i].descriptor, descriptor) == 0) {
-                *owner = c;
-                return &c->statics[i];
-            }
+        if (match(c, context)) {
+            return c;
         }
         for (i = 0; cf != NULL && i < cf->interfaces_count; i++) {
             const char *iface_name = cp_get_class_name(cf, cf->interfaces[i]);
             RuntimeClass *iface = iface_name != NULL ? class_load(vm, iface_name) : NULL;
-            Field *field = iface != NULL
-                               ? find_static(vm, iface, name, descriptor, owner, depth + 1)
-                               : NULL;
-            if (field != NULL) {
-                return field;
+            RuntimeClass *found = iface != NULL
+                                      ? search_hierarchy(vm, iface, match, context, depth + 1)
+                                      : NULL;
+            if (found != NULL) {
+                return found;
             }
         }
     }
     return NULL;
 }
 
+/** @brief Nome e descritor de um campo procurado. */
+typedef struct FieldKey {
+    const char *name;       /**< Nome do campo. */
+    const char *descriptor; /**< Descritor do campo. */
+} FieldKey;
+
+/** @brief Campo estático declarado em @p c com o nome e o descritor de @p key (ou NULL). */
+static Field *declared_static(const RuntimeClass *c, const FieldKey *key)
+{
+    uint16_t i;
+    for (i = 0; i < c->static_count; i++) {
+        if (strcmp(c->statics[i].name, key->name) == 0 &&
+            strcmp(c->statics[i].descriptor, key->descriptor) == 0) {
+            return &c->statics[i];
+        }
+    }
+    return NULL;
+}
+
+/** @brief Critério: a classe declara o campo estático de @p context (#FieldKey). */
+static bool has_static(const RuntimeClass *c, const void *context)
+{
+    return declared_static(c, context) != NULL;
+}
+
+/** @brief Critério: a classe tem o nome @p context. */
+static bool has_name(const RuntimeClass *c, const void *context)
+{
+    return strcmp(c->name, context) == 0;
+}
+
 Field *class_find_static(Vm *vm, RuntimeClass *class_ref, const char *name,
                          const char *descriptor, RuntimeClass **owner)
 {
-    return find_static(vm, class_ref, name, descriptor, owner, 0);
-}
-
-/**
- * @brief Implementação de class_is_assignable() com limite de profundidade.
- *
- * @details **Algoritmo:** igual ao de class_is_assignable(); a recursão
- * pelas interfaces para em #MAX_INTERFACE_DEPTH níveis, o que protege
- * contra interfaces circulares em arquivos `.class` corrompidos.
- *
- * @param[in,out] vm        Máquina virtual.
- * @param[in]     class_ref Classe.
- * @param[in]     target    Nome interno do alvo.
- * @param[in]     depth     Nível atual da recursão.
- * @return `true` se a atribuição é válida.
- */
-static bool assignable(Vm *vm, const RuntimeClass *class_ref, const char *target, int depth)
-{
-    const RuntimeClass *c;
-    uint16_t i;
-    if (depth > MAX_INTERFACE_DEPTH) {
-        return false;
-    }
-    for (c = class_ref; c != NULL; c = c->super_class) {
-        const ClassFile *cf = c->class_file;
-        if (strcmp(c->name, target) == 0) {
-            return true;
-        }
-        for (i = 0; cf != NULL && i < cf->interfaces_count; i++) {
-            const char *iface_name = cp_get_class_name(cf, cf->interfaces[i]);
-            const RuntimeClass *iface = iface_name != NULL ? class_load(vm, iface_name) : NULL;
-            if (iface != NULL && assignable(vm, iface, target, depth + 1)) {
-                return true;
-            }
-        }
-    }
-    return false;
+    FieldKey key;
+    key.name = name;
+    key.descriptor = descriptor;
+    *owner = search_hierarchy(vm, class_ref, has_static, &key, 0);
+    return *owner != NULL ? declared_static(*owner, &key) : NULL;
 }
 
 bool class_is_assignable(Vm *vm, const RuntimeClass *class_ref, const char *target)
 {
-    return assignable(vm, class_ref, target, 0);
+    /* A busca não altera a classe; o cast só adapta ao tipo de retorno comum. */
+    return search_hierarchy(vm, (RuntimeClass *)class_ref, has_name, target, 0) != NULL;
 }
 
 /**
- * @brief Indica se um tipo de elemento/array é atribuível a outro.
- *
- * @details
- * **Algoritmo:** (tipos no formato de descritor)
- * 1. Destino `Ljava/lang/Object;`: qualquer referência é atribuível;
- * 2. Ambos arrays: compara os elementos recursivamente;
- * 3. Ambos classes: carrega a origem e usa class_is_assignable();
- * 4. Demais (primitivos): só se forem iguais.
- *
- * @param[in,out] vm     Máquina virtual.
- * @param[in]     source Tipo de origem.
- * @param[in]     target Tipo de destino.
- * @return `true` se a atribuição é válida.
+ * @brief Indica se um tipo (descritor) é atribuível a outro: qualquer referência vai para
+ *        `Ljava/lang/Object;`, arrays comparam os elementos, classes usam
+ *        class_is_assignable() e primitivos só se forem iguais.
  */
 static bool type_is_assignable(Vm *vm, const char *source, const char *target)
 {
@@ -268,4 +234,9 @@ bool object_is_instance(Vm *vm, const Object *object, const char *target)
 const char *object_type_name(const Object *object)
 {
     return object->kind == OBJECT_ARRAY ? object->as.array.type : object->class_ref->name;
+}
+
+RuntimeClass *class_of_object(Vm *vm, const Object *object)
+{
+    return object->kind == OBJECT_ARRAY ? class_load(vm, "java/lang/Object") : object->class_ref;
 }

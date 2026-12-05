@@ -14,16 +14,8 @@
 #define RAW_DUMP_LIMIT 256
 
 /**
- * @brief Escreve o conteúdo específico de um atributo Code.
- *
- * @details **Algoritmo:** escreve `max_stack`, `max_locals` e `code_length`,
- * o bytecode desmontado (disassemble_code()), a tabela de exceções (tipo
- * `any` quando `catch_type` é 0, isto é, `finally`) e os atributos aninhados.
- *
- * @param[in] out    Fluxo de saída.
- * @param[in] cf     Classe.
- * @param[in] code   Atributo Code.
- * @param[in] indent Indentação.
+ * @brief Escreve um atributo Code: limites, bytecode desmontado, tabela de exceções (`any`
+ *        quando `catch_type` é 0) e atributos aninhados.
  */
 static void print_code(FILE *out, const ClassFile *cf, const CodeAttribute *code,
                        int indent)
@@ -58,13 +50,8 @@ static void print_code(FILE *out, const ClassFile *cf, const CodeAttribute *code
 }
 
 /**
- * @brief Escreve os bytes brutos de um atributo desconhecido em hexadecimal.
- *
- * @details **Algoritmo:** 16 bytes por linha, até #RAW_DUMP_LIMIT bytes.
- *
- * @param[in] out    Fluxo de saída.
- * @param[in] attr   Atributo desconhecido.
- * @param[in] indent Indentação.
+ * @brief Escreve os bytes brutos de um atributo desconhecido em hexadecimal (16 por linha,
+ *        até #RAW_DUMP_LIMIT bytes).
  */
 static void print_raw(FILE *out, const AttributeInfo *attr, int indent)
 {
@@ -91,18 +78,7 @@ static void print_raw(FILE *out, const AttributeInfo *attr, int indent)
     }
 }
 
-/**
- * @brief Escreve as tabelas LocalVariableTable e LocalVariableTypeTable.
- *
- * @details **Algoritmo:** cabeçalho com as colunas do jclasslib e, para cada
- * entrada, `start_pc`, `length`, `index` e as referências ao pool do nome e
- * do descritor (ou assinatura genérica).
- *
- * @param[in] out    Fluxo de saída.
- * @param[in] cf     Classe.
- * @param[in] attr   Atributo.
- * @param[in] indent Indentação.
- */
+/** @brief Escreve as tabelas LocalVariableTable e LocalVariableTypeTable. */
 static void print_local_variables(FILE *out, const ClassFile *cf,
                                   const AttributeInfo *attr, int indent)
 {
@@ -122,19 +98,7 @@ static void print_local_variables(FILE *out, const ClassFile *cf,
     }
 }
 
-/**
- * @brief Escreve o conteúdo específico de um atributo conforme seu tipo.
- *
- * @details **Algoritmo:** `switch` sobre @c kind; cada tipo tem os campos e
- * rótulos usados pelo jclasslib (tabelas para LineNumberTable,
- * LocalVariableTable e Exceptions; referências ao pool para ConstantValue,
- * SourceFile, Signature etc.; bytecode para Code).
- *
- * @param[in] out    Fluxo de saída.
- * @param[in] cf     Classe.
- * @param[in] attr   Atributo.
- * @param[in] indent Indentação do conteúdo.
- */
+/** @brief Escreve o conteúdo específico de um atributo conforme seu tipo. */
 static void print_attribute_body(FILE *out, const ClassFile *cf,
                                  const AttributeInfo *attr, int indent)
 {

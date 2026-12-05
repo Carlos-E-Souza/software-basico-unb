@@ -132,23 +132,12 @@ $(function(){initNavTree('number__format_8c_ab9bfc7e9bb36b0415fa37816d7385e89.ht
 </div><div class="memdoc">
 
 <p>Implementação comum de <a class="el" href="number__format_8c_a13644036ec687b62c37cb4c6cf45ddbc.html#a13644036ec687b62c37cb4c6cf45ddbc" title="Formata um double como Double.toString do Java.">java_format_double()</a> e <a class="el" href="number__format_8c_a26bdcca0f350ef3c441a56280d497301.html#a26bdcca0f350ef3c441a56280d497301" title="Formata um float como Float.toString do Java.">java_format_float()</a>. </p>
-<p><b>Algoritmo:</b> trata os casos especiais e combina <a class="el" href="number__format_8c_a573bad568f7582f6b00e95844563768b.html#a573bad568f7582f6b00e95844563768b" title="Obtém os dígitos significativos mínimos e o expoente decimal de um valor finito e não nulo.">shortest_digits()</a> com <a class="el" href="number__format_8c_a48b32867793f2423d288603c03fb8c50.html#a48b32867793f2423d288603c03fb8c50" title="Monta o texto final a partir de sinal, dígitos e expoente.">build_text()</a>.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">buffer</td><td>Destino. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">size</td><td>Tamanho do destino. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">value</td><td>Valor (float promovido a double sem perda). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">max_digits</td><td>9 para float, 17 para double. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">is_float</td><td>Se a comparação é em precisão simples. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definição na linha <a class="el" href="number__format_8c_source.html#l00140">140</a> do arquivo <a class="el" href="number__format_8c_source.html">number_format.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="number__format_8c_source.html#l00100">100</a> do arquivo <a class="el" href="number__format_8c_source.html">number_format.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="number__format_8c_source.html#l00079">build_text()</a> e <a class="el" href="number__format_8c_source.html#l00033">shortest_digits()</a>.</p>
+<p class="reference">Referencias <a class="el" href="number__format_8c_source.html#l00050">build_text()</a> e <a class="el" href="number__format_8c_source.html#l00017">shortest_digits()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="number__format_8c_source.html#l00157">java_format_double()</a> e <a class="el" href="number__format_8c_source.html#l00162">java_format_float()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="number__format_8c_source.html#l00117">java_format_double()</a> e <a class="el" href="number__format_8c_source.html#l00122">java_format_float()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

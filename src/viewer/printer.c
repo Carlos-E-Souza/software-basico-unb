@@ -19,16 +19,7 @@
 #include "viewer/printer_internal.h"
 #include "viewer/viewer.h"
 
-/**
- * @brief Escreve a seção General Information.
- *
- * @details **Algoritmo:** escreve cada campo de tamanho fixo da estrutura
- * #ClassFile, com o nome da versão do Java, as flags decodificadas e as
- * referências ao pool de `this_class` e `super_class`.
- *
- * @param[in] out Fluxo de saída.
- * @param[in] cf  Classe.
- */
+/** @brief Escreve a seção General Information. */
 static void print_general_info(FILE *out, const ClassFile *cf)
 {
     print_section(out, "General Information", -1);
@@ -48,15 +39,7 @@ static void print_general_info(FILE *out, const ClassFile *cf)
     print_number_line(out, 2, "Attributes count", cf->attributes_count);
 }
 
-/**
- * @brief Escreve a seção Interfaces.
- *
- * @details **Algoritmo:** escreve cada índice do vetor `interfaces` como
- * referência ao pool.
- *
- * @param[in] out Fluxo de saída.
- * @param[in] cf  Classe.
- */
+/** @brief Escreve a seção Interfaces. */
 static void print_interfaces(FILE *out, const ClassFile *cf)
 {
     uint16_t i;
@@ -68,20 +51,7 @@ static void print_interfaces(FILE *out, const ClassFile *cf)
     }
 }
 
-/**
- * @brief Escreve a seção Fields ou Methods.
- *
- * @details **Algoritmo:** para cada membro escreve `[i] nome`, as
- * referências de nome e descritor, as flags (no contexto de campo ou
- * método) e os atributos com print_attributes().
- *
- * @param[in] out     Fluxo de saída.
- * @param[in] cf      Classe.
- * @param[in] title   Título da seção.
- * @param[in] members Vetor de membros.
- * @param[in] count   Quantidade de membros.
- * @param[in] context #FLAGS_FIELD ou #FLAGS_METHOD.
- */
+/** @brief Escreve a seção Fields ou Methods. */
 static void print_members(FILE *out, const ClassFile *cf, const char *title,
                           const MemberInfo *members, uint16_t count,
                           FlagContext context)

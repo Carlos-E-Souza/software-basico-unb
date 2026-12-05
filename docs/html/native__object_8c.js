@@ -1,7 +1,6 @@
 var native__object_8c =
 [
     [ "OBJECT_TEXT_SIZE", "native__object_8c_a52719fe702bcab064c73e22680485fb6.html#a52719fe702bcab064c73e22680485fb6", null ],
-    [ "dotted", "native__object_8c_a41cffa273d39d73bda011782ee811d17.html#a41cffa273d39d73bda011782ee811d17", null ],
     [ "object_equals", "native__object_8c_adc6c2360c3eb038154b7eb64c61e6f8d.html#adc6c2360c3eb038154b7eb64c61e6f8d", null ],
     [ "object_hash_code", "native__object_8c_a4694ed15e123cbb00fd968132c86c506.html#a4694ed15e123cbb00fd968132c86c506", null ],
     [ "object_init", "native__object_8c_ae487094bc5b54cbe7711203f2af8ed6c.html#ae487094bc5b54cbe7711203f2af8ed6c", null ],

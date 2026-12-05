@@ -8,18 +8,7 @@
 #include "classfile/attr_parsers.h"
 #include "classfile/constant_pool.h"
 
-/**
- * @brief Lê um `verification_type_info` do StackMapTable.
- *
- * @details **Algoritmo:** lê a tag (0 a 8); para ITEM_Object lê e valida o
- * `cpool_index` (Class); para ITEM_Uninitialized lê o `offset`.
- *
- * @param[in,out] r          Sub-leitor do atributo.
- * @param[in]     class_file Classe.
- * @param[out]    info       Estrutura a preencher.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
- */
+/** @brief Lê um `verification_type_info` do StackMapTable. */
 static CfStatus parse_verification_type(ByteReader *r, const ClassFile *class_file,
                                         VerificationTypeInfo *info,
                                         ClassFileError *err)
@@ -45,18 +34,8 @@ static CfStatus parse_verification_type(ByteReader *r, const ClassFile *class_fi
 }
 
 /**
- * @brief Lê um vetor de `verification_type_info`.
- *
- * @details **Algoritmo:** aloca @p count posições, grava o vetor em @p out
- * (para que seja liberado mesmo em caso de erro) e lê cada item com
- * parse_verification_type().
- *
- * @param[in,out] r          Sub-leitor do atributo.
- * @param[in]     class_file Classe.
- * @param[in]     count      Quantidade de itens.
- * @param[out]    out        Vetor alocado.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
+ * @brief Lê um vetor de `verification_type_info` (gravado em @p out antes da leitura, para
+ *        ser liberado mesmo com erro).
  */
 static CfStatus parse_verification_list(ByteReader *r, const ClassFile *class_file,
                                         uint16_t count, VerificationTypeInfo **out,
@@ -78,23 +57,8 @@ static CfStatus parse_verification_list(ByteReader *r, const ClassFile *class_fi
 }
 
 /**
- * @brief Lê um quadro (`stack_map_frame`) e o normaliza em #StackMapFrame.
- *
- * @details
- * **Algoritmo**, conforme `frame_type`:
- * - 0–63 *same*: `offset_delta = frame_type`;
- * - 64–127 *same_locals_1_stack_item*: `offset_delta = frame_type - 64`, 1 item de pilha;
- * - 128–246: reservados (erro);
- * - 247 *same_locals_1_stack_item_extended*: `offset_delta` (u2) + 1 item de pilha;
- * - 248–250 *chop* e 251 *same_frame_extended*: apenas `offset_delta` (u2);
- * - 252–254 *append*: `offset_delta` + (`frame_type - 251`) locais;
- * - 255 *full_frame*: `offset_delta`, locais e pilha completos.
- *
- * @param[in,out] r          Sub-leitor do atributo.
- * @param[in]     class_file Classe.
- * @param[out]    frame      Quadro a preencher.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
+ * @brief Lê um quadro (`stack_map_frame`) e o normaliza em #StackMapFrame; a forma vem da
+ *        faixa de `frame_type` (128–246 são reservados).
  */
 static CfStatus parse_stack_map_frame(ByteReader *r, const ClassFile *class_file,
                                       StackMapFrame *frame, ClassFileError *err)

@@ -131,27 +131,11 @@ $(function(){initNavTree('number__format_8c_a573bad568f7582f6b00e95844563768b.ht
 </table>
 </div><div class="memdoc">
 
-<p>Obtém os dígitos significativos mínimos e o expoente decimal de um valor finito e não nulo. </p>
-<p><b>Algoritmo:</b></p><ol type="1">
-<li>Para p = 1 até <code class="param">max_digits</code>, formata |valor| com <span class="tt">%.{p-1}e</span> e converte de volta; para no primeiro p que reproduz o valor (em precisão simples se <code class="param">is_float</code>);</li>
-<li>Copia os dígitos (ignorando o ponto) até o 'e' e lê o expoente;</li>
-<li>Remove zeros à direita dos dígitos (mantendo ao menos um).</li>
-</ol>
-<p>Como no Java, valores subnormais usam ao menos 2 dígitos (ex.: <span class="tt">Double.MIN_VALUE</span> é <span class="tt">4.9E-324</span>, não <span class="tt">5.0E-324</span>).</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">magnitude</td><td>Valor absoluto (finito, maior que zero). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">max_digits</td><td>9 para float, 17 para double. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">is_float</td><td>Se a comparação de ida e volta é em <span class="tt">float</span>. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">digits</td><td>Dígitos significativos (até 17 + '\0'). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">exponent</td><td>Expoente decimal do primeiro dígito. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Obtém os dígitos significativos mínimos (a menor precisão de <span class="tt">e</span> que reproduz o valor) e o expoente decimal de um valor finito e não nulo. </p>
 
-<p class="definition">Definição na linha <a class="el" href="number__format_8c_source.html#l00033">33</a> do arquivo <a class="el" href="number__format_8c_source.html">number_format.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="number__format_8c_source.html#l00017">17</a> do arquivo <a class="el" href="number__format_8c_source.html">number_format.c</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="number__format_8c_source.html#l00140">format_java()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="number__format_8c_source.html#l00100">format_java()</a>.</p>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">

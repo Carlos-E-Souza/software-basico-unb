@@ -25,23 +25,8 @@ int32_t bytecode_read_s4(const uint8_t *p)
 }
 
 /**
- * @brief Calcula o tamanho de `tableswitch` ou `lookupswitch`.
- *
- * @details
- * **Algoritmo:**
- * 1. Calcula o *padding* de 0 a 3 bytes após o opcode, para que os operandos
- *    comecem em posição múltipla de 4;
- * 2. `tableswitch`: lê `low` e `high` (exige `low <= high`); tamanho =
- *    1 + padding + 12 + 4·(high − low + 1);
- * 3. `lookupswitch`: lê `npairs` (exige `npairs >= 0`); tamanho =
- *    1 + padding + 8 + 8·npairs;
- * 4. Retorna 0 se os campos fixos ou a tabela ultrapassarem o código.
- *
- * @param[in] code        Bytecode.
- * @param[in] code_length Tamanho do bytecode.
- * @param[in] pc          Posição do opcode.
- * @param[in] table       `true` para tableswitch, `false` para lookupswitch.
- * @return Tamanho da instrução ou 0 se inválida.
+ * @brief Calcula o tamanho de `tableswitch`/`lookupswitch` (operandos alinhados em múltiplo
+ *        de 4; exige `low <= high` e `npairs >= 0`).
  */
 static uint32_t switch_length(const uint8_t *code, uint32_t code_length,
                               uint32_t pc, bool table)

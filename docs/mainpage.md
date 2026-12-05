@@ -82,11 +82,11 @@ funções compartilhadas entre as partes são declaradas em um header interno
 | `cli` | `cli` | Argumentos de linha de comando. |
 | `classfile` | `byte_reader`, `cf_error` | Leitura de `u1`/`u2`/`u4` com verificação de limites e erros do leitor. |
 | | `class_file` | Estrutura raiz, interfaces, campos e métodos. Estruturas em `class_file.h`, `cp_info.h` e `attribute_info.h`. |
-| | `constant_pool`, `cp_validate`, `cp_query` | Pool de constantes: leitura/liberação, validação das referências internas e consultas `cp_get_*`. |
+| | `constant_pool`, `cp_query` | Pool de constantes: leitura/liberação e consultas `cp_get_*` (cada consulta confere índice e tag). |
 | | `attributes`, `attr_*` (header interno `attr_parsers.h`) | Atributos: leitura genérica, despacho e utilitários (`attributes.c`), atributos informativos e desconhecidos (`attr_metadata.c`), Code (`attr_code.c`), StackMapTable (`attr_stack_map.c`) e liberação (`attr_free.c`). |
 | `bytecode` | `opcodes`, `instruction` | Tabela dos 202 opcodes e cálculo do tamanho de cada instrução. |
 | `vm` | `runtime.h` | Tipos de execução: `Slot`, `Field`, `Object` (instância, array ou texto), `RuntimeClass`, `Frame`, `Vm`. |
-| | `frame`, `heap`, `descriptor` | Pilha de operandos e locais (cat. 1/cat. 2, etiquetas de slot), heap sem GC e leitura de descritores. |
+| | `frame`, `heap`, `descriptor` | Pilha de operandos e locais (cat. 1/cat. 2), heap sem GC e leitura de descritores. |
 | | `class_loader`, `class_hierarchy` | Carregamento de classes do usuário e nativas, `<clinit>`, busca de métodos/campos e compatibilidade de tipos (busca linear). |
 | | `vm`, `interpreter` | Estado da VM, erros fatais, exceções, `main`, laço de execução com a tabela `handlers[256]` e chamada de métodos. |
 | | `exec_*` | Instruções por família: constantes/loads/stores (`exec_load_store`), pilha (`exec_stack`), `int`/`long` (`exec_int`), ponto flutuante/conversões/comparações (`exec_float`), desvios/retornos (`exec_branch`), objetos/campos (`exec_object`), invocação (`exec_invoke`) e arrays (`exec_array`). |

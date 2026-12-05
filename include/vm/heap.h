@@ -3,29 +3,27 @@
  * @brief Heap da VM: criação de objetos, arrays e strings; lista de
  *        alocações liberada no fim da execução (sem GC).
  *
- * @details Toda alocação passa por heap_alloc(), que soma os bytes e recusa
- * passar de #HEAP_LIMIT (erro fatal "sem memória"), evitando que um
- * programa (ou o fuzzer) esgote a memória da máquina.
+ * @details Toda alocação passa por heap_alloc(); falta de memória é erro
+ * fatal.
  */
 #ifndef JVM_HEAP_H
 #define JVM_HEAP_H
 
 #include "vm/runtime.h"
 
-/** @brief Limite total de bytes alocados no heap (256 MiB). */
-#define HEAP_LIMIT (256u * 1024u * 1024u)
-
 /**
- * @brief Aloca memória zerada contabilizada no heap.
+ * @brief Aloca memória zerada para @p count elementos de @p size bytes.
  *
- * @details **Algoritmo:** recusa (erro fatal) se `vm->heap_bytes + size`
- * passa de #HEAP_LIMIT; senão chama `calloc` e soma o tamanho.
+ * @details **Algoritmo:** se `count * size` não cabe em `size_t`, erro
+ * fatal "sem memória"; senão chama `calloc(count, size)` (com `count` 0
+ * tratado como 1) e, se ele devolver NULL, o mesmo erro fatal.
  *
- * @param[in,out] vm   Máquina virtual.
- * @param[in]     size Bytes.
+ * @param[in,out] vm    Máquina virtual.
+ * @param[in]     count Quantidade de elementos.
+ * @param[in]     size  Bytes por elemento (maior que 0).
  * @return Memória zerada (o dono a libera); NULL em caso de erro fatal.
  */
-void *heap_alloc(Vm *vm, size_t size);
+void *heap_alloc(Vm *vm, size_t count, size_t size);
 
 /**
  * @brief Cria uma instância de uma classe com os campos zerados.

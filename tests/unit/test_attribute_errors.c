@@ -20,19 +20,9 @@
 /* ------------------------------------------------------------ auxiliares -- */
 
 /**
- * @brief Classe com um método `m()V` cujo Code tem bytecode, tabela de
- *        exceções e sub-atributos escolhidos.
- *
- * @details Pool extra: #6 Utf8 "m", #7 Utf8 "()V", #8 Utf8 "StackMapTable".
- * @param[out] b           Buffer.
- * @param[in]  code        Bytecode.
- * @param[in]  code_length Tamanho do bytecode.
- * @param[in]  exc         Entradas da tabela de exceções, 4 valores cada
- *                         (start_pc, end_pc, handler_pc, catch_type).
- * @param[in]  exc_count   Quantidade de entradas.
- * @param[in]  sub         Sub-atributos do Code já serializados.
- * @param[in]  sub_size    Tamanho de @p sub.
- * @param[in]  sub_count   attributes_count do Code.
+ * @brief Classe com um método `m()V` cujo Code tem bytecode, tabela de exceções e
+ *        sub-atributos escolhidos; pool extra: #6 Utf8 "m", #7 Utf8 "()V", #8 Utf8
+ *        "StackMapTable".
  */
 static void build_code_class(ByteBuf *b, const uint8_t *code, uint32_t code_length,
                              const uint16_t *exc, uint16_t exc_count,
@@ -197,12 +187,7 @@ static void test_nested_code(void)
     }
 }
 
-/**
- * @brief Monta um StackMapTable com o conteúdo bruto dado e retorna o status.
- * @param[in] body Conteúdo do atributo (number_of_entries + quadros).
- * @param[in] size Tamanho de @p body.
- * @param[out] out Classe lida (NULL se não interessar).
- */
+/** @brief Monta um StackMapTable com o conteúdo bruto dado e retorna o status. */
 static CfStatus parse_stack_map(const uint8_t *body, size_t size, ClassFile **out)
 {
     ByteBuf b;

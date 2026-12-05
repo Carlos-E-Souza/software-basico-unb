@@ -137,9 +137,6 @@ Estruturas de Dados</h2></td></tr>
 Definições de Tipos</h2></td></tr>
 <tr class="memitem:a1a23bb261af0203d0de22ddb2a0fe85a" id="r_a1a23bb261af0203d0de22ddb2a0fe85a"><td class="memItemLeft" align="right" valign="top">typedef uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="runtime_8h_a1a23bb261af0203d0de22ddb2a0fe85a.html#a1a23bb261af0203d0de22ddb2a0fe85a">Slot</a></td></tr>
 <tr class="memdesc:a1a23bb261af0203d0de22ddb2a0fe85a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Um slot de 32 bits da pilha de operandos ou das variáveis locais.  <br /></td></tr>
-<tr class="memitem:ac111a57a310006004af16260ecf74726" id="r_ac111a57a310006004af16260ecf74726"><td class="memItemLeft" align="right" valign="top"><a id="ac111a57a310006004af16260ecf74726" name="ac111a57a310006004af16260ecf74726"></a>
-typedef enum <a class="el" href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9ee">SlotTag</a>&#160;</td><td class="memItemRight" valign="bottom"><b>SlotTag</b></td></tr>
-<tr class="memdesc:ac111a57a310006004af16260ecf74726"><td class="mdescLeft">&#160;</td><td class="mdescRight">Etiqueta de um slot: o que ele guarda (verificação mínima). <br /></td></tr>
 <tr class="memitem:a8322a113003b2987e6405085881579cc" id="r_a8322a113003b2987e6405085881579cc"><td class="memItemLeft" align="right" valign="top"><a id="a8322a113003b2987e6405085881579cc" name="a8322a113003b2987e6405085881579cc"></a>
 typedef struct Field&#160;</td><td class="memItemRight" valign="bottom"><b>Field</b></td></tr>
 <tr class="memdesc:a8322a113003b2987e6405085881579cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campo de instância ou estático: nome, descritor e valor. <br /></td></tr>
@@ -177,11 +174,6 @@ typedef struct MethodRef&#160;</td><td class="memItemRight" valign="bottom"><b>M
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerações</h2></td></tr>
-<tr class="memitem:a331143f45e915f7ece24446dacbad9ee" id="r_a331143f45e915f7ece24446dacbad9ee"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9ee">SlotTag</a> { <a class="el" href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9eea986d7651e0468f5e15513fe6731d0f69">TAG_VALUE</a> = 0
-, <a class="el" href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9eeaddd63c7f94be4ef40b21f8c8a6ded5cc">TAG_REF</a> = 1
-, <a class="el" href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9eeab36a00873d561237b56e45eba6894866">TAG_RETADDR</a> = 2
- }</td></tr>
-<tr class="memdesc:a331143f45e915f7ece24446dacbad9ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Etiqueta de um slot: o que ele guarda (verificação mínima).  <a href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9ee">Mais...</a><br /></td></tr>
 <tr class="memitem:ac3b0677926528858fd29ac7fe358ee93" id="r_ac3b0677926528858fd29ac7fe358ee93"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="runtime_8h_ac3b0677926528858fd29ac7fe358ee93.html#ac3b0677926528858fd29ac7fe358ee93">ObjectKind</a> { <a class="el" href="runtime_8h_ac3b0677926528858fd29ac7fe358ee93.html#ac3b0677926528858fd29ac7fe358ee93aec39a1e9218a946ed2f1485ba21c7549">OBJECT_INSTANCE</a>
 , <a class="el" href="runtime_8h_ac3b0677926528858fd29ac7fe358ee93.html#ac3b0677926528858fd29ac7fe358ee93accd7022cd6b5e6e355c732d8802961b6">OBJECT_ARRAY</a>
 , <a class="el" href="runtime_8h_ac3b0677926528858fd29ac7fe358ee93.html#ac3b0677926528858fd29ac7fe358ee93a84e054a7952a4231b6ba7fa5dfbcf132">OBJECT_TEXT</a>
@@ -198,7 +190,6 @@ Enumerações</h2></td></tr>
 <p>Desenho mínimo:</p><ul>
 <li>pilha de operandos e variáveis locais em slots de 32 bits; <span class="tt">long</span>/<span class="tt">double</span> ocupam 2 slots (primeiro slot = 32 bits altos);</li>
 <li>uma referência cabe em um slot: o slot guarda o próprio ponteiro;</li>
-<li>cada slot tem uma etiqueta (<a class="el" href="runtime_8h_a331143f45e915f7ece24446dacbad9ee.html#a331143f45e915f7ece24446dacbad9ee" title="Etiqueta de um slot: o que ele guarda (verificação mínima).">SlotTag</a>) que diz se ele guarda uma referência ou um <span class="tt">returnAddress</span>; é a verificação defensiva mínima que impede que um inteiro seja usado como ponteiro;</li>
 <li>campos por nome com 2 slots;</li>
 <li><span class="tt">String</span> guarda <span class="tt">uint16_t *chars</span> + <span class="tt">length</span>;</li>
 <li>sem GC: todo objeto entra na lista do heap e é liberado no fim. </li>

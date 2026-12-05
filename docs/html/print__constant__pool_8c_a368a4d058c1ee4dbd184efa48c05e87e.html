@@ -122,21 +122,12 @@ $(function(){initNavTree('print__constant__pool_8c_a368a4d058c1ee4dbd184efa48c05
 </div><div class="memdoc">
 
 <p>Escreve um texto Utf8 do pool a partir do seu índice. </p>
-<p><b>Algoritmo:</b> obtém a entrada com <a class="el" href="cp__query_8c_a0a348b96396db352940036ae27b4c196.html#a0a348b96396db352940036ae27b4c196" title="Retorna o texto de uma entrada CONSTANT_Utf8.">cp_get_utf8()</a> e a escreve com <a class="el" href="format_8c_a02ed04c7651dbbf5370316b404c15334.html#a02ed04c7651dbbf5370316b404c15334" title="Escreve um texto MUTF-8 como UTF-8 legível, escapando caracteres de controle.">print_mutf8()</a>; índice inválido escreve "invalido".</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">out</td><td>Fluxo de saída. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">class_file</td><td>Classe. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">index</td><td>Índice de um <span class="tt"><a class="el" href="cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed">CONSTANT_Utf8</a></span>. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definição na linha <a class="el" href="print__constant__pool_8c_source.html#l00024">24</a> do arquivo <a class="el" href="print__constant__pool_8c_source.html">print_constant_pool.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="print__constant__pool_8c_source.html#l00015">15</a> do arquivo <a class="el" href="print__constant__pool_8c_source.html">print_constant_pool.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="class__file_8h_source.html#l00099">ClassFile::constant_pool</a>, <a class="el" href="cp__query_8c_source.html#l00048">cp_get_utf8()</a>, <a class="el" href="structCpInfo.html#a9c6c6483729db50ee6e586d5e23fe046">CpInfo::info</a>, <a class="el" href="cp__info_8h_source.html#l00034">CpUtf8::length</a>, <a class="el" href="format_8c_source.html#l00104">print_mutf8()</a> e <a class="el" href="cp__info_8h_source.html#l00077">CpInfo::utf8</a>.</p>
+<p class="reference">Referencias <a class="el" href="class__file_8h_source.html#l00098">ClassFile::constant_pool</a>, <a class="el" href="cp__query_8c_source.html#l00048">cp_get_utf8()</a>, <a class="el" href="structCpInfo.html#a9c6c6483729db50ee6e586d5e23fe046">CpInfo::info</a>, <a class="el" href="cp__info_8h_source.html#l00034">CpUtf8::length</a>, <a class="el" href="format_8c_source.html#l00096">print_mutf8()</a> e <a class="el" href="cp__info_8h_source.html#l00077">CpInfo::utf8</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="print__constant__pool_8c_source.html#l00078">print_constant()</a> e <a class="el" href="print__constant__pool_8c_source.html#l00044">print_name_and_type()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="print__constant__pool_8c_source.html#l00041">print_class_at()</a>, <a class="el" href="print__constant__pool_8c_source.html#l00063">print_constant()</a> e <a class="el" href="print__constant__pool_8c_source.html#l00026">print_name_and_type()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

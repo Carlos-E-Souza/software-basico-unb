@@ -107,16 +107,16 @@ $(function(){initNavTree('exec__branch_8c_a8cb3731af2d4c7c7dfa5b23867f492bc.html
 <p>Preenche a tabela com desvios, <span class="tt">switch</span>, <span class="tt">jsr</span>/<span class="tt">ret</span> e retornos (<a class="el" href="exec__branch_8c.html" title="Desvios condicionais e incondicionais, tableswitch, lookupswitch, jsr/ret/jsr_w e *return.">exec_branch.c</a>). </p>
 <p><b>Algoritmo:</b> atribui cada <span class="tt">op_*</span> ao seu opcode. </p><dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">table</td><td>Tabela <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode.">handlers</a>[256]</span>. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">table</td><td>Tabela <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (montada por interpreter_init()).">handlers</a>[256]</span>. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definição na linha <a class="el" href="exec__branch_8c_source.html#l00204">204</a> do arquivo <a class="el" href="exec__branch_8c_source.html">exec_branch.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="exec__branch_8c_source.html#l00138">138</a> do arquivo <a class="el" href="exec__branch_8c_source.html">exec_branch.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="exec__branch_8c_source.html#l00102">op_goto()</a>, <a class="el" href="exec__branch_8c_source.html#l00049">op_if()</a>, <a class="el" href="exec__branch_8c_source.html#l00075">op_if_acmp()</a>, <a class="el" href="exec__branch_8c_source.html#l00061">op_if_icmp()</a>, <a class="el" href="exec__branch_8c_source.html#l00089">op_ifnull()</a>, <a class="el" href="exec__branch_8c_source.html#l00117">op_jsr()</a>, <a class="el" href="exec__branch_8c_source.html#l00132">op_ret()</a>, <a class="el" href="exec__branch_8c_source.html#l00188">op_return()</a> e <a class="el" href="exec__branch_8c_source.html#l00155">op_switch()</a>.</p>
+<p class="reference">Referencias <a class="el" href="exec__branch_8c_source.html#l00071">op_goto()</a>, <a class="el" href="exec__branch_8c_source.html#l00034">op_if()</a>, <a class="el" href="exec__branch_8c_source.html#l00052">op_if_acmp()</a>, <a class="el" href="exec__branch_8c_source.html#l00042">op_if_icmp()</a>, <a class="el" href="exec__branch_8c_source.html#l00062">op_ifnull()</a>, <a class="el" href="exec__branch_8c_source.html#l00081">op_jsr()</a>, <a class="el" href="exec__branch_8c_source.html#l00092">op_ret()</a>, <a class="el" href="exec__branch_8c_source.html#l00126">op_return()</a> e <a class="el" href="exec__branch_8c_source.html#l00101">op_switch()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00041">build_handlers()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00026">interpreter_init()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -125,7 +125,7 @@ Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__branch_8c_a8cb3731af2d4c7c7dfa5b23867f492bc_a8cb3731af2d4c7c7dfa5b23867f492bc_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="exec__branch_8c_a8cb3731af2d4c7c7dfa5b23867f492bc_a8cb3731af2d4c7c7dfa5b23867f492bc_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

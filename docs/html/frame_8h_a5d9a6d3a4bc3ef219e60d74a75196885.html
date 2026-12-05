@@ -105,7 +105,7 @@ $(function(){initNavTree('frame_8h_a5d9a6d3a4bc3ef219e60d74a75196885.html','',''
 </div><div class="memdoc">
 
 <p>Libera um frame. </p>
-<p><b>Algoritmo:</b> libera locais, pilha, etiquetas e a estrutura.</p>
+<p><b>Algoritmo:</b> libera o bloco de slots e a estrutura.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a> (pode ser NULL). </td></tr>
@@ -113,11 +113,11 @@ $(function(){initNavTree('frame_8h_a5d9a6d3a4bc3ef219e60d74a75196885.html','',''
   </dd>
 </dl>
 
-<p class="definition">Definição na linha <a class="el" href="frame_8c_source.html#l00040">40</a> do arquivo <a class="el" href="frame_8c_source.html">frame.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="frame_8c_source.html#l00033">33</a> do arquivo <a class="el" href="frame_8c_source.html">frame.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00119">Frame::local_tags</a>, <a class="el" href="runtime_8h_source.html#l00118">Frame::locals</a>, <a class="el" href="runtime_8h_source.html#l00121">Frame::stack</a> e <a class="el" href="runtime_8h_source.html#l00122">Frame::stack_tags</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00106">Frame::locals</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="frame_8c_source.html#l00012">frame_create()</a> e <a class="el" href="interpreter_8c_source.html#l00160">interpreter_call()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="interpreter_8c_source.html#l00115">interpreter_call()</a>.</p>
 <div class="dynheader">
 Esse é o diagrama das funções que utilizam essa função:</div>
 <div class="dyncontent">

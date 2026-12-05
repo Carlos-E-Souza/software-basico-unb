@@ -101,7 +101,7 @@ $(function(){initNavTree('native__print_8c_a0460f333e39f2fc684034a30177d8c68.htm
       </table>
 </div><div class="memdoc">
 <b>Valor inicial:</b><div class="fragment"><div class="line">= {</div>
-<div class="line">    {<span class="stringliteral">&quot;java/io/PrintStream&quot;</span>, <span class="stringliteral">&quot;println&quot;</span>, <span class="stringliteral">&quot;()V&quot;</span>, <a class="code hl_function" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8">println</a>, <span class="keyword">false</span>},</div>
+<div class="line">    {<span class="stringliteral">&quot;java/io/PrintStream&quot;</span>, <span class="stringliteral">&quot;println&quot;</span>, <span class="stringliteral">&quot;()V&quot;</span>, <a class="code hl_function" href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8">println</a>},</div>
 <div class="line">    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;I&quot;</span>),</div>
 <div class="line">    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;J&quot;</span>),</div>
 <div class="line">    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;F&quot;</span>),</div>
@@ -111,16 +111,16 @@ $(function(){initNavTree('native__print_8c_a0460f333e39f2fc684034a30177d8c68.htm
 <div class="line">    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;[C&quot;</span>),</div>
 <div class="line">    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;Ljava/lang/String;&quot;</span>),</div>
 <div class="line">    <a class="code hl_define" href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a>(<span class="stringliteral">&quot;Ljava/lang/Object;&quot;</span>),</div>
-<div class="line">    {NULL, NULL, NULL, NULL, <span class="keyword">false</span>}</div>
+<div class="line">    {NULL, NULL, NULL, NULL}</div>
 <div class="line">}</div>
-<div class="ttc" id="anative__print_8c_a775a550c4d55c61a34ae1b45071ceac8_html_a775a550c4d55c61a34ae1b45071ceac8"><div class="ttname"><a href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8">println</a></div><div class="ttdeci">static void println(Vm *vm, const char *descriptor, const Slot *args, Slot *result)</div><div class="ttdoc">PrintStream.println()V e PrintStream.println(x)V.</div><div class="ttdef"><b>Definição</b> <a href="native__print_8c_source.html#l00060">native_print.c:60</a></div></div>
-<div class="ttc" id="anative__print_8c_ace128fe35e408af77290ed775bfe4546_html_ace128fe35e408af77290ed775bfe4546"><div class="ttname"><a href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a></div><div class="ttdeci">#define PRINT_ENTRIES(type)</div><div class="ttdoc">Gera as linhas print(x) e println(x) para um tipo de parâmetro.</div><div class="ttdef"><b>Definição</b> <a href="native__print_8c_source.html#l00067">native_print.c:67</a></div></div>
+<div class="ttc" id="anative__print_8c_a775a550c4d55c61a34ae1b45071ceac8_html_a775a550c4d55c61a34ae1b45071ceac8"><div class="ttname"><a href="native__print_8c_a775a550c4d55c61a34ae1b45071ceac8.html#a775a550c4d55c61a34ae1b45071ceac8">println</a></div><div class="ttdeci">static void println(Vm *vm, const char *descriptor, const Slot *args, Slot *result)</div><div class="ttdoc">PrintStream.println()V e PrintStream.println(x)V.</div><div class="ttdef"><b>Definição</b> <a href="native__print_8c_source.html#l00035">native_print.c:35</a></div></div>
+<div class="ttc" id="anative__print_8c_ace128fe35e408af77290ed775bfe4546_html_ace128fe35e408af77290ed775bfe4546"><div class="ttname"><a href="native__print_8c_ace128fe35e408af77290ed775bfe4546.html#ace128fe35e408af77290ed775bfe4546">PRINT_ENTRIES</a></div><div class="ttdeci">#define PRINT_ENTRIES(type)</div><div class="ttdoc">Gera as linhas print(x) e println(x) para um tipo de parâmetro.</div><div class="ttdef"><b>Definição</b> <a href="native__print_8c_source.html#l00042">native_print.c:42</a></div></div>
 </div><!-- fragment -->
 <p>Nativos de <span class="tt">PrintStream</span> (<a class="el" href="native__print_8c.html" title="Simulação de System.out.print/println (java/io/PrintStream) para todos os tipos.">native_print.c</a>), terminada por <span class="tt">{NULL}</span>. </p>
 
-<p class="definition">Definição na linha <a class="el" href="native__print_8c_source.html#l00071">71</a> do arquivo <a class="el" href="native__print_8c_source.html">native_print.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="native__print_8c_source.html#l00046">46</a> do arquivo <a class="el" href="native__print_8c_source.html">native_print.c</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="natives_8c_source.html#l00123">natives_find()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="natives_8c_source.html#l00110">natives_find()</a>.</p>
 
 </div>
 </div>

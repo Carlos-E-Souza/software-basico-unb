@@ -127,23 +127,12 @@ $(function(){initNavTree('attr__stack__map_8c_a7aff4986203765405b4423ab90e852e2.
 </div><div class="memdoc">
 
 <p>Lê um <span class="tt">verification_type_info</span> do StackMapTable. </p>
-<p><b>Algoritmo:</b> lê a tag (0 a 8); para ITEM_Object lê e valida o <span class="tt">cpool_index</span> (Class); para ITEM_Uninitialized lê o <span class="tt">offset</span>.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">r</td><td>Sub-leitor do atributo. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">class_file</td><td>Classe. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">info</td><td>Estrutura a preencher. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">err</td><td>Detalhes do erro (pode ser NULL). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd><a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8">CF_OK</a> ou código de erro. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="attr__stack__map_8c_source.html#l00023">23</a> do arquivo <a class="el" href="attr__stack__map_8c_source.html">attr_stack_map.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="attr__stack__map_8c_source.html#l00012">12</a> do arquivo <a class="el" href="attr__stack__map_8c_source.html">attr_stack_map.c</a>.</p>
 
 <p class="reference">Referencias <a class="el" href="attributes_8c_source.html#l00027">attr_check_index()</a>, <a class="el" href="attributes_8c_source.html#l00020">attr_too_short()</a>, <a class="el" href="byte__reader_8c_source.html#l00020">br_offset()</a>, <a class="el" href="byte__reader_8c_source.html#l00025">br_read_u1()</a>, <a class="el" href="byte__reader_8c_source.html#l00035">br_read_u2()</a>, <a class="el" href="cf__error_8h_source.html#l00024">CF_ERR_BAD_ATTRIBUTE</a>, <a class="el" href="cf__error_8c_source.html#l00010">cf_fail()</a>, <a class="el" href="cf__error_8h_source.html#l00016">CF_OK</a>, <a class="el" href="cp__info_8h_source.html#l00021">CONSTANT_Class</a>, <a class="el" href="attribute__info_8h_source.html#l00086">ITEM_Object</a>, <a class="el" href="attribute__info_8h_source.html#l00087">ITEM_Uninitialized</a>, <a class="el" href="attribute__info_8h_source.html#l00092">VerificationTypeInfo::tag</a> e <a class="el" href="attribute__info_8h_source.html#l00093">VerificationTypeInfo::value</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="attr__stack__map_8c_source.html#l00061">parse_verification_list()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="attr__stack__map_8c_source.html#l00040">parse_verification_list()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

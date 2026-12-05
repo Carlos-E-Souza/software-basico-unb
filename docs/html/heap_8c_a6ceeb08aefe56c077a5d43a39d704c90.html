@@ -122,22 +122,12 @@ $(function(){initNavTree('heap_8c_a6ceeb08aefe56c077a5d43a39d704c90.html','','')
 </div><div class="memdoc">
 
 <p>Cria um objeto vazio e o insere na lista do heap. </p>
-<p><b>Algoritmo:</b> aloca a estrutura com <a class="el" href="heap_8c_a061ca51db6dcb4ec4cc46a2813b14ecf.html#a061ca51db6dcb4ec4cc46a2813b14ecf" title="Aloca memória zerada contabilizada no heap.">heap_alloc()</a>, define o tipo e a classe e a coloca no início da lista <span class="tt">vm-&gt;heap</span>.</p>
-<dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">vm</td><td>Máquina virtual. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">kind</td><td>Tipo do objeto. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">class_ref</td><td>Classe (NULL para arrays). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd>Objeto; NULL em caso de erro fatal. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="heap_8c_source.html#l00042">42</a> do arquivo <a class="el" href="heap_8c_source.html">heap.c</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="heap_8c_source.html#l00027">27</a> do arquivo <a class="el" href="heap_8c_source.html">heap.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00135">Vm::heap</a>, <a class="el" href="heap_8c_source.html#l00014">heap_alloc()</a> e <a class="el" href="runtime_8h_source.html#l00103">RuntimeClass::next</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00118">Vm::heap</a>, <a class="el" href="heap_8c_source.html#l00014">heap_alloc()</a> e <a class="el" href="runtime_8h_source.html#l00093">RuntimeClass::next</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="heap_8c_source.html#l00121">heap_new_array()</a> e <a class="el" href="heap_8c_source.html#l00079">heap_new_object()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="heap_8c_source.html#l00086">heap_new_array()</a> e <a class="el" href="heap_8c_source.html#l00056">heap_new_object()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

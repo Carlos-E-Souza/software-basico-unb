@@ -62,3 +62,12 @@ bool descriptor_is_ref(const char *type)
 {
     return type[0] == 'L' || type[0] == '[';
 }
+
+void descriptor_dotted_name(char *buffer, size_t size, const char *name)
+{
+    size_t i;
+    for (i = 0; i + 1 < size && name[i] != '\0'; i++) {
+        buffer[i] = name[i] == '/' ? '.' : name[i];
+    }
+    buffer[i] = '\0';
+}
