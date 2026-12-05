@@ -18,23 +18,23 @@
 
 /** @brief Formato dos operandos que seguem um opcode no bytecode. */
 typedef enum OperandKind {
-    OPK_INVALID = 0,     /**< Opcode não definido. */
-    OPK_NONE,            /**< Sem operandos. */
-    OPK_S1,              /**< 1 byte com sinal (`bipush`). */
-    OPK_S2,              /**< 2 bytes com sinal (`sipush`). */
-    OPK_LOCAL,           /**< Índice de variável local u1 (`iload`, `astore`, `ret`, ...). */
-    OPK_CP_U1,           /**< Índice do pool u1 (`ldc`). */
-    OPK_CP_U2,           /**< Índice do pool u2 (`ldc_w`, `getfield`, `invokevirtual`, `new`, ...). */
-    OPK_IINC,            /**< Índice u1 + constante s1 (`iinc`). */
-    OPK_BRANCH_S2,       /**< Deslocamento de desvio s2 (`ifeq`, `goto`, `jsr`, ...). */
-    OPK_BRANCH_S4,       /**< Deslocamento de desvio s4 (`goto_w`, `jsr_w`). */
-    OPK_NEWARRAY,        /**< Tipo primitivo u1 (`newarray`). */
-    OPK_INVOKEINTERFACE, /**< Índice u2 + contagem u1 + zero u1. */
-    OPK_INVOKEDYNAMIC,   /**< Índice u2 + dois bytes zero. */
-    OPK_MULTIANEWARRAY,  /**< Índice u2 + dimensões u1. */
-    OPK_TABLESWITCH,     /**< Alinhamento + default, low, high e tabela de deslocamentos. */
-    OPK_LOOKUPSWITCH,    /**< Alinhamento + default, npairs e pares (chave, deslocamento). */
-    OPK_WIDE             /**< Prefixo que estende o índice da instrução seguinte. */
+    OPERAND_INVALID = 0,     /**< Opcode não definido. */
+    OPERAND_NONE,            /**< Sem operandos. */
+    OPERAND_S1,              /**< 1 byte com sinal (`bipush`). */
+    OPERAND_S2,              /**< 2 bytes com sinal (`sipush`). */
+    OPERAND_LOCAL,           /**< Índice de variável local u1 (`iload`, `astore`, `ret`, ...). */
+    OPERAND_CP_U1,           /**< Índice do pool u1 (`ldc`). */
+    OPERAND_CP_U2,           /**< Índice do pool u2 (`ldc_w`, `getfield`, `invokevirtual`, `new`, ...). */
+    OPERAND_IINC,            /**< Índice u1 + constante s1 (`iinc`). */
+    OPERAND_BRANCH_S2,       /**< Deslocamento de desvio s2 (`ifeq`, `goto`, `jsr`, ...). */
+    OPERAND_BRANCH_S4,       /**< Deslocamento de desvio s4 (`goto_w`, `jsr_w`). */
+    OPERAND_NEWARRAY,        /**< Tipo primitivo u1 (`newarray`). */
+    OPERAND_INVOKEINTERFACE, /**< Índice u2 + contagem u1 + zero u1. */
+    OPERAND_INVOKEDYNAMIC,   /**< Índice u2 + dois bytes zero. */
+    OPERAND_MULTIANEWARRAY,  /**< Índice u2 + dimensões u1. */
+    OPERAND_TABLESWITCH,     /**< Alinhamento + default, low, high e tabela de deslocamentos. */
+    OPERAND_LOOKUPSWITCH,    /**< Alinhamento + default, npairs e pares (chave, deslocamento). */
+    OPERAND_WIDE             /**< Prefixo que estende o índice da instrução seguinte. */
 } OperandKind;
 
 /** @brief Descrição de um opcode. */
@@ -55,7 +55,7 @@ typedef struct OpcodeInfo {
  *
  * @param[in] opcode Byte do opcode.
  * @return Ponteiro para a descrição (nunca NULL; `mnemonic` é NULL e `kind`
- *         é #OPK_INVALID para opcodes inválidos).
+ *         é #OPERAND_INVALID para opcodes inválidos).
  */
 const OpcodeInfo *opcode_info(uint8_t opcode);
 
@@ -75,10 +75,10 @@ const char *opcode_newarray_type_name(uint8_t atype);
  * @details **Algoritmo:** combina os bytes em `uint16_t` e converte para
  * complemento de dois sem depender de comportamento definido pela implementação.
  *
- * @param[in] p Ponteiro para os 2 bytes.
+ * @param[in] bytes Ponteiro para os 2 bytes.
  * @return Valor lido.
  */
-int16_t bytecode_read_s2(const uint8_t *p);
+int16_t bytecode_read_s2(const uint8_t *bytes);
 
 /**
  * @brief Lê um inteiro de 32 bits com sinal em big-endian.
@@ -86,10 +86,10 @@ int16_t bytecode_read_s2(const uint8_t *p);
  * @details **Algoritmo:** combina os 4 bytes em `uint32_t` e converte para
  * complemento de dois.
  *
- * @param[in] p Ponteiro para os 4 bytes.
+ * @param[in] bytes Ponteiro para os 4 bytes.
  * @return Valor lido.
  */
-int32_t bytecode_read_s4(const uint8_t *p);
+int32_t bytecode_read_s4(const uint8_t *bytes);
 
 /**
  * @brief Calcula o tamanho (em bytes) da instrução que começa em @p pc.

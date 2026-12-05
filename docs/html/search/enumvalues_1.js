@@ -1,15 +1,15 @@
 var searchData=
 [
-  ['cf_5ferr_5fbad_5fattribute_0',['CF_ERR_BAD_ATTRIBUTE',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a23d27520649e758fdbdc338e50945c5e',1,'cf_error.h']]],
-  ['cf_5ferr_5fbad_5fconstant_1',['CF_ERR_BAD_CONSTANT',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a113691d04a371a0f60ed4ad3d263454b',1,'cf_error.h']]],
-  ['cf_5ferr_5fbad_5findex_2',['CF_ERR_BAD_INDEX',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad917a19bee1b91d6c0f8a757b87097a4',1,'cf_error.h']]],
-  ['cf_5ferr_5fbad_5fmagic_3',['CF_ERR_BAD_MAGIC',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a3ca532821b96b80f5847e014b5f53bc9',1,'cf_error.h']]],
-  ['cf_5ferr_5fio_4',['CF_ERR_IO',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755afceec859b7795ccdf71ce40ce8835fcc',1,'cf_error.h']]],
-  ['cf_5ferr_5fmemory_5',['CF_ERR_MEMORY',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ac2866ff87589989c4caf381046b5566f',1,'cf_error.h']]],
-  ['cf_5ferr_5ftrailing_5fbytes_6',['CF_ERR_TRAILING_BYTES',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a8ca8fdbab13aa219db8d4d468048dce9',1,'cf_error.h']]],
-  ['cf_5ferr_5ftruncated_7',['CF_ERR_TRUNCATED',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a71c877b6c01ac08a2143bf3a87a18354',1,'cf_error.h']]],
-  ['cf_5ferr_5funsupported_5fversion_8',['CF_ERR_UNSUPPORTED_VERSION',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a776ada528ed4742b30125f3cebde4db9',1,'cf_error.h']]],
-  ['cf_5fok_9',['CF_OK',['../cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5fbad_5fattribute_0',['CLASS_FILE_ERROR_BAD_ATTRIBUTE',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefab32a430503bd01a2a664923bd2f2774f',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5fbad_5fconstant_1',['CLASS_FILE_ERROR_BAD_CONSTANT',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaaf64255d150f1fc4afdda4b8797f9297',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5fbad_5findex_2',['CLASS_FILE_ERROR_BAD_INDEX',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa3fca68a9e000882af03c347f50539764',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5fbad_5fmagic_3',['CLASS_FILE_ERROR_BAD_MAGIC',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaf497b7e7ec11b88860ef2e2df9d47a19',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5fio_4',['CLASS_FILE_ERROR_IO',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaaab56ccc7736ef7a7be74d73b8c1b41b',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5fmemory_5',['CLASS_FILE_ERROR_MEMORY',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa46fbed0edaaa9a5b645463f1edd267d9',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5ftrailing_5fbytes_6',['CLASS_FILE_ERROR_TRAILING_BYTES',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaa0d087b8b1a255e695e750838eee51dd',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5ftruncated_7',['CLASS_FILE_ERROR_TRUNCATED',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa1ad9b8c1e8fb73467a0bd3e8a4b18afd',1,'cf_error.h']]],
+  ['class_5ffile_5ferror_5funsupported_5fversion_8',['CLASS_FILE_ERROR_UNSUPPORTED_VERSION',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaf51a3d867fbdb8d3a453fe3720bd1dc6',1,'cf_error.h']]],
+  ['class_5ffile_5fok_9',['CLASS_FILE_OK',['../cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa7fc69c6eb54d2f98e608da76ca10c87d',1,'cf_error.h']]],
   ['class_5finitialized_10',['CLASS_INITIALIZED',['../runtime_8h_aa6213a3b3f30402ccfe8f081d8cc02b1.html#aa6213a3b3f30402ccfe8f081d8cc02b1abef2f2f8e76162337ef2ea4afa91bb26',1,'runtime.h']]],
   ['class_5finitializing_11',['CLASS_INITIALIZING',['../runtime_8h_aa6213a3b3f30402ccfe8f081d8cc02b1.html#aa6213a3b3f30402ccfe8f081d8cc02b1ade65e176cff118ad4c520fff6ca1e4fb',1,'runtime.h']]],
   ['class_5floaded_12',['CLASS_LOADED',['../runtime_8h_aa6213a3b3f30402ccfe8f081d8cc02b1.html#aa6213a3b3f30402ccfe8f081d8cc02b1aa0d7e29d0fb9c89690190b9b2cf9cdfe',1,'runtime.h']]],
@@ -32,9 +32,5 @@ var searchData=
   ['constant_5fnameandtype_29',['CONSTANT_NameAndType',['../cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a80805f21212baf2079b2ab767e2ab061',1,'cp_info.h']]],
   ['constant_5fstring_30',['CONSTANT_String',['../cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a2c4493d41b4f7ff5cf9f2846e1bb92e0',1,'cp_info.h']]],
   ['constant_5funusable_31',['CONSTANT_Unusable',['../cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4eaa4aa34b67a7a44e62b1635f520b4d',1,'cp_info.h']]],
-  ['constant_5futf8_32',['CONSTANT_Utf8',['../cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed',1,'cp_info.h']]],
-  ['ctx_5fc_33',['CTX_C',['../format_8c_ab4d286b85d27d61da1fe62812943998e.html#ab4d286b85d27d61da1fe62812943998eaeb1c682541176f2da9021611918aa4b6',1,'format.c']]],
-  ['ctx_5ff_34',['CTX_F',['../format_8c_ab4d286b85d27d61da1fe62812943998e.html#ab4d286b85d27d61da1fe62812943998ea23f14cc44890f05cd699dd2017e41648',1,'format.c']]],
-  ['ctx_5fi_35',['CTX_I',['../format_8c_ab4d286b85d27d61da1fe62812943998e.html#ab4d286b85d27d61da1fe62812943998eadea9152a2775e32a7bb0cd1070712687',1,'format.c']]],
-  ['ctx_5fm_36',['CTX_M',['../format_8c_ab4d286b85d27d61da1fe62812943998e.html#ab4d286b85d27d61da1fe62812943998eaed27b4dbaebbe8e44c04a6708fbb38b3',1,'format.c']]]
+  ['constant_5futf8_32',['CONSTANT_Utf8',['../cp__info_8h_a97579db28567d571a963c0b6ae5190b2.html#a97579db28567d571a963c0b6ae5190b2a4100a823f09e364338e42951035432ed',1,'cp_info.h']]]
 ];

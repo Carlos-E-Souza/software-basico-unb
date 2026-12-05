@@ -1,11 +1,11 @@
 var byte__reader_8c =
 [
-    [ "br_init", "byte__reader_8c_a61965c0a832aee6b6851242adba877d6.html#a61965c0a832aee6b6851242adba877d6", null ],
-    [ "br_offset", "byte__reader_8c_a511e672a0c7701f46e955b17ea3c554d.html#a511e672a0c7701f46e955b17ea3c554d", null ],
-    [ "br_read_bytes", "byte__reader_8c_a408900993bf9a096050c135f5f527f6b.html#a408900993bf9a096050c135f5f527f6b", null ],
-    [ "br_read_u1", "byte__reader_8c_adb302143996d3d41925e51470845d0ca.html#adb302143996d3d41925e51470845d0ca", null ],
-    [ "br_read_u2", "byte__reader_8c_a53a15c716eaf691cf08910a206a446ab.html#a53a15c716eaf691cf08910a206a446ab", null ],
-    [ "br_read_u4", "byte__reader_8c_a22c8295c18e302b192daff988f923fa6.html#a22c8295c18e302b192daff988f923fa6", null ],
-    [ "br_remaining", "byte__reader_8c_a7575b1f431fbec1da74abe9f76b3f498.html#a7575b1f431fbec1da74abe9f76b3f498", null ],
-    [ "br_sub_reader", "byte__reader_8c_a4b00a032d421a5742cb4fe1c76108c0d.html#a4b00a032d421a5742cb4fe1c76108c0d", null ]
+    [ "byte_reader_init", "byte__reader_8c_af49e273cd7b017869fbbbad8894de383.html#af49e273cd7b017869fbbbad8894de383", null ],
+    [ "byte_reader_offset", "byte__reader_8c_a2cc5fe191350121997f31e1bc3c6033b.html#a2cc5fe191350121997f31e1bc3c6033b", null ],
+    [ "byte_reader_read_bytes", "byte__reader_8c_ae1fe666cd6cae74839d9232143d58ab3.html#ae1fe666cd6cae74839d9232143d58ab3", null ],
+    [ "byte_reader_read_u1", "byte__reader_8c_a7ab76e64bc1a38c8103f62f198e6e6e4.html#a7ab76e64bc1a38c8103f62f198e6e6e4", null ],
+    [ "byte_reader_read_u2", "byte__reader_8c_a57a694353d2574e48b3b40597e9474eb.html#a57a694353d2574e48b3b40597e9474eb", null ],
+    [ "byte_reader_read_u4", "byte__reader_8c_a1bfb984e35c0da2c69d64c953a8397e0.html#a1bfb984e35c0da2c69d64c953a8397e0", null ],
+    [ "byte_reader_remaining", "byte__reader_8c_aa4597c4a3e348211ed470379278a4c8f.html#aa4597c4a3e348211ed470379278a4c8f", null ],
+    [ "byte_reader_sub_reader", "byte__reader_8c_a67e7124c76ee4d672ea936e80090b3e5.html#a67e7124c76ee4d672ea936e80090b3e5", null ]
 ];

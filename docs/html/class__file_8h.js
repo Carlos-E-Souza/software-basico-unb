@@ -31,6 +31,6 @@ var class__file_8h =
     ] ],
     [ "class_file_free", "class__file_8h_ac2a903ca90c86598f6612739f8512e37.html#ac2a903ca90c86598f6612739f8512e37", null ],
     [ "class_file_java_version_name", "class__file_8h_a1488a5c13c0917b99c96fe5423a8111f.html#a1488a5c13c0917b99c96fe5423a8111f", null ],
-    [ "class_file_load", "class__file_8h_afca325cddcf76296ad1d4eca4a24314f.html#afca325cddcf76296ad1d4eca4a24314f", null ],
-    [ "class_file_parse", "class__file_8h_a8bc663930bdac699e4e19800697e9239.html#a8bc663930bdac699e4e19800697e9239", null ]
+    [ "class_file_load", "class__file_8h_a0c056cfbb0f4d8ed8a019aa897db0308.html#a0c056cfbb0f4d8ed8a019aa897db0308", null ],
+    [ "class_file_parse", "class__file_8h_af610bb90318c05db03874f3a808967be.html#af610bb90318c05db03874f3a808967be", null ]
 ];

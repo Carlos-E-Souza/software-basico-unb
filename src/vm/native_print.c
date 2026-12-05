@@ -17,22 +17,22 @@ static void print_value(Vm *vm, const char *descriptor, const Slot *args, bool n
         if (text == NULL) {
             return;
         }
-        natives_write_utf16(vm->out, text->as.text.chars, text->as.text.length);
+        natives_write_utf16(vm->output, text->as.text.chars, text->as.text.length);
     }
     if (newline) {
-        fputc('\n', vm->out);
+        fputc('\n', vm->output);
     }
 }
 
 /** @brief `PrintStream.print(x)V`. */
-static void print(Vm *vm, const char *descriptor, const Slot *args, Slot *result)
+static void native_print(Vm *vm, const char *descriptor, const Slot *args, Slot *result)
 {
     (void)result;
     print_value(vm, descriptor, args, false);
 }
 
 /** @brief `PrintStream.println()V` e `PrintStream.println(x)V`. */
-static void println(Vm *vm, const char *descriptor, const Slot *args, Slot *result)
+static void native_println(Vm *vm, const char *descriptor, const Slot *args, Slot *result)
 {
     (void)result;
     print_value(vm, descriptor, args, true);
@@ -40,11 +40,11 @@ static void println(Vm *vm, const char *descriptor, const Slot *args, Slot *resu
 
 /** @brief Gera as linhas `print(x)` e `println(x)` para um tipo de parâmetro. */
 #define PRINT_ENTRIES(type)                                     \
-    {"java/io/PrintStream", "print", "(" type ")V", print},     \
-    {"java/io/PrintStream", "println", "(" type ")V", println}
+    {"java/io/PrintStream", "print", "(" type ")V", native_print},     \
+    {"java/io/PrintStream", "println", "(" type ")V", native_println}
 
 const NativeEntry native_print_methods[] = {
-    {"java/io/PrintStream", "println", "()V", println},
+    {"java/io/PrintStream", "println", "()V", native_println},
     PRINT_ENTRIES("I"),
     PRINT_ENTRIES("J"),
     PRINT_ENTRIES("F"),

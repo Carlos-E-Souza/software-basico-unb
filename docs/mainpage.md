@@ -81,7 +81,7 @@ funções compartilhadas entre as partes são declaradas em um header interno
 | `cli` | `cli` | Argumentos de linha de comando. |
 | `classfile` | `byte_reader`, `cf_error` | Leitura de `u1`/`u2`/`u4` com verificação de limites e erros do leitor. |
 | | `class_file` | Estrutura raiz, interfaces, campos e métodos. Estruturas em `class_file.h`, `cp_info.h` e `attribute_info.h`. |
-| | `constant_pool`, `cp_query` | Pool de constantes: leitura/liberação e consultas `cp_get_*` (cada consulta confere índice e tag). |
+| | `constant_pool`, `cp_query` | Pool de constantes: leitura/liberação e consultas `constant_pool_get_*` (cada consulta confere índice e tag). |
 | | `attributes`, `attr_*` (header interno `attr_parsers.h`) | Atributos: leitura genérica, despacho e utilitários (`attributes.c`), atributos informativos e desconhecidos (`attr_metadata.c`), Code (`attr_code.c`), StackMapTable (`attr_stack_map.c`) e liberação (`attr_free.c`). |
 | `bytecode` | `opcodes`, `instruction` | Tabela dos 202 opcodes e cálculo do tamanho de cada instrução. |
 | `vm` | `runtime.h` | Tipos de execução: `Slot`, `Field`, `Object` (instância, array ou texto), `RuntimeClass`, `Frame`, `Vm`. |

@@ -21,21 +21,21 @@
 #include "test_util.h"
 
 /** @brief Classe mínima com super_class e uma lista de interfaces escolhidas. */
-static void build_class_header(ByteBuf *b, uint16_t super, const uint16_t *interfaces,
+static void build_class_header(ByteBuffer *buffer, uint16_t super, const uint16_t *interfaces,
                                uint16_t count)
 {
     uint16_t i;
-    bb_minimal_class_head(b, 0);
-    bb_u2(b, 0x0021);
-    bb_u2(b, 2); /* this_class */
-    bb_u2(b, super);
-    bb_u2(b, count);
+    byte_buffer_minimal_class_head(buffer, 0);
+    byte_buffer_u2(buffer, 0x0021);
+    byte_buffer_u2(buffer, 2); /* this_class */
+    byte_buffer_u2(buffer, super);
+    byte_buffer_u2(buffer, count);
     for (i = 0; i < count; i++) {
-        bb_u2(b, interfaces[i]);
+        byte_buffer_u2(buffer, interfaces[i]);
     }
-    bb_u2(b, 0); /* fields */
-    bb_u2(b, 0); /* methods */
-    bb_u2(b, 0); /* attributes */
+    byte_buffer_u2(buffer, 0); /* fields */
+    byte_buffer_u2(buffer, 0); /* methods */
+    byte_buffer_u2(buffer, 0); /* attributes */
 }
 
 /* ----------------------------------------------------------------- testes -- */
@@ -46,21 +46,21 @@ static void build_class_header(ByteBuf *b, uint16_t super, const uint16_t *inter
  */
 static void test_super_class(void)
 {
-    ByteBuf b;
-    ClassFile *cf = NULL;
+    ByteBuffer buffer;
+    ClassFile *class_file = NULL;
 
-    build_class_header(&b, 0, NULL, 0);
-    ASSERT_EQ_INT(CF_OK, class_file_parse(b.data, b.size, &cf, NULL));
-    if (cf != NULL) {
-        ASSERT_EQ_INT(0, cf->super_class);
-        class_file_free(cf);
+    build_class_header(&buffer, 0, NULL, 0);
+    ASSERT_EQ_INT(CLASS_FILE_OK, class_file_parse(buffer.data, buffer.size, &class_file, NULL));
+    if (class_file != NULL) {
+        ASSERT_EQ_INT(0, class_file->super_class);
+        class_file_free(class_file);
     }
 
-    build_class_header(&b, 3, NULL, 0); /* #3 é Utf8 */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
+    build_class_header(&buffer, 3, NULL, 0); /* #3 é Utf8 */
+    ASSERT_EQ_INT(CLASS_FILE_ERROR_BAD_INDEX, byte_buffer_parse_status(&buffer));
 
-    build_class_header(&b, 99, NULL, 0); /* fora do pool */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
+    build_class_header(&buffer, 99, NULL, 0); /* fora do pool */
+    ASSERT_EQ_INT(CLASS_FILE_ERROR_BAD_INDEX, byte_buffer_parse_status(&buffer));
 }
 
 /** @brief Cada interface precisa apontar para uma constante Class válida. */
@@ -69,120 +69,124 @@ static void test_interfaces(void)
     static const uint16_t ok[] = {4, 2};
     static const uint16_t utf8[] = {4, 1};
     static const uint16_t zero[] = {0};
-    static const uint16_t out[] = {6};
-    ByteBuf b;
-    ClassFile *cf = NULL;
+    static const uint16_t interface_indexes[] = {6};
+    ByteBuffer buffer;
+    ClassFile *class_file = NULL;
 
-    build_class_header(&b, 4, ok, 2);
-    ASSERT_EQ_INT(CF_OK, class_file_parse(b.data, b.size, &cf, NULL));
-    if (cf != NULL) {
-        ASSERT_EQ_INT(2, cf->interfaces_count);
-        ASSERT_EQ_STR("Min", cp_get_class_name(cf, cf->interfaces[1]));
-        class_file_free(cf);
+    build_class_header(&buffer, 4, ok, 2);
+    ASSERT_EQ_INT(CLASS_FILE_OK, class_file_parse(buffer.data, buffer.size, &class_file, NULL));
+    if (class_file != NULL) {
+        ASSERT_EQ_INT(2, class_file->interfaces_count);
+        ASSERT_EQ_STR("Min", constant_pool_get_class_name(class_file, class_file->interfaces[1]));
+        class_file_free(class_file);
     }
 
-    build_class_header(&b, 4, utf8, 2);
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-    build_class_header(&b, 4, zero, 1);
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
-    build_class_header(&b, 4, out, 1); /* = constant_pool_count */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
+    build_class_header(&buffer, 4, utf8, 2);
+    ASSERT_EQ_INT(CLASS_FILE_ERROR_BAD_INDEX, byte_buffer_parse_status(&buffer));
+    build_class_header(&buffer, 4, zero, 1);
+    ASSERT_EQ_INT(CLASS_FILE_ERROR_BAD_INDEX, byte_buffer_parse_status(&buffer));
+    build_class_header(&buffer, 4, interface_indexes, 1); /* = constant_pool_count */
+    ASSERT_EQ_INT(CLASS_FILE_ERROR_BAD_INDEX, byte_buffer_parse_status(&buffer));
 }
 
 /** @brief Nome e descritor de campos precisam ser Utf8. */
 static void test_member_indexes(void)
 {
-    ByteBuf b;
+    ByteBuffer buffer;
 
-    bb_field_class(&b, 1, 3, NULL, 0, 0);
-    ASSERT_EQ_INT(CF_OK, bb_parse_status(&b));
+    byte_buffer_field_class(&buffer, 1, 3, NULL, 0, 0);
+    ASSERT_EQ_INT(CLASS_FILE_OK, byte_buffer_parse_status(&buffer));
 
-    bb_field_class(&b, 2, 3, NULL, 0, 0); /* nome é Class */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
+    byte_buffer_field_class(&buffer, 2, 3, NULL, 0, 0); /* nome é Class */
+    ASSERT_EQ_INT(CLASS_FILE_ERROR_BAD_INDEX, byte_buffer_parse_status(&buffer));
 
-    bb_field_class(&b, 1, 0, NULL, 0, 0); /* descritor 0 */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
+    byte_buffer_field_class(&buffer, 1, 0, NULL, 0, 0); /* descritor 0 */
+    ASSERT_EQ_INT(CLASS_FILE_ERROR_BAD_INDEX, byte_buffer_parse_status(&buffer));
 
-    bb_field_class(&b, 1, 7, NULL, 0, 0); /* descritor é Integer */
-    ASSERT_EQ_INT(CF_ERR_BAD_INDEX, bb_parse_status(&b));
+    byte_buffer_field_class(&buffer, 1, 7, NULL, 0, 0); /* descritor é Integer */
+    ASSERT_EQ_INT(CLASS_FILE_ERROR_BAD_INDEX, byte_buffer_parse_status(&buffer));
 }
 
-/** @brief Monta uma classe com #6 NameAndType(1, 3) e #7 Methodref(@p cls, @p nat). */
-static void build_methodref_class(ByteBuf *b, uint16_t cls, uint16_t nat)
+/**
+ * @brief Monta uma classe com #6 NameAndType(1, 3) e
+ *        #7 Methodref(@p class_index, @p name_and_type_index).
+ */
+static void build_methodref_class(ByteBuffer *buffer, uint16_t class_index,
+                                  uint16_t name_and_type_index)
 {
-    bb_minimal_class_head(b, 2);
-    bb_u1(b, 12); /* #6 NameAndType */
-    bb_u2(b, 1);
-    bb_u2(b, 3);
-    bb_u1(b, 10); /* #7 Methodref */
-    bb_u2(b, cls);
-    bb_u2(b, nat);
-    bb_minimal_class_tail(b);
+    byte_buffer_minimal_class_head(buffer, 2);
+    byte_buffer_u1(buffer, 12); /* #6 NameAndType */
+    byte_buffer_u2(buffer, 1);
+    byte_buffer_u2(buffer, 3);
+    byte_buffer_u1(buffer, 10); /* #7 Methodref */
+    byte_buffer_u2(buffer, class_index);
+    byte_buffer_u2(buffer, name_and_type_index);
+    byte_buffer_minimal_class_tail(buffer);
 }
 
 /**
  * @brief Monta uma classe com #6 NameAndType, #7 Fieldref, #8 Methodref e #9
- *        MethodHandle(@p kind, @p ref).
+ *        MethodHandle(@p kind, @p reference_index).
  */
-static void build_method_handle_class(ByteBuf *b, uint8_t kind, uint16_t ref)
+static void build_method_handle_class(ByteBuffer *buffer, uint8_t kind, uint16_t reference_index)
 {
-    bb_minimal_class_head(b, 4);
-    bb_u1(b, 12); /* #6 NameAndType */
-    bb_u2(b, 1);
-    bb_u2(b, 3);
-    bb_u1(b, 9); /* #7 Fieldref */
-    bb_u2(b, 4);
-    bb_u2(b, 6);
-    bb_u1(b, 10); /* #8 Methodref */
-    bb_u2(b, 4);
-    bb_u2(b, 6);
-    bb_u1(b, 15); /* #9 MethodHandle */
-    bb_u1(b, kind);
-    bb_u2(b, ref);
-    bb_minimal_class_tail(b);
+    byte_buffer_minimal_class_head(buffer, 4);
+    byte_buffer_u1(buffer, 12); /* #6 NameAndType */
+    byte_buffer_u2(buffer, 1);
+    byte_buffer_u2(buffer, 3);
+    byte_buffer_u1(buffer, 9); /* #7 Fieldref */
+    byte_buffer_u2(buffer, 4);
+    byte_buffer_u2(buffer, 6);
+    byte_buffer_u1(buffer, 10); /* #8 Methodref */
+    byte_buffer_u2(buffer, 4);
+    byte_buffer_u2(buffer, 6);
+    byte_buffer_u1(buffer, 15); /* #9 MethodHandle */
+    byte_buffer_u1(buffer, kind);
+    byte_buffer_u2(buffer, reference_index);
+    byte_buffer_minimal_class_tail(buffer);
 }
 
 /**
- * @brief Faz o parse de @p b, que deve ser aceito, e exibe a classe; sem crash, o exibidor
+ * @brief Faz o parse de @p buffer, que deve ser aceito, e exibe a classe; sem crash, o exibidor
  *        tratou as referências inválidas.
  */
-static void parse_and_print(const ByteBuf *b)
+static void parse_and_print(const ByteBuffer *buffer)
 {
-    ClassFile *cf = NULL;
-    FILE *out = tmpfile();
+    ClassFile *class_file = NULL;
+    FILE *output = tmpfile();
 
-    ASSERT_EQ_INT(CF_OK, class_file_parse(b->data, b->size, &cf, NULL));
-    ASSERT_TRUE(out != NULL);
-    if (cf != NULL && out != NULL) {
-        viewer_print_class(out, cf, "x");
+    ASSERT_EQ_INT(CLASS_FILE_OK, class_file_parse(buffer->data, buffer->size, &class_file, NULL));
+    ASSERT_TRUE(output != NULL);
+    if (class_file != NULL && output != NULL) {
+        viewer_print_class(output, class_file, "x");
     }
-    if (out != NULL) {
-        fclose(out);
+    if (output != NULL) {
+        fclose(output);
     }
-    class_file_free(cf);
+    class_file_free(class_file);
 }
 
 /** @brief Pool com referência cruzada de tipo errado é carregado e o exibidor não quebra. */
 static void test_pool_bad_reference_is_loaded(void)
 {
-    ByteBuf b;
+    ByteBuffer buffer;
 
-    build_methodref_class(&b, 4, 4); /* NameAndType é Class */
-    ASSERT_EQ_INT(CF_OK, bb_parse_status(&b));
-    parse_and_print(&b);
+    build_methodref_class(&buffer, 4, 4); /* NameAndType é Class */
+    ASSERT_EQ_INT(CLASS_FILE_OK, byte_buffer_parse_status(&buffer));
+    parse_and_print(&buffer);
 
-    build_methodref_class(&b, 1, 0); /* classe é Utf8, NameAndType é #0 */
-    parse_and_print(&b);
+    build_methodref_class(&buffer, 1, 0); /* classe é Utf8, NameAndType é #0 */
+    parse_and_print(&buffer);
 
-    build_method_handle_class(&b, 10, 7); /* reference_kind fora da faixa */
-    parse_and_print(&b);
-    build_method_handle_class(&b, 1, 8); /* Fieldref esperado, Methodref dado */
-    parse_and_print(&b);
+    build_method_handle_class(&buffer, 10, 7); /* reference_kind fora da faixa */
+    parse_and_print(&buffer);
+    build_method_handle_class(&buffer, 1, 8); /* Fieldref esperado, Methodref dado */
+    parse_and_print(&buffer);
 
-    build_methodref_class(&b, 7, 6); /* classe é o próprio Methodref */
-    parse_and_print(&b);
-    build_method_handle_class(&b, 5, 9); /* MethodHandle aponta para si mesmo */
-    parse_and_print(&b);
+    build_methodref_class(&buffer, 7, 6); /* classe é o próprio Methodref */
+    parse_and_print(&buffer);
+    build_method_handle_class(&buffer, 5, 9); /* MethodHandle aponta para si mesmo */
+    parse_and_print(&buffer);
 }
 
 /** @brief Registra os testes desta suíte. */

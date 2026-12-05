@@ -12,21 +12,21 @@
 
 /** @brief Tipos de atributo reconhecidos pelo leitor. */
 typedef enum AttributeKind {
-    ATTR_UNKNOWN = 0,                 /**< Não reconhecido: guardado como bytes brutos. */
-    ATTR_CONSTANT_VALUE,              /**< ConstantValue. */
-    ATTR_CODE,                        /**< Code. */
-    ATTR_STACK_MAP_TABLE,             /**< StackMapTable. */
-    ATTR_EXCEPTIONS,                  /**< Exceptions. */
-    ATTR_INNER_CLASSES,               /**< InnerClasses. */
-    ATTR_ENCLOSING_METHOD,            /**< EnclosingMethod. */
-    ATTR_SYNTHETIC,                   /**< Synthetic. */
-    ATTR_SIGNATURE,                   /**< Signature. */
-    ATTR_SOURCE_FILE,                 /**< SourceFile. */
-    ATTR_LINE_NUMBER_TABLE,           /**< LineNumberTable. */
-    ATTR_LOCAL_VARIABLE_TABLE,        /**< LocalVariableTable. */
-    ATTR_LOCAL_VARIABLE_TYPE_TABLE,   /**< LocalVariableTypeTable. */
-    ATTR_DEPRECATED,                  /**< Deprecated. */
-    ATTR_BOOTSTRAP_METHODS            /**< BootstrapMethods. */
+    ATTRIBUTE_UNKNOWN = 0,                 /**< Não reconhecido: guardado como bytes brutos. */
+    ATTRIBUTE_CONSTANT_VALUE,              /**< ConstantValue. */
+    ATTRIBUTE_CODE,                        /**< Code. */
+    ATTRIBUTE_STACK_MAP_TABLE,             /**< StackMapTable. */
+    ATTRIBUTE_EXCEPTIONS,                  /**< Exceptions. */
+    ATTRIBUTE_INNER_CLASSES,               /**< InnerClasses. */
+    ATTRIBUTE_ENCLOSING_METHOD,            /**< EnclosingMethod. */
+    ATTRIBUTE_SYNTHETIC,                   /**< Synthetic. */
+    ATTRIBUTE_SIGNATURE,                   /**< Signature. */
+    ATTRIBUTE_SOURCE_FILE,                 /**< SourceFile. */
+    ATTRIBUTE_LINE_NUMBER_TABLE,           /**< LineNumberTable. */
+    ATTRIBUTE_LOCAL_VARIABLE_TABLE,        /**< LocalVariableTable. */
+    ATTRIBUTE_LOCAL_VARIABLE_TYPE_TABLE,   /**< LocalVariableTypeTable. */
+    ATTRIBUTE_DEPRECATED,                  /**< Deprecated. */
+    ATTRIBUTE_BOOTSTRAP_METHODS            /**< BootstrapMethods. */
 } AttributeKind;
 
 struct AttributeInfo;
@@ -101,12 +101,12 @@ typedef struct VerificationTypeInfo {
  * @c frame_type identifica a forma original.
  */
 typedef struct StackMapFrame {
-    uint8_t frame_type;            /**< Tipo do quadro (0–255), conforme a especificação. */
-    uint16_t offset_delta;         /**< Deslocamento em relação ao quadro anterior. */
-    uint16_t number_of_locals;     /**< Locais listados (append/full_frame). */
-    VerificationTypeInfo *locals;  /**< Tipos das variáveis locais listadas. */
+    uint8_t frame_type;             /**< Tipo do quadro (0–255), conforme a especificação. */
+    uint16_t offset_delta;          /**< Deslocamento em relação ao quadro anterior. */
+    uint16_t number_of_locals;      /**< Locais listados (append/full_frame). */
+    VerificationTypeInfo *locals;   /**< Tipos das variáveis locais listadas. */
     uint16_t number_of_stack_items; /**< Itens de pilha listados. */
-    VerificationTypeInfo *stack;   /**< Tipos dos itens da pilha. */
+    VerificationTypeInfo *stack;    /**< Tipos dos itens da pilha. */
 } StackMapFrame;
 
 /** @brief Um método de *bootstrap* do atributo BootstrapMethods. */
@@ -120,7 +120,7 @@ typedef struct BootstrapMethod {
  * @brief Um atributo (`attribute_info`) já interpretado.
  *
  * @details O campo @c kind define qual membro da união @c info é válido.
- * Atributos desconhecidos (#ATTR_UNKNOWN) guardam os bytes brutos.
+ * Atributos desconhecidos (#ATTRIBUTE_UNKNOWN) guardam os bytes brutos.
  */
 typedef struct AttributeInfo {
     uint16_t attribute_name_index; /**< Nome do atributo (`CONSTANT_Utf8`). */
@@ -149,12 +149,12 @@ typedef struct AttributeInfo {
         uint16_t sourcefile_index; /**< SourceFile. */
         /** @brief LineNumberTable. */
         struct {
-            uint16_t line_number_table_length; /**< Quantidade de entradas. */
+            uint16_t line_number_table_length;  /**< Quantidade de entradas. */
             LineNumberEntry *line_number_table; /**< Entradas. */
         } line_numbers;
         /** @brief LocalVariableTable e LocalVariableTypeTable. */
         struct {
-            uint16_t local_variable_table_length;   /**< Quantidade de entradas. */
+            uint16_t local_variable_table_length;     /**< Quantidade de entradas. */
             LocalVariableEntry *local_variable_table; /**< Entradas. */
         } local_variables;
         /** @brief StackMapTable. */
@@ -167,7 +167,7 @@ typedef struct AttributeInfo {
             uint16_t num_bootstrap_methods;     /**< Quantidade de métodos. */
             BootstrapMethod *bootstrap_methods; /**< Métodos. */
         } bootstrap;
-        uint8_t *raw; /**< Bytes brutos (atributos desconhecidos). */
+        uint8_t *raw_bytes; /**< Bytes brutos (atributos desconhecidos). */
     } info;
 } AttributeInfo;
 

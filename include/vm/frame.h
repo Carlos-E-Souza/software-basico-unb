@@ -40,8 +40,8 @@ void frame_free(Frame *frame);
 /**
  * @brief Empilha um slot.
  *
- * @details **Algoritmo:** se `sp == max_stack`, erro fatal; senão grava
- * o valor no topo e incrementa `sp`.
+ * @details **Algoritmo:** se `stack_size == max_stack`, erro fatal; senão grava
+ * o valor no topo e incrementa `stack_size`.
  *
  * @param[in,out] frame Frame.
  * @param[in]     value Valor.
@@ -52,7 +52,7 @@ void frame_push(Frame *frame, Slot value);
  * @brief Desempilha um slot.
  *
  * @details **Algoritmo:** se a pilha está vazia, erro fatal e devolve 0;
- * senão decrementa `sp` e devolve o topo.
+ * senão decrementa `stack_size` e devolve o topo.
  *
  * @param[in,out] frame Frame.
  * @return Valor do slot.
@@ -127,10 +127,10 @@ double frame_pop_double(Frame *frame);
 /**
  * @brief Empilha uma referência (ponteiro de 32 bits).
  * @details **Algoritmo:** grava o ponteiro no slot.
- * @param[in,out] frame Frame.
- * @param[in]     ref   Objeto ou NULL.
+ * @param[in,out] frame     Frame.
+ * @param[in]     reference Objeto ou NULL.
  */
-void frame_push_ref(Frame *frame, const Object *ref);
+void frame_push_ref(Frame *frame, const Object *reference);
 
 /**
  * @brief Desempilha uma referência.
@@ -173,7 +173,7 @@ void frame_store(Frame *frame, uint32_t index, Slot value);
  * @param[in] offset Deslocamento a partir do `pc`.
  * @return Byte lido.
  */
-uint8_t frame_u1(const Frame *frame, uint32_t offset);
+uint8_t frame_read_code_u1(const Frame *frame, uint32_t offset);
 
 /**
  * @brief Lê um `u2` big-endian do bytecode em `pc + offset`.
@@ -182,7 +182,7 @@ uint8_t frame_u1(const Frame *frame, uint32_t offset);
  * @param[in] offset Deslocamento a partir do `pc`.
  * @return Valor lido.
  */
-uint16_t frame_u2(const Frame *frame, uint32_t offset);
+uint16_t frame_read_code_u2(const Frame *frame, uint32_t offset);
 
 /**
  * @brief Converte os bits de um slot em `int` sem comportamento indefinido.

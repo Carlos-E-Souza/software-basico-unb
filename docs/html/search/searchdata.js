@@ -3,11 +3,11 @@ var indexSectionsWithContent =
   0: "abcdefghijklmnoprstuvw",
   1: "abcefilmnorstv",
   2: "abcdefhimnoprv",
-  3: "abcdefhijlmnoprstv",
-  4: "abcdefhiklmnoprstuvw",
+  3: "abcdefhijlmnoprstvw",
+  4: "abcdefhiklmnoprstuv",
   5: "abcefilmnoprstv",
   6: "acfiov",
-  7: "acfio",
+  7: "acfiov",
   8: "abcefijlmnoprtv",
   9: "abcdegijlmnopsu"
 };

@@ -22,13 +22,13 @@ typedef enum InvokeKind {
 } InvokeKind;
 
 /** @brief Procura o método a ser chamado a partir de uma classe. */
-static bool find_target(Frame *frame, RuntimeClass *start, const char *class_name,
-                        const char *name, const char *descriptor, MethodRef *ref)
+static bool find_invoke_target(Frame *frame, RuntimeClass *start, const char *class_name,
+                               const char *name, const char *descriptor, MethodRef *method_ref)
 {
     if (start == NULL) {
         return false;
     }
-    if (!class_find_method(start, name, descriptor, ref)) {
+    if (!class_find_method(start, name, descriptor, method_ref)) {
         vm_fatal(frame->vm, "metodo %s.%s%s nao encontrado", class_name, name, descriptor);
         return false;
     }
@@ -36,42 +36,43 @@ static bool find_target(Frame *frame, RuntimeClass *start, const char *class_nam
 }
 
 /** @brief Implementação comum das instruções `invoke*`. */
-static void invoke(Frame *frame, InvokeKind kind)
+static void invoke_method(Frame *frame, InvokeKind kind)
 {
-    const ClassFile *cf = frame->class_ref->class_file;
-    const char *class_name, *name, *descriptor, *ret;
+    const ClassFile *class_file = frame->class_ref->class_file;
+    const char *class_name, *name, *descriptor, *return_value;
     uint16_t total;
     const Slot *args;
     RuntimeClass *start;
-    MethodRef ref;
+    MethodRef method_ref;
     Slot result[2];
-    cp_get_ref(cf, frame_u2(frame, 1), &class_name, &name, &descriptor);
+    constant_pool_get_member_ref(class_file, frame_read_code_u2(frame, 1), &class_name, &name,
+                                 &descriptor);
     total = (uint16_t)(descriptor_arg_slots(descriptor) + (kind == INVOKE_STATIC ? 0 : 1));
-    args = &frame->stack[frame->sp - total];
+    args = &frame->stack[frame->stack_size - total];
     if (kind == INVOKE_STATIC) {
         start = class_load(frame->vm, class_name);
     } else {
         const Object *receiver = (const Object *)(uintptr_t)args[0];
         if (receiver == NULL) {
-            frame->sp = (uint16_t)(frame->sp - total);
+            frame->stack_size = (uint16_t)(frame->stack_size - total);
             vm_throw_new(frame->vm, "java/lang/NullPointerException", NULL);
             return;
         }
         start = kind == INVOKE_VIRTUAL ? class_of_object(frame->vm, receiver)
                                        : class_load(frame->vm, class_name);
     }
-    if (!find_target(frame, start, class_name, name, descriptor, &ref) ||
-        (kind == INVOKE_STATIC && !class_initialize(frame->vm, ref.owner))) {
+    if (!find_invoke_target(frame, start, class_name, name, descriptor, &method_ref) ||
+        (kind == INVOKE_STATIC && !class_initialize(frame->vm, method_ref.owner))) {
         return;
     }
-    frame->sp = (uint16_t)(frame->sp - total);
-    if (!interpreter_call(frame->vm, &ref, descriptor, args, total, result)) {
+    frame->stack_size = (uint16_t)(frame->stack_size - total);
+    if (!interpreter_call(frame->vm, &method_ref, descriptor, args, total, result)) {
         return;
     }
-    ret = descriptor_return(descriptor);
-    if (ret[0] != 'V') {
+    return_value = descriptor_return(descriptor);
+    if (return_value[0] != 'V') {
         frame_push(frame, result[0]);
-        if (descriptor_type_slots(ret) == 2) {
+        if (descriptor_type_slots(return_value) == 2) {
             frame_push(frame, result[1]);
         }
     }
@@ -80,19 +81,19 @@ static void invoke(Frame *frame, InvokeKind kind)
 /** @brief `invokevirtual` e `invokeinterface` (mesma busca). */
 static void op_invokevirtual(Frame *frame)
 {
-    invoke(frame, INVOKE_VIRTUAL);
+    invoke_method(frame, INVOKE_VIRTUAL);
 }
 
 /** @brief `invokespecial`: construtores, métodos privados e `super.metodo()`. */
 static void op_invokespecial(Frame *frame)
 {
-    invoke(frame, INVOKE_SPECIAL);
+    invoke_method(frame, INVOKE_SPECIAL);
 }
 
 /** @brief `invokestatic`. */
 static void op_invokestatic(Frame *frame)
 {
-    invoke(frame, INVOKE_STATIC);
+    invoke_method(frame, INVOKE_STATIC);
 }
 
 /** @brief `invokedynamic`: fora do escopo, erro fatal. */

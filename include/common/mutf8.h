@@ -39,7 +39,7 @@ bool mutf8_is_valid(const uint8_t *bytes, size_t length);
  * @brief Decodifica MUTF-8 para unidades UTF-16 (o tipo `char` do Java).
  *
  * @details A sequência deve ter sido validada por mutf8_is_valid().
- * Se @p out for NULL, apenas conta as unidades (útil para alocar o vetor).
+ * Se @p utf16 for NULL, apenas conta as unidades (útil para alocar o vetor).
  *
  * **Algoritmo:** para cada caractere, junta os bits úteis do byte inicial
  * e dos bytes de continuação (`x & 0x1F`/`0x0F` e `x & 0x3F`), gerando uma
@@ -47,9 +47,9 @@ bool mutf8_is_valid(const uint8_t *bytes, size_t length);
  *
  * @param[in]  bytes  Bytes MUTF-8 válidos.
  * @param[in]  length Quantidade de bytes.
- * @param[out] out    Vetor de destino com espaço suficiente, ou NULL.
+ * @param[out] utf16  Vetor de destino com espaço suficiente, ou NULL.
  * @return Quantidade de unidades UTF-16 da string.
  */
-size_t mutf8_to_utf16(const uint8_t *bytes, size_t length, uint16_t *out);
+size_t mutf8_to_utf16(const uint8_t *bytes, size_t length, uint16_t *utf16);
 
 #endif /* JVM_MUTF8_H */

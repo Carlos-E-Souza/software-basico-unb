@@ -112,13 +112,13 @@ $(function(){initNavTree('exec__int_8c_aed987254359031e832138055fb665f0e.html','
 </table>
 </div><div class="memdoc">
 
-<p><span class="tt">iadd</span> ... <span class="tt">ixor</span> em <span class="tt">uint32_t</span> (sem UB): divisão por zero lança <span class="tt">ArithmeticException</span>, <span class="tt">MIN / -1 = MIN</span>, <span class="tt">MIN % -1 = 0</span> e deslocamentos usam <span class="tt">b &amp; 0x1F</span>. </p>
+<p><span class="tt">iadd</span> ... <span class="tt">ixor</span> em <span class="tt">uint32_t</span> (sem UB): divisão por zero lança <span class="tt">ArithmeticException</span>, <span class="tt">MIN / -1 = MIN</span>, <span class="tt">MIN % -1 = 0</span> e deslocamentos usam <span class="tt">value2 &amp; 0x1F</span>. </p>
 
 <p class="definition">Definição na linha <a class="el" href="exec__int_8c_source.html#l00043">43</a> do arquivo <a class="el" href="exec__int_8c_source.html">exec_int.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00053">frame_pop()</a>, <a class="el" href="frame_8c_source.html#l00042">frame_push()</a>, <a class="el" href="frame_8c_source.html#l00164">frame_u1()</a>, <a class="el" href="exec__int_8c_source.html#l00016">INT_MIN_BITS</a>, <a class="el" href="exec__int_8c_source.html#l00027">shr32()</a>, <a class="el" href="frame_8c_source.html#l00063">slot_to_int()</a> e <a class="el" href="exec__int_8c_source.html#l00021">throw_div_by_zero()</a>.</p>
+<p class="reference">Referencias <a class="el" href="frame_8c_source.html#l00053">frame_pop()</a>, <a class="el" href="frame_8c_source.html#l00042">frame_push()</a>, <a class="el" href="frame_8c_source.html#l00164">frame_read_code_u1()</a>, <a class="el" href="exec__int_8c_source.html#l00016">INT_MIN_BITS</a>, <a class="el" href="exec__int_8c_source.html#l00027">shift_right_int()</a>, <a class="el" href="frame_8c_source.html#l00063">slot_to_int()</a> e <a class="el" href="exec__int_8c_source.html#l00021">throw_div_by_zero()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="exec__int_8c_source.html#l00124">exec_int_register()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="exec__int_8c_source.html#l00128">exec_int_register()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

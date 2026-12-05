@@ -1,4 +1,4 @@
-// Strings: concatenacao com todos os tipos, metodos de String, StringBuilder e literais internados.
+// Strings: concatenacao com todos os tipos, metodos de String, StringBuilder e literais internalizados.
 public class StringOps {
     public static void main(String[] args) {
         String s = "Software";

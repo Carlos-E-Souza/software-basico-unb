@@ -1,5 +1,5 @@
 var cf__error_8c =
 [
-    [ "cf_fail", "cf__error_8c_acd9141b5cbc4e43f331b27f913e9722a.html#acd9141b5cbc4e43f331b27f913e9722a", null ],
-    [ "cf_status_name", "cf__error_8c_aac438e8dbc4a24c96e825c6b73e86074.html#aac438e8dbc4a24c96e825c6b73e86074", null ]
+    [ "class_file_fail", "cf__error_8c_afc52e7201b8ce1026d35f96c10ff6232.html#afc52e7201b8ce1026d35f96c10ff6232", null ],
+    [ "class_file_status_name", "cf__error_8c_ad083db3b08cccf76034f507ed41a476b.html#ad083db3b08cccf76034f507ed41a476b", null ]
 ];

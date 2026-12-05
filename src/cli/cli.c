@@ -8,8 +8,8 @@
 #include "cli/cli.h"
 
 /** @brief Registra uma mensagem de erro (se houver buffer) e retorna `false`. */
-static bool fail(char *error, size_t error_size, const char *message,
-                 const char *detail)
+static bool report_cli_error(char *error, size_t error_size, const char *message,
+                             const char *detail)
 {
     if (error != NULL && error_size > 0) {
         snprintf(error, error_size, "%s%s", message, detail);
@@ -34,70 +34,73 @@ bool cli_parse(int argc, char **argv, CliOptions *options, char *error,
     memset(options, 0, sizeof *options);
 
     for (i = 1; i < argc; i++) {
-        const char *arg = argv[i];
+        const char *argument = argv[i];
         bool has_value = (i + 1 < argc);
 
-        if (strcmp(arg, "-h") == 0 || strcmp(arg, "--help") == 0) {
+        if (strcmp(argument, "-h") == 0 || strcmp(argument, "--help") == 0) {
             options->mode = CLI_MODE_HELP;
             return true;
         }
-        if (strcmp(arg, "--version") == 0) {
+        if (strcmp(argument, "--version") == 0) {
             options->mode = CLI_MODE_VERSION;
             return true;
         }
-        if (strcmp(arg, "-v") == 0 || strcmp(arg, "--viewer") == 0) {
+        if (strcmp(argument, "-v") == 0 || strcmp(argument, "--viewer") == 0) {
             if (!set_mode(options, CLI_MODE_VIEWER)) {
-                return fail(error, error_size, "modo informado mais de uma vez: ", arg);
+                return report_cli_error(error, error_size, "modo informado mais de uma vez: ",
+                                        argument);
             }
-        } else if (strcmp(arg, "-i") == 0 || strcmp(arg, "--interpreter") == 0) {
+        } else if (strcmp(argument, "-i") == 0 || strcmp(argument, "--interpreter") == 0) {
             if (!set_mode(options, CLI_MODE_INTERPRETER)) {
-                return fail(error, error_size, "modo informado mais de uma vez: ", arg);
+                return report_cli_error(error, error_size, "modo informado mais de uma vez: ",
+                                        argument);
             }
-        } else if (strcmp(arg, "--mode") == 0) {
+        } else if (strcmp(argument, "--mode") == 0) {
             CliMode mode;
             if (!has_value) {
-                return fail(error, error_size, "falta o valor de ", arg);
+                return report_cli_error(error, error_size, "falta o valor de ", argument);
             }
-            arg = argv[++i];
-            if (strcmp(arg, "viewer") == 0) {
+            argument = argv[++i];
+            if (strcmp(argument, "viewer") == 0) {
                 mode = CLI_MODE_VIEWER;
-            } else if (strcmp(arg, "interpreter") == 0) {
+            } else if (strcmp(argument, "interpreter") == 0) {
                 mode = CLI_MODE_INTERPRETER;
             } else {
-                return fail(error, error_size,
-                            "modo invalido (use viewer ou interpreter): ", arg);
+                return report_cli_error(error, error_size,
+                                        "modo invalido (use viewer ou interpreter): ", argument);
             }
             if (!set_mode(options, mode)) {
-                return fail(error, error_size, "modo informado mais de uma vez: ", arg);
+                return report_cli_error(error, error_size, "modo informado mais de uma vez: ",
+                                        argument);
             }
-        } else if (strcmp(arg, "-cp") == 0 || strcmp(arg, "--classpath") == 0) {
+        } else if (strcmp(argument, "-cp") == 0 || strcmp(argument, "--classpath") == 0) {
             if (!has_value) {
-                return fail(error, error_size, "falta o diretorio de ", arg);
+                return report_cli_error(error, error_size, "falta o diretorio de ", argument);
             }
             options->classpath = argv[++i];
-        } else if (strcmp(arg, "-o") == 0 || strcmp(arg, "--output") == 0) {
+        } else if (strcmp(argument, "-o") == 0 || strcmp(argument, "--output") == 0) {
             if (!has_value) {
-                return fail(error, error_size, "falta o arquivo de ", arg);
+                return report_cli_error(error, error_size, "falta o arquivo de ", argument);
             }
             options->output = argv[++i];
-        } else if (arg[0] == '-' && arg[1] != '\0') {
-            return fail(error, error_size, "opcao desconhecida: ", arg);
+        } else if (argument[0] == '-' && argument[1] != '\0') {
+            return report_cli_error(error, error_size, "opcao desconhecida: ", argument);
         } else if (options->target != NULL) {
-            return fail(error, error_size, "mais de uma classe informada: ", arg);
+            return report_cli_error(error, error_size, "mais de uma classe informada: ", argument);
         } else {
-            options->target = arg;
+            options->target = argument;
         }
     }
 
     if (options->mode == CLI_MODE_NONE) {
-        return fail(error, error_size,
-                    "informe o modo: -v (exibidor) ou -i (interpretador)", "");
+        return report_cli_error(error, error_size,
+                                "informe o modo: -v (exibidor) ou -i (interpretador)", "");
     }
     if (options->target == NULL) {
-        return fail(error, error_size, "informe a classe ou o arquivo .class", "");
+        return report_cli_error(error, error_size, "informe a classe ou o arquivo .class", "");
     }
     if (options->output != NULL && options->mode != CLI_MODE_VIEWER) {
-        return fail(error, error_size, "--output so pode ser usado com o exibidor", "");
+        return report_cli_error(error, error_size, "--output so pode ser usado com o exibidor", "");
     }
     return true;
 }
@@ -105,34 +108,34 @@ bool cli_parse(int argc, char **argv, CliOptions *options, char *error,
 /** @brief Indica se @p text termina com @p suffix. */
 static bool ends_with(const char *text, const char *suffix)
 {
-    size_t n = strlen(text), m = strlen(suffix);
-    return n >= m && strcmp(text + n - m, suffix) == 0;
+    size_t text_length = strlen(text), suffix_length = strlen(suffix);
+    return text_length >= suffix_length && strcmp(text + text_length - suffix_length, suffix) == 0;
 }
 
 bool cli_resolve_class_path(const CliOptions *options, char *buffer, size_t size)
 {
-    const char *dir = options->classpath;
+    const char *directory = options->classpath;
     const char *target = options->target;
-    size_t dir_len, i, start;
-    int n;
+    size_t directory_length, i, start;
+    int written;
 
     if (ends_with(target, ".class")) {
-        n = (dir == NULL) ? snprintf(buffer, size, "%s", target)
-                          : snprintf(buffer, size, "%s/%s", dir, target);
-        return n >= 0 && (size_t)n < size;
+        written = (directory == NULL) ? snprintf(buffer, size, "%s", target)
+                          : snprintf(buffer, size, "%s/%s", directory, target);
+        return written >= 0 && (size_t)written < size;
     }
 
-    if (dir == NULL) {
-        dir = ".";
+    if (directory == NULL) {
+        directory = ".";
     }
-    n = snprintf(buffer, size, "%s/%s.class", dir, target);
-    if (n < 0 || (size_t)n >= size) {
+    written = snprintf(buffer, size, "%s/%s.class", directory, target);
+    if (written < 0 || (size_t)written >= size) {
         return false;
     }
     /* pacote.Classe -> pacote/Classe (só na parte do nome da classe) */
-    dir_len = strlen(dir);
-    start = dir_len + 1;
-    for (i = start; i + 6 < (size_t)n; i++) {
+    directory_length = strlen(directory);
+    start = directory_length + 1;
+    for (i = start; i + 6 < (size_t)written; i++) {
         if (buffer[i] == '.') {
             buffer[i] = '/';
         }
@@ -140,9 +143,9 @@ bool cli_resolve_class_path(const CliOptions *options, char *buffer, size_t size
     return true;
 }
 
-void cli_print_usage(FILE *out, const char *program_name)
+void cli_print_usage(FILE *output, const char *program_name)
 {
-    fprintf(out,
+    fprintf(output,
             "Uso:\n"
             "  %s -v [-cp <dir>] <Classe|arquivo.class> [-o <arquivo>]\n"
             "  %s -i [-cp <dir>] <ClassePrincipal>\n"

@@ -85,9 +85,9 @@ static void test_doubles_match_java(void)
     size_t i;
     char text[NUMBER_FORMAT_SIZE];
     for (i = 0; i < sizeof DOUBLES / sizeof DOUBLES[0]; i++) {
-        double d;
-        memcpy(&d, &DOUBLES[i].bits, sizeof d);
-        java_format_double(text, sizeof text, d);
+        double value;
+        memcpy(&value, &DOUBLES[i].bits, sizeof value);
+        java_format_double(text, sizeof text, value);
         ASSERT_EQ_STR(DOUBLES[i].expected, text);
     }
 }
@@ -98,10 +98,10 @@ static void test_floats_match_java(void)
     size_t i;
     char text[NUMBER_FORMAT_SIZE];
     for (i = 0; i < sizeof FLOATS / sizeof FLOATS[0]; i++) {
-        float f;
+        float value;
         uint32_t bits = (uint32_t)FLOATS[i].bits;
-        memcpy(&f, &bits, sizeof f);
-        java_format_float(text, sizeof text, f);
+        memcpy(&value, &bits, sizeof value);
+        java_format_float(text, sizeof text, value);
         ASSERT_EQ_STR(FLOATS[i].expected, text);
     }
 }

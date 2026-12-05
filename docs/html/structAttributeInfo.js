@@ -26,7 +26,7 @@ var structAttributeInfo =
     [ "number_of_classes", "structAttributeInfo_a3faaf310cd42d24a09d9c2ff20f270f0.html#a3faaf310cd42d24a09d9c2ff20f270f0", null ],
     [ "number_of_entries", "structAttributeInfo_a8f18254b2d1ec48416a3c8b68dca2617.html#a8f18254b2d1ec48416a3c8b68dca2617", null ],
     [ "number_of_exceptions", "structAttributeInfo_a902b3f29dabdcac876c4fa07847094df.html#a902b3f29dabdcac876c4fa07847094df", null ],
-    [ "raw", "structAttributeInfo_a46398fe9982554e58c123e4bf704119e.html#a46398fe9982554e58c123e4bf704119e", null ],
+    [ "raw_bytes", "structAttributeInfo_a04206f8c578462dac9cca0df8c6fdb47.html#a04206f8c578462dac9cca0df8c6fdb47", null ],
     [ "signature_index", "structAttributeInfo_aa13880d9eb55e8b7623b1fa01e5ba77f.html#aa13880d9eb55e8b7623b1fa01e5ba77f", null ],
     [ "sourcefile_index", "structAttributeInfo_a8526c4e72ae2bd7fdad250cbd0a43dac.html#a8526c4e72ae2bd7fdad250cbd0a43dac", null ],
     [ "stack_map_table", "structAttributeInfo.html#ae241e7a36c3e309df5fb44aeb87f7844", null ]

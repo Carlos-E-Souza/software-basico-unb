@@ -89,9 +89,9 @@ bool cli_resolve_class_path(const CliOptions *options, char *buffer, size_t size
  *
  * @details **Algoritmo:** escreve a sintaxe de cada modo e a lista de opções.
  *
- * @param[in] out          Fluxo de saída.
+ * @param[in] output       Fluxo de saída.
  * @param[in] program_name Nome do executável.
  */
-void cli_print_usage(FILE *out, const char *program_name);
+void cli_print_usage(FILE *output, const char *program_name);
 
 #endif /* JVM_CLI_H */

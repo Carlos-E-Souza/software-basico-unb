@@ -13,7 +13,7 @@
 #include "vm/natives.h"
 
 /** @brief Devolve o texto de um argumento, lançando `NullPointerException` se nulo. */
-static Text *arg_text(Vm *vm, Slot slot)
+static Text *argument_text(Vm *vm, Slot slot)
 {
     Object *object = (Object *)(uintptr_t)slot;
     if (object == NULL) {
@@ -24,7 +24,7 @@ static Text *arg_text(Vm *vm, Slot slot)
 }
 
 /** @brief Lança `StringIndexOutOfBoundsException` com a mensagem do Java 8. */
-static void throw_index(Vm *vm, int32_t value)
+static void throw_string_index_out_of_bounds(Vm *vm, int32_t value)
 {
     char message[48];
     sprintf(message, "String index out of range: %ld", (long)value);
@@ -52,7 +52,7 @@ static void string_init(Vm *vm, const char *descriptor, const Slot *args, Slot *
         }
         return;
     }
-    source = arg_text(vm, args[1]);
+    source = argument_text(vm, args[1]);
     if (source != NULL) {
         natives_text_append(vm, self, source->chars, source->length);
     }
@@ -74,7 +74,7 @@ static void string_char_at(Vm *vm, const char *descriptor, const Slot *args, Slo
     int32_t index = slot_to_int(args[1]);
     (void)descriptor;
     if (index < 0 || index >= self->length) {
-        throw_index(vm, index);
+        throw_string_index_out_of_bounds(vm, index);
         return;
     }
     result[0] = self->chars[index];
@@ -100,7 +100,7 @@ static void string_equals(Vm *vm, const char *descriptor, const Slot *args, Slot
 static void string_concat(Vm *vm, const char *descriptor, const Slot *args, Slot *result)
 {
     const Text *self = natives_this_text(args);
-    const Text *other = arg_text(vm, args[1]);
+    const Text *other = argument_text(vm, args[1]);
     Object *created;
     (void)descriptor;
     if (other == NULL) {
@@ -120,11 +120,11 @@ static void string_substring(Vm *vm, const char *descriptor, const Slot *args, S
     int32_t begin = slot_to_int(args[1]);
     int32_t end = descriptor[2] == 'I' ? slot_to_int(args[2]) : self->length;
     if (begin < 0) {
-        throw_index(vm, begin);
+        throw_string_index_out_of_bounds(vm, begin);
     } else if (end > self->length) {
-        throw_index(vm, end);
+        throw_string_index_out_of_bounds(vm, end);
     } else if (begin > end) {
-        throw_index(vm, end - begin);
+        throw_string_index_out_of_bounds(vm, end - begin);
     } else {
         result[0] = (Slot)(uintptr_t)heap_new_string(vm, self->chars + begin, end - begin);
     }
@@ -146,7 +146,7 @@ static void string_index_of(Vm *vm, const char *descriptor, const Slot *args, Sl
         }
         return;
     }
-    needle = arg_text(vm, args[1]);
+    needle = argument_text(vm, args[1]);
     for (i = 0; needle != NULL && i + needle->length <= self->length; i++) {
         if (needle->length == 0 ||
             memcmp(self->chars + i, needle->chars, (size_t)needle->length * 2) == 0) {
@@ -184,12 +184,12 @@ static void string_to_string(Vm *vm, const char *descriptor, const Slot *args, S
 }
 
 /** @brief Gera as linhas comuns a `StringBuilder` e `StringBuffer`. */
-#define BUILDER_ENTRIES(cls)                                          \
-    {cls, "<init>", "()V", string_init},                              \
-    {cls, "<init>", "(I)V", string_init},                             \
-    {cls, "<init>", "(Ljava/lang/String;)V", string_init},            \
-    {cls, "length", "()I", string_length},                            \
-    {cls, "toString", "()Ljava/lang/String;", string_to_string}
+#define BUILDER_ENTRIES(class_name)                                         \
+    {class_name, "<init>", "()V", string_init},                             \
+    {class_name, "<init>", "(I)V", string_init},                            \
+    {class_name, "<init>", "(Ljava/lang/String;)V", string_init},           \
+    {class_name, "length", "()I", string_length},                           \
+    {class_name, "toString", "()Ljava/lang/String;", string_to_string}
 
 const NativeEntry native_string_methods[] = {
     {"java/lang/String", "<init>", "()V", string_init},

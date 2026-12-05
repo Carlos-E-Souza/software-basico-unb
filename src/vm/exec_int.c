@@ -24,55 +24,56 @@ static void throw_div_by_zero(Frame *frame)
 }
 
 /** @brief Deslocamento aritmético à direita de 32 bits (preenche com o sinal). */
-static uint32_t shr32(uint32_t a, unsigned n)
+static uint32_t shift_right_int(uint32_t value, unsigned distance)
 {
-    return (a & INT_MIN_BITS) ? ~(~a >> n) : a >> n;
+    return (value & INT_MIN_BITS) ? ~(~value >> distance) : value >> distance;
 }
 
 /** @brief Deslocamento aritmético à direita de 64 bits (preenche com o sinal). */
-static uint64_t shr64(uint64_t a, unsigned n)
+static uint64_t shift_right_long(uint64_t value, unsigned distance)
 {
-    return (a & LONG_MIN_BITS) ? ~(~a >> n) : a >> n;
+    return (value & LONG_MIN_BITS) ? ~(~value >> distance) : value >> distance;
 }
 
 /**
  * @brief `iadd` ... `ixor` em `uint32_t` (sem UB): divisão por zero lança
  *        `ArithmeticException`, `MIN / -1 = MIN`, `MIN % -1 = 0` e deslocamentos usam
- *        `b & 0x1F`.
+ *        `value2 & 0x1F`.
  */
 static void op_int_arith(Frame *frame)
 {
-    uint8_t opcode = frame_u1(frame, 0);
-    uint32_t a, b, r;
+    uint8_t opcode = frame_read_code_u1(frame, 0);
+    uint32_t value1, value2, result;
     if (opcode == 0x74) {
         frame_push(frame, 0u - frame_pop(frame));
         return;
     }
-    b = frame_pop(frame);
-    a = frame_pop(frame);
-    if ((opcode == 0x6C || opcode == 0x70) && b == 0) {
+    value2 = frame_pop(frame);
+    value1 = frame_pop(frame);
+    if ((opcode == 0x6C || opcode == 0x70) && value2 == 0) {
         throw_div_by_zero(frame);
         return;
     }
     switch (opcode) {
-    case 0x60: r = a + b; break;
-    case 0x64: r = a - b; break;
-    case 0x68: r = a * b; break;
+    case 0x60: result = value1 + value2; break;
+    case 0x64: result = value1 - value2; break;
+    case 0x68: result = value1 * value2; break;
     case 0x6C:
-        r = (a == INT_MIN_BITS && b == 0xFFFFFFFFu)
-                ? a : (uint32_t)(slot_to_int(a) / slot_to_int(b));
+        result = (value1 == INT_MIN_BITS && value2 == 0xFFFFFFFFu)
+                ? value1 : (uint32_t)(slot_to_int(value1) / slot_to_int(value2));
         break;
     case 0x70:
-        r = (b == 0xFFFFFFFFu) ? 0u : (uint32_t)(slot_to_int(a) % slot_to_int(b));
+        result = (value2 == 0xFFFFFFFFu)
+                ? 0u : (uint32_t)(slot_to_int(value1) % slot_to_int(value2));
         break;
-    case 0x78: r = a << (b & 0x1Fu); break;
-    case 0x7A: r = shr32(a, b & 0x1Fu); break;
-    case 0x7C: r = a >> (b & 0x1Fu); break;
-    case 0x7E: r = a & b; break;
-    case 0x80: r = a | b; break;
-    default:   r = a ^ b; break;
+    case 0x78: result = value1 << (value2 & 0x1Fu); break;
+    case 0x7A: result = shift_right_int(value1, value2 & 0x1Fu); break;
+    case 0x7C: result = value1 >> (value2 & 0x1Fu); break;
+    case 0x7E: result = value1 & value2; break;
+    case 0x80: result = value1 | value2; break;
+    default:   result = value1 ^ value2; break;
     }
-    frame_push(frame, r);
+    frame_push(frame, result);
 }
 
 /**
@@ -81,53 +82,56 @@ static void op_int_arith(Frame *frame)
  */
 static void op_long_arith(Frame *frame)
 {
-    uint8_t opcode = frame_u1(frame, 0);
-    uint64_t a, b, r;
+    uint8_t opcode = frame_read_code_u1(frame, 0);
+    uint64_t value1, value2, result;
     if (opcode == 0x75) {
-        r = 0u - (uint64_t)frame_pop_long(frame);
-        frame_push_long(frame, slots_to_long((Slot)(r >> 32), (Slot)r));
+        result = 0u - (uint64_t)frame_pop_long(frame);
+        frame_push_long(frame, slots_to_long((Slot)(result >> 32), (Slot)result));
         return;
     }
     if (opcode == 0x79 || opcode == 0x7B || opcode == 0x7D) {
-        unsigned n = frame_pop(frame) & 0x3Fu;
-        a = (uint64_t)frame_pop_long(frame);
-        r = opcode == 0x79 ? a << n : opcode == 0x7B ? shr64(a, n) : a >> n;
-        frame_push_long(frame, slots_to_long((Slot)(r >> 32), (Slot)r));
+        unsigned distance = frame_pop(frame) & 0x3Fu;
+        value1 = (uint64_t)frame_pop_long(frame);
+        result = opcode == 0x79   ? value1 << distance
+                 : opcode == 0x7B ? shift_right_long(value1, distance)
+                                  : value1 >> distance;
+        frame_push_long(frame, slots_to_long((Slot)(result >> 32), (Slot)result));
         return;
     }
-    b = (uint64_t)frame_pop_long(frame);
-    a = (uint64_t)frame_pop_long(frame);
-    if ((opcode == 0x6D || opcode == 0x71) && b == 0) {
+    value2 = (uint64_t)frame_pop_long(frame);
+    value1 = (uint64_t)frame_pop_long(frame);
+    if ((opcode == 0x6D || opcode == 0x71) && value2 == 0) {
         throw_div_by_zero(frame);
         return;
     }
     switch (opcode) {
-    case 0x61: r = a + b; break;
-    case 0x65: r = a - b; break;
-    case 0x69: r = a * b; break;
+    case 0x61: result = value1 + value2; break;
+    case 0x65: result = value1 - value2; break;
+    case 0x69: result = value1 * value2; break;
     case 0x6D:
-        r = (a == LONG_MIN_BITS && b == ~0ull)
-                ? a : (uint64_t)(slots_to_long((Slot)(a >> 32), (Slot)a) /
-                                 slots_to_long((Slot)(b >> 32), (Slot)b));
+        result = (value1 == LONG_MIN_BITS && value2 == ~0ull)
+                ? value1 : (uint64_t)(slots_to_long((Slot)(value1 >> 32), (Slot)value1) /
+                                      slots_to_long((Slot)(value2 >> 32), (Slot)value2));
         break;
     case 0x71:
-        r = (b == ~0ull) ? 0u : (uint64_t)(slots_to_long((Slot)(a >> 32), (Slot)a) %
-                                            slots_to_long((Slot)(b >> 32), (Slot)b));
+        result = (value2 == ~0ull)
+                ? 0u : (uint64_t)(slots_to_long((Slot)(value1 >> 32), (Slot)value1) %
+                                  slots_to_long((Slot)(value2 >> 32), (Slot)value2));
         break;
-    case 0x7F: r = a & b; break;
-    case 0x81: r = a | b; break;
-    default:   r = a ^ b; break;
+    case 0x7F: result = value1 & value2; break;
+    case 0x81: result = value1 | value2; break;
+    default:   result = value1 ^ value2; break;
     }
-    frame_push_long(frame, slots_to_long((Slot)(r >> 32), (Slot)r));
+    frame_push_long(frame, slots_to_long((Slot)(result >> 32), (Slot)result));
 }
 
 void exec_int_register(OpcodeHandler *table)
 {
-    int op;
-    for (op = 0x60; op <= 0x83; op++) {
-        if (op <= 0x77 && (op & 3) >= 2) {
+    int opcode;
+    for (opcode = 0x60; opcode <= 0x83; opcode++) {
+        if (opcode <= 0x77 && (opcode & 3) >= 2) {
             continue; /* fadd/dadd ... fneg/dneg ficam em exec_float.c */
         }
-        table[op] = (op & 1) ? op_long_arith : op_int_arith;
+        table[opcode] = (opcode & 1) ? op_long_arith : op_int_arith;
     }
 }

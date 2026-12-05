@@ -34,12 +34,12 @@
  * 3. Caso contrário, escreve o mnemônico e os argumentos conforme o
  *    formato do opcode e avança pc.
  *
- * @param[in] out        Fluxo de saída.
+ * @param[in] output     Fluxo de saída.
  * @param[in] class_file Classe dona do método (para resolver o pool).
  * @param[in] code       Atributo Code a desmontar.
  * @param[in] indent     Indentação, em espaços, de cada linha.
  */
-void disassemble_code(FILE *out, const ClassFile *class_file,
+void disassemble_code(FILE *output, const ClassFile *class_file,
                       const CodeAttribute *code, int indent);
 
 #endif /* JVM_DISASSEMBLER_H */

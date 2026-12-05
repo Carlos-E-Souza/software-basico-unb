@@ -56,7 +56,7 @@ bool interpreter_is_unimplemented(OpcodeHandler handler)
 static bool handle_exception(Frame *frame, uint32_t pc)
 {
     Vm *vm = frame->vm;
-    const ClassFile *cf = frame->class_ref->class_file;
+    const ClassFile *class_file = frame->class_ref->class_file;
     const CodeAttribute *code = frame->code_attr;
     uint16_t i;
     for (i = 0; i < code->exception_table_length; i++) {
@@ -65,7 +65,7 @@ static bool handle_exception(Frame *frame, uint32_t pc)
             continue;
         }
         if (entry->catch_type != 0) {
-            const char *catch_name = cp_get_class_name(cf, entry->catch_type);
+            const char *catch_name = constant_pool_get_class_name(class_file, entry->catch_type);
             if (catch_name == NULL ||
                 !class_is_assignable(vm, vm->exception->class_ref, catch_name)) {
                 if (vm->fatal) {
@@ -74,7 +74,7 @@ static bool handle_exception(Frame *frame, uint32_t pc)
                 continue;
             }
         }
-        frame->sp = 0;
+        frame->stack_size = 0;
         frame_push_ref(frame, vm->exception);
         vm->exception = NULL;
         frame->pc = entry->handler_pc;
@@ -101,18 +101,18 @@ bool interpreter_step(Frame *frame)
 }
 
 /** @brief Devolve o atributo `Code` de um método. */
-static const CodeAttribute *find_code(const MethodInfo *method)
+static const CodeAttribute *find_code_attribute(const MethodInfo *method)
 {
     uint16_t i;
     for (i = 0; i < method->attributes_count; i++) {
-        if (method->attributes[i].kind == ATTR_CODE) {
+        if (method->attributes[i].kind == ATTRIBUTE_CODE) {
             return method->attributes[i].info.code;
         }
     }
     return NULL;
 }
 
-bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
+bool interpreter_call(Vm *vm, const MethodRef *method_ref, const char *descriptor,
                       const Slot *args, uint16_t arg_count, Slot *result)
 {
     const CodeAttribute *code;
@@ -120,20 +120,21 @@ bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
     uint16_t i;
     bool ok = true;
     result[0] = result[1] = 0;
-    if (ref->native != NULL) {
-        ref->native(vm, descriptor, args, result);
+    if (method_ref->native != NULL) {
+        method_ref->native(vm, descriptor, args, result);
         return !vm->fatal && vm->exception == NULL;
     }
-    code = find_code(ref->method);
+    code = find_code_attribute(method_ref->method);
     if (code == NULL) {
-        vm_fatal(vm, "metodo abstrato ou nativo sem implementacao em '%s'", ref->owner->name);
+        vm_fatal(vm, "metodo abstrato ou nativo sem implementacao em '%s'",
+                 method_ref->owner->name);
         return false;
     }
     if (vm->depth >= VM_MAX_DEPTH) {
         vm_throw_new(vm, "java/lang/StackOverflowError", NULL);
         return false;
     }
-    frame = frame_create(vm, ref->owner, ref->method, code);
+    frame = frame_create(vm, method_ref->owner, method_ref->method, code);
     if (frame == NULL) {
         vm_fatal(vm, "memoria insuficiente para o frame");
         return false;
@@ -158,14 +159,14 @@ bool interpreter_call_virtual(Vm *vm, const Object *object, const char *name,
                               const char *descriptor, Slot *result)
 {
     RuntimeClass *start = class_of_object(vm, object);
-    MethodRef ref;
-    Slot arg = (Slot)(uintptr_t)object;
+    MethodRef method_ref;
+    Slot receiver_argument = (Slot)(uintptr_t)object;
     if (start == NULL) {
         return false;
     }
-    if (!class_find_method(start, name, descriptor, &ref)) {
+    if (!class_find_method(start, name, descriptor, &method_ref)) {
         vm_fatal(vm, "metodo %s%s nao encontrado em '%s'", name, descriptor, start->name);
         return false;
     }
-    return interpreter_call(vm, &ref, descriptor, &arg, 1, result);
+    return interpreter_call(vm, &method_ref, descriptor, &receiver_argument, 1, result);
 }

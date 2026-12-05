@@ -8,7 +8,7 @@ var structFrame =
     [ "pc", "structFrame_a91e50d2091184efb52b6d7c0c21fd4b2.html#a91e50d2091184efb52b6d7c0c21fd4b2", null ],
     [ "result", "structFrame_a58998a7c11a4cf0b52e74ec23ee5a6ee.html#a58998a7c11a4cf0b52e74ec23ee5a6ee", null ],
     [ "returned", "structFrame_a8d27c42d04d34aa9e1514e2bf8c81899.html#a8d27c42d04d34aa9e1514e2bf8c81899", null ],
-    [ "sp", "structFrame_a62763033bbbc38a25e647acf5478af6a.html#a62763033bbbc38a25e647acf5478af6a", null ],
     [ "stack", "structFrame_a4f8dbbb66ddca813d9ee7c2180e8130e.html#a4f8dbbb66ddca813d9ee7c2180e8130e", null ],
+    [ "stack_size", "structFrame_aa943903b8a854aa288e7b9bb592ea059.html#aa943903b8a854aa288e7b9bb592ea059", null ],
     [ "vm", "structFrame_a9242c36179b497b755311f120f684217.html#a9242c36179b497b755311f120f684217", null ]
 ];

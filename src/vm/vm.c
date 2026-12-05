@@ -16,11 +16,11 @@
 /** @brief Tamanho máximo do nome interno da classe principal. */
 #define MAIN_NAME_SIZE 1024
 
-void vm_init(Vm *vm, const char *classpath, FILE *out)
+void vm_init(Vm *vm, const char *classpath, FILE *output)
 {
     memset(vm, 0, sizeof *vm);
     vm->classpath = classpath;
-    vm->out = out;
+    vm->output = output;
     interpreter_init();
 }
 
@@ -94,7 +94,7 @@ static void print_uncaught(Object *exception)
 }
 
 /** @brief Converte o nome da classe da linha de comando para o nome interno. */
-static bool internal_name(const char *class_name, char *buffer, size_t size)
+static bool to_internal_class_name(const char *class_name, char *buffer, size_t size)
 {
     size_t length = strlen(class_name);
     size_t i;
@@ -113,15 +113,16 @@ static bool internal_name(const char *class_name, char *buffer, size_t size)
 
 void vm_call_main(Vm *vm, RuntimeClass *main_class)
 {
-    static const char main_desc[] = "([Ljava/lang/String;)V";
-    MethodRef ref;
+    static const char main_descriptor[] = "([Ljava/lang/String;)V";
+    MethodRef method_ref;
     const Object *args_array;
-    Slot arg, result[2];
+    Slot main_argument, result[2];
     if (main_class == NULL) {
         return;
     }
-    if (!class_find_method(main_class, "main", main_desc, &ref) || ref.method == NULL ||
-        ref.owner != main_class || (ref.method->access_flags & ACC_STATIC) == 0) {
+    if (!class_find_method(main_class, "main", main_descriptor,
+                           &method_ref) || method_ref.method == NULL ||
+        method_ref.owner != main_class || (method_ref.method->access_flags & ACC_STATIC) == 0) {
         vm_fatal(vm, "a classe '%s' nao tem 'public static void main(String[])'",
                  main_class->name);
         return;
@@ -133,8 +134,8 @@ void vm_call_main(Vm *vm, RuntimeClass *main_class)
     if (args_array == NULL) {
         return;
     }
-    arg = (Slot)(uintptr_t)args_array;
-    interpreter_call(vm, &ref, main_desc, &arg, 1, result);
+    main_argument = (Slot)(uintptr_t)args_array;
+    interpreter_call(vm, &method_ref, main_descriptor, &main_argument, 1, result);
 }
 
 int vm_run_main(const char *classpath, const char *class_name)
@@ -144,7 +145,7 @@ int vm_run_main(const char *classpath, const char *class_name)
     Vm vm;
     int code;
     vm_init(&vm, classpath, stdout);
-    if (!internal_name(class_name, name, sizeof name)) {
+    if (!to_internal_class_name(class_name, name, sizeof name)) {
         fprintf(stderr, "Erro: nome de classe invalido: '%s'\n", class_name);
         return EXIT_CODE_CLASS_LOAD;
     }
@@ -152,7 +153,7 @@ int vm_run_main(const char *classpath, const char *class_name)
     if (main_class != NULL) {
         vm_call_main(&vm, main_class);
     }
-    fflush(vm.out);
+    fflush(vm.output);
     if (vm.fatal) {
         code = vm.exit_code;
     } else if (vm.exception != NULL) {

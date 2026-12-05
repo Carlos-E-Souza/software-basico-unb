@@ -11,7 +11,7 @@ var interpreter_8h =
     [ "exec_load_store_register", "interpreter_8h_a58d9c342a3902a46eeffd26f370e8285.html#a58d9c342a3902a46eeffd26f370e8285", null ],
     [ "exec_object_register", "interpreter_8h_a4747bc07b893c50e8af06b80eeb1e065.html#a4747bc07b893c50e8af06b80eeb1e065", null ],
     [ "exec_stack_register", "interpreter_8h_a76d587333484a3e67093b43d8be7b9f7.html#a76d587333484a3e67093b43d8be7b9f7", null ],
-    [ "interpreter_call", "interpreter_8h_a3f2226909474b6b907801359e0ff773a.html#a3f2226909474b6b907801359e0ff773a", null ],
+    [ "interpreter_call", "interpreter_8h_a72afe43602d0b57acd148aab687471ca.html#a72afe43602d0b57acd148aab687471ca", null ],
     [ "interpreter_call_virtual", "interpreter_8h_a21cdd576d6f01e75e4a78c7cbcfc69bb.html#a21cdd576d6f01e75e4a78c7cbcfc69bb", null ],
     [ "interpreter_handler", "interpreter_8h_a308f4af71c554db1f6190f1c73a225f3.html#a308f4af71c554db1f6190f1c73a225f3", null ],
     [ "interpreter_init", "interpreter_8h_ae0b0f9a01ff0d8417971249d5199956b.html#ae0b0f9a01ff0d8417971249d5199956b", null ],
@@ -20,7 +20,7 @@ var interpreter_8h =
     [ "vm_call_main", "interpreter_8h_a5e31118139596e1db47cd183a16890aa.html#a5e31118139596e1db47cd183a16890aa", null ],
     [ "vm_fatal", "interpreter_8h_a962283904506136deb9f6a668347aca2.html#a962283904506136deb9f6a668347aca2", null ],
     [ "vm_free", "interpreter_8h_ab10058d458c1631dfc9efa5c1fe74644.html#ab10058d458c1631dfc9efa5c1fe74644", null ],
-    [ "vm_init", "interpreter_8h_a77ccc7bebde96fb01f79e6f9f2d6cd6e.html#a77ccc7bebde96fb01f79e6f9f2d6cd6e", null ],
+    [ "vm_init", "interpreter_8h_a21e86889641b2a3fd0a663d7ff9ff67d.html#a21e86889641b2a3fd0a663d7ff9ff67d", null ],
     [ "vm_run_main", "interpreter_8h_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2", null ],
     [ "vm_throw", "interpreter_8h_ab80b2de34b0341293e70850f30591258.html#ab80b2de34b0341293e70850f30591258", null ],
     [ "vm_throw_new", "interpreter_8h_ad069889b790f8529b13a7242b59a6042.html#ad069889b790f8529b13a7242b59a6042", null ]

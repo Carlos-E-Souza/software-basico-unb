@@ -38,7 +38,7 @@ static bool check_length(Frame *frame, int32_t length)
 static void op_newarray(Frame *frame)
 {
     static const char *const TYPES[] = {"[Z", "[C", "[F", "[D", "[B", "[S", "[I", "[J"};
-    uint8_t atype = frame_u1(frame, 1);
+    uint8_t atype = frame_read_code_u1(frame, 1);
     int32_t length = frame_pop_int(frame);
     const Object *array;
     if (!check_length(frame, length)) {
@@ -53,13 +53,14 @@ static void op_newarray(Frame *frame)
 /** @brief `anewarray`: array de referências. */
 static void op_anewarray(Frame *frame)
 {
-    const char *name = cp_get_class_name(frame->class_ref->class_file, frame_u2(frame, 1));
+    const char *name = constant_pool_get_class_name(frame->class_ref->class_file,
+                                                    frame_read_code_u2(frame, 1));
     char type[ARRAY_TYPE_SIZE];
     int32_t length = frame_pop_int(frame);
     const Object *array;
-    int n = name[0] == '[' ? snprintf(type, sizeof type, "[%s", name)
+    int written = name[0] == '[' ? snprintf(type, sizeof type, "[%s", name)
                        : snprintf(type, sizeof type, "[L%s;", name);
-    if (n < 0 || (size_t)n >= sizeof type) {
+    if (written < 0 || (size_t)written >= sizeof type) {
         vm_fatal(frame->vm, "tipo de array muito longo");
         return;
     }
@@ -73,15 +74,16 @@ static void op_anewarray(Frame *frame)
 }
 
 /** @brief Cria recursivamente um array multidimensional (array de arrays). */
-static Object *new_multi(Frame *frame, const char *type, const int32_t *lengths, int dims)
+static Object *new_multidimensional_array(Frame *frame, const char *type, const int32_t *lengths,
+                                          int dimensions)
 {
     Object *array = heap_new_array(frame->vm, type, lengths[0]);
     int32_t i;
-    if (array == NULL || dims == 1) {
+    if (array == NULL || dimensions == 1) {
         return array;
     }
     for (i = 0; i < lengths[0]; i++) {
-        Object *element = new_multi(frame, type + 1, lengths + 1, dims - 1);
+        Object *element = new_multidimensional_array(frame, type + 1, lengths + 1, dimensions - 1);
         if (element == NULL) {
             return NULL;
         }
@@ -93,20 +95,21 @@ static Object *new_multi(Frame *frame, const char *type, const int32_t *lengths,
 /** @brief `multianewarray`: array com várias dimensões. */
 static void op_multianewarray(Frame *frame)
 {
-    const char *type = cp_get_class_name(frame->class_ref->class_file, frame_u2(frame, 1));
-    int dims = frame_u1(frame, 3);
+    const char *type = constant_pool_get_class_name(frame->class_ref->class_file,
+                                                    frame_read_code_u2(frame, 1));
+    int dimensions = frame_read_code_u1(frame, 3);
     int32_t lengths[255];
     const Object *array;
     int i;
-    for (i = dims - 1; i >= 0; i--) {
+    for (i = dimensions - 1; i >= 0; i--) {
         lengths[i] = frame_pop_int(frame);
     }
-    for (i = 0; i < dims; i++) {
+    for (i = 0; i < dimensions; i++) {
         if (!check_length(frame, lengths[i])) {
             return;
         }
     }
-    array = new_multi(frame, type, lengths, dims);
+    array = new_multidimensional_array(frame, type, lengths, dimensions);
     if (array != NULL) {
         frame_push_ref(frame, array);
     }
@@ -142,7 +145,7 @@ static uint8_t *element_address(Frame *frame, Object *array, int32_t index)
         vm_throw_new(frame->vm, "java/lang/ArrayIndexOutOfBoundsException", message);
         return NULL;
     }
-    return (uint8_t *)array->as.array.data + (size_t)index * array->as.array.elem_size;
+    return (uint8_t *)array->as.array.data + (size_t)index * array->as.array.element_size;
 }
 
 /**
@@ -151,31 +154,32 @@ static uint8_t *element_address(Frame *frame, Object *array, int32_t index)
  */
 static void op_aload(Frame *frame)
 {
-    char type = ACCESS_TYPES[frame_u1(frame, 0) - 0x2E];
+    char type = ACCESS_TYPES[frame_read_code_u1(frame, 0) - 0x2E];
     int32_t index = frame_pop_int(frame);
-    const uint8_t *p = element_address(frame, frame_pop_ref(frame), index);
-    uint16_t u16;
-    uint32_t u32;
-    uint64_t u64;
-    if (p == NULL) {
+    const uint8_t *element = element_address(frame, frame_pop_ref(frame), index);
+    uint16_t value16;
+    uint32_t value32;
+    uint64_t value64;
+    if (element == NULL) {
         return;
     }
     switch (type) {
-    case 'B': frame_push_int(frame, (int32_t)(p[0] ^ 0x80u) - 0x80); break;
+    case 'B': frame_push_int(frame, (int32_t)(element[0] ^ 0x80u) - 0x80); break;
     case 'C':
     case 'S':
-        memcpy(&u16, p, 2);
-        frame_push_int(frame, type == 'C' ? (int32_t)u16 : (int32_t)(u16 ^ 0x8000u) - 0x8000);
+        memcpy(&value16, element, 2);
+        frame_push_int(frame,
+                       type == 'C' ? (int32_t)value16 : (int32_t)(value16 ^ 0x8000u) - 0x8000);
         break;
     case 'J':
     case 'D':
-        memcpy(&u64, p, 8);
-        frame_push(frame, (Slot)(u64 >> 32));
-        frame_push(frame, (Slot)u64);
+        memcpy(&value64, element, 8);
+        frame_push(frame, (Slot)(value64 >> 32));
+        frame_push(frame, (Slot)value64);
         break;
     default:
-        memcpy(&u32, p, 4);
-        frame_push(frame, u32);
+        memcpy(&value32, element, 4);
+        frame_push(frame, value32);
         break;
     }
 }
@@ -186,40 +190,40 @@ static void op_aload(Frame *frame)
  */
 static void op_astore(Frame *frame)
 {
-    char type = ACCESS_TYPES[frame_u1(frame, 0) - 0x4F];
+    char type = ACCESS_TYPES[frame_read_code_u1(frame, 0) - 0x4F];
     uint64_t value;
     int32_t index;
-    uint8_t *p;
-    uint16_t u16;
-    uint32_t u32;
+    uint8_t *element;
+    uint16_t value16;
+    uint32_t value32;
     if (type == 'J' || type == 'D') {
-        Slot low = frame_pop(frame);
-        value = ((uint64_t)frame_pop(frame) << 32) | low;
+        Slot low_slot = frame_pop(frame);
+        value = ((uint64_t)frame_pop(frame) << 32) | low_slot;
     } else if (type == 'A') {
         value = (uintptr_t)frame_pop_ref(frame);
     } else {
         value = frame_pop(frame);
     }
     index = frame_pop_int(frame);
-    p = element_address(frame, frame_pop_ref(frame), index);
-    if (p == NULL) {
+    element = element_address(frame, frame_pop_ref(frame), index);
+    if (element == NULL) {
         return;
     }
     switch (type) {
-    case 'B': p[0] = (uint8_t)value; break;
+    case 'B': element[0] = (uint8_t)value; break;
     case 'C':
-    case 'S': u16 = (uint16_t)value; memcpy(p, &u16, 2); break;
+    case 'S': value16 = (uint16_t)value; memcpy(element, &value16, 2); break;
     case 'J':
-    case 'D': memcpy(p, &value, 8); break;
-    default:  u32 = (uint32_t)value; memcpy(p, &u32, 4); break;
+    case 'D': memcpy(element, &value, 8); break;
+    default:  value32 = (uint32_t)value; memcpy(element, &value32, 4); break;
     }
 }
 
 void exec_array_register(OpcodeHandler *table)
 {
-    int op;
-    for (op = 0x2E; op <= 0x35; op++) table[op] = op_aload;
-    for (op = 0x4F; op <= 0x56; op++) table[op] = op_astore;
+    int opcode;
+    for (opcode = 0x2E; opcode <= 0x35; opcode++) table[opcode] = op_aload;
+    for (opcode = 0x4F; opcode <= 0x56; opcode++) table[opcode] = op_astore;
     table[0xBC] = op_newarray;
     table[0xBD] = op_anewarray;
     table[0xBE] = op_arraylength;

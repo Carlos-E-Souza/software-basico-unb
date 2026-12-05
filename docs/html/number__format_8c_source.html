@@ -106,8 +106,8 @@ $(function(){initNavTree('number__format_8c_source.html','',''); });
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>                            <span class="keywordtype">char</span> digits[20], <span class="keywordtype">int</span> *exponent)</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordtype">char</span> text[40];</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *p;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordtype">size_t</span> n = 0;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *cursor;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordtype">size_t</span> digit_count = 0;</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordtype">int</span> precision;</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordtype">int</span> subnormal = is_float ? (magnitude &lt; FLT_MIN) : (magnitude &lt; DBL_MIN);</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
@@ -119,16 +119,16 @@ $(function(){initNavTree('number__format_8c_source.html','',''); });
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>            <span class="keywordflow">break</span>;</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        }</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    }</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">for</span> (p = text; *p != <span class="charliteral">&#39;\0&#39;</span> &amp;&amp; *p != <span class="charliteral">&#39;e&#39;</span> &amp;&amp; n &lt; 19; p++) {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">if</span> (*p &gt;= <span class="charliteral">&#39;0&#39;</span> &amp;&amp; *p &lt;= <span class="charliteral">&#39;9&#39;</span>) {</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            digits[n++] = *p;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">for</span> (cursor = text; *cursor != <span class="charliteral">&#39;\0&#39;</span> &amp;&amp; *cursor != <span class="charliteral">&#39;e&#39;</span> &amp;&amp; digit_count &lt; 19; cursor++) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">if</span> (*cursor &gt;= <span class="charliteral">&#39;0&#39;</span> &amp;&amp; *cursor &lt;= <span class="charliteral">&#39;9&#39;</span>) {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            digits[digit_count++] = *cursor;</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        }</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    }</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">while</span> (n &gt; 1 &amp;&amp; digits[n - 1] == <span class="charliteral">&#39;0&#39;</span>) {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        n--;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">while</span> (digit_count &gt; 1 &amp;&amp; digits[digit_count - 1] == <span class="charliteral">&#39;0&#39;</span>) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        digit_count--;</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    digits[n] = <span class="charliteral">&#39;\0&#39;</span>;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    *exponent = (*p == <span class="charliteral">&#39;e&#39;</span>) ? atoi(p + 1) : 0;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    digits[digit_count] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    *exponent = (*cursor == <span class="charliteral">&#39;e&#39;</span>) ? atoi(cursor + 1) : 0;</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
 </div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
@@ -136,56 +136,56 @@ $(function(){initNavTree('number__format_8c_source.html','',''); });
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="number__format_8c_a48b32867793f2423d288603c03fb8c50.html#a48b32867793f2423d288603c03fb8c50">   50</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="number__format_8c_a48b32867793f2423d288603c03fb8c50.html#a48b32867793f2423d288603c03fb8c50">build_text</a>(<span class="keywordtype">char</span> *buffer, <span class="keywordtype">size_t</span> size, <span class="keywordtype">int</span> negative,</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                       <span class="keyword">const</span> <span class="keywordtype">char</span> *digits, <span class="keywordtype">int</span> exponent)</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>{</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">char</span> out[<a class="code hl_define" href="number__format_8h_aeb2e63a37d9918bd0e5d4972e0db5f9c.html#aeb2e63a37d9918bd0e5d4972e0db5f9c">NUMBER_FORMAT_SIZE</a> + 16];</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">size_t</span> len = strlen(digits), pos = 0;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">char</span> text[<a class="code hl_define" href="number__format_8h_aeb2e63a37d9918bd0e5d4972e0db5f9c.html#aeb2e63a37d9918bd0e5d4972e0db5f9c">NUMBER_FORMAT_SIZE</a> + 16];</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">size_t</span> length = strlen(digits), position = 0;</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">int</span> i;</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">if</span> (negative) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        out[pos++] = <span class="charliteral">&#39;-&#39;</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        text[position++] = <span class="charliteral">&#39;-&#39;</span>;</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">if</span> (exponent &gt;= -3 &amp;&amp; exponent &lt; 7) {</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">if</span> (exponent &gt;= 0) {</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            <span class="keywordflow">for</span> (i = 0; i &lt;= exponent; i++) {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                out[pos++] = (size_t)i &lt; len ? digits[i] : <span class="charliteral">&#39;0&#39;</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                text[position++] = (size_t)i &lt; length ? digits[i] : <span class="charliteral">&#39;0&#39;</span>;</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            }</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            out[pos++] = <span class="charliteral">&#39;.&#39;</span>;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keywordflow">if</span> ((<span class="keywordtype">size_t</span>)exponent + 1 &lt; len) {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                <span class="keywordflow">for</span> (i = exponent + 1; (size_t)i &lt; len; i++) {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                    out[pos++] = digits[i];</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            text[position++] = <span class="charliteral">&#39;.&#39;</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keywordflow">if</span> ((<span class="keywordtype">size_t</span>)exponent + 1 &lt; length) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                <span class="keywordflow">for</span> (i = exponent + 1; (size_t)i &lt; length; i++) {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                    text[position++] = digits[i];</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                }</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                out[pos++] = <span class="charliteral">&#39;0&#39;</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                text[position++] = <span class="charliteral">&#39;0&#39;</span>;</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            }</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            out[pos++] = <span class="charliteral">&#39;0&#39;</span>;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            out[pos++] = <span class="charliteral">&#39;.&#39;</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            text[position++] = <span class="charliteral">&#39;0&#39;</span>;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            text[position++] = <span class="charliteral">&#39;.&#39;</span>;</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <span class="keywordflow">for</span> (i = 0; i &lt; -exponent - 1; i++) {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                out[pos++] = <span class="charliteral">&#39;0&#39;</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                text[position++] = <span class="charliteral">&#39;0&#39;</span>;</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            }</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            <span class="keywordflow">for</span> (i = 0; (size_t)i &lt; len; i++) {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                out[pos++] = digits[i];</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            <span class="keywordflow">for</span> (i = 0; (size_t)i &lt; length; i++) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                text[position++] = digits[i];</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            }</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        out[pos] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        text[position] = <span class="charliteral">&#39;\0&#39;</span>;</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        out[pos++] = digits[0];</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        out[pos++] = <span class="charliteral">&#39;.&#39;</span>;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">if</span> (len &gt; 1) {</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">for</span> (i = 1; (size_t)i &lt; len; i++) {</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                out[pos++] = digits[i];</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        text[position++] = digits[0];</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        text[position++] = <span class="charliteral">&#39;.&#39;</span>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">if</span> (length &gt; 1) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            <span class="keywordflow">for</span> (i = 1; (size_t)i &lt; length; i++) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                text[position++] = digits[i];</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            }</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            out[pos++] = <span class="charliteral">&#39;0&#39;</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            text[position++] = <span class="charliteral">&#39;0&#39;</span>;</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        snprintf(out + pos, <span class="keyword">sizeof</span> out - pos, <span class="stringliteral">&quot;E%d&quot;</span>, exponent);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        snprintf(text + position, <span class="keyword">sizeof</span> text - position, <span class="stringliteral">&quot;E%d&quot;</span>, exponent);</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    snprintf(buffer, size, <span class="stringliteral">&quot;%s&quot;</span>, out);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    snprintf(buffer, size, <span class="stringliteral">&quot;%s&quot;</span>, text);</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>}</div>
 </div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
 <div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="number__format_8c_ab9bfc7e9bb36b0415fa37816d7385e89.html#ab9bfc7e9bb36b0415fa37816d7385e89">  100</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="number__format_8c_ab9bfc7e9bb36b0415fa37816d7385e89.html#ab9bfc7e9bb36b0415fa37816d7385e89">format_java</a>(<span class="keywordtype">char</span> *buffer, <span class="keywordtype">size_t</span> size, <span class="keywordtype">double</span> value, <span class="keywordtype">int</span> max_digits,</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>                        <span class="keywordtype">int</span> is_float)</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="number__format_8c_a78bd9c959f4a65da5fb371a00009e424.html#a78bd9c959f4a65da5fb371a00009e424">  100</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="number__format_8c_a78bd9c959f4a65da5fb371a00009e424.html#a78bd9c959f4a65da5fb371a00009e424">format_java_number</a>(<span class="keywordtype">char</span> *buffer, <span class="keywordtype">size_t</span> size, <span class="keywordtype">double</span> value, <span class="keywordtype">int</span> max_digits,</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>                               <span class="keywordtype">int</span> is_float)</div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>{</div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordtype">char</span> digits[20];</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordtype">int</span> exponent;</div>
@@ -205,21 +205,21 @@ $(function(){initNavTree('number__format_8c_source.html','',''); });
 <div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="number__format_8c_a13644036ec687b62c37cb4c6cf45ddbc.html#a13644036ec687b62c37cb4c6cf45ddbc">  117</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="number__format_8c_a13644036ec687b62c37cb4c6cf45ddbc.html#a13644036ec687b62c37cb4c6cf45ddbc">java_format_double</a>(<span class="keywordtype">char</span> *buffer, <span class="keywordtype">size_t</span> size, <span class="keywordtype">double</span> value)</div>
 <div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>{</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_function" href="number__format_8c_ab9bfc7e9bb36b0415fa37816d7385e89.html#ab9bfc7e9bb36b0415fa37816d7385e89">format_java</a>(buffer, size, value, 17, 0);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <a class="code hl_function" href="number__format_8c_a78bd9c959f4a65da5fb371a00009e424.html#a78bd9c959f4a65da5fb371a00009e424">format_java_number</a>(buffer, size, value, 17, 0);</div>
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
 </div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
 <div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="number__format_8c_a26bdcca0f350ef3c441a56280d497301.html#a26bdcca0f350ef3c441a56280d497301">  122</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="number__format_8c_a26bdcca0f350ef3c441a56280d497301.html#a26bdcca0f350ef3c441a56280d497301">java_format_float</a>(<span class="keywordtype">char</span> *buffer, <span class="keywordtype">size_t</span> size, <span class="keywordtype">float</span> value)</div>
 <div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>{</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <a class="code hl_function" href="number__format_8c_ab9bfc7e9bb36b0415fa37816d7385e89.html#ab9bfc7e9bb36b0415fa37816d7385e89">format_java</a>(buffer, size, (<span class="keywordtype">double</span>)value, 9, 1);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <a class="code hl_function" href="number__format_8c_a78bd9c959f4a65da5fb371a00009e424.html#a78bd9c959f4a65da5fb371a00009e424">format_java_number</a>(buffer, size, (<span class="keywordtype">double</span>)value, 9, 1);</div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
 </div>
 <div class="ttc" id="anumber__format_8c_a13644036ec687b62c37cb4c6cf45ddbc_html_a13644036ec687b62c37cb4c6cf45ddbc"><div class="ttname"><a href="number__format_8c_a13644036ec687b62c37cb4c6cf45ddbc.html#a13644036ec687b62c37cb4c6cf45ddbc">java_format_double</a></div><div class="ttdeci">void java_format_double(char *buffer, size_t size, double value)</div><div class="ttdoc">Formata um double como Double.toString do Java.</div><div class="ttdef"><b>Definição</b> <a href="#l00117">number_format.c:117</a></div></div>
 <div class="ttc" id="anumber__format_8c_a26bdcca0f350ef3c441a56280d497301_html_a26bdcca0f350ef3c441a56280d497301"><div class="ttname"><a href="number__format_8c_a26bdcca0f350ef3c441a56280d497301.html#a26bdcca0f350ef3c441a56280d497301">java_format_float</a></div><div class="ttdeci">void java_format_float(char *buffer, size_t size, float value)</div><div class="ttdoc">Formata um float como Float.toString do Java.</div><div class="ttdef"><b>Definição</b> <a href="#l00122">number_format.c:122</a></div></div>
 <div class="ttc" id="anumber__format_8c_a48b32867793f2423d288603c03fb8c50_html_a48b32867793f2423d288603c03fb8c50"><div class="ttname"><a href="number__format_8c_a48b32867793f2423d288603c03fb8c50.html#a48b32867793f2423d288603c03fb8c50">build_text</a></div><div class="ttdeci">static void build_text(char *buffer, size_t size, int negative, const char *digits, int exponent)</div><div class="ttdoc">Monta o texto final a partir de sinal, dígitos e expoente: notação decimal se 10⁻³ ≤ |x| &lt; 10⁷,...</div><div class="ttdef"><b>Definição</b> <a href="#l00050">number_format.c:50</a></div></div>
 <div class="ttc" id="anumber__format_8c_a573bad568f7582f6b00e95844563768b_html_a573bad568f7582f6b00e95844563768b"><div class="ttname"><a href="number__format_8c_a573bad568f7582f6b00e95844563768b.html#a573bad568f7582f6b00e95844563768b">shortest_digits</a></div><div class="ttdeci">static void shortest_digits(double magnitude, int max_digits, int is_float, char digits[20], int *exponent)</div><div class="ttdoc">Obtém os dígitos significativos mínimos (a menor precisão de e que reproduz o valor) e o expoente dec...</div><div class="ttdef"><b>Definição</b> <a href="#l00017">number_format.c:17</a></div></div>
-<div class="ttc" id="anumber__format_8c_ab9bfc7e9bb36b0415fa37816d7385e89_html_ab9bfc7e9bb36b0415fa37816d7385e89"><div class="ttname"><a href="number__format_8c_ab9bfc7e9bb36b0415fa37816d7385e89.html#ab9bfc7e9bb36b0415fa37816d7385e89">format_java</a></div><div class="ttdeci">static void format_java(char *buffer, size_t size, double value, int max_digits, int is_float)</div><div class="ttdoc">Implementação comum de java_format_double() e java_format_float().</div><div class="ttdef"><b>Definição</b> <a href="#l00100">number_format.c:100</a></div></div>
+<div class="ttc" id="anumber__format_8c_a78bd9c959f4a65da5fb371a00009e424_html_a78bd9c959f4a65da5fb371a00009e424"><div class="ttname"><a href="number__format_8c_a78bd9c959f4a65da5fb371a00009e424.html#a78bd9c959f4a65da5fb371a00009e424">format_java_number</a></div><div class="ttdeci">static void format_java_number(char *buffer, size_t size, double value, int max_digits, int is_float)</div><div class="ttdoc">Implementação comum de java_format_double() e java_format_float().</div><div class="ttdef"><b>Definição</b> <a href="#l00100">number_format.c:100</a></div></div>
 <div class="ttc" id="anumber__format_8h_aeb2e63a37d9918bd0e5d4972e0db5f9c_html_aeb2e63a37d9918bd0e5d4972e0db5f9c"><div class="ttname"><a href="number__format_8h_aeb2e63a37d9918bd0e5d4972e0db5f9c.html#aeb2e63a37d9918bd0e5d4972e0db5f9c">NUMBER_FORMAT_SIZE</a></div><div class="ttdeci">#define NUMBER_FORMAT_SIZE</div><div class="ttdoc">Tamanho de buffer suficiente para qualquer número formatado.</div><div class="ttdef"><b>Definição</b> <a href="number__format_8h_source.html#l00020">number_format.h:20</a></div></div>
 <div class="ttc" id="anumber__format_8h_html"><div class="ttname"><a href="number__format_8h.html">number_format.h</a></div><div class="ttdoc">Conversão de float/double para texto no formato do Java (Float.toString / Double.toString).</div></div>
 </div><!-- fragment --></div><!-- contents -->

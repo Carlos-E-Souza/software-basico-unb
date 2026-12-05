@@ -105,7 +105,7 @@ $(function(){initNavTree('frame_8h_a70e1233af9ac80f97ab6a7d163be057a.html','',''
 </div><div class="memdoc">
 
 <p>Desempilha um slot. </p>
-<p><b>Algoritmo:</b> se a pilha está vazia, erro fatal e devolve 0; senão decrementa <span class="tt">sp</span> e devolve o topo.</p>
+<p><b>Algoritmo:</b> se a pilha está vazia, erro fatal e devolve 0; senão decrementa <span class="tt">stack_size</span> e devolve o topo.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
@@ -116,9 +116,9 @@ $(function(){initNavTree('frame_8h_a70e1233af9ac80f97ab6a7d163be057a.html','',''
 
 <p class="definition">Definição na linha <a class="el" href="frame_8c_source.html#l00053">53</a> do arquivo <a class="el" href="frame_8c_source.html">frame.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00108">Frame::sp</a>, <a class="el" href="runtime_8h_source.html#l00107">Frame::stack</a>, <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00036">vm_fatal()</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00107">Frame::stack</a>, <a class="el" href="runtime_8h_source.html#l00108">Frame::stack_size</a>, <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00036">vm_fatal()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="frame_8c_source.html#l00097">frame_pop_float()</a>, <a class="el" href="frame_8c_source.html#l00085">frame_pop_int()</a>, <a class="el" href="frame_8c_source.html#l00112">frame_pop_long()</a>, <a class="el" href="frame_8c_source.html#l00139">frame_pop_ref()</a>, <a class="el" href="exec__array_8c_source.html#l00187">op_astore()</a>, <a class="el" href="exec__float_8c_source.html#l00103">op_convert()</a>, <a class="el" href="exec__int_8c_source.html#l00043">op_int_arith()</a>, <a class="el" href="exec__int_8c_source.html#l00082">op_long_arith()</a>, <a class="el" href="exec__branch_8c_source.html#l00126">op_return()</a>, <a class="el" href="exec__stack_8c_source.html#l00034">op_stack()</a>, <a class="el" href="exec__object_8c_source.html#l00041">pop_field()</a> e <a class="el" href="exec__load__store_8c_source.html#l00031">store_local()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="frame_8c_source.html#l00097">frame_pop_float()</a>, <a class="el" href="frame_8c_source.html#l00085">frame_pop_int()</a>, <a class="el" href="frame_8c_source.html#l00112">frame_pop_long()</a>, <a class="el" href="frame_8c_source.html#l00139">frame_pop_ref()</a>, <a class="el" href="exec__array_8c_source.html#l00191">op_astore()</a>, <a class="el" href="exec__float_8c_source.html#l00103">op_convert()</a>, <a class="el" href="exec__int_8c_source.html#l00043">op_int_arith()</a>, <a class="el" href="exec__int_8c_source.html#l00083">op_long_arith()</a>, <a class="el" href="exec__branch_8c_source.html#l00128">op_return()</a>, <a class="el" href="exec__stack_8c_source.html#l00034">op_stack()</a>, <a class="el" href="exec__object_8c_source.html#l00042">pop_field()</a> e <a class="el" href="exec__load__store_8c_source.html#l00031">store_local()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

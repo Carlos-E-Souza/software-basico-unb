@@ -30,15 +30,15 @@
  *
  * @param[out] vm        Estrutura a inicializar.
  * @param[in]  classpath Diretório dos `.class` (NULL = diretório atual).
- * @param[in]  out       Saída de `System.out`.
+ * @param[in]  output    Saída de `System.out`.
  */
-void vm_init(Vm *vm, const char *classpath, FILE *out);
+void vm_init(Vm *vm, const char *classpath, FILE *output);
 
 /**
  * @brief Libera tudo o que a VM alocou (heap e classes).
  *
  * @details **Algoritmo:** heap_free_all(), class_free_all() e o vetor de
- * literais internados.
+ * literais internalizados.
  *
  * @param[in,out] vm Máquina virtual.
  */
@@ -121,15 +121,15 @@ int vm_run_main(const char *classpath, const char *class_name);
  * 4. Executa o laço até um `*return` ou até uma exceção não tratada;
  * 5. Copia o valor de retorno para @p result e libera o frame.
  *
- * @param[in,out] vm        Máquina virtual.
- * @param[in]     ref       Método resolvido.
+ * @param[in,out] vm         Máquina virtual.
+ * @param[in]     method_ref Método resolvido.
  * @param[in]     descriptor Descritor do método.
- * @param[in]     args      Argumentos (`this` primeiro, se houver).
- * @param[in]     arg_count Quantidade de slots de argumentos.
- * @param[out]    result    Valor de retorno (2 slots).
+ * @param[in]     args       Argumentos (`this` primeiro, se houver).
+ * @param[in]     arg_count  Quantidade de slots de argumentos.
+ * @param[out]    result     Valor de retorno (2 slots).
  * @return `true` se terminou normalmente; `false` com exceção pendente ou erro fatal.
  */
-bool interpreter_call(Vm *vm, const MethodRef *ref, const char *descriptor,
+bool interpreter_call(Vm *vm, const MethodRef *method_ref, const char *descriptor,
                       const Slot *args, uint16_t arg_count, Slot *result);
 
 /**

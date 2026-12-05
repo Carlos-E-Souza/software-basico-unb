@@ -24,33 +24,35 @@
 static FILE *sink_file = NULL;
 
 /** @brief Percorre todas as entradas do pool chamando as funções de consulta. */
-static unsigned exercise_constant_pool(const ClassFile *cf)
+static unsigned exercise_constant_pool(const ClassFile *class_file)
 {
-    unsigned acc = 0;
+    unsigned checksum = 0;
     uint32_t i;
-    for (i = 0; i <= cf->constant_pool_count; i++) {
+    for (i = 0; i <= class_file->constant_pool_count; i++) {
         uint16_t index = (uint16_t)i;
-        const char *a, *b, *c;
-        int32_t i32;
-        int64_t i64;
-        float f32;
-        double f64;
-        acc += (unsigned)cp_tag(cf, index);
-        acc += cp_tag_name(cp_tag(cf, index))[0];
-        if ((a = cp_get_utf8(cf, index)) != NULL) {
-            const CpUtf8 *u = &cf->constant_pool[index].info.utf8;
-            acc += (unsigned)mutf8_to_utf16((const uint8_t *)u->bytes, u->length, NULL);
+        const char *utf8_text, *class_name, *member_name;
+        int32_t int_value;
+        int64_t long_value;
+        float float_value;
+        double double_value;
+        checksum += (unsigned)constant_pool_tag(class_file, index);
+        checksum += constant_pool_tag_name(constant_pool_tag(class_file, index))[0];
+        if ((utf8_text = constant_pool_get_utf8(class_file, index)) != NULL) {
+            const ConstantUtf8 *utf8_constant = &class_file->constant_pool[index].info.utf8;
+            checksum += (unsigned)mutf8_to_utf16((const uint8_t *)utf8_constant->bytes,
+                                                 utf8_constant->length, NULL);
         }
-        acc += cp_get_class_name(cf, index) != NULL;
-        acc += cp_get_string(cf, index) != NULL;
-        acc += cp_get_name_and_type(cf, index, &a, &b);
-        acc += cp_get_ref(cf, index, &a, &b, &c);
-        acc += cp_get_int(cf, index, &i32);
-        acc += cp_get_float(cf, index, &f32);
-        acc += cp_get_long(cf, index, &i64);
-        acc += cp_get_double(cf, index, &f64);
+        checksum += constant_pool_get_class_name(class_file, index) != NULL;
+        checksum += constant_pool_get_string(class_file, index) != NULL;
+        checksum += constant_pool_get_name_and_type(class_file, index, &utf8_text, &class_name);
+        checksum += constant_pool_get_member_ref(class_file, index, &utf8_text, &class_name,
+                                                 &member_name);
+        checksum += constant_pool_get_int(class_file, index, &int_value);
+        checksum += constant_pool_get_float(class_file, index, &float_value);
+        checksum += constant_pool_get_long(class_file, index, &long_value);
+        checksum += constant_pool_get_double(class_file, index, &double_value);
     }
-    return acc;
+    return checksum;
 }
 
 /**
@@ -69,27 +71,28 @@ static unsigned exercise_constant_pool(const ClassFile *cf)
  */
 int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
 {
-    ClassFile *cf = NULL;
-    ClassFileError err;
+    ClassFile *class_file = NULL;
+    ClassFileError error;
     volatile unsigned sink = 0;
 
-    if (class_file_parse(data, size, &cf, &err) == CF_OK) {
+    if (class_file_parse(data, size, &class_file, &error) == CLASS_FILE_OK) {
         uint16_t i;
-        sink += exercise_constant_pool(cf);
-        for (i = 0; i < cf->methods_count; i++) {
-            const MethodInfo *m = &cf->methods[i];
-            sink += attribute_find(m->attributes, m->attributes_count, ATTR_CODE) != NULL;
+        sink += exercise_constant_pool(class_file);
+        for (i = 0; i < class_file->methods_count; i++) {
+            const MethodInfo *method = &class_file->methods[i];
+            sink += attribute_find(method->attributes, method->attributes_count,
+                                   ATTRIBUTE_CODE) != NULL;
         }
-        sink += class_file_java_version_name(cf->major_version)[0];
+        sink += class_file_java_version_name(class_file->major_version)[0];
         if (sink_file == NULL) {
             sink_file = fopen("/dev/null", "w");
         }
         if (sink_file != NULL) {
-            viewer_print_class(sink_file, cf, "fuzz");
+            viewer_print_class(sink_file, class_file, "fuzz");
         }
     }
-    sink += cf_status_name(err.status)[0];
-    class_file_free(cf);
+    sink += class_file_status_name(error.status)[0];
+    class_file_free(class_file);
     (void)sink;
     return 0;
 }

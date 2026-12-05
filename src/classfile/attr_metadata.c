@@ -15,234 +15,254 @@
 #include "classfile/attr_parsers.h"
 #include "classfile/constant_pool.h"
 
-CfStatus attr_parse_constant_value(ByteReader *r, const ClassFile *class_file,
-                                   AttributeInfo *attr, ClassFileError *err)
+ClassFileStatus attribute_parse_constant_value(ByteReader *reader, const ClassFile *class_file,
+                                               AttributeInfo *attribute, ClassFileError *error)
 {
     ConstantTag tag;
-    if (!br_read_u2(r, &attr->info.constantvalue_index)) {
-        return attr_too_short(r, "ConstantValue", err);
+    if (!byte_reader_read_u2(reader, &attribute->info.constantvalue_index)) {
+        return attribute_too_short(reader, "ConstantValue", error);
     }
-    tag = cp_tag(class_file, attr->info.constantvalue_index);
+    tag = constant_pool_tag(class_file, attribute->info.constantvalue_index);
     if (tag != CONSTANT_Integer && tag != CONSTANT_Float && tag != CONSTANT_Long &&
         tag != CONSTANT_Double && tag != CONSTANT_String) {
-        return cf_fail(err, CF_ERR_BAD_INDEX, br_offset(r),
-                       "ConstantValue aponta para #%u (%s), que nao e constante",
-                       (unsigned)attr->info.constantvalue_index, cp_tag_name(tag));
+        return class_file_fail(error, CLASS_FILE_ERROR_BAD_INDEX, byte_reader_offset(reader),
+                               "ConstantValue aponta para #%u (%s), que nao e constante",
+                               (unsigned)attribute->info.constantvalue_index,
+                               constant_pool_tag_name(tag));
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }
 
-CfStatus attr_parse_enclosing_method(ByteReader *r, const ClassFile *class_file,
-                                     AttributeInfo *attr, ClassFileError *err)
+ClassFileStatus attribute_parse_enclosing_method(ByteReader *reader, const ClassFile *class_file,
+                                                 AttributeInfo *attribute, ClassFileError *error)
 {
-    CfStatus s;
-    if (!br_read_u2(r, &attr->info.enclosing_method.class_index) ||
-        !br_read_u2(r, &attr->info.enclosing_method.method_index)) {
-        return attr_too_short(r, "EnclosingMethod", err);
+    ClassFileStatus status;
+    if (!byte_reader_read_u2(reader, &attribute->info.enclosing_method.class_index) ||
+        !byte_reader_read_u2(reader, &attribute->info.enclosing_method.method_index)) {
+        return attribute_too_short(reader, "EnclosingMethod", error);
     }
-    s = attr_check_index(class_file, r, attr->info.enclosing_method.class_index,
-                         CONSTANT_Class, false, "EnclosingMethod.class", err);
-    if (s != CF_OK) {
-        return s;
+    status = attribute_check_index(class_file, reader, attribute->info.enclosing_method.class_index,
+                                   CONSTANT_Class, false, "EnclosingMethod.class", error);
+    if (status != CLASS_FILE_OK) {
+        return status;
     }
-    return attr_check_index(class_file, r, attr->info.enclosing_method.method_index,
-                            CONSTANT_NameAndType, true, "EnclosingMethod.method", err);
+    return attribute_check_index(class_file, reader, attribute->info.enclosing_method.method_index,
+                                 CONSTANT_NameAndType, true, "EnclosingMethod.method", error);
 }
 
-CfStatus attr_parse_utf8_index(ByteReader *r, const ClassFile *class_file,
-                               const char *what, uint16_t *index,
-                               ClassFileError *err)
+ClassFileStatus attribute_parse_utf8_index(ByteReader *reader, const ClassFile *class_file,
+                                           const char *what, uint16_t *index,
+                                           ClassFileError *error)
 {
-    if (!br_read_u2(r, index)) {
-        return attr_too_short(r, what, err);
+    if (!byte_reader_read_u2(reader, index)) {
+        return attribute_too_short(reader, what, error);
     }
-    return attr_check_index(class_file, r, *index, CONSTANT_Utf8, false, what, err);
+    return attribute_check_index(class_file, reader, *index, CONSTANT_Utf8, false, what, error);
 }
 
-CfStatus attr_parse_unknown(ByteReader *r, AttributeInfo *attr, ClassFileError *err)
+ClassFileStatus attribute_parse_unknown(ByteReader *reader, AttributeInfo *attribute,
+                                        ClassFileError *error)
 {
     const uint8_t *bytes;
-    if (attr->attribute_length == 0) {
-        return CF_OK;
+    if (attribute->attribute_length == 0) {
+        return CLASS_FILE_OK;
     }
-    if (!br_read_bytes(r, attr->attribute_length, &bytes)) {
-        return attr_too_short(r, "desconhecido", err);
+    if (!byte_reader_read_bytes(reader, attribute->attribute_length, &bytes)) {
+        return attribute_too_short(reader, "desconhecido", error);
     }
-    attr->info.raw = malloc(attr->attribute_length);
-    if (attr->info.raw == NULL) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r), "sem memoria para atributo");
+    attribute->info.raw_bytes = malloc(attribute->attribute_length);
+    if (attribute->info.raw_bytes == NULL) {
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para atributo");
     }
-    memcpy(attr->info.raw, bytes, attr->attribute_length);
-    return CF_OK;
+    memcpy(attribute->info.raw_bytes, bytes, attribute->attribute_length);
+    return CLASS_FILE_OK;
 }
 
-CfStatus attr_parse_index_list(ByteReader *r, const ClassFile *class_file,
-                               ConstantTag tag, const char *what,
-                               uint16_t *count, uint16_t **out,
-                               ClassFileError *err)
+ClassFileStatus attribute_parse_index_list(ByteReader *reader, const ClassFile *class_file,
+                                           ConstantTag tag, const char *what,
+                                           uint16_t *count, uint16_t **indexes,
+                                           ClassFileError *error)
 {
-    uint16_t n, i;
+    uint16_t index_count, i;
     bool ok;
-    if (!br_read_u2(r, &n)) {
-        return attr_too_short(r, what, err);
+    if (!byte_reader_read_u2(reader, &index_count)) {
+        return attribute_too_short(reader, what, error);
     }
-    *out = attr_alloc_array(n, sizeof(uint16_t), &ok);
+    *indexes = attribute_alloc_array(index_count, sizeof(uint16_t), &ok);
     if (!ok) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r), "sem memoria para %s", what);
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para %s", what);
     }
-    *count = n;
-    for (i = 0; i < n; i++) {
-        CfStatus s;
-        if (!br_read_u2(r, &(*out)[i])) {
-            return attr_too_short(r, what, err);
+    *count = index_count;
+    for (i = 0; i < index_count; i++) {
+        ClassFileStatus status;
+        if (!byte_reader_read_u2(reader, &(*indexes)[i])) {
+            return attribute_too_short(reader, what, error);
         }
-        s = attr_check_index(class_file, r, (*out)[i], tag, false, what, err);
-        if (s != CF_OK) {
-            return s;
+        status = attribute_check_index(class_file, reader, (*indexes)[i], tag, false, what, error);
+        if (status != CLASS_FILE_OK) {
+            return status;
         }
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }
 
-CfStatus attr_parse_inner_classes(ByteReader *r, const ClassFile *class_file,
-                                  AttributeInfo *attr, ClassFileError *err)
+ClassFileStatus attribute_parse_inner_classes(ByteReader *reader, const ClassFile *class_file,
+                                              AttributeInfo *attribute, ClassFileError *error)
 {
-    uint16_t n, i;
+    uint16_t count, i;
     bool ok;
-    if (!br_read_u2(r, &n)) {
-        return attr_too_short(r, "InnerClasses", err);
+    if (!byte_reader_read_u2(reader, &count)) {
+        return attribute_too_short(reader, "InnerClasses", error);
     }
-    attr->info.inner_classes.classes = attr_alloc_array(n, sizeof(InnerClassEntry), &ok);
+    attribute->info.inner_classes.classes = attribute_alloc_array(count, sizeof(InnerClassEntry),
+                                                                  &ok);
     if (!ok) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r), "sem memoria para InnerClasses");
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para InnerClasses");
     }
-    attr->info.inner_classes.number_of_classes = n;
-    for (i = 0; i < n; i++) {
-        InnerClassEntry *e = &attr->info.inner_classes.classes[i];
-        CfStatus s;
-        if (!br_read_u2(r, &e->inner_class_info_index) ||
-            !br_read_u2(r, &e->outer_class_info_index) ||
-            !br_read_u2(r, &e->inner_name_index) ||
-            !br_read_u2(r, &e->inner_class_access_flags)) {
-            return attr_too_short(r, "InnerClasses", err);
+    attribute->info.inner_classes.number_of_classes = count;
+    for (i = 0; i < count; i++) {
+        InnerClassEntry *entry = &attribute->info.inner_classes.classes[i];
+        ClassFileStatus status;
+        if (!byte_reader_read_u2(reader, &entry->inner_class_info_index) ||
+            !byte_reader_read_u2(reader, &entry->outer_class_info_index) ||
+            !byte_reader_read_u2(reader, &entry->inner_name_index) ||
+            !byte_reader_read_u2(reader, &entry->inner_class_access_flags)) {
+            return attribute_too_short(reader, "InnerClasses", error);
         }
-        s = attr_check_index(class_file, r, e->inner_class_info_index, CONSTANT_Class,
-                             false, "InnerClasses.inner_class", err);
-        if (s == CF_OK) {
-            s = attr_check_index(class_file, r, e->outer_class_info_index, CONSTANT_Class,
-                                 true, "InnerClasses.outer_class", err);
+        status = attribute_check_index(class_file, reader, entry->inner_class_info_index,
+                                       CONSTANT_Class,
+                                       false, "InnerClasses.inner_class", error);
+        if (status == CLASS_FILE_OK) {
+            status = attribute_check_index(class_file, reader, entry->outer_class_info_index,
+                                           CONSTANT_Class,
+                                           true, "InnerClasses.outer_class", error);
         }
-        if (s == CF_OK) {
-            s = attr_check_index(class_file, r, e->inner_name_index, CONSTANT_Utf8, true,
-                                 "InnerClasses.inner_name", err);
+        if (status == CLASS_FILE_OK) {
+            status = attribute_check_index(class_file, reader, entry->inner_name_index,
+                                           CONSTANT_Utf8, true,
+                                           "InnerClasses.inner_name", error);
         }
-        if (s != CF_OK) {
-            return s;
+        if (status != CLASS_FILE_OK) {
+            return status;
         }
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }
 
-CfStatus attr_parse_line_numbers(ByteReader *r, AttributeInfo *attr,
-                                 ClassFileError *err)
+ClassFileStatus attribute_parse_line_numbers(ByteReader *reader, AttributeInfo *attribute,
+                                             ClassFileError *error)
 {
-    uint16_t n, i;
+    uint16_t count, i;
     bool ok;
-    if (!br_read_u2(r, &n)) {
-        return attr_too_short(r, "LineNumberTable", err);
+    if (!byte_reader_read_u2(reader, &count)) {
+        return attribute_too_short(reader, "LineNumberTable", error);
     }
-    attr->info.line_numbers.line_number_table =
-        attr_alloc_array(n, sizeof(LineNumberEntry), &ok);
+    attribute->info.line_numbers.line_number_table =
+        attribute_alloc_array(count, sizeof(LineNumberEntry), &ok);
     if (!ok) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r), "sem memoria para LineNumberTable");
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para LineNumberTable");
     }
-    attr->info.line_numbers.line_number_table_length = n;
-    for (i = 0; i < n; i++) {
-        LineNumberEntry *e = &attr->info.line_numbers.line_number_table[i];
-        if (!br_read_u2(r, &e->start_pc) || !br_read_u2(r, &e->line_number)) {
-            return attr_too_short(r, "LineNumberTable", err);
+    attribute->info.line_numbers.line_number_table_length = count;
+    for (i = 0; i < count; i++) {
+        LineNumberEntry *entry = &attribute->info.line_numbers.line_number_table[i];
+        if (!byte_reader_read_u2(reader, &entry->start_pc) ||
+            !byte_reader_read_u2(reader, &entry->line_number)) {
+            return attribute_too_short(reader, "LineNumberTable", error);
         }
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }
 
-CfStatus attr_parse_local_variables(ByteReader *r, const ClassFile *class_file,
-                                    AttributeInfo *attr, ClassFileError *err)
+ClassFileStatus attribute_parse_local_variables(ByteReader *reader, const ClassFile *class_file,
+                                                AttributeInfo *attribute, ClassFileError *error)
 {
-    uint16_t n, i;
+    uint16_t count, i;
     bool ok;
-    if (!br_read_u2(r, &n)) {
-        return attr_too_short(r, "LocalVariableTable", err);
+    if (!byte_reader_read_u2(reader, &count)) {
+        return attribute_too_short(reader, "LocalVariableTable", error);
     }
-    attr->info.local_variables.local_variable_table =
-        attr_alloc_array(n, sizeof(LocalVariableEntry), &ok);
+    attribute->info.local_variables.local_variable_table =
+        attribute_alloc_array(count, sizeof(LocalVariableEntry), &ok);
     if (!ok) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r),
-                       "sem memoria para LocalVariableTable");
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para LocalVariableTable");
     }
-    attr->info.local_variables.local_variable_table_length = n;
-    for (i = 0; i < n; i++) {
-        LocalVariableEntry *e = &attr->info.local_variables.local_variable_table[i];
-        CfStatus s;
-        if (!br_read_u2(r, &e->start_pc) || !br_read_u2(r, &e->length) ||
-            !br_read_u2(r, &e->name_index) || !br_read_u2(r, &e->descriptor_index) ||
-            !br_read_u2(r, &e->index)) {
-            return attr_too_short(r, "LocalVariableTable", err);
+    attribute->info.local_variables.local_variable_table_length = count;
+    for (i = 0; i < count; i++) {
+        LocalVariableEntry *entry = &attribute->info.local_variables.local_variable_table[i];
+        ClassFileStatus status;
+        if (!byte_reader_read_u2(reader, &entry->start_pc) ||
+            !byte_reader_read_u2(reader, &entry->length) ||
+            !byte_reader_read_u2(reader, &entry->name_index) ||
+            !byte_reader_read_u2(reader, &entry->descriptor_index) ||
+            !byte_reader_read_u2(reader, &entry->index)) {
+            return attribute_too_short(reader, "LocalVariableTable", error);
         }
-        s = attr_check_index(class_file, r, e->name_index, CONSTANT_Utf8, false,
-                             "LocalVariableTable.name", err);
-        if (s == CF_OK) {
-            s = attr_check_index(class_file, r, e->descriptor_index, CONSTANT_Utf8, false,
-                                 "LocalVariableTable.descriptor", err);
+        status = attribute_check_index(class_file, reader, entry->name_index, CONSTANT_Utf8, false,
+                                       "LocalVariableTable.name", error);
+        if (status == CLASS_FILE_OK) {
+            status = attribute_check_index(class_file, reader, entry->descriptor_index,
+                                           CONSTANT_Utf8, false,
+                                           "LocalVariableTable.descriptor", error);
         }
-        if (s != CF_OK) {
-            return s;
+        if (status != CLASS_FILE_OK) {
+            return status;
         }
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }
 
-CfStatus attr_parse_bootstrap_methods(ByteReader *r, const ClassFile *class_file,
-                                      AttributeInfo *attr, ClassFileError *err)
+ClassFileStatus attribute_parse_bootstrap_methods(ByteReader *reader, const ClassFile *class_file,
+                                                  AttributeInfo *attribute, ClassFileError *error)
 {
-    uint16_t n, i, j;
+    uint16_t count, i, j;
     bool ok;
-    if (!br_read_u2(r, &n)) {
-        return attr_too_short(r, "BootstrapMethods", err);
+    if (!byte_reader_read_u2(reader, &count)) {
+        return attribute_too_short(reader, "BootstrapMethods", error);
     }
-    attr->info.bootstrap.bootstrap_methods = attr_alloc_array(n, sizeof(BootstrapMethod), &ok);
+    attribute->info.bootstrap.bootstrap_methods =
+        attribute_alloc_array(count, sizeof(BootstrapMethod), &ok);
     if (!ok) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r), "sem memoria para BootstrapMethods");
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para BootstrapMethods");
     }
-    attr->info.bootstrap.num_bootstrap_methods = n;
-    for (i = 0; i < n; i++) {
-        BootstrapMethod *m = &attr->info.bootstrap.bootstrap_methods[i];
+    attribute->info.bootstrap.num_bootstrap_methods = count;
+    for (i = 0; i < count; i++) {
+        BootstrapMethod *bootstrap_method = &attribute->info.bootstrap.bootstrap_methods[i];
         uint16_t argc;
-        CfStatus s;
-        if (!br_read_u2(r, &m->bootstrap_method_ref) || !br_read_u2(r, &argc)) {
-            return attr_too_short(r, "BootstrapMethods", err);
+        ClassFileStatus status;
+        if (!byte_reader_read_u2(reader, &bootstrap_method->bootstrap_method_ref) ||
+            !byte_reader_read_u2(reader, &argc)) {
+            return attribute_too_short(reader, "BootstrapMethods", error);
         }
-        s = attr_check_index(class_file, r, m->bootstrap_method_ref, CONSTANT_MethodHandle,
-                             false, "BootstrapMethods.bootstrap_method_ref", err);
-        if (s != CF_OK) {
-            return s;
+        status = attribute_check_index(class_file, reader, bootstrap_method->bootstrap_method_ref,
+                                       CONSTANT_MethodHandle,
+                                       false, "BootstrapMethods.bootstrap_method_ref", error);
+        if (status != CLASS_FILE_OK) {
+            return status;
         }
-        m->bootstrap_arguments = attr_alloc_array(argc, sizeof(uint16_t), &ok);
+        bootstrap_method->bootstrap_arguments = attribute_alloc_array(argc, sizeof(uint16_t), &ok);
         if (!ok) {
-            return cf_fail(err, CF_ERR_MEMORY, br_offset(r),
-                           "sem memoria para BootstrapMethods");
+            return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                                   "sem memoria para BootstrapMethods");
         }
-        m->num_bootstrap_arguments = argc;
+        bootstrap_method->num_bootstrap_arguments = argc;
         for (j = 0; j < argc; j++) {
-            if (!br_read_u2(r, &m->bootstrap_arguments[j])) {
-                return attr_too_short(r, "BootstrapMethods", err);
+            if (!byte_reader_read_u2(reader, &bootstrap_method->bootstrap_arguments[j])) {
+                return attribute_too_short(reader, "BootstrapMethods", error);
             }
-            if (cp_tag(class_file, m->bootstrap_arguments[j]) == CONSTANT_Unusable) {
-                return cf_fail(err, CF_ERR_BAD_INDEX, br_offset(r) - 2,
-                               "argumento de bootstrap #%u invalido",
-                               (unsigned)m->bootstrap_arguments[j]);
+            if (constant_pool_tag(class_file,
+                                  bootstrap_method->bootstrap_arguments[j]) == CONSTANT_Unusable) {
+                return class_file_fail(error, CLASS_FILE_ERROR_BAD_INDEX,
+                                       byte_reader_offset(reader) - 2,
+                                       "argumento de bootstrap #%u invalido",
+                                       (unsigned)bootstrap_method->bootstrap_arguments[j]);
             }
         }
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }

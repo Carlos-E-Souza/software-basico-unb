@@ -8,9 +8,9 @@
 #include "classfile/attr_parsers.h"
 #include "classfile/attributes.h"
 
-CfStatus attr_parse_code(ByteReader *r, const ClassFile *class_file,
-                         unsigned depth, AttributeInfo *attr,
-                         ClassFileError *err)
+ClassFileStatus attribute_parse_code(ByteReader *reader, const ClassFile *class_file,
+                                     unsigned depth, AttributeInfo *attribute,
+                                     ClassFileError *error)
 {
     CodeAttribute *code;
     const uint8_t *bytes;
@@ -20,53 +20,61 @@ CfStatus attr_parse_code(ByteReader *r, const ClassFile *class_file,
 
     code = calloc(1, sizeof *code);
     if (code == NULL) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r), "sem memoria para Code");
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para Code");
     }
-    attr->info.code = code;
+    attribute->info.code = code;
 
-    if (!br_read_u2(r, &code->max_stack) || !br_read_u2(r, &code->max_locals) ||
-        !br_read_u4(r, &code->code_length)) {
-        return attr_too_short(r, "Code", err);
+    if (!byte_reader_read_u2(reader, &code->max_stack) || !byte_reader_read_u2(reader,
+                                                                               &code->max_locals) ||
+        !byte_reader_read_u4(reader, &code->code_length)) {
+        return attribute_too_short(reader, "Code", error);
     }
     if (code->code_length == 0 || code->code_length > 65535u) {
-        return cf_fail(err, CF_ERR_BAD_ATTRIBUTE, br_offset(r) - 4,
-                       "code_length invalido (%lu)", (unsigned long)code->code_length);
+        return class_file_fail(error, CLASS_FILE_ERROR_BAD_ATTRIBUTE,
+                               byte_reader_offset(reader) - 4,
+                               "code_length invalido (%lu)", (unsigned long)code->code_length);
     }
-    if (!br_read_bytes(r, code->code_length, &bytes)) {
-        return attr_too_short(r, "Code (bytecode)", err);
+    if (!byte_reader_read_bytes(reader, code->code_length, &bytes)) {
+        return attribute_too_short(reader, "Code (bytecode)", error);
     }
     code->code = malloc(code->code_length);
     if (code->code == NULL) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r), "sem memoria para bytecode");
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para bytecode");
     }
     memcpy(code->code, bytes, code->code_length);
 
-    if (!br_read_u2(r, &length)) {
-        return attr_too_short(r, "Code (exception_table_length)", err);
+    if (!byte_reader_read_u2(reader, &length)) {
+        return attribute_too_short(reader, "Code (exception_table_length)", error);
     }
-    code->exception_table = attr_alloc_array(length, sizeof(ExceptionTableEntry), &ok);
+    code->exception_table = attribute_alloc_array(length, sizeof(ExceptionTableEntry), &ok);
     if (!ok) {
-        return cf_fail(err, CF_ERR_MEMORY, br_offset(r), "sem memoria para exception_table");
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                               "sem memoria para exception_table");
     }
     code->exception_table_length = length;
     for (i = 0; i < length; i++) {
-        ExceptionTableEntry *e = &code->exception_table[i];
-        CfStatus s;
-        if (!br_read_u2(r, &e->start_pc) || !br_read_u2(r, &e->end_pc) ||
-            !br_read_u2(r, &e->handler_pc) || !br_read_u2(r, &e->catch_type)) {
-            return attr_too_short(r, "Code (exception_table)", err);
+        ExceptionTableEntry *entry = &code->exception_table[i];
+        ClassFileStatus status;
+        if (!byte_reader_read_u2(reader, &entry->start_pc) ||
+            !byte_reader_read_u2(reader, &entry->end_pc) ||
+            !byte_reader_read_u2(reader, &entry->handler_pc) ||
+            !byte_reader_read_u2(reader, &entry->catch_type)) {
+            return attribute_too_short(reader, "Code (exception_table)", error);
         }
-        if (e->start_pc >= e->end_pc || e->end_pc > code->code_length ||
-            e->handler_pc >= code->code_length) {
-            return cf_fail(err, CF_ERR_BAD_ATTRIBUTE, br_offset(r) - 8,
-                           "entrada %u da exception_table fora do codigo", (unsigned)i);
+        if (entry->start_pc >= entry->end_pc || entry->end_pc > code->code_length ||
+            entry->handler_pc >= code->code_length) {
+            return class_file_fail(error, CLASS_FILE_ERROR_BAD_ATTRIBUTE,
+                                   byte_reader_offset(reader) - 8,
+                                   "entrada %u da exception_table fora do codigo", (unsigned)i);
         }
-        s = attr_check_index(class_file, r, e->catch_type, CONSTANT_Class, true,
-                             "exception_table.catch_type", err);
-        if (s != CF_OK) {
-            return s;
+        status = attribute_check_index(class_file, reader, entry->catch_type, CONSTANT_Class, true,
+                                       "exception_table.catch_type", error);
+        if (status != CLASS_FILE_OK) {
+            return status;
         }
     }
-    return attributes_parse(r, class_file, depth + 1, &code->attributes_count,
-                            &code->attributes, err);
+    return attributes_parse(reader, class_file, depth + 1, &code->attributes_count,
+                            &code->attributes, error);
 }

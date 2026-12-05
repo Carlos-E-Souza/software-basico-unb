@@ -4,7 +4,7 @@ var exec__array_8c =
     [ "check_length", "exec__array_8c_a7bd3690aed9e2319e94a7025eea4538f.html#a7bd3690aed9e2319e94a7025eea4538f", null ],
     [ "element_address", "exec__array_8c_afea1110742dcf6e55b21f87416e2517d.html#afea1110742dcf6e55b21f87416e2517d", null ],
     [ "exec_array_register", "exec__array_8c_a872692ef6bab162677bb25641acb4e07.html#a872692ef6bab162677bb25641acb4e07", null ],
-    [ "new_multi", "exec__array_8c_a22f08cebdacccbc190207c3e0db20168.html#a22f08cebdacccbc190207c3e0db20168", null ],
+    [ "new_multidimensional_array", "exec__array_8c_afacad3e895a51acec8a49a7b59228be7.html#afacad3e895a51acec8a49a7b59228be7", null ],
     [ "op_aload", "exec__array_8c_a06683b729fcdb1f13fb8636071bc1f50.html#a06683b729fcdb1f13fb8636071bc1f50", null ],
     [ "op_anewarray", "exec__array_8c_a145e6c74a6faa01b476dfb5956668a35.html#a145e6c74a6faa01b476dfb5956668a35", null ],
     [ "op_arraylength", "exec__array_8c_afb9ba2f80f191bd73a112dbdb8a42440.html#afb9ba2f80f191bd73a112dbdb8a42440", null ],

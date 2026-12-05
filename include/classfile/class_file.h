@@ -9,7 +9,7 @@
  * liberada por class_file_free().
  *
  * Organização dos headers:
- * - cp_info.h: entradas do pool de constantes (#CpInfo);
+ * - cp_info.h: entradas do pool de constantes (#ConstantPoolEntry);
  * - attribute_info.h: atributos (#AttributeInfo, #CodeAttribute, ...);
  * - este arquivo: flags de acesso, campos/métodos (#MemberInfo) e a
  *   estrutura raiz #ClassFile.
@@ -91,22 +91,22 @@ typedef MemberInfo MethodInfo;
  * Long/Double têm tag #CONSTANT_Unusable.
  */
 typedef struct ClassFile {
-    uint32_t magic;               /**< Sempre #CLASS_FILE_MAGIC. */
-    uint16_t minor_version;       /**< Versão secundária do formato. */
-    uint16_t major_version;       /**< Versão principal (46 = Java 2, 50 = Java 6, 52 = Java 8). */
-    uint16_t constant_pool_count; /**< Quantidade de entradas do pool + 1. */
-    CpInfo *constant_pool;        /**< Pool de constantes (vetor com @c constant_pool_count posições). */
-    uint16_t access_flags;        /**< Flags de acesso da classe. */
-    uint16_t this_class;          /**< Esta classe (`CONSTANT_Class`). */
-    uint16_t super_class;         /**< Superclasse (`CONSTANT_Class`) ou 0 (apenas `java/lang/Object`). */
-    uint16_t interfaces_count;    /**< Quantidade de interfaces implementadas. */
-    uint16_t *interfaces;         /**< Índices de `CONSTANT_Class` das interfaces. */
-    uint16_t fields_count;        /**< Quantidade de campos. */
-    FieldInfo *fields;            /**< Campos declarados. */
-    uint16_t methods_count;       /**< Quantidade de métodos. */
-    MethodInfo *methods;          /**< Métodos declarados. */
-    uint16_t attributes_count;    /**< Quantidade de atributos da classe. */
-    AttributeInfo *attributes;    /**< Atributos da classe (SourceFile, InnerClasses, ...). */
+    uint32_t magic;                   /**< Sempre #CLASS_FILE_MAGIC. */
+    uint16_t minor_version;           /**< Versão secundária do formato. */
+    uint16_t major_version;           /**< Versão principal (46 = Java 2, 50 = Java 6, 52 = Java 8). */
+    uint16_t constant_pool_count;     /**< Quantidade de entradas do pool + 1. */
+    ConstantPoolEntry *constant_pool; /**< Pool de constantes (vetor com @c constant_pool_count posições). */
+    uint16_t access_flags;            /**< Flags de acesso da classe. */
+    uint16_t this_class;              /**< Esta classe (`CONSTANT_Class`). */
+    uint16_t super_class;             /**< Superclasse (`CONSTANT_Class`) ou 0 (apenas `java/lang/Object`). */
+    uint16_t interfaces_count;        /**< Quantidade de interfaces implementadas. */
+    uint16_t *interfaces;             /**< Índices de `CONSTANT_Class` das interfaces. */
+    uint16_t fields_count;            /**< Quantidade de campos. */
+    FieldInfo *fields;                /**< Campos declarados. */
+    uint16_t methods_count;           /**< Quantidade de métodos. */
+    MethodInfo *methods;              /**< Métodos declarados. */
+    uint16_t attributes_count;        /**< Quantidade de atributos da classe. */
+    AttributeInfo *attributes;        /**< Atributos da classe (SourceFile, InnerClasses, ...). */
 } ClassFile;
 
 /* ======================================================================== */
@@ -119,22 +119,22 @@ typedef struct ClassFile {
  * @details
  * **Algoritmo:**
  * 1. Lê e valida `magic`, `minor_version` e `major_version` (45 a 52);
- * 2. Lê o pool de constantes (cp_parse()); as referências entre entradas
- *    são conferidas só quando consultadas (cp_check());
+ * 2. Lê o pool de constantes (constant_pool_parse()); as referências entre entradas
+ *    são conferidas só quando consultadas (constant_pool_check());
  * 3. Lê `access_flags`, `this_class`, `super_class` e as interfaces,
  *    validando os índices;
  * 4. Lê campos, métodos e atributos da classe (attributes_parse());
  * 5. Verifica que não sobraram bytes no buffer;
- * 6. Em qualquer erro, libera o que foi alocado e preenche @p err.
+ * 6. Em qualquer erro, libera o que foi alocado e preenche @p error.
  *
- * @param[in]  data Bytes do arquivo `.class`.
- * @param[in]  size Quantidade de bytes.
- * @param[out] out  Estrutura alocada (liberar com class_file_free()); NULL em caso de erro.
- * @param[out] err  Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou o código do erro encontrado.
+ * @param[in]  data   Bytes do arquivo `.class`.
+ * @param[in]  size   Quantidade de bytes.
+ * @param[out] result Estrutura alocada (liberar com class_file_free()); NULL em caso de erro.
+ * @param[out] error  Detalhes do erro (pode ser NULL).
+ * @return #CLASS_FILE_OK ou o código do erro encontrado.
  */
-CfStatus class_file_parse(const uint8_t *data, size_t size, ClassFile **out,
-                          ClassFileError *err);
+ClassFileStatus class_file_parse(const uint8_t *data, size_t size, ClassFile **result,
+                                 ClassFileError *error);
 
 /**
  * @brief Lê um arquivo `.class` do disco e o interpreta.
@@ -145,12 +145,12 @@ CfStatus class_file_parse(const uint8_t *data, size_t size, ClassFile **out,
  * 2. Chama class_file_parse();
  * 3. Libera o buffer do arquivo (a estrutura não depende dele).
  *
- * @param[in]  path Caminho do arquivo `.class`.
- * @param[out] out  Estrutura alocada; NULL em caso de erro.
- * @param[out] err  Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou o código do erro encontrado.
+ * @param[in]  path   Caminho do arquivo `.class`.
+ * @param[out] result Estrutura alocada; NULL em caso de erro.
+ * @param[out] error  Detalhes do erro (pode ser NULL).
+ * @return #CLASS_FILE_OK ou o código do erro encontrado.
  */
-CfStatus class_file_load(const char *path, ClassFile **out, ClassFileError *err);
+ClassFileStatus class_file_load(const char *path, ClassFile **result, ClassFileError *error);
 
 /**
  * @brief Libera toda a memória de uma estrutura #ClassFile.

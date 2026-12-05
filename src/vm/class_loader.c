@@ -16,31 +16,31 @@
 #define CLASS_PATH_SIZE 4096
 
 /** @brief Procura uma classe já carregada. */
-static RuntimeClass *find_loaded(const Vm *vm, const char *name)
+static RuntimeClass *find_loaded_class(const Vm *vm, const char *name)
 {
-    RuntimeClass *c;
-    for (c = vm->classes; c != NULL; c = c->next) {
-        if (strcmp(c->name, name) == 0) {
-            return c;
+    RuntimeClass *runtime_class;
+    for (runtime_class = vm->classes; runtime_class != NULL; runtime_class = runtime_class->next) {
+        if (strcmp(runtime_class->name, name) == 0) {
+            return runtime_class;
         }
     }
     return NULL;
 }
 
 /** @brief Grava em um campo o valor do atributo `ConstantValue`. */
-static bool apply_constant_value(Vm *vm, const ClassFile *cf, const FieldInfo *info,
+static bool apply_constant_value(Vm *vm, const ClassFile *class_file, const FieldInfo *info,
                                  Field *field)
 {
     uint16_t i;
     for (i = 0; i < info->attributes_count; i++) {
         uint16_t index;
-        const CpInfo *entry;
+        const ConstantPoolEntry *entry;
         const Object *string;
-        if (info->attributes[i].kind != ATTR_CONSTANT_VALUE) {
+        if (info->attributes[i].kind != ATTRIBUTE_CONSTANT_VALUE) {
             continue;
         }
         index = info->attributes[i].info.constantvalue_index;
-        entry = &cf->constant_pool[index];
+        entry = &class_file->constant_pool[index];
         switch (entry->tag) {
         case CONSTANT_Integer:
             field->value[0] = entry->info.integer_bytes;
@@ -50,11 +50,11 @@ static bool apply_constant_value(Vm *vm, const ClassFile *cf, const FieldInfo *i
             break;
         case CONSTANT_Long:
         case CONSTANT_Double:
-            field->value[0] = entry->info.wide.high_bytes;
-            field->value[1] = entry->info.wide.low_bytes;
+            field->value[0] = entry->info.long_or_double.high_bytes;
+            field->value[1] = entry->info.long_or_double.low_bytes;
             break;
         default: /* CONSTANT_String */
-            string = heap_intern(vm, cp_get_string(cf, index));
+            string = heap_intern(vm, constant_pool_get_string(class_file, index));
             if (string == NULL) {
                 return false;
             }
@@ -68,10 +68,10 @@ static bool apply_constant_value(Vm *vm, const ClassFile *cf, const FieldInfo *i
 /** @brief Monta os modelos de campos de instância e os campos estáticos. */
 static bool build_fields(Vm *vm, RuntimeClass *class_ref)
 {
-    const ClassFile *cf = class_ref->class_file;
+    const ClassFile *class_file = class_ref->class_file;
     uint16_t i, n_static = 0, n_instance = 0;
-    for (i = 0; i < cf->fields_count; i++) {
-        if (cf->fields[i].access_flags & ACC_STATIC) {
+    for (i = 0; i < class_file->fields_count; i++) {
+        if (class_file->fields[i].access_flags & ACC_STATIC) {
             n_static++;
         } else {
             n_instance++;
@@ -83,14 +83,14 @@ static bool build_fields(Vm *vm, RuntimeClass *class_ref)
         vm_fatal(vm, "memoria insuficiente");
         return false;
     }
-    for (i = 0; i < cf->fields_count; i++) {
-        const FieldInfo *info = &cf->fields[i];
+    for (i = 0; i < class_file->fields_count; i++) {
+        const FieldInfo *info = &class_file->fields[i];
         bool is_static = (info->access_flags & ACC_STATIC) != 0;
         Field *field = is_static ? &class_ref->statics[class_ref->static_count++]
                                  : &class_ref->fields[class_ref->field_count++];
-        field->name = cp_get_utf8(cf, info->name_index);
-        field->descriptor = cp_get_utf8(cf, info->descriptor_index);
-        if (is_static && !apply_constant_value(vm, cf, info, field)) {
+        field->name = constant_pool_get_utf8(class_file, info->name_index);
+        field->descriptor = constant_pool_get_utf8(class_file, info->descriptor_index);
+        if (is_static && !apply_constant_value(vm, class_file, info, field)) {
             return false;
         }
     }
@@ -100,8 +100,8 @@ static bool build_fields(Vm *vm, RuntimeClass *class_ref)
 /** @brief Prepara uma classe do usuário cujo `ClassFile` já foi lido. */
 static bool prepare_user_class(Vm *vm, RuntimeClass *class_ref)
 {
-    const char *super_name = cp_get_class_name(class_ref->class_file,
-                                               class_ref->class_file->super_class);
+    const char *super_name = constant_pool_get_class_name(class_ref->class_file,
+                                                          class_ref->class_file->super_class);
     class_ref->super_class = class_load(vm, super_name);
     return class_ref->super_class != NULL && build_fields(vm, class_ref);
 }
@@ -113,22 +113,23 @@ static bool prepare_user_class(Vm *vm, RuntimeClass *class_ref)
 static bool load_user_class(Vm *vm, RuntimeClass *class_ref)
 {
     char path[CLASS_PATH_SIZE];
-    ClassFileError err;
+    ClassFileError error;
     const char *this_name;
-    int n = snprintf(path, sizeof path, "%s/%s.class",
-                     vm->classpath != NULL ? vm->classpath : ".", class_ref->name);
-    if (n < 0 || (size_t)n >= sizeof path) {
+    int written = snprintf(path, sizeof path, "%s/%s.class",
+                           vm->classpath != NULL ? vm->classpath : ".", class_ref->name);
+    if (written < 0 || (size_t)written >= sizeof path) {
         vm->exit_code = EXIT_CODE_CLASS_LOAD;
         vm_fatal(vm, "caminho muito longo para a classe '%s'", class_ref->name);
         return false;
     }
-    if (class_file_load(path, &class_ref->class_file, &err) != CF_OK) {
+    if (class_file_load(path, &class_ref->class_file, &error) != CLASS_FILE_OK) {
         vm->exit_code = EXIT_CODE_CLASS_LOAD;
         vm_fatal(vm, "classe '%s' nao carregada: %s (%s)", class_ref->name,
-                 err.message, path);
+                 error.message, path);
         return false;
     }
-    this_name = cp_get_class_name(class_ref->class_file, class_ref->class_file->this_class);
+    this_name = constant_pool_get_class_name(class_ref->class_file,
+                                             class_ref->class_file->this_class);
     if (this_name == NULL || strcmp(this_name, class_ref->name) != 0) {
         vm->exit_code = EXIT_CODE_CLASS_LOAD;
         vm_fatal(vm, "'%s' nao declara a classe '%s'", path, class_ref->name);
@@ -155,7 +156,7 @@ static void free_class(RuntimeClass *class_ref)
 
 RuntimeClass *class_load(Vm *vm, const char *name)
 {
-    RuntimeClass *class_ref = find_loaded(vm, name);
+    RuntimeClass *class_ref = find_loaded_class(vm, name);
     const char *super_name = NULL;
     bool ok;
     if (class_ref != NULL || vm->fatal) {
@@ -196,11 +197,11 @@ RuntimeClass *class_load(Vm *vm, const char *name)
 
 void class_free_all(Vm *vm)
 {
-    RuntimeClass *c = vm->classes;
-    while (c != NULL) {
-        RuntimeClass *next = c->next;
-        free_class(c);
-        c = next;
+    RuntimeClass *runtime_class = vm->classes;
+    while (runtime_class != NULL) {
+        RuntimeClass *next = runtime_class->next;
+        free_class(runtime_class);
+        runtime_class = next;
     }
     vm->classes = NULL;
 }

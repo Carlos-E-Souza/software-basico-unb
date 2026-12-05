@@ -7,133 +7,133 @@
 #include "classfile/attributes.h"
 #include "test_util.h"
 
-void bb_u1(ByteBuf *b, uint8_t v)
+void byte_buffer_u1(ByteBuffer *buffer, uint8_t value)
 {
-    if (b->size < sizeof b->data) {
-        b->data[b->size++] = v;
+    if (buffer->size < sizeof buffer->data) {
+        buffer->data[buffer->size++] = value;
     }
 }
 
-void bb_u2(ByteBuf *b, uint16_t v)
+void byte_buffer_u2(ByteBuffer *buffer, uint16_t value)
 {
-    bb_u1(b, (uint8_t)(v >> 8));
-    bb_u1(b, (uint8_t)(v & 0xFF));
+    byte_buffer_u1(buffer, (uint8_t)(value >> 8));
+    byte_buffer_u1(buffer, (uint8_t)(value & 0xFF));
 }
 
-void bb_u4(ByteBuf *b, uint32_t v)
+void byte_buffer_u4(ByteBuffer *buffer, uint32_t value)
 {
-    bb_u2(b, (uint16_t)(v >> 16));
-    bb_u2(b, (uint16_t)(v & 0xFFFF));
+    byte_buffer_u2(buffer, (uint16_t)(value >> 16));
+    byte_buffer_u2(buffer, (uint16_t)(value & 0xFFFF));
 }
 
-void bb_utf8(ByteBuf *b, const char *text)
+void byte_buffer_utf8(ByteBuffer *buffer, const char *text)
 {
-    size_t i, n = strlen(text);
-    bb_u1(b, 1);
-    bb_u2(b, (uint16_t)n);
-    for (i = 0; i < n; i++) {
-        bb_u1(b, (uint8_t)text[i]);
+    size_t i, length = strlen(text);
+    byte_buffer_u1(buffer, 1);
+    byte_buffer_u2(buffer, (uint16_t)length);
+    for (i = 0; i < length; i++) {
+        byte_buffer_u1(buffer, (uint8_t)text[i]);
     }
 }
 
-void bb_minimal_class_head(ByteBuf *b, uint16_t extra_cp)
+void byte_buffer_minimal_class_head(ByteBuffer *buffer, uint16_t extra_cp)
 {
-    b->size = 0;
-    bb_u4(b, 0xCAFEBABEu);
-    bb_u2(b, 0);   /* minor */
-    bb_u2(b, 52);  /* major */
-    bb_u2(b, (uint16_t)(6 + extra_cp));
-    bb_utf8(b, "Min");               /* #1 */
-    bb_u1(b, 7); bb_u2(b, 1);        /* #2 Class Min */
-    bb_utf8(b, "java/lang/Object");  /* #3 */
-    bb_u1(b, 7); bb_u2(b, 3);        /* #4 Class Object */
-    bb_utf8(b, "Code");              /* #5 */
+    buffer->size = 0;
+    byte_buffer_u4(buffer, 0xCAFEBABEu);
+    byte_buffer_u2(buffer, 0);   /* minor */
+    byte_buffer_u2(buffer, 52);  /* major */
+    byte_buffer_u2(buffer, (uint16_t)(6 + extra_cp));
+    byte_buffer_utf8(buffer, "Min");               /* #1 */
+    byte_buffer_u1(buffer, 7); byte_buffer_u2(buffer, 1);        /* #2 Class Min */
+    byte_buffer_utf8(buffer, "java/lang/Object");  /* #3 */
+    byte_buffer_u1(buffer, 7); byte_buffer_u2(buffer, 3);        /* #4 Class Object */
+    byte_buffer_utf8(buffer, "Code");              /* #5 */
 }
 
-void bb_minimal_class_tail(ByteBuf *b)
+void byte_buffer_minimal_class_tail(ByteBuffer *buffer)
 {
-    bb_u2(b, 0x0021); /* ACC_PUBLIC | ACC_SUPER */
-    bb_u2(b, 2);      /* this_class */
-    bb_u2(b, 4);      /* super_class */
-    bb_u2(b, 0);      /* interfaces */
-    bb_u2(b, 0);      /* fields */
-    bb_u2(b, 0);      /* methods */
-    bb_u2(b, 0);      /* attributes */
+    byte_buffer_u2(buffer, 0x0021); /* ACC_PUBLIC | ACC_SUPER */
+    byte_buffer_u2(buffer, 2);      /* this_class */
+    byte_buffer_u2(buffer, 4);      /* super_class */
+    byte_buffer_u2(buffer, 0);      /* interfaces */
+    byte_buffer_u2(buffer, 0);      /* fields */
+    byte_buffer_u2(buffer, 0);      /* methods */
+    byte_buffer_u2(buffer, 0);      /* attributes */
 }
 
-void bb_class_with_code(ByteBuf *b, const uint8_t *code, uint16_t length)
+void byte_buffer_class_with_code(ByteBuffer *buffer, const uint8_t *code, uint16_t length)
 {
     uint16_t i;
-    bb_minimal_class_head(b, 2);
-    bb_utf8(b, "m");   /* #6 */
-    bb_utf8(b, "()V"); /* #7 */
-    bb_u2(b, 0x0021);
-    bb_u2(b, 2);
-    bb_u2(b, 4);
-    bb_u2(b, 0);      /* interfaces */
-    bb_u2(b, 0);      /* fields */
-    bb_u2(b, 1);      /* methods */
-    bb_u2(b, 0x0009); /* public static */
-    bb_u2(b, 6);
-    bb_u2(b, 7);
-    bb_u2(b, 1);      /* attributes */
-    bb_u2(b, 5);      /* "Code" */
-    bb_u4(b, 2 + 2 + 4 + (uint32_t)length + 2 + 2);
-    bb_u2(b, 2);      /* max_stack */
-    bb_u2(b, 400);    /* max_locals */
-    bb_u4(b, length);
+    byte_buffer_minimal_class_head(buffer, 2);
+    byte_buffer_utf8(buffer, "m");   /* #6 */
+    byte_buffer_utf8(buffer, "()V"); /* #7 */
+    byte_buffer_u2(buffer, 0x0021);
+    byte_buffer_u2(buffer, 2);
+    byte_buffer_u2(buffer, 4);
+    byte_buffer_u2(buffer, 0);      /* interfaces */
+    byte_buffer_u2(buffer, 0);      /* fields */
+    byte_buffer_u2(buffer, 1);      /* methods */
+    byte_buffer_u2(buffer, 0x0009); /* public static */
+    byte_buffer_u2(buffer, 6);
+    byte_buffer_u2(buffer, 7);
+    byte_buffer_u2(buffer, 1);      /* attributes */
+    byte_buffer_u2(buffer, 5);      /* "Code" */
+    byte_buffer_u4(buffer, 2 + 2 + 4 + (uint32_t)length + 2 + 2);
+    byte_buffer_u2(buffer, 2);      /* max_stack */
+    byte_buffer_u2(buffer, 400);    /* max_locals */
+    byte_buffer_u4(buffer, length);
     for (i = 0; i < length; i++) {
-        bb_u1(b, code[i]);
+        byte_buffer_u1(buffer, code[i]);
     }
-    bb_u2(b, 0);      /* exception_table_length */
-    bb_u2(b, 0);      /* attributes_count */
-    bb_u2(b, 0);      /* atributos da classe */
+    byte_buffer_u2(buffer, 0);      /* exception_table_length */
+    byte_buffer_u2(buffer, 0);      /* attributes_count */
+    byte_buffer_u2(buffer, 0);      /* atributos da classe */
 }
 
-CfStatus bb_parse_status(const ByteBuf *b)
+ClassFileStatus byte_buffer_parse_status(const ByteBuffer *buffer)
 {
-    ClassFile *cf = NULL;
-    CfStatus s = class_file_parse(b->data, b->size, &cf, NULL);
-    class_file_free(cf);
-    return s;
+    ClassFile *class_file = NULL;
+    ClassFileStatus status = class_file_parse(buffer->data, buffer->size, &class_file, NULL);
+    class_file_free(class_file);
+    return status;
 }
 
-void bb_bytes(ByteBuf *b, const uint8_t *bytes, size_t n)
+void byte_buffer_bytes(ByteBuffer *buffer, const uint8_t *bytes, size_t length)
 {
     size_t i;
-    for (i = 0; i < n; i++) {
-        bb_u1(b, bytes[i]);
+    for (i = 0; i < length; i++) {
+        byte_buffer_u1(buffer, bytes[i]);
     }
 }
 
-void bb_field_class(ByteBuf *b, uint16_t name, uint16_t descriptor,
-                    const uint8_t *attrs, size_t attrs_size,
-                    uint16_t attrs_count)
+void byte_buffer_field_class(ByteBuffer *buffer, uint16_t name, uint16_t descriptor,
+                             const uint8_t *attributes, size_t attrs_size,
+                             uint16_t attrs_count)
 {
-    bb_minimal_class_head(b, 2);
-    bb_utf8(b, "ConstantValue"); /* #6 */
-    bb_u1(b, 3);                 /* #7 Integer */
-    bb_u4(b, 42);
-    bb_u2(b, 0x0021);
-    bb_u2(b, 2);
-    bb_u2(b, 4);
-    bb_u2(b, 0);      /* interfaces */
-    bb_u2(b, 1);      /* fields */
-    bb_u2(b, 0x0018); /* static final */
-    bb_u2(b, name);
-    bb_u2(b, descriptor);
-    bb_u2(b, attrs_count);
-    bb_bytes(b, attrs, attrs_size);
-    bb_u2(b, 0); /* methods */
-    bb_u2(b, 0); /* atributos da classe */
+    byte_buffer_minimal_class_head(buffer, 2);
+    byte_buffer_utf8(buffer, "ConstantValue"); /* #6 */
+    byte_buffer_u1(buffer, 3);                 /* #7 Integer */
+    byte_buffer_u4(buffer, 42);
+    byte_buffer_u2(buffer, 0x0021);
+    byte_buffer_u2(buffer, 2);
+    byte_buffer_u2(buffer, 4);
+    byte_buffer_u2(buffer, 0);      /* interfaces */
+    byte_buffer_u2(buffer, 1);      /* fields */
+    byte_buffer_u2(buffer, 0x0018); /* static final */
+    byte_buffer_u2(buffer, name);
+    byte_buffer_u2(buffer, descriptor);
+    byte_buffer_u2(buffer, attrs_count);
+    byte_buffer_bytes(buffer, attributes, attrs_size);
+    byte_buffer_u2(buffer, 0); /* methods */
+    byte_buffer_u2(buffer, 0); /* atributos da classe */
 }
 
-const CodeAttribute *method_code(const MemberInfo *method)
+const CodeAttribute *find_method_code(const MemberInfo *method)
 {
-    const AttributeInfo *a;
+    const AttributeInfo *attribute;
     if (method == NULL) {
         return NULL;
     }
-    a = attribute_find(method->attributes, method->attributes_count, ATTR_CODE);
-    return a != NULL ? a->info.code : NULL;
+    attribute = attribute_find(method->attributes, method->attributes_count, ATTRIBUTE_CODE);
+    return attribute != NULL ? attribute->info.code : NULL;
 }

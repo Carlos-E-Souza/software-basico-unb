@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['elem_5fsize_0',['elem_size',['../structArray_a9cdbf36e72a9d7273e0413bdfea07b5b.html#a9cdbf36e72a9d7273e0413bdfea07b5b',1,'Array']]],
-  ['element_5faddress_1',['element_address',['../exec__array_8c_afea1110742dcf6e55b21f87416e2517d.html#afea1110742dcf6e55b21f87416e2517d',1,'exec_array.c']]],
-  ['element_5fsize_2',['element_size',['../heap_8c_afcc863d7afc5917bad9c0dbceaed5db8.html#afcc863d7afc5917bad9c0dbceaed5db8',1,'heap.c']]],
+  ['element_5faddress_0',['element_address',['../exec__array_8c_afea1110742dcf6e55b21f87416e2517d.html#afea1110742dcf6e55b21f87416e2517d',1,'exec_array.c']]],
+  ['element_5fsize_1',['element_size',['../structArray_a68484f0cf347b26aa83c02c9ae4fb7e5.html#a68484f0cf347b26aa83c02c9ae4fb7e5',1,'Array']]],
+  ['element_5fsize_5ffor_5ftype_2',['element_size_for_type',['../heap_8c_ad09599ac0f555ec4fcbe0fef9ea5c719.html#ad09599ac0f555ec4fcbe0fef9ea5c719',1,'heap.c']]],
   ['enclosing_5fmethod_3',['enclosing_method',['../structAttributeInfo.html#a37f42fe957addb5054c26df5700f7bcd',1,'AttributeInfo']]],
   ['end_5fpc_4',['end_pc',['../structExceptionTableEntry_a876e2f736b1b5f4f081ce96b2923f23e.html#a876e2f736b1b5f4f081ce96b2923f23e',1,'ExceptionTableEntry']]],
   ['ends_5fwith_5',['ends_with',['../cli_8c_ac72db2098f0d85f3c26c9653fddb22cb.html#ac72db2098f0d85f3c26c9653fddb22cb',1,'cli.c']]],

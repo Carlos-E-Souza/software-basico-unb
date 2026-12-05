@@ -14,10 +14,10 @@ var frame_8h =
     [ "frame_push_float", "frame_8h_a64839963eb98ed2ab514766c1e357569.html#a64839963eb98ed2ab514766c1e357569", null ],
     [ "frame_push_int", "frame_8h_a0fdd9078574ba4d198a0b284ca2bb139.html#a0fdd9078574ba4d198a0b284ca2bb139", null ],
     [ "frame_push_long", "frame_8h_aafce8a1bac414cc968f91f1c93c62718.html#aafce8a1bac414cc968f91f1c93c62718", null ],
-    [ "frame_push_ref", "frame_8h_a9c7cc5d35d74090acc5b03cf7aa314e4.html#a9c7cc5d35d74090acc5b03cf7aa314e4", null ],
+    [ "frame_push_ref", "frame_8h_afc7d7d38a3ce9954dbfb5b1e0882b248.html#afc7d7d38a3ce9954dbfb5b1e0882b248", null ],
+    [ "frame_read_code_u1", "frame_8h_ad3583cd1edcd81a9197f5c097b3d4aee.html#ad3583cd1edcd81a9197f5c097b3d4aee", null ],
+    [ "frame_read_code_u2", "frame_8h_a2e4024423825b14b456feaaa8bb87aff.html#a2e4024423825b14b456feaaa8bb87aff", null ],
     [ "frame_store", "frame_8h_a266c0a7bf6e1ed30a968fa3679dffa56.html#a266c0a7bf6e1ed30a968fa3679dffa56", null ],
-    [ "frame_u1", "frame_8h_a03a83ea562f2bbc0a8e443f0ee8de27c.html#a03a83ea562f2bbc0a8e443f0ee8de27c", null ],
-    [ "frame_u2", "frame_8h_a8954dad787413b5ca1b6baaeb8057ae4.html#a8954dad787413b5ca1b6baaeb8057ae4", null ],
     [ "slot_to_int", "frame_8h_addc027e722604ba2ca0c0ff031e533ba.html#addc027e722604ba2ca0c0ff031e533ba", null ],
     [ "slots_to_long", "frame_8h_a8bab711e214b3026ef8faf7841c7d435.html#a8bab711e214b3026ef8faf7841c7d435", null ]
 ];

@@ -20,35 +20,35 @@ static bool parse(const char **args, CliOptions *options, char *error)
 /** @brief Formas válidas: atalhos, --mode, classpath, saída e ordem livre. */
 static void test_parse_valid(void)
 {
-    CliOptions o;
+    CliOptions options;
     char error[CLI_ERROR_SIZE];
-    const char *a1[] = {"jvm", "-v", "-cp", "dir", "Hello", NULL};
-    const char *a2[] = {"jvm", "Hello", "--mode", "interpreter", "--classpath", "d", NULL};
-    const char *a3[] = {"jvm", "--viewer", "x/Hello.class", "-o", "out.txt", NULL};
-    const char *a4[] = {"jvm", "-x", "--help", NULL};
+    const char *argument1[] = {"jvm", "-v", "-cp", "dir", "Hello", NULL};
+    const char *argument2[] = {"jvm", "Hello", "--mode", "interpreter", "--classpath", "d", NULL};
+    const char *argument3[] = {"jvm", "--viewer", "x/Hello.class", "-o", "out.txt", NULL};
+    const char *argument4[] = {"jvm", "-x", "--help", NULL};
 
-    ASSERT_TRUE(parse(a1, &o, error));
-    ASSERT_EQ_INT(CLI_MODE_VIEWER, o.mode);
-    ASSERT_EQ_STR("dir", o.classpath);
-    ASSERT_EQ_STR("Hello", o.target);
-    ASSERT_TRUE(o.output == NULL);
+    ASSERT_TRUE(parse(argument1, &options, error));
+    ASSERT_EQ_INT(CLI_MODE_VIEWER, options.mode);
+    ASSERT_EQ_STR("dir", options.classpath);
+    ASSERT_EQ_STR("Hello", options.target);
+    ASSERT_TRUE(options.output == NULL);
 
-    ASSERT_TRUE(parse(a2, &o, error));
-    ASSERT_EQ_INT(CLI_MODE_INTERPRETER, o.mode);
-    ASSERT_EQ_STR("d", o.classpath);
+    ASSERT_TRUE(parse(argument2, &options, error));
+    ASSERT_EQ_INT(CLI_MODE_INTERPRETER, options.mode);
+    ASSERT_EQ_STR("d", options.classpath);
 
-    ASSERT_TRUE(parse(a3, &o, error));
-    ASSERT_EQ_STR("out.txt", o.output);
-    ASSERT_TRUE(o.classpath == NULL);
+    ASSERT_TRUE(parse(argument3, &options, error));
+    ASSERT_EQ_STR("out.txt", options.output);
+    ASSERT_TRUE(options.classpath == NULL);
 
     /* opção desconhecida antes de --help é erro (a análise é sequencial) */
-    ASSERT_TRUE(!parse(a4, &o, error));
+    ASSERT_TRUE(!parse(argument4, &options, error));
 }
 
 /** @brief Erros de uso geram mensagem e retornam false. */
 static void test_parse_errors(void)
 {
-    CliOptions o;
+    CliOptions options;
     char error[CLI_ERROR_SIZE];
     const char *no_mode[] = {"jvm", "Hello", NULL};
     const char *no_target[] = {"jvm", "-v", NULL};
@@ -60,51 +60,51 @@ static void test_parse_errors(void)
     const char *help[] = {"jvm", "--help", NULL};
     const char *version[] = {"jvm", "--version", NULL};
 
-    ASSERT_TRUE(!parse(no_mode, &o, error));
+    ASSERT_TRUE(!parse(no_mode, &options, error));
     ASSERT_TRUE(strstr(error, "modo") != NULL);
-    ASSERT_TRUE(!parse(no_target, &o, error));
-    ASSERT_TRUE(!parse(two_targets, &o, error));
+    ASSERT_TRUE(!parse(no_target, &options, error));
+    ASSERT_TRUE(!parse(two_targets, &options, error));
     ASSERT_TRUE(strstr(error, "B") != NULL);
-    ASSERT_TRUE(!parse(two_modes, &o, error));
-    ASSERT_TRUE(!parse(missing_cp, &o, error));
-    ASSERT_TRUE(!parse(bad_mode, &o, error));
-    ASSERT_TRUE(!parse(output_interp, &o, error));
-    ASSERT_TRUE(parse(help, &o, error));
-    ASSERT_EQ_INT(CLI_MODE_HELP, o.mode);
-    ASSERT_TRUE(parse(version, &o, error));
-    ASSERT_EQ_INT(CLI_MODE_VERSION, o.mode);
+    ASSERT_TRUE(!parse(two_modes, &options, error));
+    ASSERT_TRUE(!parse(missing_cp, &options, error));
+    ASSERT_TRUE(!parse(bad_mode, &options, error));
+    ASSERT_TRUE(!parse(output_interp, &options, error));
+    ASSERT_TRUE(parse(help, &options, error));
+    ASSERT_EQ_INT(CLI_MODE_HELP, options.mode);
+    ASSERT_TRUE(parse(version, &options, error));
+    ASSERT_EQ_INT(CLI_MODE_VERSION, options.mode);
 }
 
 /** @brief Resolução: nome de classe, pacote, arquivo .class com e sem classpath. */
 static void test_resolve_path(void)
 {
-    CliOptions o;
+    CliOptions options;
     char path[64];
-    memset(&o, 0, sizeof o);
+    memset(&options, 0, sizeof options);
 
-    o.target = "Hello";
-    ASSERT_TRUE(cli_resolve_class_path(&o, path, sizeof path));
+    options.target = "Hello";
+    ASSERT_TRUE(cli_resolve_class_path(&options, path, sizeof path));
     ASSERT_EQ_STR("./Hello.class", path);
 
-    o.classpath = "out/java8";
-    ASSERT_TRUE(cli_resolve_class_path(&o, path, sizeof path));
+    options.classpath = "out/java8";
+    ASSERT_TRUE(cli_resolve_class_path(&options, path, sizeof path));
     ASSERT_EQ_STR("out/java8/Hello.class", path);
 
-    o.target = "pkg.sub.Hello";
-    o.classpath = "../a.b";
-    ASSERT_TRUE(cli_resolve_class_path(&o, path, sizeof path));
+    options.target = "pkg.sub.Hello";
+    options.classpath = "../a.b";
+    ASSERT_TRUE(cli_resolve_class_path(&options, path, sizeof path));
     ASSERT_EQ_STR("../a.b/pkg/sub/Hello.class", path);
 
-    o.target = "x/Hello.class";
-    o.classpath = NULL;
-    ASSERT_TRUE(cli_resolve_class_path(&o, path, sizeof path));
+    options.target = "x/Hello.class";
+    options.classpath = NULL;
+    ASSERT_TRUE(cli_resolve_class_path(&options, path, sizeof path));
     ASSERT_EQ_STR("x/Hello.class", path);
 
-    o.classpath = "base";
-    ASSERT_TRUE(cli_resolve_class_path(&o, path, sizeof path));
+    options.classpath = "base";
+    ASSERT_TRUE(cli_resolve_class_path(&options, path, sizeof path));
     ASSERT_EQ_STR("base/x/Hello.class", path);
 
-    ASSERT_TRUE(!cli_resolve_class_path(&o, path, 8));
+    ASSERT_TRUE(!cli_resolve_class_path(&options, path, 8));
 }
 
 /** @brief Registra os testes desta suíte. */

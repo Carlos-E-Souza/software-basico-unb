@@ -27,20 +27,20 @@ static FILE *open_temp(void)
 }
 
 /** @brief Executa o exibidor sobre uma classe e captura a saída em #captured. */
-static void capture(const ClassFile *cf)
+static void capture_viewer_output(const ClassFile *class_file)
 {
-    FILE *tmp = open_temp();
-    size_t n;
+    FILE *temporary_file = open_temp();
+    size_t length;
     captured[0] = '\0';
-    if (tmp == NULL) {
+    if (temporary_file == NULL) {
         TEST_FAIL_("%s", "nao foi possivel criar o arquivo temporario");
         return;
     }
-    viewer_print_class(tmp, cf, "teste");
-    rewind(tmp);
-    n = fread(captured, 1, CAPTURE_SIZE - 1, tmp);
-    captured[n] = '\0';
-    fclose(tmp);
+    viewer_print_class(temporary_file, class_file, "teste");
+    rewind(temporary_file);
+    length = fread(captured, 1, CAPTURE_SIZE - 1, temporary_file);
+    captured[length] = '\0';
+    fclose(temporary_file);
 }
 
 /** @brief Verifica se a saída capturada contém um trecho. */
@@ -70,19 +70,19 @@ static void test_access_flags(void)
 static void test_print_mutf8(void)
 {
     static const char text[] = "a\n\xC0\x80\xC3\xA9\xED\xA0\xBD\xED\xB8\x80";
-    FILE *tmp = open_temp();
-    char out[64];
-    size_t n;
-    if (tmp == NULL) {
+    FILE *temporary_file = open_temp();
+    char printed_text[64];
+    size_t length;
+    if (temporary_file == NULL) {
         TEST_FAIL_("%s", "nao foi possivel criar o arquivo temporario");
         return;
     }
-    print_mutf8(tmp, text, sizeof text - 1);
-    rewind(tmp);
-    n = fread(out, 1, sizeof out - 1, tmp);
-    out[n] = '\0';
-    fclose(tmp);
-    ASSERT_EQ_STR("a\\n\\u0000\xC3\xA9\xF0\x9F\x98\x80", out);
+    print_mutf8(temporary_file, text, sizeof text - 1);
+    rewind(temporary_file);
+    length = fread(printed_text, 1, sizeof printed_text - 1, temporary_file);
+    printed_text[length] = '\0';
+    fclose(temporary_file);
+    ASSERT_EQ_STR("a\\n\\u0000\xC3\xA9\xF0\x9F\x98\x80", printed_text);
 }
 
 /** @brief jsr/ret, goto_w, wide e opcode inválido em bytecode montado à mão. */
@@ -97,21 +97,21 @@ static void test_disassemble_rare_instructions(void)
         0xC4, 0x84, 0x01, 0x2C, 0xFF, 0xFB, /* 15: iinc_w 300, -5 */
         0xCA                          /* 21: breakpoint (reservado) */
     };
-    ByteBuf b;
-    ClassFile *cf = NULL;
-    bb_class_with_code(&b, code, sizeof code);
-    ASSERT_EQ_INT(CF_OK, class_file_parse(b.data, b.size, &cf, NULL));
-    if (cf == NULL) {
+    ByteBuffer buffer;
+    ClassFile *class_file = NULL;
+    byte_buffer_class_with_code(&buffer, code, sizeof code);
+    ASSERT_EQ_INT(CLASS_FILE_OK, class_file_parse(buffer.data, buffer.size, &class_file, NULL));
+    if (class_file == NULL) {
         return;
     }
-    capture(cf);
+    capture_viewer_output(class_file);
     ASSERT_OUTPUT_HAS("    0 jsr 12 (+12)\n");
     ASSERT_OUTPUT_HAS("    3 goto_w 13 (+10)\n");
     ASSERT_OUTPUT_HAS("    8 wide iload 300\n");
     ASSERT_OUTPUT_HAS("   13 ret 1\n");
     ASSERT_OUTPUT_HAS("   15 wide iinc 300 by -5\n");
     ASSERT_OUTPUT_HAS("   21 <instrucao invalida ou truncada: opcode 0xCA>");
-    class_file_free(cf);
+    class_file_free(class_file);
 }
 
 /**
@@ -120,13 +120,13 @@ static void test_disassemble_rare_instructions(void)
  */
 static void test_full_output_of_fixture(void)
 {
-    ClassFile *cf = NULL;
-    ClassFileError err;
-    if (class_file_load(FIXTURES_DIR "/java8/Flow.class", &cf, &err) != CF_OK) {
-        TEST_FAIL_("falha ao ler Flow.class: %s", err.message);
+    ClassFile *class_file = NULL;
+    ClassFileError error;
+    if (class_file_load(FIXTURES_DIR "/java8/Flow.class", &class_file, &error) != CLASS_FILE_OK) {
+        TEST_FAIL_("falha ao ler Flow.class: %s", error.message);
         return;
     }
-    capture(cf);
+    capture_viewer_output(class_file);
     /* informações gerais */
     ASSERT_OUTPUT_HAS("=== General Information ===");
     ASSERT_OUTPUT_HAS("Major version:           52 [Java 8]");
@@ -170,18 +170,19 @@ static void test_full_output_of_fixture(void)
     ASSERT_OUTPUT_HAS("full_frame (frame_type = 255");
     ASSERT_OUTPUT_HAS("=== Attributes (count = 2) ===");
     ASSERT_OUTPUT_HAS("Source file name index:  cp_info #47 <Flow.java>");
-    class_file_free(cf);
+    class_file_free(class_file);
 }
 
 /** @brief Constantes numéricas e de texto: bytes brutos e valores no formato do Java. */
 static void test_constant_values(void)
 {
-    ClassFile *cf = NULL;
-    if (class_file_load(FIXTURES_DIR "/java2/AllConstants.class", &cf, NULL) != CF_OK) {
+    ClassFile *class_file = NULL;
+    if (class_file_load(FIXTURES_DIR "/java2/AllConstants.class", &class_file,
+                        NULL) != CLASS_FILE_OK) {
         TEST_FAIL_("%s", "falha ao ler AllConstants.class");
         return;
     }
-    capture(cf);
+    capture_viewer_output(class_file);
     ASSERT_OUTPUT_HAS("Major version:           46 [Java 1.2]");
     ASSERT_OUTPUT_HAS("High bytes:              0x0000011F\n"
                       "        Low bytes:               0x71FB04CB\n"
@@ -198,32 +199,32 @@ static void test_constant_values(void)
                       "        String:                  "
                       "Ola \xC3\xA9\xE4\xB8\xAD\\u0000\xF0\x9F\x98\x80!\n");
     ASSERT_OUTPUT_HAS("Constant value index:    cp_info #");
-    class_file_free(cf);
+    class_file_free(class_file);
 }
 
 /** @brief Referência a cp_info #0 (nenhum) é escrita sem constante. */
 static void test_cp_ref_zero(void)
 {
-    ClassFile *cf = NULL;
-    FILE *tmp;
-    char out[64];
-    if (class_file_load(FIXTURES_DIR "/java8/Flow.class", &cf, NULL) != CF_OK) {
+    ClassFile *class_file = NULL;
+    FILE *temporary_file;
+    char printed_text[64];
+    if (class_file_load(FIXTURES_DIR "/java8/Flow.class", &class_file, NULL) != CLASS_FILE_OK) {
         TEST_FAIL_("%s", "falha ao ler Flow.class");
         return;
     }
-    tmp = open_temp();
-    if (tmp != NULL) {
-        print_cp_ref(tmp, cf, 0);
-        fputc('|', tmp);
-        print_cp_ref(tmp, cf, 9);
-        size_t n;
-        rewind(tmp);
-        n = fread(out, 1, sizeof out - 1, tmp);
-        out[n] = '\0';
-        fclose(tmp);
-        ASSERT_EQ_STR("cp_info #0|cp_info #9 <Flow>", out);
+    temporary_file = open_temp();
+    if (temporary_file != NULL) {
+        print_cp_ref(temporary_file, class_file, 0);
+        fputc('|', temporary_file);
+        print_cp_ref(temporary_file, class_file, 9);
+        size_t length;
+        rewind(temporary_file);
+        length = fread(printed_text, 1, sizeof printed_text - 1, temporary_file);
+        printed_text[length] = '\0';
+        fclose(temporary_file);
+        ASSERT_EQ_STR("cp_info #0|cp_info #9 <Flow>", printed_text);
     }
-    class_file_free(cf);
+    class_file_free(class_file);
 }
 
 /** @brief Registra os testes desta suíte. */

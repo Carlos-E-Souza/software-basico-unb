@@ -24,7 +24,7 @@ void *heap_alloc(Vm *vm, size_t count, size_t size)
 }
 
 /** @brief Cria um objeto vazio e o insere na lista do heap. */
-static Object *new_header(Vm *vm, ObjectKind kind, RuntimeClass *class_ref)
+static Object *new_object_header(Vm *vm, ObjectKind kind, RuntimeClass *class_ref)
 {
     Object *object = heap_alloc(vm, 1, sizeof *object);
     if (object == NULL) {
@@ -55,14 +55,15 @@ static uint16_t copy_fields(const RuntimeClass *class_ref, Field *items, uint16_
 
 Object *heap_new_object(Vm *vm, RuntimeClass *class_ref)
 {
-    const RuntimeClass *c;
+    const RuntimeClass *runtime_class;
     uint32_t count = 0;
-    Object *object = new_header(vm, class_ref->instance_kind, class_ref);
+    Object *object = new_object_header(vm, class_ref->instance_kind, class_ref);
     if (object == NULL || object->kind == OBJECT_TEXT) {
         return object;
     }
-    for (c = class_ref; c != NULL; c = c->super_class) {
-        count += c->field_count;
+    for (runtime_class = class_ref; runtime_class != NULL;
+         runtime_class = runtime_class->super_class) {
+        count += runtime_class->field_count;
     }
     object->as.fields.items = heap_alloc(vm, count, sizeof(Field));
     if (object->as.fields.items == NULL) {
@@ -73,9 +74,9 @@ Object *heap_new_object(Vm *vm, RuntimeClass *class_ref)
 }
 
 /** @brief Tamanho real de um elemento de array conforme o seu tipo. */
-static uint32_t element_size(char elem)
+static uint32_t element_size_for_type(char element_type)
 {
-    switch (elem) {
+    switch (element_type) {
     case 'Z': case 'B': return 1;
     case 'C': case 'S': return 2;
     case 'J': case 'D': return 8;
@@ -85,25 +86,25 @@ static uint32_t element_size(char elem)
 
 Object *heap_new_array(Vm *vm, const char *type, int32_t length)
 {
-    size_t type_len = strlen(type);
-    uint32_t size = element_size(type[1]);
+    size_t type_length = strlen(type);
+    uint32_t size = element_size_for_type(type[1]);
     Object *object;
     if (length < 0) {
         vm_fatal(vm, "array de tamanho negativo (%ld)", (long)length);
         return NULL;
     }
-    object = new_header(vm, OBJECT_ARRAY, NULL);
+    object = new_object_header(vm, OBJECT_ARRAY, NULL);
     if (object == NULL) {
         return NULL;
     }
-    object->as.array.type = heap_alloc(vm, type_len + 1, 1);
+    object->as.array.type = heap_alloc(vm, type_length + 1, 1);
     object->as.array.data = heap_alloc(vm, (size_t)length, size);
     if (object->as.array.type == NULL || object->as.array.data == NULL) {
         return NULL;
     }
-    memcpy(object->as.array.type, type, type_len + 1);
+    memcpy(object->as.array.type, type, type_length + 1);
     object->as.array.length = length;
-    object->as.array.elem_size = size;
+    object->as.array.element_size = size;
     return object;
 }
 
@@ -155,11 +156,11 @@ Object *heap_intern(Vm *vm, const char *text)
         return NULL;
     }
     for (i = 0; i < vm->interned_count; i++) {
-        const Text *a = &vm->interned[i]->as.text;
-        const Text *b = &created->as.text;
-        if (a->length == b->length &&
-            (a->length == 0 ||
-             memcmp(a->chars, b->chars, (size_t)a->length * sizeof(uint16_t)) == 0)) {
+        const Text *first = &vm->interned[i]->as.text;
+        const Text *second = &created->as.text;
+        if (first->length == second->length &&
+            (first->length == 0 ||
+             memcmp(first->chars, second->chars, (size_t)first->length * sizeof(uint16_t)) == 0)) {
             return vm->interned[i];
         }
     }
@@ -173,14 +174,14 @@ Object *heap_intern(Vm *vm, const char *text)
     return created;
 }
 
-Field *object_field(Object *object, const Field *decl)
+Field *object_field(Object *object, const Field *declaration)
 {
     uint16_t i;
     if (object->kind != OBJECT_INSTANCE) {
         return NULL;
     }
     for (i = 0; i < object->as.fields.count; i++) {
-        if (object->as.fields.items[i].name == decl->name) {
+        if (object->as.fields.items[i].name == declaration->name) {
             return &object->as.fields.items[i];
         }
     }

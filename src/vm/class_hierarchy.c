@@ -17,16 +17,18 @@
 #define MAX_INTERFACE_DEPTH 32
 
 /** @brief Procura um método declarado em um `.class` (sem subir a hierarquia). */
-static const MethodInfo *find_declared_method(const ClassFile *cf, const char *name,
+static const MethodInfo *find_declared_method(const ClassFile *class_file, const char *name,
                                               const char *descriptor)
 {
     uint16_t i;
-    for (i = 0; i < cf->methods_count; i++) {
-        const char *m_name = cp_get_utf8(cf, cf->methods[i].name_index);
-        const char *m_desc = cp_get_utf8(cf, cf->methods[i].descriptor_index);
-        if (m_name != NULL && m_desc != NULL && strcmp(m_name, name) == 0 &&
-            strcmp(m_desc, descriptor) == 0) {
-            return &cf->methods[i];
+    for (i = 0; i < class_file->methods_count; i++) {
+        const char *method_name =
+            constant_pool_get_utf8(class_file, class_file->methods[i].name_index);
+        const char *method_descriptor =
+            constant_pool_get_utf8(class_file, class_file->methods[i].descriptor_index);
+        if (method_name != NULL && method_descriptor != NULL && strcmp(method_name, name) == 0 &&
+            strcmp(method_descriptor, descriptor) == 0) {
+            return &class_file->methods[i];
         }
     }
     return NULL;
@@ -34,7 +36,7 @@ static const MethodInfo *find_declared_method(const ClassFile *cf, const char *n
 
 bool class_initialize(Vm *vm, RuntimeClass *class_ref)
 {
-    MethodRef ref;
+    MethodRef method_ref;
     if (class_ref->state != CLASS_LOADED) {
         return true;
     }
@@ -43,12 +45,12 @@ bool class_initialize(Vm *vm, RuntimeClass *class_ref)
         return false;
     }
     if (class_ref->class_file != NULL) {
-        ref.owner = class_ref;
-        ref.native = NULL;
-        ref.method = find_declared_method(class_ref->class_file, "<clinit>", "()V");
-        if (ref.method != NULL) {
+        method_ref.owner = class_ref;
+        method_ref.native = NULL;
+        method_ref.method = find_declared_method(class_ref->class_file, "<clinit>", "()V");
+        if (method_ref.method != NULL) {
             Slot result[2];
-            if (!interpreter_call(vm, &ref, "()V", NULL, 0, result)) {
+            if (!interpreter_call(vm, &method_ref, "()V", NULL, 0, result)) {
                 return false;
             }
         }
@@ -58,19 +60,20 @@ bool class_initialize(Vm *vm, RuntimeClass *class_ref)
 }
 
 bool class_find_method(RuntimeClass *class_ref, const char *name,
-                       const char *descriptor, MethodRef *out)
+                       const char *descriptor, MethodRef *result)
 {
-    RuntimeClass *c;
-    for (c = class_ref; c != NULL; c = c->super_class) {
-        out->owner = c;
-        out->method = NULL;
-        out->native = NULL;
-        if (c->class_file != NULL) {
-            out->method = find_declared_method(c->class_file, name, descriptor);
+    RuntimeClass *runtime_class;
+    for (runtime_class = class_ref; runtime_class != NULL;
+         runtime_class = runtime_class->super_class) {
+        result->owner = runtime_class;
+        result->method = NULL;
+        result->native = NULL;
+        if (runtime_class->class_file != NULL) {
+            result->method = find_declared_method(runtime_class->class_file, name, descriptor);
         } else {
-            out->native = natives_find(c->name, name, descriptor);
+            result->native = natives_find(runtime_class->name, name, descriptor);
         }
-        if (out->method != NULL || out->native != NULL) {
+        if (result->method != NULL || result->native != NULL) {
             return true;
         }
     }
@@ -80,21 +83,22 @@ bool class_find_method(RuntimeClass *class_ref, const char *name,
 const Field *class_find_field(const RuntimeClass *class_ref, const char *name,
                               const char *descriptor)
 {
-    const RuntimeClass *c;
+    const RuntimeClass *runtime_class;
     uint16_t i;
-    for (c = class_ref; c != NULL; c = c->super_class) {
-        for (i = 0; i < c->field_count; i++) {
-            if (strcmp(c->fields[i].name, name) == 0 &&
-                strcmp(c->fields[i].descriptor, descriptor) == 0) {
-                return &c->fields[i];
+    for (runtime_class = class_ref; runtime_class != NULL;
+         runtime_class = runtime_class->super_class) {
+        for (i = 0; i < runtime_class->field_count; i++) {
+            if (strcmp(runtime_class->fields[i].name, name) == 0 &&
+                strcmp(runtime_class->fields[i].descriptor, descriptor) == 0) {
+                return &runtime_class->fields[i];
             }
         }
     }
     return NULL;
 }
 
-/** @brief Critério de busca na hierarquia: `true` se a classe @p c serve. */
-typedef bool (*ClassMatch)(const RuntimeClass *c, const void *context);
+/** @brief Critério de busca na hierarquia: `true` se a classe @p runtime_class serve. */
+typedef bool (*ClassMatch)(const RuntimeClass *runtime_class, const void *context);
 
 /**
  * @brief Procura a primeira classe que satisfaz @p match subindo pelas superclasses e,
@@ -103,21 +107,24 @@ typedef bool (*ClassMatch)(const RuntimeClass *c, const void *context);
 static RuntimeClass *search_hierarchy(Vm *vm, RuntimeClass *class_ref, ClassMatch match,
                                       const void *context, int depth)
 {
-    RuntimeClass *c;
+    RuntimeClass *runtime_class;
     uint16_t i;
     if (depth > MAX_INTERFACE_DEPTH) {
         return NULL;
     }
-    for (c = class_ref; c != NULL; c = c->super_class) {
-        const ClassFile *cf = c->class_file;
-        if (match(c, context)) {
-            return c;
+    for (runtime_class = class_ref; runtime_class != NULL;
+         runtime_class = runtime_class->super_class) {
+        const ClassFile *class_file = runtime_class->class_file;
+        if (match(runtime_class, context)) {
+            return runtime_class;
         }
-        for (i = 0; cf != NULL && i < cf->interfaces_count; i++) {
-            const char *iface_name = cp_get_class_name(cf, cf->interfaces[i]);
-            RuntimeClass *iface = iface_name != NULL ? class_load(vm, iface_name) : NULL;
-            RuntimeClass *found = iface != NULL
-                                      ? search_hierarchy(vm, iface, match, context, depth + 1)
+        for (i = 0; class_file != NULL && i < class_file->interfaces_count; i++) {
+            const char *iface_name = constant_pool_get_class_name(class_file,
+                                                                  class_file->interfaces[i]);
+            RuntimeClass *interface_class = iface_name != NULL ? class_load(vm, iface_name) : NULL;
+            RuntimeClass *found = interface_class != NULL
+                                      ? search_hierarchy(vm, interface_class, match, context,
+                                                         depth + 1)
                                       : NULL;
             if (found != NULL) {
                 return found;
@@ -133,29 +140,32 @@ typedef struct FieldKey {
     const char *descriptor; /**< Descritor do campo. */
 } FieldKey;
 
-/** @brief Campo estático declarado em @p c com o nome e o descritor de @p key (ou NULL). */
-static Field *declared_static(const RuntimeClass *c, const FieldKey *key)
+/**
+ * @brief Campo estático declarado em @p runtime_class com o nome e o descritor de
+ *        @p key (ou NULL).
+ */
+static Field *find_declared_static_field(const RuntimeClass *runtime_class, const FieldKey *key)
 {
     uint16_t i;
-    for (i = 0; i < c->static_count; i++) {
-        if (strcmp(c->statics[i].name, key->name) == 0 &&
-            strcmp(c->statics[i].descriptor, key->descriptor) == 0) {
-            return &c->statics[i];
+    for (i = 0; i < runtime_class->static_count; i++) {
+        if (strcmp(runtime_class->statics[i].name, key->name) == 0 &&
+            strcmp(runtime_class->statics[i].descriptor, key->descriptor) == 0) {
+            return &runtime_class->statics[i];
         }
     }
     return NULL;
 }
 
 /** @brief Critério: a classe declara o campo estático de @p context (#FieldKey). */
-static bool has_static(const RuntimeClass *c, const void *context)
+static bool class_declares_static_field(const RuntimeClass *runtime_class, const void *context)
 {
-    return declared_static(c, context) != NULL;
+    return find_declared_static_field(runtime_class, context) != NULL;
 }
 
 /** @brief Critério: a classe tem o nome @p context. */
-static bool has_name(const RuntimeClass *c, const void *context)
+static bool class_has_name(const RuntimeClass *runtime_class, const void *context)
 {
-    return strcmp(c->name, context) == 0;
+    return strcmp(runtime_class->name, context) == 0;
 }
 
 Field *class_find_static(Vm *vm, RuntimeClass *class_ref, const char *name,
@@ -164,14 +174,14 @@ Field *class_find_static(Vm *vm, RuntimeClass *class_ref, const char *name,
     FieldKey key;
     key.name = name;
     key.descriptor = descriptor;
-    *owner = search_hierarchy(vm, class_ref, has_static, &key, 0);
-    return *owner != NULL ? declared_static(*owner, &key) : NULL;
+    *owner = search_hierarchy(vm, class_ref, class_declares_static_field, &key, 0);
+    return *owner != NULL ? find_declared_static_field(*owner, &key) : NULL;
 }
 
 bool class_is_assignable(Vm *vm, const RuntimeClass *class_ref, const char *target)
 {
     /* A busca não altera a classe; o cast só adapta ao tipo de retorno comum. */
-    return search_hierarchy(vm, (RuntimeClass *)class_ref, has_name, target, 0) != NULL;
+    return search_hierarchy(vm, (RuntimeClass *)class_ref, class_has_name, target, 0) != NULL;
 }
 
 /**
@@ -182,7 +192,7 @@ bool class_is_assignable(Vm *vm, const RuntimeClass *class_ref, const char *targ
 static bool type_is_assignable(Vm *vm, const char *source, const char *target)
 {
     char name[TYPE_NAME_SIZE];
-    const char *end;
+    const char *name_end;
     size_t length;
     const RuntimeClass *source_class;
     if (strcmp(target, "Ljava/lang/Object;") == 0 && (source[0] == 'L' || source[0] == '[')) {
@@ -194,8 +204,8 @@ static bool type_is_assignable(Vm *vm, const char *source, const char *target)
     if (source[0] != 'L' || target[0] != 'L') {
         return strcmp(source, target) == 0;
     }
-    end = strchr(source, ';');
-    length = end == NULL ? 0 : (size_t)(end - source - 1);
+    name_end = strchr(source, ';');
+    length = name_end == NULL ? 0 : (size_t)(name_end - source - 1);
     if (length == 0 || length >= sizeof name) {
         return false;
     }
@@ -205,8 +215,8 @@ static bool type_is_assignable(Vm *vm, const char *source, const char *target)
     if (source_class == NULL) {
         return false;
     }
-    end = strchr(target, ';');
-    length = end == NULL ? 0 : (size_t)(end - target - 1);
+    name_end = strchr(target, ';');
+    length = name_end == NULL ? 0 : (size_t)(name_end - target - 1);
     if (length == 0 || length >= sizeof name) {
         return false;
     }

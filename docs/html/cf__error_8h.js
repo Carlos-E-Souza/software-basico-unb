@@ -1,21 +1,21 @@
 var cf__error_8h =
 [
     [ "ClassFileError", "structClassFileError.html", "structClassFileError" ],
-    [ "CF_ERROR_MESSAGE_SIZE", "cf__error_8h_a5052baa5373ce8eaec78b17779862745.html#a5052baa5373ce8eaec78b17779862745", null ],
-    [ "CfStatus", "cf__error_8h.html#a2dbf67ce15c2102b75ecd6a66ae7b949", null ],
+    [ "CLASS_FILE_ERROR_MESSAGE_SIZE", "cf__error_8h_a4296022fab4a360fa94d85a37ebf0bf5.html#a4296022fab4a360fa94d85a37ebf0bf5", null ],
     [ "ClassFileError", "cf__error_8h.html#a775ffaa329cc6e7c2a51527e15eae964", null ],
-    [ "CfStatus", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755", [
-      [ "CF_OK", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad25dc2d85b20ef7d8e367d4e62d387a8", null ],
-      [ "CF_ERR_IO", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755afceec859b7795ccdf71ce40ce8835fcc", null ],
-      [ "CF_ERR_MEMORY", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ac2866ff87589989c4caf381046b5566f", null ],
-      [ "CF_ERR_TRUNCATED", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a71c877b6c01ac08a2143bf3a87a18354", null ],
-      [ "CF_ERR_BAD_MAGIC", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a3ca532821b96b80f5847e014b5f53bc9", null ],
-      [ "CF_ERR_UNSUPPORTED_VERSION", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a776ada528ed4742b30125f3cebde4db9", null ],
-      [ "CF_ERR_BAD_CONSTANT", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a113691d04a371a0f60ed4ad3d263454b", null ],
-      [ "CF_ERR_BAD_INDEX", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755ad917a19bee1b91d6c0f8a757b87097a4", null ],
-      [ "CF_ERR_BAD_ATTRIBUTE", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a23d27520649e758fdbdc338e50945c5e", null ],
-      [ "CF_ERR_TRAILING_BYTES", "cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755a8ca8fdbab13aa219db8d4d468048dce9", null ]
+    [ "ClassFileStatus", "cf__error_8h.html#a51be637f1086998a809cb41bf5b351c1", null ],
+    [ "ClassFileStatus", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daef", [
+      [ "CLASS_FILE_OK", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa7fc69c6eb54d2f98e608da76ca10c87d", null ],
+      [ "CLASS_FILE_ERROR_IO", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaaab56ccc7736ef7a7be74d73b8c1b41b", null ],
+      [ "CLASS_FILE_ERROR_MEMORY", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa46fbed0edaaa9a5b645463f1edd267d9", null ],
+      [ "CLASS_FILE_ERROR_TRUNCATED", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa1ad9b8c1e8fb73467a0bd3e8a4b18afd", null ],
+      [ "CLASS_FILE_ERROR_BAD_MAGIC", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaf497b7e7ec11b88860ef2e2df9d47a19", null ],
+      [ "CLASS_FILE_ERROR_UNSUPPORTED_VERSION", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaf51a3d867fbdb8d3a453fe3720bd1dc6", null ],
+      [ "CLASS_FILE_ERROR_BAD_CONSTANT", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaaf64255d150f1fc4afdda4b8797f9297", null ],
+      [ "CLASS_FILE_ERROR_BAD_INDEX", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa3fca68a9e000882af03c347f50539764", null ],
+      [ "CLASS_FILE_ERROR_BAD_ATTRIBUTE", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefab32a430503bd01a2a664923bd2f2774f", null ],
+      [ "CLASS_FILE_ERROR_TRAILING_BYTES", "cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefaa0d087b8b1a255e695e750838eee51dd", null ]
     ] ],
-    [ "cf_fail", "cf__error_8h_acd9141b5cbc4e43f331b27f913e9722a.html#acd9141b5cbc4e43f331b27f913e9722a", null ],
-    [ "cf_status_name", "cf__error_8h_aac438e8dbc4a24c96e825c6b73e86074.html#aac438e8dbc4a24c96e825c6b73e86074", null ]
+    [ "class_file_fail", "cf__error_8h_afc52e7201b8ce1026d35f96c10ff6232.html#afc52e7201b8ce1026d35f96c10ff6232", null ],
+    [ "class_file_status_name", "cf__error_8h_ad083db3b08cccf76034f507ed41a476b.html#ad083db3b08cccf76034f507ed41a476b", null ]
 ];

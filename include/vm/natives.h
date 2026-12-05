@@ -45,9 +45,9 @@ bool natives_setup_class(Vm *vm, RuntimeClass *class_ref);
  *
  * @details **Algoritmo:** busca linear por classe, nome e descritor.
  *
- * @param[in]  class_name Classe nativa.
- * @param[in]  name       Nome do método.
- * @param[in]  descriptor Descritor.
+ * @param[in] class_name Classe nativa.
+ * @param[in] name       Nome do método.
+ * @param[in] descriptor Descritor.
  * @return Função; NULL se não existe.
  */
 NativeMethod natives_find(const char *class_name, const char *name,
@@ -111,11 +111,11 @@ void natives_text_append(Vm *vm, Text *text, const uint16_t *chars, int32_t leng
  * @details **Algoritmo:** junta pares de *surrogates* e codifica cada
  * ponto de código em 1 a 4 bytes UTF-8.
  *
- * @param[in] out    Arquivo de saída.
+ * @param[in] output Arquivo de saída.
  * @param[in] chars  Unidades UTF-16.
  * @param[in] length Quantidade de unidades.
  */
-void natives_write_utf16(FILE *out, const uint16_t *chars, int32_t length);
+void natives_write_utf16(FILE *output, const uint16_t *chars, int32_t length);
 
 /**
  * @brief Devolve o campo de mensagem (`detailMessage`) de um `Throwable`.

@@ -3,7 +3,7 @@ var searchData=
   ['label_5fwidth_0',['LABEL_WIDTH',['../printer__internal_8h_a2dd60719f2d573cbe74c3ef5d3261adc.html#a2dd60719f2d573cbe74c3ef5d3261adc',1,'printer_internal.h']]],
   ['leitor_1',['Garantias do leitor',['../estruturas.html#autotoc_md7',1,'']]],
   ['leitor_20de_20class_2',['Leitor de &lt;span class=&quot;tt&quot;&gt;.class&lt;/span&gt;',['../estruturas.html#autotoc_md6',1,'']]],
-  ['length_3',['length',['../structLocalVariableEntry_ae2d80fb71b23051631640c3d3d53ce5a.html#ae2d80fb71b23051631640c3d3d53ce5a',1,'LocalVariableEntry::length'],['../structCpUtf8_a611ea8fd4eda79872433b585ee4d2fbe.html#a611ea8fd4eda79872433b585ee4d2fbe',1,'CpUtf8::length'],['../structArray_a36653ea90682c1f668bb3986c4b9f4ec.html#a36653ea90682c1f668bb3986c4b9f4ec',1,'Array::length'],['../structText_ac75164c3237351a13554dfa4ddd1310b.html#ac75164c3237351a13554dfa4ddd1310b',1,'Text::length']]],
+  ['length_3',['length',['../structLocalVariableEntry_ae2d80fb71b23051631640c3d3d53ce5a.html#ae2d80fb71b23051631640c3d3d53ce5a',1,'LocalVariableEntry::length'],['../structConstantUtf8_acea5decd7cce8b7f80a2ef2ed98b05b4.html#acea5decd7cce8b7f80a2ef2ed98b05b4',1,'ConstantUtf8::length'],['../structArray_a36653ea90682c1f668bb3986c4b9f4ec.html#a36653ea90682c1f668bb3986c4b9f4ec',1,'Array::length'],['../structText_ac75164c3237351a13554dfa4ddd1310b.html#ac75164c3237351a13554dfa4ddd1310b',1,'Text::length']]],
   ['line_5fnumber_4',['line_number',['../structLineNumberEntry_ab1b9fa86d3cecc13aa8d1bfdcba42b03.html#ab1b9fa86d3cecc13aa8d1bfdcba42b03',1,'LineNumberEntry']]],
   ['line_5fnumber_5ftable_5',['line_number_table',['../structAttributeInfo_a84d9ff200e104b3ab9082b27c9ac972f.html#a84d9ff200e104b3ab9082b27c9ac972f',1,'AttributeInfo']]],
   ['line_5fnumber_5ftable_5flength_6',['line_number_table_length',['../structAttributeInfo_ac946710ac2239674e35fb6ee60f76ed1.html#ac946710ac2239674e35fb6ee60f76ed1',1,'AttributeInfo']]],
@@ -18,5 +18,6 @@ var searchData=
   ['locals_15',['locals',['../structStackMapFrame_abcb6101e203b8893bf91ad71ccd1aa43.html#abcb6101e203b8893bf91ad71ccd1aa43',1,'StackMapFrame::locals'],['../structFrame_aa653d63eec9bb2ae7ce9a9479cbe1255.html#aa653d63eec9bb2ae7ce9a9479cbe1255',1,'Frame::locals']]],
   ['localvariableentry_16',['LocalVariableEntry',['../structLocalVariableEntry.html',1,'LocalVariableEntry'],['../attribute__info_8h.html#a35aa8ab74c85991351c76c96df78a747',1,'LocalVariableEntry:&#160;attribute_info.h']]],
   ['long_5fmin_5fbits_17',['LONG_MIN_BITS',['../exec__int_8c_a1c8002517dd459488931d5fcd6e3dba8.html#a1c8002517dd459488931d5fcd6e3dba8',1,'exec_int.c']]],
-  ['low_5fbytes_18',['low_bytes',['../structCpWide_af44b6ccfb42a924c53d4bd709b207d2a.html#af44b6ccfb42a924c53d4bd709b207d2a',1,'CpWide']]]
+  ['long_5for_5fdouble_18',['long_or_double',['../structConstantPoolEntry_afb6ae0b4560147aca0c72d7891ad16c0.html#afb6ae0b4560147aca0c72d7891ad16c0',1,'ConstantPoolEntry']]],
+  ['low_5fbytes_19',['low_bytes',['../structConstantLongOrDouble_a84001a62e3397c6d295678a9a544d5fc.html#a84001a62e3397c6d295678a9a544d5fc',1,'ConstantLongOrDouble']]]
 ];

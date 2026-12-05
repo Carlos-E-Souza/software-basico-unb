@@ -43,10 +43,10 @@ struct RuntimeClass;
 
 /** @brief Conteúdo de um array. */
 typedef struct Array {
-    char *type;           /**< Descritor do array (ex.: `[I`, `[[Ljava/lang/String;`). */
-    int32_t length;       /**< Quantidade de elementos. */
-    uint32_t elem_size;   /**< Tamanho real de cada elemento em bytes (1, 2, 4 ou 8). */
-    void *data;           /**< Elementos contíguos (referências = ponteiros de 32 bits). */
+    char *type;            /**< Descritor do array (ex.: `[I`, `[[Ljava/lang/String;`). */
+    int32_t length;        /**< Quantidade de elementos. */
+    uint32_t element_size; /**< Tamanho real de cada elemento em bytes (1, 2, 4 ou 8). */
+    void *data;            /**< Elementos contíguos (referências = ponteiros de 32 bits). */
 } Array;
 
 /** @brief Conteúdo de uma `String` ou de um `StringBuilder`/`StringBuffer`. */
@@ -97,27 +97,27 @@ struct Vm;
 
 /** @brief Frame de um método em execução. */
 typedef struct Frame {
-    struct Vm *vm;            /**< Máquina virtual. */
-    RuntimeClass *class_ref;  /**< Classe dona do método. */
-    const MethodInfo *method; /**< Método em execução. */
+    struct Vm *vm;                  /**< Máquina virtual. */
+    RuntimeClass *class_ref;        /**< Classe dona do método. */
+    const MethodInfo *method;       /**< Método em execução. */
     const CodeAttribute *code_attr; /**< Atributo `Code`: bytecode, limites e exceções. */
-    uint32_t pc;              /**< Offset da instrução atual. */
-    uint32_t next_pc;         /**< Offset da próxima instrução (desvios o alteram). */
-    Slot *locals;             /**< Variáveis locais (início do bloco único de slots). */
-    Slot *stack;              /**< Pilha de operandos (logo depois das locais). */
-    uint16_t sp;              /**< Quantidade de slots na pilha. */
-    bool returned;            /**< `true` depois de uma instrução `*return`. */
-    Slot result[2];           /**< Valor de retorno (cat. 2 usa os 2 slots). */
+    uint32_t pc;                    /**< Offset da instrução atual. */
+    uint32_t next_pc;               /**< Offset da próxima instrução (desvios o alteram). */
+    Slot *locals;                   /**< Variáveis locais (início do bloco único de slots). */
+    Slot *stack;                    /**< Pilha de operandos (logo depois das locais). */
+    uint16_t stack_size;            /**< Quantidade de slots na pilha. */
+    bool returned;                  /**< `true` depois de uma instrução `*return`. */
+    Slot result[2];                 /**< Valor de retorno (cat. 2 usa os 2 slots). */
 } Frame;
 
 /** @brief Estado global da máquina virtual (monothread). */
 typedef struct Vm {
     const char *classpath;    /**< Diretório dos `.class`. */
-    FILE *out;                /**< Saída de `System.out` (stdout; arquivo nos testes). */
+    FILE *output;             /**< Saída de `System.out` (stdout; arquivo nos testes). */
     RuntimeClass *classes;    /**< Lista de classes carregadas. */
     Object *heap;             /**< Lista de todos os objetos alocados. */
-    Object **interned;        /**< Literais `String` internados. */
-    size_t interned_count;    /**< Quantidade de literais internados. */
+    Object **interned;        /**< Literais `String` internalizados. */
+    size_t interned_count;    /**< Quantidade de literais internalizados. */
     Object *exception;        /**< Exceção sendo propagada (NULL = nenhuma). */
     bool fatal;               /**< Erro fatal: a execução para. */
     int exit_code;            /**< Código de saída do erro fatal. */

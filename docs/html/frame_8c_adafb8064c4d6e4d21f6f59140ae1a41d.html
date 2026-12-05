@@ -109,7 +109,7 @@ $(function(){initNavTree('frame_8c_adafb8064c4d6e4d21f6f59140ae1a41d.html','',''
 </div><div class="memdoc">
 
 <p>Empilha um slot. </p>
-<p><b>Algoritmo:</b> se <span class="tt">sp == max_stack</span>, erro fatal; senão grava o valor no topo e incrementa <span class="tt">sp</span>.</p>
+<p><b>Algoritmo:</b> se <span class="tt">stack_size == max_stack</span>, erro fatal; senão grava o valor no topo e incrementa <span class="tt">stack_size</span>.</p>
 <dl class="params"><dt>Parâmetros</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in,out]</td><td class="paramname">frame</td><td><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a>. </td></tr>
@@ -120,9 +120,9 @@ $(function(){initNavTree('frame_8c_adafb8064c4d6e4d21f6f59140ae1a41d.html','',''
 
 <p class="definition">Definição na linha <a class="el" href="frame_8c_source.html#l00042">42</a> do arquivo <a class="el" href="frame_8c_source.html">frame.c</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00103">Frame::code_attr</a>, <a class="el" href="attribute__info_8h_source.html#l00044">CodeAttribute::max_stack</a>, <a class="el" href="runtime_8h_source.html#l00108">Frame::sp</a>, <a class="el" href="runtime_8h_source.html#l00107">Frame::stack</a>, <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00036">vm_fatal()</a>.</p>
+<p class="reference">Referencias <a class="el" href="runtime_8h_source.html#l00103">Frame::code_attr</a>, <a class="el" href="attribute__info_8h_source.html#l00044">CodeAttribute::max_stack</a>, <a class="el" href="runtime_8h_source.html#l00107">Frame::stack</a>, <a class="el" href="runtime_8h_source.html#l00108">Frame::stack_size</a>, <a class="el" href="runtime_8h_source.html#l00100">Frame::vm</a> e <a class="el" href="vm_8c_source.html#l00036">vm_fatal()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="frame_8c_source.html#l00090">frame_push_float()</a>, <a class="el" href="frame_8c_source.html#l00080">frame_push_int()</a>, <a class="el" href="frame_8c_source.html#l00105">frame_push_long()</a>, <a class="el" href="frame_8c_source.html#l00134">frame_push_ref()</a>, <a class="el" href="exec__invoke_8c_source.html#l00039">invoke()</a>, <a class="el" href="exec__load__store_8c_source.html#l00019">load_local()</a>, <a class="el" href="exec__array_8c_source.html#l00152">op_aload()</a>, <a class="el" href="exec__float_8c_source.html#l00103">op_convert()</a>, <a class="el" href="exec__int_8c_source.html#l00043">op_int_arith()</a>, <a class="el" href="exec__branch_8c_source.html#l00081">op_jsr()</a>, <a class="el" href="exec__load__store_8c_source.html#l00090">op_ldc()</a>, <a class="el" href="exec__stack_8c_source.html#l00034">op_stack()</a> e <a class="el" href="exec__object_8c_source.html#l00032">push_field()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="frame_8c_source.html#l00090">frame_push_float()</a>, <a class="el" href="frame_8c_source.html#l00080">frame_push_int()</a>, <a class="el" href="frame_8c_source.html#l00105">frame_push_long()</a>, <a class="el" href="frame_8c_source.html#l00134">frame_push_ref()</a>, <a class="el" href="exec__invoke_8c_source.html#l00039">invoke_method()</a>, <a class="el" href="exec__load__store_8c_source.html#l00019">load_local()</a>, <a class="el" href="exec__array_8c_source.html#l00155">op_aload()</a>, <a class="el" href="exec__float_8c_source.html#l00103">op_convert()</a>, <a class="el" href="exec__int_8c_source.html#l00043">op_int_arith()</a>, <a class="el" href="exec__branch_8c_source.html#l00082">op_jsr()</a>, <a class="el" href="exec__load__store_8c_source.html#l00090">op_ldc()</a>, <a class="el" href="exec__stack_8c_source.html#l00034">op_stack()</a> e <a class="el" href="exec__object_8c_source.html#l00033">push_field()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">

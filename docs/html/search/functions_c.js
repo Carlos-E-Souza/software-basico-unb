@@ -1,7 +1,7 @@
 var searchData=
 [
   ['object_5fequals_0',['object_equals',['../native__object_8c_adc6c2360c3eb038154b7eb64c61e6f8d.html#adc6c2360c3eb038154b7eb64c61e6f8d',1,'native_object.c']]],
-  ['object_5ffield_1',['object_field',['../heap_8c_a216d8907c44fc48846fde9970bf507e2.html#a216d8907c44fc48846fde9970bf507e2',1,'object_field(Object *object, const Field *decl):&#160;heap.c'],['../heap_8h_a216d8907c44fc48846fde9970bf507e2.html#a216d8907c44fc48846fde9970bf507e2',1,'object_field(Object *object, const Field *decl):&#160;heap.c']]],
+  ['object_5ffield_1',['object_field',['../heap_8c_a40f64814931f727bc7cad760de8a3455.html#a40f64814931f727bc7cad760de8a3455',1,'object_field(Object *object, const Field *declaration):&#160;heap.c'],['../heap_8h_a40f64814931f727bc7cad760de8a3455.html#a40f64814931f727bc7cad760de8a3455',1,'object_field(Object *object, const Field *declaration):&#160;heap.c']]],
   ['object_5fhash_5fcode_2',['object_hash_code',['../native__object_8c_a4694ed15e123cbb00fd968132c86c506.html#a4694ed15e123cbb00fd968132c86c506',1,'native_object.c']]],
   ['object_5finit_3',['object_init',['../native__object_8c_ae487094bc5b54cbe7711203f2af8ed6c.html#ae487094bc5b54cbe7711203f2af8ed6c',1,'native_object.c']]],
   ['object_5fis_5finstance_4',['object_is_instance',['../class__hierarchy_8c_aa398ab9d47023fab87b578e2473e4656.html#aa398ab9d47023fab87b578e2473e4656',1,'object_is_instance(Vm *vm, const Object *object, const char *target):&#160;class_hierarchy.c'],['../class__loader_8h_aa398ab9d47023fab87b578e2473e4656.html#aa398ab9d47023fab87b578e2473e4656',1,'object_is_instance(Vm *vm, const Object *object, const char *target):&#160;class_hierarchy.c']]],

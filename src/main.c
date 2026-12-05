@@ -27,39 +27,39 @@ static void setup_console(void)
 }
 
 /** @brief Executa o modo leitor/exibidor. */
-static int run_viewer(const CliOptions *options)
+static int run_class_file_viewer(const CliOptions *options)
 {
     char path[PATH_BUFFER_SIZE];
     ClassFile *class_file = NULL;
-    ClassFileError err;
-    FILE *out = stdout;
+    ClassFileError error;
+    FILE *output = stdout;
     int status = EXIT_CODE_OK;
 
     if (!cli_resolve_class_path(options, path, sizeof path)) {
         fprintf(stderr, "Erro: caminho da classe muito longo.\n");
         return EXIT_CODE_USAGE;
     }
-    if (class_file_load(path, &class_file, &err) != CF_OK) {
-        fprintf(stderr, "Erro ao ler '%s': %s (%s, byte %lu)\n", path, err.message,
-                cf_status_name(err.status), (unsigned long)err.offset);
+    if (class_file_load(path, &class_file, &error) != CLASS_FILE_OK) {
+        fprintf(stderr, "Erro ao ler '%s': %s (%s, byte %lu)\n", path, error.message,
+                class_file_status_name(error.status), (unsigned long)error.offset);
         return EXIT_CODE_CLASS_ERROR;
     }
     if (options->output != NULL) {
-        out = fopen(options->output, "w");
-        if (out == NULL) {
+        output = fopen(options->output, "w");
+        if (output == NULL) {
             fprintf(stderr, "Erro: nao foi possivel criar '%s'.\n", options->output);
             class_file_free(class_file);
             return EXIT_CODE_CLASS_ERROR;
         }
     }
 
-    viewer_print_class(out, class_file, path);
+    viewer_print_class(output, class_file, path);
 
-    if (ferror(out)) {
+    if (ferror(output)) {
         fprintf(stderr, "Erro ao escrever a saida.\n");
         status = EXIT_CODE_CLASS_ERROR;
     }
-    if (out != stdout && fclose(out) != 0) {
+    if (output != stdout && fclose(output) != 0) {
         status = EXIT_CODE_CLASS_ERROR;
     }
     class_file_free(class_file);
@@ -74,7 +74,7 @@ static int run_viewer(const CliOptions *options)
  * 1. Configura o console (UTF-8 no Windows);
  * 2. Interpreta os argumentos (cli_parse()); em caso de erro, mostra a
  *    mensagem e a ajuda e retorna #EXIT_CODE_USAGE;
- * 3. Despacha: ajuda, versão, exibidor (run_viewer()) ou interpretador
+ * 3. Despacha: ajuda, versão, exibidor (run_class_file_viewer()) ou interpretador
  *    (vm_run_main()).
  *
  * @param[in] argc Quantidade de argumentos da linha de comando.
@@ -103,7 +103,7 @@ int main(int argc, char **argv)
         printf("jvm %s\n", JVM_VERSION);
         return EXIT_CODE_OK;
     case CLI_MODE_VIEWER:
-        return run_viewer(&options);
+        return run_class_file_viewer(&options);
     case CLI_MODE_INTERPRETER:
         return vm_run_main(options.classpath, options.target);
     case CLI_MODE_NONE:

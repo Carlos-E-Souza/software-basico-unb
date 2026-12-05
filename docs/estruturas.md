@@ -11,11 +11,11 @@ nomes dos campos são os mesmos da especificação.
 ```
 ClassFile
 ├── magic, minor_version, major_version
-├── constant_pool[1..count-1] ── CpInfo { tag, union info }
+├── constant_pool[1..count-1] ── ConstantPoolEntry { tag, union info }
 ├── access_flags, this_class, super_class
 ├── interfaces[]                 (índices de CONSTANT_Class)
 ├── fields[]   ── MemberInfo { access_flags, name_index, descriptor_index, attributes[] }
-├── methods[]  ── MemberInfo ── attributes[] ── AttributeInfo { kind = ATTR_CODE }
+├── methods[]  ── MemberInfo ── attributes[] ── AttributeInfo { kind = ATTRIBUTE_CODE }
 │                                               └── CodeAttribute { code[], exception_table[], attributes[] }
 └── attributes[]                 (SourceFile, InnerClasses, BootstrapMethods, ...)
 ```
@@ -24,21 +24,21 @@ ClassFile
 |-----------|---------|-----------|
 | ::ByteReader | `classfile/byte_reader.h` | Cursor sobre um buffer; lê `u1`, `u2`, `u4` em big-endian com verificação de limites. Sub-leitores restringem a leitura ao tamanho declarado de cada atributo. |
 | ::ClassFile | `classfile/class_file.h` | Raiz da árvore: versão, pool, flags, classe/superclasse, interfaces, campos, métodos e atributos. É dona de toda a memória e é liberada por class_file_free(). O header inclui `cp_info.h` e `attribute_info.h`, então basta incluí-lo para ter todas as estruturas. |
-| ::CpInfo | `classfile/cp_info.h` | Uma entrada do pool. O campo `tag` (::ConstantTag) indica qual membro da união `info` é válido. `Long` e `Double` ocupam duas posições; a segunda tem tag `CONSTANT_Unusable`. |
-| ::CpUtf8 | `classfile/cp_info.h` | Texto em UTF-8 modificado. Como o MUTF-8 nunca contém byte zero, os bytes + `'\0'` formam uma string C. |
+| ::ConstantPoolEntry | `classfile/cp_info.h` | Uma entrada do pool. O campo `tag` (::ConstantTag) indica qual membro da união `info` é válido. `Long` e `Double` ocupam duas posições; a segunda tem tag `CONSTANT_Unusable`. |
+| ::ConstantUtf8 | `classfile/cp_info.h` | Texto em UTF-8 modificado. Como o MUTF-8 nunca contém byte zero, os bytes + `'\0'` formam uma string C. |
 | ::MemberInfo | `classfile/class_file.h` | Campo (::FieldInfo) ou método (::MethodInfo): flags, nome, descritor e atributos. |
 | ::AttributeInfo | `classfile/attribute_info.h` | Um atributo já interpretado; `kind` (::AttributeKind) indica o membro válido da união `info`. Atributos desconhecidos guardam os bytes brutos. |
 | ::CodeAttribute | `classfile/attribute_info.h` | Bytecode de um método, `max_stack`, `max_locals`, tabela de exceções (::ExceptionTableEntry) e atributos aninhados (LineNumberTable, LocalVariableTable, StackMapTable). |
 | ::StackMapFrame | `classfile/attribute_info.h` | Quadro do StackMapTable em forma normalizada (todas as formas: *same*, *chop*, *append*, *full*, usam a mesma estrutura). |
-| ::ClassFileError | `classfile/cf_error.h` | Código (::CfStatus), posição no arquivo e mensagem de um erro de leitura. |
+| ::ClassFileError | `classfile/cf_error.h` | Código (::ClassFileStatus), posição no arquivo e mensagem de um erro de leitura. |
 
 ### Garantias do leitor
 
-- Nenhuma leitura ultrapassa o buffer: arquivos truncados geram `CF_ERR_TRUNCATED`.
+- Nenhuma leitura ultrapassa o buffer: arquivos truncados geram `CLASS_FILE_ERROR_TRUNCATED`.
 - Os índices da estrutura principal (`this_class`, `super_class`,
   interfaces, nomes e descritores de membros e atributos) são validados na
   leitura; as referências entre entradas do pool são conferidas (tipo e
-  limites) na consulta: as funções `cp_get_*` retornam `NULL`/`false` para
+  limites) na consulta: as funções `constant_pool_get_*` retornam `NULL`/`false` para
   índices inválidos e o exibidor escreve `invalido`.
 - O interpretador confia no bytecode gerado pelo `javac`: não há
   verificador, e bytecode malformado tem comportamento indefinido.

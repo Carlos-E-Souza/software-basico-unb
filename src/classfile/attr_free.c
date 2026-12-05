@@ -25,39 +25,39 @@ void attributes_free(AttributeInfo *attributes, uint16_t count)
         return;
     }
     for (i = 0; i < count; i++) {
-        AttributeInfo *a = &attributes[i];
-        switch (a->kind) {
-        case ATTR_CODE:
-            code_free(a->info.code);
+        AttributeInfo *attribute = &attributes[i];
+        switch (attribute->kind) {
+        case ATTRIBUTE_CODE:
+            code_free(attribute->info.code);
             break;
-        case ATTR_STACK_MAP_TABLE:
-            for (j = 0; j < a->info.stack_map_table.number_of_entries; j++) {
-                free(a->info.stack_map_table.entries[j].locals);
-                free(a->info.stack_map_table.entries[j].stack);
+        case ATTRIBUTE_STACK_MAP_TABLE:
+            for (j = 0; j < attribute->info.stack_map_table.number_of_entries; j++) {
+                free(attribute->info.stack_map_table.entries[j].locals);
+                free(attribute->info.stack_map_table.entries[j].stack);
             }
-            free(a->info.stack_map_table.entries);
+            free(attribute->info.stack_map_table.entries);
             break;
-        case ATTR_EXCEPTIONS:
-            free(a->info.exceptions.exception_index_table);
+        case ATTRIBUTE_EXCEPTIONS:
+            free(attribute->info.exceptions.exception_index_table);
             break;
-        case ATTR_INNER_CLASSES:
-            free(a->info.inner_classes.classes);
+        case ATTRIBUTE_INNER_CLASSES:
+            free(attribute->info.inner_classes.classes);
             break;
-        case ATTR_LINE_NUMBER_TABLE:
-            free(a->info.line_numbers.line_number_table);
+        case ATTRIBUTE_LINE_NUMBER_TABLE:
+            free(attribute->info.line_numbers.line_number_table);
             break;
-        case ATTR_LOCAL_VARIABLE_TABLE:
-        case ATTR_LOCAL_VARIABLE_TYPE_TABLE:
-            free(a->info.local_variables.local_variable_table);
+        case ATTRIBUTE_LOCAL_VARIABLE_TABLE:
+        case ATTRIBUTE_LOCAL_VARIABLE_TYPE_TABLE:
+            free(attribute->info.local_variables.local_variable_table);
             break;
-        case ATTR_BOOTSTRAP_METHODS:
-            for (j = 0; j < a->info.bootstrap.num_bootstrap_methods; j++) {
-                free(a->info.bootstrap.bootstrap_methods[j].bootstrap_arguments);
+        case ATTRIBUTE_BOOTSTRAP_METHODS:
+            for (j = 0; j < attribute->info.bootstrap.num_bootstrap_methods; j++) {
+                free(attribute->info.bootstrap.bootstrap_methods[j].bootstrap_arguments);
             }
-            free(a->info.bootstrap.bootstrap_methods);
+            free(attribute->info.bootstrap.bootstrap_methods);
             break;
-        case ATTR_UNKNOWN:
-            free(a->info.raw);
+        case ATTRIBUTE_UNKNOWN:
+            free(attribute->info.raw_bytes);
             break;
         default:
             break; /* tipos sem memória própria */

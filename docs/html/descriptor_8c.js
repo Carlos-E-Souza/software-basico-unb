@@ -4,6 +4,6 @@ var descriptor_8c =
     [ "descriptor_dotted_name", "descriptor_8c_a3f01148a7ec7aa821c3e221261dc44c1.html#a3f01148a7ec7aa821c3e221261dc44c1", null ],
     [ "descriptor_is_ref", "descriptor_8c_a218e3d5e37304c7fbd63a4222858407e.html#a218e3d5e37304c7fbd63a4222858407e", null ],
     [ "descriptor_return", "descriptor_8c_ab999db8dd1cc20d1bf534e6a27456c4f.html#ab999db8dd1cc20d1bf534e6a27456c4f", null ],
-    [ "descriptor_skip_type", "descriptor_8c_a4ca5b7d9d7efefec8944c8bfae1ddb71.html#a4ca5b7d9d7efefec8944c8bfae1ddb71", null ],
+    [ "descriptor_skip_type", "descriptor_8c_a24f073c3ac2d1a208898f7b0be7b1d9b.html#a24f073c3ac2d1a208898f7b0be7b1d9b", null ],
     [ "descriptor_type_slots", "descriptor_8c_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b.html#aa0fb5939eeaaaa4b4dbc95ccc5df0c4b", null ]
 ];

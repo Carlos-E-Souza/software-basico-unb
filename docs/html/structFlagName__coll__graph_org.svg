@@ -15,7 +15,7 @@
 <polygon fill="#999999" stroke="none" points="62.25,-87.75 0,-87.75 0,0 62.25,0 62.25,-87.75"/>
 <text xml:space="preserve" text-anchor="start" x="6" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00">FlagName</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="16.25" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">bit</text>
+<text xml:space="preserve" text-anchor="start" x="16.25" y="-57.5" font-family="Helvetica,sans-Serif" font-size="10.00">flag_bit</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
 <text xml:space="preserve" text-anchor="start" x="16.25" y="-40.75" font-family="Helvetica,sans-Serif" font-size="10.00">name</text>
 <text xml:space="preserve" text-anchor="start" x="4" y="-24" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>

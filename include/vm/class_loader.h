@@ -69,11 +69,11 @@ void class_free_all(Vm *vm);
  * @param[in]  class_ref  Classe inicial.
  * @param[in]  name       Nome do método.
  * @param[in]  descriptor Descritor.
- * @param[out] out        Método encontrado.
+ * @param[out] result     Método encontrado.
  * @return `true` se encontrou.
  */
 bool class_find_method(RuntimeClass *class_ref, const char *name,
-                       const char *descriptor, MethodRef *out);
+                       const char *descriptor, MethodRef *result);
 
 /**
  * @brief Procura a declaração de um campo de instância na hierarquia.

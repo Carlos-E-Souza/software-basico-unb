@@ -59,10 +59,10 @@ void format_access_flags(char *buffer, size_t size, uint16_t flags,
  *
  * @details **Algoritmo:** `fprintf` com largura variável sobre string vazia.
  *
- * @param[in] out   Fluxo de saída.
- * @param[in] count Quantidade de espaços.
+ * @param[in] output Fluxo de saída.
+ * @param[in] count  Quantidade de espaços.
  */
-void print_indent(FILE *out, int count);
+void print_indent(FILE *output, int count);
 
 /**
  * @brief Escreve um texto MUTF-8 como UTF-8 legível, escapando caracteres de controle.
@@ -75,11 +75,11 @@ void print_indent(FILE *out, int count);
  *    caracteres de controle, NUL e *surrogates* isolados como `\uXXXX`;
  * 4. Os demais códigos são codificados em UTF-8 padrão (1 a 4 bytes).
  *
- * @param[in] out    Fluxo de saída.
+ * @param[in] output Fluxo de saída.
  * @param[in] bytes  Bytes MUTF-8 (já validados pelo leitor).
  * @param[in] length Quantidade de bytes.
  */
-void print_mutf8(FILE *out, const char *bytes, size_t length);
+void print_mutf8(FILE *output, const char *bytes, size_t length);
 
 /**
  * @brief Escreve o início de uma linha `Rotulo:   ` alinhada.
@@ -87,24 +87,24 @@ void print_mutf8(FILE *out, const char *bytes, size_t length);
  * @details **Algoritmo:** escreve a indentação, o rótulo seguido de ':' e
  * completa com espaços até #LABEL_WIDTH colunas.
  *
- * @param[in] out    Fluxo de saída.
+ * @param[in] output Fluxo de saída.
  * @param[in] indent Indentação.
  * @param[in] label  Texto do rótulo.
  */
-void print_label(FILE *out, int indent, const char *label);
+void print_label(FILE *output, int indent, const char *label);
 
 /**
  * @brief Escreve uma linha `Rotulo: cp_info #n <constante>`.
  *
  * @details **Algoritmo:** print_label() seguido de print_cp_ref().
  *
- * @param[in] out    Fluxo de saída.
- * @param[in] cf     Classe.
- * @param[in] indent Indentação.
- * @param[in] label  Texto do rótulo.
- * @param[in] index  Índice no pool.
+ * @param[in] output     Fluxo de saída.
+ * @param[in] class_file Classe.
+ * @param[in] indent     Indentação.
+ * @param[in] label      Texto do rótulo.
+ * @param[in] index      Índice no pool.
  */
-void print_ref_line(FILE *out, const ClassFile *cf, int indent,
+void print_ref_line(FILE *output, const ClassFile *class_file, int indent,
                     const char *label, uint16_t index);
 
 /**
@@ -112,12 +112,12 @@ void print_ref_line(FILE *out, const ClassFile *cf, int indent,
  *
  * @details **Algoritmo:** print_label() seguido do valor em decimal.
  *
- * @param[in] out    Fluxo de saída.
+ * @param[in] output Fluxo de saída.
  * @param[in] indent Indentação.
  * @param[in] label  Texto do rótulo.
  * @param[in] value  Valor.
  */
-void print_number_line(FILE *out, int indent, const char *label,
+void print_number_line(FILE *output, int indent, const char *label,
                        unsigned long value);
 
 /**
@@ -126,12 +126,12 @@ void print_number_line(FILE *out, int indent, const char *label,
  * @details **Algoritmo:** formata o valor hexadecimal e os nomes com
  * format_access_flags().
  *
- * @param[in] out     Fluxo de saída.
+ * @param[in] output  Fluxo de saída.
  * @param[in] indent  Indentação.
  * @param[in] flags   Flags de acesso.
  * @param[in] context Contexto (classe, campo, método ou classe interna).
  */
-void print_flags_line(FILE *out, int indent, uint16_t flags,
+void print_flags_line(FILE *output, int indent, uint16_t flags,
                       FlagContext context);
 
 /**
@@ -140,11 +140,11 @@ void print_flags_line(FILE *out, int indent, uint16_t flags,
  * @details **Algoritmo:** linha em branco e o título; se @p count não for
  * negativo, inclui a quantidade de itens.
  *
- * @param[in] out   Fluxo de saída.
- * @param[in] title Texto do título.
- * @param[in] count Quantidade de itens, ou −1 para omitir.
+ * @param[in] output Fluxo de saída.
+ * @param[in] title  Texto do título.
+ * @param[in] count  Quantidade de itens, ou −1 para omitir.
  */
-void print_section(FILE *out, const char *title, long count);
+void print_section(FILE *output, const char *title, long count);
 
 /* ------------------------------------------------- print_constant_pool.c --- */
 
@@ -152,15 +152,15 @@ void print_section(FILE *out, const char *title, long count);
  * @brief Escreve a seção Constant Pool.
  *
  * @details **Algoritmo:** para cada índice de 1 a `count - 1`, escreve
- * `[n] CONSTANT_Xxx_info` (nome da tag com cp_tag_name()) e os campos
+ * `[n] CONSTANT_Xxx_info` (nome da tag com constant_pool_tag_name()) e os campos
  * internos (print_constant_details()).
  * A segunda posição de Long/Double aparece como "(large numeric continued)",
  * como no jclasslib.
  *
- * @param[in] out Fluxo de saída.
- * @param[in] cf  Classe.
+ * @param[in] output     Fluxo de saída.
+ * @param[in] class_file Classe.
  */
-void print_constant_pool(FILE *out, const ClassFile *cf);
+void print_constant_pool(FILE *output, const ClassFile *class_file);
 
 /**
  * @brief Escreve o valor representado por uma entrada do pool, no estilo do jclasslib.
@@ -175,11 +175,11 @@ void print_constant_pool(FILE *out, const ClassFile *cf);
  * - MethodHandle: `REF_tipo classe.nome : descritor`;
  * - InvokeDynamic: `nome : descritor, BootstrapMethods #n`.
  *
- * @param[in] out        Fluxo de saída.
+ * @param[in] output     Fluxo de saída.
  * @param[in] class_file Classe.
  * @param[in] index      Índice no pool (índices inválidos escrevem "invalido").
  */
-void print_constant(FILE *out, const ClassFile *class_file, uint16_t index);
+void print_constant(FILE *output, const ClassFile *class_file, uint16_t index);
 
 /**
  * @brief Escreve uma referência ao pool no formato `cp_info #n <constante>`.
@@ -188,11 +188,11 @@ void print_constant(FILE *out, const ClassFile *class_file, uint16_t index);
  * resolvida com print_constant(). O índice 0 ("nenhum") é escrito apenas
  * como `cp_info #0`.
  *
- * @param[in] out        Fluxo de saída.
+ * @param[in] output     Fluxo de saída.
  * @param[in] class_file Classe.
  * @param[in] index      Índice no pool.
  */
-void print_cp_ref(FILE *out, const ClassFile *class_file, uint16_t index);
+void print_cp_ref(FILE *output, const ClassFile *class_file, uint16_t index);
 
 /* ---------------------------------------------------- print_attributes.c --- */
 
@@ -203,13 +203,13 @@ void print_cp_ref(FILE *out, const ClassFile *class_file, uint16_t index);
  * as informações genéricas (`Attribute name index` como referência ao pool
  * e `Attribute length`) e o conteúdo específico (print_attribute_body()).
  *
- * @param[in] out        Fluxo de saída.
- * @param[in] cf         Classe.
+ * @param[in] output     Fluxo de saída.
+ * @param[in] class_file Classe.
  * @param[in] attributes Vetor de atributos.
  * @param[in] count      Quantidade de atributos.
  * @param[in] indent     Indentação.
  */
-void print_attributes(FILE *out, const ClassFile *cf,
+void print_attributes(FILE *output, const ClassFile *class_file,
                       const AttributeInfo *attributes, uint16_t count,
                       int indent);
 
@@ -222,12 +222,12 @@ void print_attributes(FILE *out, const ClassFile *cf,
  * primeiro é `offset_delta`; os seguintes, anterior + `offset_delta` + 1) e
  * escreve tipo, deslocamento, locais e pilha listados.
  *
- * @param[in] out    Fluxo de saída.
- * @param[in] cf     Classe.
- * @param[in] attr   Atributo StackMapTable.
- * @param[in] indent Indentação.
+ * @param[in] output     Fluxo de saída.
+ * @param[in] class_file Classe.
+ * @param[in] attribute  Atributo StackMapTable.
+ * @param[in] indent     Indentação.
  */
-void print_stack_map_table(FILE *out, const ClassFile *cf,
-                           const AttributeInfo *attr, int indent);
+void print_stack_map_table(FILE *output, const ClassFile *class_file,
+                           const AttributeInfo *attribute, int indent);
 
 #endif /* JVM_PRINTER_INTERNAL_H */

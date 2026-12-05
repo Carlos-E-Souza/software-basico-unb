@@ -11,7 +11,7 @@ var natives_8h =
     [ "natives_text_append", "natives_8h_a7b35ef708a050ed8c86350825cc7099a.html#a7b35ef708a050ed8c86350825cc7099a", null ],
     [ "natives_this_text", "natives_8h_afd4763f080ee5f9510c82b68392eaeaa.html#afd4763f080ee5f9510c82b68392eaeaa", null ],
     [ "natives_to_string", "natives_8h_a2b51837d2bb16aa0ab3358289054e3e5.html#a2b51837d2bb16aa0ab3358289054e3e5", null ],
-    [ "natives_write_utf16", "natives_8h_aa73a2ba518505828dcd965c9968f7c6c.html#aa73a2ba518505828dcd965c9968f7c6c", null ],
+    [ "natives_write_utf16", "natives_8h_a0cca9dc775da6c494ec476b006781c44.html#a0cca9dc775da6c494ec476b006781c44", null ],
     [ "native_object_methods", "natives_8h_a359f8bedae6c962e7e9504dd39e6e41b.html#a359f8bedae6c962e7e9504dd39e6e41b", null ],
     [ "native_print_methods", "natives_8h_a0460f333e39f2fc684034a30177d8c68.html#a0460f333e39f2fc684034a30177d8c68", null ],
     [ "native_string_methods", "natives_8h_ab593095b5460fca1d775b777acf3cf48.html#ab593095b5460fca1d775b777acf3cf48", null ],

@@ -24,7 +24,8 @@
 static RuntimeClass *resolve_field(Frame *frame, const char **name, const char **descriptor)
 {
     const char *class_name;
-    cp_get_ref(frame->class_ref->class_file, frame_u2(frame, 1), &class_name, name, descriptor);
+    constant_pool_get_member_ref(frame->class_ref->class_file, frame_read_code_u2(frame, 1),
+                                 &class_name, name, descriptor);
     return class_load(frame->vm, class_name);
 }
 
@@ -49,7 +50,8 @@ static void pop_field(Frame *frame, const char *descriptor, Slot *value)
 /** @brief `new`: cria uma instância da classe do operando. */
 static void op_new(Frame *frame)
 {
-    const char *name = cp_get_class_name(frame->class_ref->class_file, frame_u2(frame, 1));
+    const char *name = constant_pool_get_class_name(frame->class_ref->class_file,
+                                                    frame_read_code_u2(frame, 1));
     RuntimeClass *class_ref = class_load(frame->vm, name);
     const Object *object;
     if (class_ref == NULL || !class_initialize(frame->vm, class_ref)) {
@@ -64,14 +66,15 @@ static void op_new(Frame *frame)
 /** @brief `getfield`/`putfield`: lê ou escreve um campo de instância. */
 static void op_field(Frame *frame)
 {
-    bool is_put = frame_u1(frame, 0) == 0xB5;
+    bool is_put = frame_read_code_u1(frame, 0) == 0xB5;
     const char *name, *descriptor;
     const RuntimeClass *class_ref = resolve_field(frame, &name, &descriptor);
-    const Field *decl = class_ref != NULL ? class_find_field(class_ref, name, descriptor) : NULL;
+    const Field *declaration = class_ref != NULL ? class_find_field(class_ref, name,
+                                                                    descriptor) : NULL;
     Slot value[2] = {0, 0};
     Object *object;
     Field *field;
-    if (decl == NULL) {
+    if (declaration == NULL) {
         vm_fatal(frame->vm, "campo %s:%s nao encontrado", class_ref != NULL ? name : "?",
                  class_ref != NULL ? descriptor : "?");
         return;
@@ -87,7 +90,7 @@ static void op_field(Frame *frame)
         vm_throw_new(frame->vm, "java/lang/NullPointerException", NULL);
         return;
     }
-    field = object_field(object, decl);
+    field = object_field(object, declaration);
     if (is_put) {
         field->value[0] = value[0];
         field->value[1] = value[1];
@@ -113,7 +116,7 @@ static void op_static(Frame *frame)
     if (!class_initialize(frame->vm, owner)) {
         return;
     }
-    if (frame_u1(frame, 0) == 0xB3) {
+    if (frame_read_code_u1(frame, 0) == 0xB3) {
         pop_field(frame, descriptor, field->value);
     } else {
         push_field(frame, descriptor, field);
@@ -123,10 +126,11 @@ static void op_static(Frame *frame)
 /** @brief `instanceof`/`checkcast`: testa o tipo de uma referência. */
 static void op_type_check(Frame *frame)
 {
-    const char *target = cp_get_class_name(frame->class_ref->class_file, frame_u2(frame, 1));
+    const char *target = constant_pool_get_class_name(frame->class_ref->class_file,
+                                                      frame_read_code_u2(frame, 1));
     const Object *object = frame_pop_ref(frame);
     bool is_instance = object != NULL && object_is_instance(frame->vm, object, target);
-    if (frame_u1(frame, 0) == 0xC1) {
+    if (frame_read_code_u1(frame, 0) == 0xC1) {
         frame_push_int(frame, is_instance ? 1 : 0);
         return;
     }

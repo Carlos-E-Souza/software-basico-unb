@@ -7,18 +7,18 @@
 
 #include "vm/descriptor.h"
 
-const char *descriptor_skip_type(const char *p)
+const char *descriptor_skip_type(const char *cursor)
 {
-    while (*p == '[') {
-        p++;
+    while (*cursor == '[') {
+        cursor++;
     }
-    switch (*p) {
+    switch (*cursor) {
     case 'B': case 'C': case 'D': case 'F': case 'I':
     case 'J': case 'S': case 'Z':
-        return p + 1;
+        return cursor + 1;
     case 'L':
-        p = strchr(p, ';');
-        return p == NULL ? NULL : p + 1;
+        cursor = strchr(cursor, ';');
+        return cursor == NULL ? NULL : cursor + 1;
     default:
         return NULL;
     }
@@ -26,27 +26,27 @@ const char *descriptor_skip_type(const char *p)
 
 int descriptor_arg_slots(const char *descriptor)
 {
-    const char *p = descriptor;
+    const char *cursor = descriptor;
     int slots = 0;
-    if (*p != '(') {
+    if (*cursor != '(') {
         return -1;
     }
-    p++;
-    while (*p != ')') {
-        const char *next = descriptor_skip_type(p);
+    cursor++;
+    while (*cursor != ')') {
+        const char *next = descriptor_skip_type(cursor);
         if (next == NULL) {
             return -1;
         }
-        slots += descriptor_type_slots(p);
-        p = next;
+        slots += descriptor_type_slots(cursor);
+        cursor = next;
     }
     return slots;
 }
 
 const char *descriptor_return(const char *descriptor)
 {
-    const char *p = strchr(descriptor, ')');
-    return p == NULL ? "V" : p + 1;
+    const char *cursor = strchr(descriptor, ')');
+    return cursor == NULL ? "V" : cursor + 1;
 }
 
 int descriptor_type_slots(const char *type)

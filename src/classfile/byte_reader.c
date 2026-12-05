@@ -4,78 +4,78 @@
  */
 #include "classfile/byte_reader.h"
 
-void br_init(ByteReader *reader, const uint8_t *data, size_t size)
+void byte_reader_init(ByteReader *reader, const uint8_t *data, size_t size)
 {
     reader->data = data;
     reader->size = size;
-    reader->pos = 0;
+    reader->position = 0;
     reader->base = 0;
 }
 
-size_t br_remaining(const ByteReader *reader)
+size_t byte_reader_remaining(const ByteReader *reader)
 {
-    return reader->size - reader->pos;
+    return reader->size - reader->position;
 }
 
-size_t br_offset(const ByteReader *reader)
+size_t byte_reader_offset(const ByteReader *reader)
 {
-    return reader->base + reader->pos;
+    return reader->base + reader->position;
 }
 
-bool br_read_u1(ByteReader *reader, uint8_t *out)
+bool byte_reader_read_u1(ByteReader *reader, uint8_t *value)
 {
-    if (br_remaining(reader) < 1) {
+    if (byte_reader_remaining(reader) < 1) {
         return false;
     }
-    *out = reader->data[reader->pos];
-    reader->pos += 1;
+    *value = reader->data[reader->position];
+    reader->position += 1;
     return true;
 }
 
-bool br_read_u2(ByteReader *reader, uint16_t *out)
+bool byte_reader_read_u2(ByteReader *reader, uint16_t *value)
 {
-    const uint8_t *p;
-    if (br_remaining(reader) < 2) {
+    const uint8_t *bytes;
+    if (byte_reader_remaining(reader) < 2) {
         return false;
     }
-    p = reader->data + reader->pos;
-    *out = (uint16_t)(((uint16_t)p[0] << 8) | (uint16_t)p[1]);
-    reader->pos += 2;
+    bytes = reader->data + reader->position;
+    *value = (uint16_t)(((uint16_t)bytes[0] << 8) | (uint16_t)bytes[1]);
+    reader->position += 2;
     return true;
 }
 
-bool br_read_u4(ByteReader *reader, uint32_t *out)
+bool byte_reader_read_u4(ByteReader *reader, uint32_t *value)
 {
-    const uint8_t *p;
-    if (br_remaining(reader) < 4) {
+    const uint8_t *bytes;
+    if (byte_reader_remaining(reader) < 4) {
         return false;
     }
-    p = reader->data + reader->pos;
-    *out = ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
-           ((uint32_t)p[2] << 8) | (uint32_t)p[3];
-    reader->pos += 4;
+    bytes = reader->data + reader->position;
+    *value = ((uint32_t)bytes[0] << 24) | ((uint32_t)bytes[1] << 16) |
+           ((uint32_t)bytes[2] << 8) | (uint32_t)bytes[3];
+    reader->position += 4;
     return true;
 }
 
-bool br_read_bytes(ByteReader *reader, size_t count, const uint8_t **out)
+bool byte_reader_read_bytes(ByteReader *reader, size_t count, const uint8_t **value)
 {
-    if (br_remaining(reader) < count) {
+    if (byte_reader_remaining(reader) < count) {
         return false;
     }
-    *out = reader->data + reader->pos;
-    reader->pos += count;
+    *value = reader->data + reader->position;
+    reader->position += count;
     return true;
 }
 
-bool br_sub_reader(ByteReader *reader, size_t count, ByteReader *sub)
+bool byte_reader_sub_reader(ByteReader *reader, size_t count, ByteReader *sub_reader)
 {
-    if (br_remaining(reader) < count) {
+    if (byte_reader_remaining(reader) < count) {
         return false;
     }
-    sub->data = reader->data + reader->pos;
-    sub->size = count;
-    sub->pos = 0;
-    sub->base = br_offset(reader);
-    reader->pos += count;
+    sub_reader->data = reader->data + reader->position;
+    sub_reader->size = count;
+    sub_reader->position = 0;
+    sub_reader->base = byte_reader_offset(reader);
+    reader->position += count;
     return true;
 }

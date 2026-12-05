@@ -5,7 +5,7 @@ var exec__int_8c =
     [ "exec_int_register", "exec__int_8c_a5b756c97b0ed09e9fc881daaeea24d9d.html#a5b756c97b0ed09e9fc881daaeea24d9d", null ],
     [ "op_int_arith", "exec__int_8c_aed987254359031e832138055fb665f0e.html#aed987254359031e832138055fb665f0e", null ],
     [ "op_long_arith", "exec__int_8c_af3d4d5b5521756cbb2f6e571d9aae343.html#af3d4d5b5521756cbb2f6e571d9aae343", null ],
-    [ "shr32", "exec__int_8c_a52f4331e1672ce2f1a35d0eac23650f6.html#a52f4331e1672ce2f1a35d0eac23650f6", null ],
-    [ "shr64", "exec__int_8c_a6f675afc6d90cb9f814387ef9d276f75.html#a6f675afc6d90cb9f814387ef9d276f75", null ],
+    [ "shift_right_int", "exec__int_8c_ae2af731a0c65aeac504c7d428ffa6d5b.html#ae2af731a0c65aeac504c7d428ffa6d5b", null ],
+    [ "shift_right_long", "exec__int_8c_af14cc79cbf01ef14acacfd09e9389e4c.html#af14cc79cbf01ef14acacfd09e9389e4c", null ],
     [ "throw_div_by_zero", "exec__int_8c_a666f20b867e11953498b865f8fcbdb09.html#a666f20b867e11953498b865f8fcbdb09", null ]
 ];

@@ -14,51 +14,52 @@
 #include "vm/interpreter.h"
 
 /** @brief Ambiente de execução de um teste: VM, classe e frame. */
-typedef struct ExecEnv {
-    Vm vm;               /**< Máquina virtual. */
-    RuntimeClass cls;    /**< Classe fictícia dona do código. */
-    CodeAttribute code;  /**< Atributo `Code` com o bytecode do teste. */
-    Frame *frame;        /**< Frame em execução. */
-} ExecEnv;
+typedef struct ExecutionEnvironment {
+    Vm vm;                    /**< Máquina virtual. */
+    RuntimeClass owner_class; /**< Classe fictícia dona do código. */
+    CodeAttribute code;       /**< Atributo `Code` com o bytecode do teste. */
+    Frame *frame;             /**< Frame em execução. */
+} ExecutionEnvironment;
 
 /** @brief Prepara o ambiente e executa o bytecode até o fim, um erro ou exceção. */
-static bool run_code(ExecEnv *env, const uint8_t *code, uint32_t length)
+static bool run_code(ExecutionEnvironment *environment, const uint8_t *code, uint32_t length)
 {
     bool ok = true;
-    memset(env, 0, sizeof *env);
-    vm_init(&env->vm, NULL, stdout);
-    env->cls.name = "Teste";
-    env->code.max_stack = 8;
-    env->code.max_locals = 4;
-    env->code.code_length = length;
-    env->code.code = (uint8_t *)code;
-    env->frame = frame_create(&env->vm, &env->cls, NULL, &env->code);
-    while (ok && env->frame->pc < length) {
-        ok = interpreter_step(env->frame);
+    memset(environment, 0, sizeof *environment);
+    vm_init(&environment->vm, NULL, stdout);
+    environment->owner_class.name = "Teste";
+    environment->code.max_stack = 8;
+    environment->code.max_locals = 4;
+    environment->code.code_length = length;
+    environment->code.code = (uint8_t *)code;
+    environment->frame = frame_create(&environment->vm, &environment->owner_class, NULL,
+                                      &environment->code);
+    while (ok && environment->frame->pc < length) {
+        ok = interpreter_step(environment->frame);
     }
     return ok;
 }
 
 /** @brief Libera o ambiente de um teste. */
-static void finish(ExecEnv *env)
+static void free_execution_environment(ExecutionEnvironment *environment)
 {
-    frame_free(env->frame);
-    vm_free(&env->vm);
+    frame_free(environment->frame);
+    vm_free(&environment->vm);
 }
 
 /** @brief Executa `iconst_0 iconst_1 iconst_2 iconst_3 <op>` e confere a pilha. */
 static void check_stack_op(uint8_t opcode, const char *expected)
 {
     uint8_t code[] = {0x03, 0x04, 0x05, 0x06, 0x00};
-    ExecEnv env;
-    size_t i, n = strlen(expected);
+    ExecutionEnvironment environment;
+    size_t i, expected_size = strlen(expected);
     code[4] = opcode;
-    ASSERT_TRUE(run_code(&env, code, sizeof code));
-    ASSERT_EQ_INT(n, env.frame->sp);
-    for (i = 0; i < n && i < env.frame->sp; i++) {
-        ASSERT_EQ_INT(expected[i] - '0', env.frame->stack[i]);
+    ASSERT_TRUE(run_code(&environment, code, sizeof code));
+    ASSERT_EQ_INT(expected_size, environment.frame->stack_size);
+    for (i = 0; i < expected_size && i < environment.frame->stack_size; i++) {
+        ASSERT_EQ_INT(expected[i] - '0', environment.frame->stack[i]);
     }
-    finish(&env);
+    free_execution_environment(&environment);
 }
 
 /** @brief Formas de categoria 1 de `pop`, `pop2`, `dup*` e `swap`. */
@@ -86,44 +87,44 @@ static void test_stack_ops_cat2(void)
     static const uint8_t dup2_x2[] = {0x09, 0x0A, 0x5E};
     /* lconst_1 iconst_2 dup_x2 -> 2 (long 1) 2 */
     static const uint8_t dup_x2[] = {0x0A, 0x05, 0x5B};
-    ExecEnv env;
-    ASSERT_TRUE(run_code(&env, dup2, sizeof dup2));
-    ASSERT_EQ_INT(2, frame_pop_long(env.frame));
-    finish(&env);
-    ASSERT_TRUE(run_code(&env, dup2_x1, sizeof dup2_x1));
-    ASSERT_EQ_INT(5, env.frame->sp);
-    ASSERT_EQ_INT(1, frame_pop_long(env.frame));
-    ASSERT_EQ_INT(5, frame_pop_int(env.frame));
-    ASSERT_EQ_INT(1, frame_pop_long(env.frame));
-    finish(&env);
-    ASSERT_TRUE(run_code(&env, dup2_x2, sizeof dup2_x2));
-    ASSERT_EQ_INT(1, frame_pop_long(env.frame));
-    ASSERT_EQ_INT(0, frame_pop_long(env.frame));
-    ASSERT_EQ_INT(1, frame_pop_long(env.frame));
-    finish(&env);
-    ASSERT_TRUE(run_code(&env, dup_x2, sizeof dup_x2));
-    ASSERT_EQ_INT(2, frame_pop_int(env.frame));
-    ASSERT_EQ_INT(1, frame_pop_long(env.frame));
-    ASSERT_EQ_INT(2, frame_pop_int(env.frame));
-    finish(&env);
+    ExecutionEnvironment environment;
+    ASSERT_TRUE(run_code(&environment, dup2, sizeof dup2));
+    ASSERT_EQ_INT(2, frame_pop_long(environment.frame));
+    free_execution_environment(&environment);
+    ASSERT_TRUE(run_code(&environment, dup2_x1, sizeof dup2_x1));
+    ASSERT_EQ_INT(5, environment.frame->stack_size);
+    ASSERT_EQ_INT(1, frame_pop_long(environment.frame));
+    ASSERT_EQ_INT(5, frame_pop_int(environment.frame));
+    ASSERT_EQ_INT(1, frame_pop_long(environment.frame));
+    free_execution_environment(&environment);
+    ASSERT_TRUE(run_code(&environment, dup2_x2, sizeof dup2_x2));
+    ASSERT_EQ_INT(1, frame_pop_long(environment.frame));
+    ASSERT_EQ_INT(0, frame_pop_long(environment.frame));
+    ASSERT_EQ_INT(1, frame_pop_long(environment.frame));
+    free_execution_environment(&environment);
+    ASSERT_TRUE(run_code(&environment, dup_x2, sizeof dup_x2));
+    ASSERT_EQ_INT(2, frame_pop_int(environment.frame));
+    ASSERT_EQ_INT(1, frame_pop_long(environment.frame));
+    ASSERT_EQ_INT(2, frame_pop_int(environment.frame));
+    free_execution_environment(&environment);
 }
 
 /** @brief Executa um bytecode que deixa um `int` na pilha e confere o valor. */
 static void check_int(const uint8_t *code, uint32_t length, int32_t expected)
 {
-    ExecEnv env;
-    ASSERT_TRUE(run_code(&env, code, length));
-    ASSERT_EQ_INT(expected, frame_pop_int(env.frame));
-    finish(&env);
+    ExecutionEnvironment environment;
+    ASSERT_TRUE(run_code(&environment, code, length));
+    ASSERT_EQ_INT(expected, frame_pop_int(environment.frame));
+    free_execution_environment(&environment);
 }
 
 /** @brief Executa um bytecode que deixa um `long` na pilha e confere o valor. */
 static void check_long(const uint8_t *code, uint32_t length, int64_t expected)
 {
-    ExecEnv env;
-    ASSERT_TRUE(run_code(&env, code, length));
-    ASSERT_TRUE(frame_pop_long(env.frame) == expected);
-    finish(&env);
+    ExecutionEnvironment environment;
+    ASSERT_TRUE(run_code(&environment, code, length));
+    ASSERT_TRUE(frame_pop_long(environment.frame) == expected);
+    free_execution_environment(&environment);
 }
 
 /** @brief Casos-limite de `int`: *overflow*, `MIN / -1`, `MIN % -1`, deslocamentos. */
@@ -168,14 +169,14 @@ static void test_div_by_zero(void)
 {
     static const uint8_t idiv[] = {0x04, 0x03, 0x6C};
     static const uint8_t lrem[] = {0x0A, 0x09, 0x71};
-    ExecEnv env;
-    ASSERT_TRUE(!run_code(&env, idiv, sizeof idiv));
-    ASSERT_TRUE(env.vm.exception != NULL && !env.vm.fatal);
-    ASSERT_EQ_STR("java/lang/ArithmeticException", env.vm.exception->class_ref->name);
-    finish(&env);
-    ASSERT_TRUE(!run_code(&env, lrem, sizeof lrem));
-    ASSERT_TRUE(env.vm.exception != NULL);
-    finish(&env);
+    ExecutionEnvironment environment;
+    ASSERT_TRUE(!run_code(&environment, idiv, sizeof idiv));
+    ASSERT_TRUE(environment.vm.exception != NULL && !environment.vm.fatal);
+    ASSERT_EQ_STR("java/lang/ArithmeticException", environment.vm.exception->class_ref->name);
+    free_execution_environment(&environment);
+    ASSERT_TRUE(!run_code(&environment, lrem, sizeof lrem));
+    ASSERT_TRUE(environment.vm.exception != NULL);
+    free_execution_environment(&environment);
 }
 
 /** @brief Conversões: NaN → 0, saturação, `i2b`/`i2c`/`i2s` e comparações com NaN. */
@@ -217,12 +218,12 @@ static void test_jsr_ret_wide(void)
     /* iconst_0 istore_0 ; wide iinc 0 1000 ; wide iload 0 */
     static const uint8_t wide[] = {0x03, 0x3B, 0xC4, 0x84, 0x00, 0x00, 0x03, 0xE8,
                                    0xC4, 0x15, 0x00, 0x00};
-    ExecEnv env;
-    ASSERT_TRUE(run_code(&env, jsr, sizeof jsr));
-    ASSERT_EQ_INT(1, env.frame->sp);
-    ASSERT_EQ_INT(2, frame_pop_int(env.frame));
-    ASSERT_EQ_INT(3, env.frame->locals[1]); /* next_pc do jsr */
-    finish(&env);
+    ExecutionEnvironment environment;
+    ASSERT_TRUE(run_code(&environment, jsr, sizeof jsr));
+    ASSERT_EQ_INT(1, environment.frame->stack_size);
+    ASSERT_EQ_INT(2, frame_pop_int(environment.frame));
+    ASSERT_EQ_INT(3, environment.frame->locals[1]); /* next_pc do jsr */
+    free_execution_environment(&environment);
     check_int(wide, sizeof wide, 1000);
 }
 
@@ -230,9 +231,9 @@ static void test_jsr_ret_wide(void)
 static void test_invalid_code(void)
 {
     static const uint8_t bad_opcode[] = {0xCA};
-    ExecEnv env;
-    ASSERT_TRUE(!run_code(&env, bad_opcode, sizeof bad_opcode) && env.vm.fatal);
-    finish(&env);
+    ExecutionEnvironment environment;
+    ASSERT_TRUE(!run_code(&environment, bad_opcode, sizeof bad_opcode) && environment.vm.fatal);
+    free_execution_environment(&environment);
 }
 
 /** @brief Executa os testes de instruções. */

@@ -26,192 +26,194 @@ const char *class_file_java_version_name(uint16_t major_version)
 }
 
 /** @brief Lê e valida `magic`, `minor_version` e `major_version`. */
-static CfStatus parse_header(ByteReader *reader, ClassFile *class_file,
-                             ClassFileError *err)
+static ClassFileStatus parse_header(ByteReader *reader, ClassFile *class_file,
+                                    ClassFileError *error)
 {
-    if (!br_read_u4(reader, &class_file->magic)) {
-        return cf_fail(err, CF_ERR_TRUNCATED, br_offset(reader),
-                       "arquivo menor que o numero magico");
+    if (!byte_reader_read_u4(reader, &class_file->magic)) {
+        return class_file_fail(error, CLASS_FILE_ERROR_TRUNCATED, byte_reader_offset(reader),
+                               "arquivo menor que o numero magico");
     }
     if (class_file->magic != CLASS_FILE_MAGIC) {
-        return cf_fail(err, CF_ERR_BAD_MAGIC, 0,
-                       "numero magico 0x%08lX (esperado 0xCAFEBABE)",
-                       (unsigned long)class_file->magic);
+        return class_file_fail(error, CLASS_FILE_ERROR_BAD_MAGIC, 0,
+                               "numero magico 0x%08lX (esperado 0xCAFEBABE)",
+                               (unsigned long)class_file->magic);
     }
-    if (!br_read_u2(reader, &class_file->minor_version) ||
-        !br_read_u2(reader, &class_file->major_version)) {
-        return cf_fail(err, CF_ERR_TRUNCATED, br_offset(reader),
-                       "versao do arquivo truncada");
+    if (!byte_reader_read_u2(reader, &class_file->minor_version) ||
+        !byte_reader_read_u2(reader, &class_file->major_version)) {
+        return class_file_fail(error, CLASS_FILE_ERROR_TRUNCATED, byte_reader_offset(reader),
+                               "versao do arquivo truncada");
     }
     if (class_file->major_version < CLASS_FILE_MIN_MAJOR ||
         class_file->major_version > CLASS_FILE_MAX_MAJOR) {
-        return cf_fail(err, CF_ERR_UNSUPPORTED_VERSION, 6,
-                       "versao %u.%u nao suportada (aceitas: %u a %u, Java 1.1 a 8)",
-                       (unsigned)class_file->major_version,
-                       (unsigned)class_file->minor_version,
-                       (unsigned)CLASS_FILE_MIN_MAJOR, (unsigned)CLASS_FILE_MAX_MAJOR);
+        return class_file_fail(error, CLASS_FILE_ERROR_UNSUPPORTED_VERSION, 6,
+                               "versao %u.%u nao suportada (aceitas: %u a %u, Java 1.1 a 8)",
+                               (unsigned)class_file->major_version,
+                               (unsigned)class_file->minor_version,
+                               (unsigned)CLASS_FILE_MIN_MAJOR, (unsigned)CLASS_FILE_MAX_MAJOR);
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }
 
 /** @brief Lê `access_flags`, `this_class`, `super_class` e as interfaces. */
-static CfStatus parse_class_info(ByteReader *reader, ClassFile *class_file,
-                                 ClassFileError *err)
+static ClassFileStatus parse_class_info(ByteReader *reader, ClassFile *class_file,
+                                        ClassFileError *error)
 {
-    uint16_t n, i;
+    uint16_t count, i;
 
-    if (!br_read_u2(reader, &class_file->access_flags) ||
-        !br_read_u2(reader, &class_file->this_class) ||
-        !br_read_u2(reader, &class_file->super_class)) {
-        return cf_fail(err, CF_ERR_TRUNCATED, br_offset(reader),
-                       "access_flags/this_class/super_class truncados");
+    if (!byte_reader_read_u2(reader, &class_file->access_flags) ||
+        !byte_reader_read_u2(reader, &class_file->this_class) ||
+        !byte_reader_read_u2(reader, &class_file->super_class)) {
+        return class_file_fail(error, CLASS_FILE_ERROR_TRUNCATED, byte_reader_offset(reader),
+                               "access_flags/this_class/super_class truncados");
     }
-    if (!cp_check(class_file, class_file->this_class, CONSTANT_Class)) {
-        return cf_fail(err, CF_ERR_BAD_INDEX, br_offset(reader) - 4,
-                       "this_class #%u nao e Class", (unsigned)class_file->this_class);
+    if (!constant_pool_check(class_file, class_file->this_class, CONSTANT_Class)) {
+        return class_file_fail(error, CLASS_FILE_ERROR_BAD_INDEX, byte_reader_offset(reader) - 4,
+                               "this_class #%u nao e Class", (unsigned)class_file->this_class);
     }
     if (class_file->super_class != 0 &&
-        !cp_check(class_file, class_file->super_class, CONSTANT_Class)) {
-        return cf_fail(err, CF_ERR_BAD_INDEX, br_offset(reader) - 2,
-                       "super_class #%u nao e Class", (unsigned)class_file->super_class);
+        !constant_pool_check(class_file, class_file->super_class, CONSTANT_Class)) {
+        return class_file_fail(error, CLASS_FILE_ERROR_BAD_INDEX, byte_reader_offset(reader) - 2,
+                               "super_class #%u nao e Class", (unsigned)class_file->super_class);
     }
 
-    if (!br_read_u2(reader, &n)) {
-        return cf_fail(err, CF_ERR_TRUNCATED, br_offset(reader),
-                       "interfaces_count ausente");
+    if (!byte_reader_read_u2(reader, &count)) {
+        return class_file_fail(error, CLASS_FILE_ERROR_TRUNCATED, byte_reader_offset(reader),
+                               "interfaces_count ausente");
     }
-    if (n > 0) {
-        class_file->interfaces = calloc(n, sizeof(uint16_t));
+    if (count > 0) {
+        class_file->interfaces = calloc(count, sizeof(uint16_t));
         if (class_file->interfaces == NULL) {
-            return cf_fail(err, CF_ERR_MEMORY, br_offset(reader),
-                           "sem memoria para interfaces");
+            return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                                   "sem memoria para interfaces");
         }
     }
-    class_file->interfaces_count = n;
-    for (i = 0; i < n; i++) {
-        if (!br_read_u2(reader, &class_file->interfaces[i])) {
-            return cf_fail(err, CF_ERR_TRUNCATED, br_offset(reader),
-                           "lista de interfaces truncada");
+    class_file->interfaces_count = count;
+    for (i = 0; i < count; i++) {
+        if (!byte_reader_read_u2(reader, &class_file->interfaces[i])) {
+            return class_file_fail(error, CLASS_FILE_ERROR_TRUNCATED, byte_reader_offset(reader),
+                                   "lista de interfaces truncada");
         }
-        if (!cp_check(class_file, class_file->interfaces[i], CONSTANT_Class)) {
-            return cf_fail(err, CF_ERR_BAD_INDEX, br_offset(reader) - 2,
-                           "interface #%u nao e Class",
-                           (unsigned)class_file->interfaces[i]);
+        if (!constant_pool_check(class_file, class_file->interfaces[i], CONSTANT_Class)) {
+            return class_file_fail(error, CLASS_FILE_ERROR_BAD_INDEX,
+                                   byte_reader_offset(reader) - 2,
+                                   "interface #%u nao e Class",
+                                   (unsigned)class_file->interfaces[i]);
         }
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }
 
 /**
- * @brief Lê o vetor de campos ou de métodos (`field_info`/`method_info`), gravado em @p out
+ * @brief Lê o vetor de campos ou de métodos (`field_info`/`method_info`), gravado em @p members
  *        antes da leitura para ser liberado mesmo com erro.
  */
-static CfStatus parse_members(ByteReader *reader, const ClassFile *class_file,
-                              const char *what, uint16_t *count,
-                              MemberInfo **out, ClassFileError *err)
+static ClassFileStatus parse_members(ByteReader *reader, const ClassFile *class_file,
+                                     const char *what, uint16_t *count,
+                                     MemberInfo **members, ClassFileError *error)
 {
-    uint16_t n, i;
+    uint16_t member_count, i;
 
-    if (!br_read_u2(reader, &n)) {
-        return cf_fail(err, CF_ERR_TRUNCATED, br_offset(reader),
-                       "quantidade de %ss ausente", what);
+    if (!byte_reader_read_u2(reader, &member_count)) {
+        return class_file_fail(error, CLASS_FILE_ERROR_TRUNCATED, byte_reader_offset(reader),
+                               "quantidade de %ss ausente", what);
     }
-    if (n > 0) {
-        *out = calloc(n, sizeof(MemberInfo));
-        if (*out == NULL) {
-            return cf_fail(err, CF_ERR_MEMORY, br_offset(reader),
-                           "sem memoria para %ss", what);
-        }
-    }
-    *count = n;
-    for (i = 0; i < n; i++) {
-        MemberInfo *m = &(*out)[i];
-        CfStatus s;
-        if (!br_read_u2(reader, &m->access_flags) ||
-            !br_read_u2(reader, &m->name_index) ||
-            !br_read_u2(reader, &m->descriptor_index)) {
-            return cf_fail(err, CF_ERR_TRUNCATED, br_offset(reader),
-                           "%s %u truncado", what, (unsigned)i);
-        }
-        if (!cp_check(class_file, m->name_index, CONSTANT_Utf8) ||
-            !cp_check(class_file, m->descriptor_index, CONSTANT_Utf8)) {
-            return cf_fail(err, CF_ERR_BAD_INDEX, br_offset(reader) - 4,
-                           "%s %u com nome/descritor que nao e Utf8", what,
-                           (unsigned)i);
-        }
-        s = attributes_parse(reader, class_file, 0, &m->attributes_count,
-                             &m->attributes, err);
-        if (s != CF_OK) {
-            return s;
+    if (member_count > 0) {
+        *members = calloc(member_count, sizeof(MemberInfo));
+        if (*members == NULL) {
+            return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, byte_reader_offset(reader),
+                                   "sem memoria para %ss", what);
         }
     }
-    return CF_OK;
+    *count = member_count;
+    for (i = 0; i < member_count; i++) {
+        MemberInfo *member = &(*members)[i];
+        ClassFileStatus status;
+        if (!byte_reader_read_u2(reader, &member->access_flags) ||
+            !byte_reader_read_u2(reader, &member->name_index) ||
+            !byte_reader_read_u2(reader, &member->descriptor_index)) {
+            return class_file_fail(error, CLASS_FILE_ERROR_TRUNCATED, byte_reader_offset(reader),
+                                   "%s %u truncado", what, (unsigned)i);
+        }
+        if (!constant_pool_check(class_file, member->name_index, CONSTANT_Utf8) ||
+            !constant_pool_check(class_file, member->descriptor_index, CONSTANT_Utf8)) {
+            return class_file_fail(error, CLASS_FILE_ERROR_BAD_INDEX,
+                                   byte_reader_offset(reader) - 4,
+                                   "%s %u com nome/descritor que nao e Utf8", what,
+                                   (unsigned)i);
+        }
+        status = attributes_parse(reader, class_file, 0, &member->attributes_count,
+                                  &member->attributes, error);
+        if (status != CLASS_FILE_OK) {
+            return status;
+        }
+    }
+    return CLASS_FILE_OK;
 }
 
 /** @brief Executa todas as etapas de leitura sobre uma estrutura já alocada. */
-static CfStatus parse_all(ByteReader *reader, ClassFile *class_file,
-                          ClassFileError *err)
+static ClassFileStatus parse_class_file_body(ByteReader *reader, ClassFile *class_file,
+                                             ClassFileError *error)
 {
-    CfStatus s;
-    if ((s = parse_header(reader, class_file, err)) != CF_OK ||
-        (s = cp_parse(reader, class_file, err)) != CF_OK ||
-        (s = parse_class_info(reader, class_file, err)) != CF_OK ||
-        (s = parse_members(reader, class_file, "campo", &class_file->fields_count,
-                           &class_file->fields, err)) != CF_OK ||
-        (s = parse_members(reader, class_file, "metodo", &class_file->methods_count,
-                           &class_file->methods, err)) != CF_OK ||
-        (s = attributes_parse(reader, class_file, 0, &class_file->attributes_count,
-                              &class_file->attributes, err)) != CF_OK) {
-        return s;
+    ClassFileStatus status;
+    if ((status = parse_header(reader, class_file, error)) != CLASS_FILE_OK ||
+        (status = constant_pool_parse(reader, class_file, error)) != CLASS_FILE_OK ||
+        (status = parse_class_info(reader, class_file, error)) != CLASS_FILE_OK ||
+        (status = parse_members(reader, class_file, "campo", &class_file->fields_count,
+                                &class_file->fields, error)) != CLASS_FILE_OK ||
+        (status = parse_members(reader, class_file, "metodo", &class_file->methods_count,
+                                &class_file->methods, error)) != CLASS_FILE_OK ||
+        (status = attributes_parse(reader, class_file, 0, &class_file->attributes_count,
+                                   &class_file->attributes, error)) != CLASS_FILE_OK) {
+        return status;
     }
-    if (br_remaining(reader) != 0) {
-        return cf_fail(err, CF_ERR_TRAILING_BYTES, br_offset(reader),
-                       "%lu byte(s) extras apos o fim da classe",
-                       (unsigned long)br_remaining(reader));
+    if (byte_reader_remaining(reader) != 0) {
+        return class_file_fail(error, CLASS_FILE_ERROR_TRAILING_BYTES, byte_reader_offset(reader),
+                               "%lu byte(s) extras apos o fim da classe",
+                               (unsigned long)byte_reader_remaining(reader));
     }
-    return CF_OK;
+    return CLASS_FILE_OK;
 }
 
-CfStatus class_file_parse(const uint8_t *data, size_t size, ClassFile **out,
-                          ClassFileError *err)
+ClassFileStatus class_file_parse(const uint8_t *data, size_t size, ClassFile **result,
+                                 ClassFileError *error)
 {
     ByteReader reader;
     ClassFile *class_file;
-    CfStatus s;
+    ClassFileStatus status;
 
-    *out = NULL;
-    if (err != NULL) {
-        err->status = CF_OK;
-        err->offset = 0;
-        err->message[0] = '\0';
+    *result = NULL;
+    if (error != NULL) {
+        error->status = CLASS_FILE_OK;
+        error->offset = 0;
+        error->message[0] = '\0';
     }
     class_file = calloc(1, sizeof *class_file);
     if (class_file == NULL) {
-        return cf_fail(err, CF_ERR_MEMORY, 0, "sem memoria para ClassFile");
+        return class_file_fail(error, CLASS_FILE_ERROR_MEMORY, 0, "sem memoria para ClassFile");
     }
-    br_init(&reader, data, size);
-    s = parse_all(&reader, class_file, err);
-    if (s != CF_OK) {
+    byte_reader_init(&reader, data, size);
+    status = parse_class_file_body(&reader, class_file, error);
+    if (status != CLASS_FILE_OK) {
         class_file_free(class_file);
-        return s;
+        return status;
     }
-    *out = class_file;
-    return CF_OK;
+    *result = class_file;
+    return CLASS_FILE_OK;
 }
 
-CfStatus class_file_load(const char *path, ClassFile **out, ClassFileError *err)
+ClassFileStatus class_file_load(const char *path, ClassFile **result, ClassFileError *error)
 {
     uint8_t *data;
     size_t size;
-    CfStatus s;
+    ClassFileStatus status;
 
-    *out = NULL;
+    *result = NULL;
     if (!file_read_all(path, &data, &size)) {
-        return cf_fail(err, CF_ERR_IO, 0, "nao foi possivel ler '%s'", path);
+        return class_file_fail(error, CLASS_FILE_ERROR_IO, 0, "nao foi possivel ler '%s'", path);
     }
-    s = class_file_parse(data, size, out, err);
+    status = class_file_parse(data, size, result, error);
     free(data);
-    return s;
+    return status;
 }
 
 /** @brief Libera um vetor de campos ou métodos. */
@@ -233,6 +235,6 @@ void class_file_free(ClassFile *class_file)
     members_free(class_file->methods, class_file->methods_count);
     members_free(class_file->fields, class_file->fields_count);
     free(class_file->interfaces);
-    cp_free(class_file);
+    constant_pool_free(class_file);
     free(class_file);
 }

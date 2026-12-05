@@ -84,7 +84,7 @@ Object *heap_new_string_utf8(Vm *vm, const char *text);
 /**
  * @brief Devolve o objeto `String` internado de um literal (`ldc`).
  *
- * @details **Algoritmo:** cria a `String`; procura na lista de internados
+ * @details **Algoritmo:** cria a `String`; procura na lista de internalizados
  * uma com o mesmo conteúdo (busca linear); se achar devolve a existente
  * (a nova fica no heap e é liberada no fim), senão acrescenta a nova.
  *
@@ -99,13 +99,13 @@ Object *heap_intern(Vm *vm, const char *text);
  *
  * @details **Algoritmo:** os campos do objeto foram copiados dos modelos
  * da classe; o campo certo é o que tem o mesmo ponteiro de nome do modelo
- * @p decl (isso diferencia campos homônimos de superclasse e subclasse).
+ * @p declaration (isso diferencia campos homônimos de superclasse e subclasse).
  *
- * @param[in] object Instância (#OBJECT_INSTANCE).
- * @param[in] decl   Modelo do campo (de RuntimeClass::fields).
+ * @param[in] object      Instância (#OBJECT_INSTANCE).
+ * @param[in] declaration Modelo do campo (de RuntimeClass::fields).
  * @return Campo do objeto ou NULL.
  */
-Field *object_field(Object *object, const Field *decl);
+Field *object_field(Object *object, const Field *declaration);
 
 /**
  * @brief Libera todos os objetos do heap.

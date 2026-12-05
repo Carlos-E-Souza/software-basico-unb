@@ -39,30 +39,30 @@ void natives_text_append(Vm *vm, Text *text, const uint16_t *chars, int32_t leng
     text->length += length;
 }
 
-void natives_write_utf16(FILE *out, const uint16_t *chars, int32_t length)
+void natives_write_utf16(FILE *output, const uint16_t *chars, int32_t length)
 {
     int32_t i;
     for (i = 0; i < length; i++) {
-        uint32_t cp = chars[i];
-        if (cp >= 0xD800u && cp <= 0xDBFFu && i + 1 < length &&
+        uint32_t code_point = chars[i];
+        if (code_point >= 0xD800u && code_point <= 0xDBFFu && i + 1 < length &&
             chars[i + 1] >= 0xDC00u && chars[i + 1] <= 0xDFFFu) {
-            cp = 0x10000u + ((cp - 0xD800u) << 10) + (chars[i + 1] - 0xDC00u);
+            code_point = 0x10000u + ((code_point - 0xD800u) << 10) + (chars[i + 1] - 0xDC00u);
             i++;
         }
-        if (cp < 0x80u) {
-            fputc((int)cp, out);
-        } else if (cp < 0x800u) {
-            fputc((int)(0xC0u | (cp >> 6)), out);
-            fputc((int)(0x80u | (cp & 0x3Fu)), out);
-        } else if (cp < 0x10000u) {
-            fputc((int)(0xE0u | (cp >> 12)), out);
-            fputc((int)(0x80u | ((cp >> 6) & 0x3Fu)), out);
-            fputc((int)(0x80u | (cp & 0x3Fu)), out);
+        if (code_point < 0x80u) {
+            fputc((int)code_point, output);
+        } else if (code_point < 0x800u) {
+            fputc((int)(0xC0u | (code_point >> 6)), output);
+            fputc((int)(0x80u | (code_point & 0x3Fu)), output);
+        } else if (code_point < 0x10000u) {
+            fputc((int)(0xE0u | (code_point >> 12)), output);
+            fputc((int)(0x80u | ((code_point >> 6) & 0x3Fu)), output);
+            fputc((int)(0x80u | (code_point & 0x3Fu)), output);
         } else {
-            fputc((int)(0xF0u | (cp >> 18)), out);
-            fputc((int)(0x80u | ((cp >> 12) & 0x3Fu)), out);
-            fputc((int)(0x80u | ((cp >> 6) & 0x3Fu)), out);
-            fputc((int)(0x80u | (cp & 0x3Fu)), out);
+            fputc((int)(0xF0u | (code_point >> 18)), output);
+            fputc((int)(0x80u | ((code_point >> 12) & 0x3Fu)), output);
+            fputc((int)(0x80u | ((code_point >> 6) & 0x3Fu)), output);
+            fputc((int)(0x80u | (code_point & 0x3Fu)), output);
         }
     }
 }
@@ -95,8 +95,8 @@ Object *natives_to_string(Vm *vm, const char *type, const Slot *value)
 {
     char buffer[NUMBER_FORMAT_SIZE];
     uint16_t unit;
-    float f;
-    double d;
+    float float_value;
+    double double_value;
     int64_t bits;
     switch (type[0]) {
     case 'L':
@@ -111,13 +111,13 @@ Object *natives_to_string(Vm *vm, const char *type, const Slot *value)
         sprintf(buffer, "%" PRId64, slots_to_long(value[0], value[1]));
         break;
     case 'F':
-        memcpy(&f, &value[0], sizeof f);
-        java_format_float(buffer, sizeof buffer, f);
+        memcpy(&float_value, &value[0], sizeof float_value);
+        java_format_float(buffer, sizeof buffer, float_value);
         break;
     case 'D':
         bits = slots_to_long(value[0], value[1]);
-        memcpy(&d, &bits, sizeof d);
-        java_format_double(buffer, sizeof buffer, d);
+        memcpy(&double_value, &bits, sizeof double_value);
+        java_format_double(buffer, sizeof buffer, double_value);
         break;
     default: /* I, B, S */
         sprintf(buffer, "%ld", (long)slot_to_int(value[0]));

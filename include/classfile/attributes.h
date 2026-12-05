@@ -28,13 +28,13 @@
  *                           1 dentro de Code (um Code aninhado é tratado como desconhecido).
  * @param[out]    count      Quantidade de atributos lidos.
  * @param[out]    attributes Vetor alocado (liberar com attributes_free()).
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro. Em caso de erro, o que já foi lido
+ * @param[out]    error      Detalhes do erro (pode ser NULL).
+ * @return #CLASS_FILE_OK ou código de erro. Em caso de erro, o que já foi lido
  *         continua em @p attributes / @p count e deve ser liberado.
  */
-CfStatus attributes_parse(ByteReader *reader, const ClassFile *class_file,
-                          unsigned depth, uint16_t *count,
-                          AttributeInfo **attributes, ClassFileError *err);
+ClassFileStatus attributes_parse(ByteReader *reader, const ClassFile *class_file,
+                                 unsigned depth, uint16_t *count,
+                                 AttributeInfo **attributes, ClassFileError *error);
 
 /**
  * @brief Libera um vetor de atributos e todo o conteúdo interno.

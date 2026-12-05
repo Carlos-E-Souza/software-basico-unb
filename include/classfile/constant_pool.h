@@ -2,7 +2,7 @@
  * @file constant_pool.h
  * @brief Leitura, validação e consulta do pool de constantes.
  *
- * @details As funções de consulta (`cp_get_*`) são seguras: recebem qualquer
+ * @details As funções de consulta (`constant_pool_get_*`) são seguras: recebem qualquer
  * índice e retornam NULL/`false` se o índice for inválido ou apontar para
  * uma entrada de tipo diferente do esperado.
  */
@@ -29,10 +29,11 @@
  *
  * @param[in,out] reader     Leitor posicionado em `constant_pool_count`.
  * @param[in,out] class_file Estrutura onde o pool será gravado.
- * @param[out]    err        Detalhes do erro (pode ser NULL).
- * @return #CF_OK ou código de erro.
+ * @param[out]    error      Detalhes do erro (pode ser NULL).
+ * @return #CLASS_FILE_OK ou código de erro.
  */
-CfStatus cp_parse(ByteReader *reader, ClassFile *class_file, ClassFileError *err);
+ClassFileStatus constant_pool_parse(ByteReader *reader, ClassFile *class_file,
+                                    ClassFileError *error);
 
 /**
  * @brief Verifica se @p index é um índice válido do pool com a tag @p tag.
@@ -44,7 +45,7 @@ CfStatus cp_parse(ByteReader *reader, ClassFile *class_file, ClassFileError *err
  * @param[in] tag        Tag esperada.
  * @return `true` se o índice é válido e tem a tag esperada.
  */
-bool cp_check(const ClassFile *class_file, uint16_t index, ConstantTag tag);
+bool constant_pool_check(const ClassFile *class_file, uint16_t index, ConstantTag tag);
 
 /**
  * @brief Retorna a tag da entrada @p index, ou #CONSTANT_Unusable se o índice é inválido.
@@ -55,7 +56,7 @@ bool cp_check(const ClassFile *class_file, uint16_t index, ConstantTag tag);
  * @param[in] index      Índice no pool.
  * @return Tag da entrada.
  */
-ConstantTag cp_tag(const ClassFile *class_file, uint16_t index);
+ConstantTag constant_pool_tag(const ClassFile *class_file, uint16_t index);
 
 /**
  * @brief Retorna o nome textual de uma tag (ex.: "Methodref").
@@ -65,18 +66,18 @@ ConstantTag cp_tag(const ClassFile *class_file, uint16_t index);
  * @param[in] tag Tag do pool.
  * @return Nome da tag, ou "Desconhecida".
  */
-const char *cp_tag_name(ConstantTag tag);
+const char *constant_pool_tag_name(ConstantTag tag);
 
 /**
  * @brief Retorna o texto de uma entrada `CONSTANT_Utf8`.
  *
- * @details **Algoritmo:** valida o índice com cp_check() e retorna os bytes.
+ * @details **Algoritmo:** valida o índice com constant_pool_check() e retorna os bytes.
  *
  * @param[in] class_file Classe.
  * @param[in] index      Índice de um `CONSTANT_Utf8`.
  * @return String MUTF-8 terminada em '\\0', ou NULL se o índice for inválido.
  */
-const char *cp_get_utf8(const ClassFile *class_file, uint16_t index);
+const char *constant_pool_get_utf8(const ClassFile *class_file, uint16_t index);
 
 /**
  * @brief Retorna o nome interno de uma classe (ex.: `java/lang/Object`).
@@ -88,7 +89,7 @@ const char *cp_get_utf8(const ClassFile *class_file, uint16_t index);
  * @param[in] index      Índice de um `CONSTANT_Class`.
  * @return Nome da classe, ou NULL se o índice for inválido.
  */
-const char *cp_get_class_name(const ClassFile *class_file, uint16_t index);
+const char *constant_pool_get_class_name(const ClassFile *class_file, uint16_t index);
 
 /**
  * @brief Retorna o texto de um `CONSTANT_String`.
@@ -99,7 +100,7 @@ const char *cp_get_class_name(const ClassFile *class_file, uint16_t index);
  * @param[in] index      Índice de um `CONSTANT_String`.
  * @return Texto MUTF-8, ou NULL se o índice for inválido.
  */
-const char *cp_get_string(const ClassFile *class_file, uint16_t index);
+const char *constant_pool_get_string(const ClassFile *class_file, uint16_t index);
 
 /**
  * @brief Obtém nome e descritor de um `CONSTANT_NameAndType`.
@@ -112,8 +113,8 @@ const char *cp_get_string(const ClassFile *class_file, uint16_t index);
  * @param[out] descriptor Descritor (ex.: `(Ljava/lang/String;)V`).
  * @return `true` em caso de sucesso; `false` se o índice for inválido.
  */
-bool cp_get_name_and_type(const ClassFile *class_file, uint16_t index,
-                          const char **name, const char **descriptor);
+bool constant_pool_get_name_and_type(const ClassFile *class_file, uint16_t index,
+                                     const char **name, const char **descriptor);
 
 /**
  * @brief Resolve um Fieldref, Methodref ou InterfaceMethodref.
@@ -128,9 +129,9 @@ bool cp_get_name_and_type(const ClassFile *class_file, uint16_t index,
  * @param[out] descriptor Descritor do membro.
  * @return `true` em caso de sucesso; `false` se o índice for inválido.
  */
-bool cp_get_ref(const ClassFile *class_file, uint16_t index,
-                const char **class_name, const char **name,
-                const char **descriptor);
+bool constant_pool_get_member_ref(const ClassFile *class_file, uint16_t index,
+                                  const char **class_name, const char **name,
+                                  const char **descriptor);
 
 /**
  * @brief Retorna o valor de um `CONSTANT_Integer`.
@@ -143,7 +144,7 @@ bool cp_get_ref(const ClassFile *class_file, uint16_t index,
  * @param[out] value      Valor lido.
  * @return `true` em caso de sucesso; `false` se o índice for inválido.
  */
-bool cp_get_int(const ClassFile *class_file, uint16_t index, int32_t *value);
+bool constant_pool_get_int(const ClassFile *class_file, uint16_t index, int32_t *value);
 
 /**
  * @brief Retorna o valor de um `CONSTANT_Float`.
@@ -155,7 +156,7 @@ bool cp_get_int(const ClassFile *class_file, uint16_t index, int32_t *value);
  * @param[out] value      Valor lido.
  * @return `true` em caso de sucesso; `false` se o índice for inválido.
  */
-bool cp_get_float(const ClassFile *class_file, uint16_t index, float *value);
+bool constant_pool_get_float(const ClassFile *class_file, uint16_t index, float *value);
 
 /**
  * @brief Retorna o valor de um `CONSTANT_Long`.
@@ -168,7 +169,7 @@ bool cp_get_float(const ClassFile *class_file, uint16_t index, float *value);
  * @param[out] value      Valor lido.
  * @return `true` em caso de sucesso; `false` se o índice for inválido.
  */
-bool cp_get_long(const ClassFile *class_file, uint16_t index, int64_t *value);
+bool constant_pool_get_long(const ClassFile *class_file, uint16_t index, int64_t *value);
 
 /**
  * @brief Retorna o valor de um `CONSTANT_Double`.
@@ -181,7 +182,7 @@ bool cp_get_long(const ClassFile *class_file, uint16_t index, int64_t *value);
  * @param[out] value      Valor lido.
  * @return `true` em caso de sucesso; `false` se o índice for inválido.
  */
-bool cp_get_double(const ClassFile *class_file, uint16_t index, double *value);
+bool constant_pool_get_double(const ClassFile *class_file, uint16_t index, double *value);
 
 /**
  * @brief Libera as strings e o vetor do pool de constantes.
@@ -191,6 +192,6 @@ bool cp_get_double(const ClassFile *class_file, uint16_t index, double *value);
  *
  * @param[in,out] class_file Classe cujo pool será liberado.
  */
-void cp_free(ClassFile *class_file);
+void constant_pool_free(ClassFile *class_file);
 
 #endif /* JVM_CONSTANT_POOL_H */

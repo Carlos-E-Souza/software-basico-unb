@@ -447,7 +447,7 @@ var sectionId = 'dynsection-1';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="cp__query_8c.html" target="_top" xlink:title="Consultas seguras ao pool de constantes (cp_check, cp_tag, cp_get_*).">
+<g id="a_Node000013"><a xlink:href="cp__query_8c.html" target="_top" xlink:title="Consultas seguras ao pool de constantes (constant_pool_check, constant_pool_tag, constant_pool_get_*)...">
 <polygon fill="white" stroke="#666666" points="1861.12,-27.12 1734.12,-27.12 1734.12,-6.38 1861.12,-6.38 1861.12,-27.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1797.62" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">src/classfile/cp_query.c</text>
 </a>

@@ -33,22 +33,22 @@ static const StackShape SHAPES[] = {
 /** @brief Executa `pop` ... `swap` conforme a tabela #SHAPES. */
 static void op_stack(Frame *frame)
 {
-    const StackShape *shape = &SHAPES[frame_u1(frame, 0) - 0x57];
+    const StackShape *shape = &SHAPES[frame_read_code_u1(frame, 0) - 0x57];
     Slot values[4];
-    const char *p;
+    const char *source;
     int i;
     for (i = 0; i < shape->count; i++) {
         values[i] = frame_pop(frame);
     }
-    for (p = shape->pattern; *p != '\0'; p++) {
-        frame_push(frame, values[*p - '0']);
+    for (source = shape->pattern; *source != '\0'; source++) {
+        frame_push(frame, values[*source - '0']);
     }
 }
 
 void exec_stack_register(OpcodeHandler *table)
 {
-    int op;
-    for (op = 0x57; op <= 0x5F; op++) {
-        table[op] = op_stack;
+    int opcode;
+    for (opcode = 0x57; opcode <= 0x5F; opcode++) {
+        table[opcode] = op_stack;
     }
 }

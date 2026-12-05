@@ -5,33 +5,33 @@
 #include "viewer/printer_internal.h"
 
 /** @brief Escreve um `verification_type_info` (ex.: `int`, `Object cp_info #5 <[[I>`). */
-static void print_verification_type(FILE *out, const ClassFile *cf,
+static void print_verification_type(FILE *output, const ClassFile *class_file,
                                     const VerificationTypeInfo *info)
 {
     static const char *const names[] = {
         "top", "int", "float", "double", "long", "null", "uninitialized_this"
     };
     if (info->tag == ITEM_Object) {
-        fputs("Object ", out);
-        print_cp_ref(out, cf, info->value);
+        fputs("Object ", output);
+        print_cp_ref(output, class_file, info->value);
     } else if (info->tag == ITEM_Uninitialized) {
-        fprintf(out, "uninitialized(offset %u)", (unsigned)info->value);
+        fprintf(output, "uninitialized(offset %u)", (unsigned)info->value);
     } else {
-        fputs(names[info->tag], out);
+        fputs(names[info->tag], output);
     }
 }
 
 /** @brief Escreve uma lista de `verification_type_info` entre colchetes. */
-static void print_verification_list(FILE *out, const ClassFile *cf,
+static void print_verification_list(FILE *output, const ClassFile *class_file,
                                     const VerificationTypeInfo *items, uint16_t count)
 {
     uint16_t i;
-    fputs("[", out);
+    fputs("[", output);
     for (i = 0; i < count; i++) {
-        fputs(i > 0 ? ", " : "", out);
-        print_verification_type(out, cf, &items[i]);
+        fputs(i > 0 ? ", " : "", output);
+        print_verification_type(output, class_file, &items[i]);
     }
-    fputs("]", out);
+    fputs("]", output);
 }
 
 /** @brief Retorna o nome da forma de um quadro do StackMapTable. */
@@ -47,31 +47,33 @@ static const char *frame_type_name(uint8_t type)
     return "reservado";
 }
 
-void print_stack_map_table(FILE *out, const ClassFile *cf,
-                           const AttributeInfo *attr, int indent)
+void print_stack_map_table(FILE *output, const ClassFile *class_file,
+                           const AttributeInfo *attribute, int indent)
 {
     uint16_t i;
     uint32_t pc = 0;
-    print_number_line(out, indent, "Number of entries",
-                      attr->info.stack_map_table.number_of_entries);
-    for (i = 0; i < attr->info.stack_map_table.number_of_entries; i++) {
-        const StackMapFrame *f = &attr->info.stack_map_table.entries[i];
-        pc = (i == 0) ? f->offset_delta : pc + f->offset_delta + 1u;
-        print_indent(out, indent);
-        fprintf(out, "[%u] pc %lu: %s (frame_type = %u, offset_delta = %u)\n",
-                (unsigned)i, (unsigned long)pc, frame_type_name(f->frame_type),
-                (unsigned)f->frame_type, (unsigned)f->offset_delta);
-        if (f->number_of_locals > 0 || f->frame_type == 255) {
-            print_indent(out, indent + 4);
-            fputs("locals = ", out);
-            print_verification_list(out, cf, f->locals, f->number_of_locals);
-            fputc('\n', out);
+    print_number_line(output, indent, "Number of entries",
+                      attribute->info.stack_map_table.number_of_entries);
+    for (i = 0; i < attribute->info.stack_map_table.number_of_entries; i++) {
+        const StackMapFrame *stack_frame = &attribute->info.stack_map_table.entries[i];
+        pc = (i == 0) ? stack_frame->offset_delta : pc + stack_frame->offset_delta + 1u;
+        print_indent(output, indent);
+        fprintf(output, "[%u] pc %lu: %s (frame_type = %u, offset_delta = %u)\n",
+                (unsigned)i, (unsigned long)pc, frame_type_name(stack_frame->frame_type),
+                (unsigned)stack_frame->frame_type, (unsigned)stack_frame->offset_delta);
+        if (stack_frame->number_of_locals > 0 || stack_frame->frame_type == 255) {
+            print_indent(output, indent + 4);
+            fputs("locals = ", output);
+            print_verification_list(output, class_file, stack_frame->locals,
+                                    stack_frame->number_of_locals);
+            fputc('\n', output);
         }
-        if (f->number_of_stack_items > 0 || f->frame_type == 255) {
-            print_indent(out, indent + 4);
-            fputs("stack  = ", out);
-            print_verification_list(out, cf, f->stack, f->number_of_stack_items);
-            fputc('\n', out);
+        if (stack_frame->number_of_stack_items > 0 || stack_frame->frame_type == 255) {
+            print_indent(output, indent + 4);
+            fputs("stack  = ", output);
+            print_verification_list(output, class_file, stack_frame->stack,
+                                    stack_frame->number_of_stack_items);
+            fputc('\n', output);
         }
     }
 }

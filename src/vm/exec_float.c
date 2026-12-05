@@ -18,22 +18,22 @@
  */
 static void op_float_arith(Frame *frame)
 {
-    uint8_t opcode = frame_u1(frame, 0);
-    float a, b, r;
+    uint8_t opcode = frame_read_code_u1(frame, 0);
+    float value1, value2, result;
     if (opcode == 0x76) {
         frame_push_float(frame, -frame_pop_float(frame));
         return;
     }
-    b = frame_pop_float(frame);
-    a = frame_pop_float(frame);
+    value2 = frame_pop_float(frame);
+    value1 = frame_pop_float(frame);
     switch (opcode) {
-    case 0x62: r = a + b; break;
-    case 0x66: r = a - b; break;
-    case 0x6A: r = a * b; break;
-    case 0x6E: r = a / b; break;
-    default:   r = fmodf(a, b); break;
+    case 0x62: result = value1 + value2; break;
+    case 0x66: result = value1 - value2; break;
+    case 0x6A: result = value1 * value2; break;
+    case 0x6E: result = value1 / value2; break;
+    default:   result = fmodf(value1, value2); break;
     }
-    frame_push_float(frame, r);
+    frame_push_float(frame, result);
 }
 
 /**
@@ -42,22 +42,22 @@ static void op_float_arith(Frame *frame)
  */
 static void op_double_arith(Frame *frame)
 {
-    uint8_t opcode = frame_u1(frame, 0);
-    double a, b, r;
+    uint8_t opcode = frame_read_code_u1(frame, 0);
+    double value1, value2, result;
     if (opcode == 0x77) {
         frame_push_double(frame, -frame_pop_double(frame));
         return;
     }
-    b = frame_pop_double(frame);
-    a = frame_pop_double(frame);
+    value2 = frame_pop_double(frame);
+    value1 = frame_pop_double(frame);
     switch (opcode) {
-    case 0x63: r = a + b; break;
-    case 0x67: r = a - b; break;
-    case 0x6B: r = a * b; break;
-    case 0x6F: r = a / b; break;
-    default:   r = fmod(a, b); break;
+    case 0x63: result = value1 + value2; break;
+    case 0x67: result = value1 - value2; break;
+    case 0x6B: result = value1 * value2; break;
+    case 0x6F: result = value1 / value2; break;
+    default:   result = fmod(value1, value2); break;
     }
-    frame_push_double(frame, r);
+    frame_push_double(frame, result);
 }
 
 /**
@@ -102,16 +102,16 @@ static int64_t double_to_long(double value)
  */
 static void op_convert(Frame *frame)
 {
-    uint8_t opcode = frame_u1(frame, 0);
+    uint8_t opcode = frame_read_code_u1(frame, 0);
     int32_t i;
-    int64_t l;
+    int64_t long_value;
     switch (opcode) {
     case 0x85: frame_push_long(frame, frame_pop_int(frame)); break;
     case 0x86: frame_push_float(frame, (float)frame_pop_int(frame)); break;
     case 0x87: frame_push_double(frame, (double)frame_pop_int(frame)); break;
     case 0x88:
-        l = frame_pop_long(frame);
-        frame_push(frame, (Slot)(uint64_t)l);
+        long_value = frame_pop_long(frame);
+        frame_push(frame, (Slot)(uint64_t)long_value);
         break;
     case 0x89: frame_push_float(frame, (float)frame_pop_long(frame)); break;
     case 0x8A: frame_push_double(frame, (double)frame_pop_long(frame)); break;
@@ -139,39 +139,39 @@ static void op_convert(Frame *frame)
  */
 static void op_compare(Frame *frame)
 {
-    uint8_t opcode = frame_u1(frame, 0);
-    double a, b;
+    uint8_t opcode = frame_read_code_u1(frame, 0);
+    double value1, value2;
     if (opcode == 0x94) {
-        int64_t lb = frame_pop_long(frame);
-        int64_t la = frame_pop_long(frame);
-        frame_push_int(frame, (la > lb) - (la < lb));
+        int64_t long_value2 = frame_pop_long(frame);
+        int64_t long_value1 = frame_pop_long(frame);
+        frame_push_int(frame, (long_value1 > long_value2) - (long_value1 < long_value2));
         return;
     }
     if (opcode <= 0x96) {
-        b = frame_pop_float(frame);
-        a = frame_pop_float(frame);
+        value2 = frame_pop_float(frame);
+        value1 = frame_pop_float(frame);
     } else {
-        b = frame_pop_double(frame);
-        a = frame_pop_double(frame);
+        value2 = frame_pop_double(frame);
+        value1 = frame_pop_double(frame);
     }
-    if (isnan(a) || isnan(b)) {
+    if (isnan(value1) || isnan(value2)) {
         frame_push_int(frame, (opcode == 0x95 || opcode == 0x97) ? -1 : 1);
     } else {
-        frame_push_int(frame, (a > b) - (a < b));
+        frame_push_int(frame, (value1 > value2) - (value1 < value2));
     }
 }
 
 void exec_float_register(OpcodeHandler *table)
 {
-    int op;
-    for (op = 0x62; op <= 0x77; op += 4) {
-        table[op] = op_float_arith;
-        table[op + 1] = op_double_arith;
+    int opcode;
+    for (opcode = 0x62; opcode <= 0x77; opcode += 4) {
+        table[opcode] = op_float_arith;
+        table[opcode + 1] = op_double_arith;
     }
-    for (op = 0x85; op <= 0x93; op++) {
-        table[op] = op_convert;
+    for (opcode = 0x85; opcode <= 0x93; opcode++) {
+        table[opcode] = op_convert;
     }
-    for (op = 0x94; op <= 0x98; op++) {
-        table[op] = op_compare;
+    for (opcode = 0x94; opcode <= 0x98; opcode++) {
+        table[opcode] = op_compare;
     }
 }

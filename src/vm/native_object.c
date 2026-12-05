@@ -107,7 +107,7 @@ static void throwable_print_stack_trace(Vm *vm, const char *descriptor, const Sl
     const Object *string;
     (void)descriptor;
     (void)result;
-    fflush(vm->out);
+    fflush(vm->output);
     if (!interpreter_call_virtual(vm, (Object *)(uintptr_t)args[0], "toString",
                                   "()Ljava/lang/String;", text)) {
         return;

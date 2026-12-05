@@ -15,10 +15,10 @@
  * @details **Algoritmo:** pula os `[`; se o caractere for `L`, avança até
  * o `;`; se for um tipo primitivo, avança um caractere.
  *
- * @param[in] p Início do tipo.
+ * @param[in] cursor Início do tipo.
  * @return Posição logo após o tipo; NULL se o tipo é inválido.
  */
-const char *descriptor_skip_type(const char *p);
+const char *descriptor_skip_type(const char *cursor);
 
 /**
  * @brief Conta os slots dos parâmetros de um descritor de método.

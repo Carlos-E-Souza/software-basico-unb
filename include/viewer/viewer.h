@@ -27,11 +27,11 @@
  *
  * **Algoritmo:** chama, em sequência, as funções de exibição de cada seção.
  *
- * @param[in] out         Fluxo de saída (terminal ou arquivo).
+ * @param[in] output      Fluxo de saída (terminal ou arquivo).
  * @param[in] class_file  Classe lida por class_file_load().
  * @param[in] source_name Caminho do arquivo, exibido no cabeçalho (pode ser NULL).
  */
-void viewer_print_class(FILE *out, const ClassFile *class_file,
+void viewer_print_class(FILE *output, const ClassFile *class_file,
                         const char *source_name);
 
 #endif /* JVM_VIEWER_H */

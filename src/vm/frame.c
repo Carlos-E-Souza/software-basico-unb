@@ -41,23 +41,23 @@ void frame_free(Frame *frame)
 
 void frame_push(Frame *frame, Slot value)
 {
-    if (frame->sp >= frame->code_attr->max_stack) {
+    if (frame->stack_size >= frame->code_attr->max_stack) {
         vm_fatal(frame->vm, "pilha de operandos cheia (max_stack = %u)",
                  (unsigned)frame->code_attr->max_stack);
         return;
     }
-    frame->stack[frame->sp] = value;
-    frame->sp++;
+    frame->stack[frame->stack_size] = value;
+    frame->stack_size++;
 }
 
 Slot frame_pop(Frame *frame)
 {
-    if (frame->sp == 0) {
+    if (frame->stack_size == 0) {
         vm_fatal(frame->vm, "pilha de operandos vazia");
         return 0;
     }
-    frame->sp--;
-    return frame->stack[frame->sp];
+    frame->stack_size--;
+    return frame->stack[frame->stack_size];
 }
 
 int32_t slot_to_int(Slot slot)
@@ -131,9 +131,9 @@ double frame_pop_double(Frame *frame)
     return value;
 }
 
-void frame_push_ref(Frame *frame, const Object *ref)
+void frame_push_ref(Frame *frame, const Object *reference)
 {
-    frame_push(frame, (Slot)(uintptr_t)ref);
+    frame_push(frame, (Slot)(uintptr_t)reference);
 }
 
 Object *frame_pop_ref(Frame *frame)
@@ -161,12 +161,12 @@ void frame_store(Frame *frame, uint32_t index, Slot value)
     frame->locals[index] = value;
 }
 
-uint8_t frame_u1(const Frame *frame, uint32_t offset)
+uint8_t frame_read_code_u1(const Frame *frame, uint32_t offset)
 {
     return frame->code_attr->code[frame->pc + offset];
 }
 
-uint16_t frame_u2(const Frame *frame, uint32_t offset)
+uint16_t frame_read_code_u2(const Frame *frame, uint32_t offset)
 {
     const uint8_t *code = frame->code_attr->code;
     return (uint16_t)((code[frame->pc + offset] << 8) | code[frame->pc + offset + 1]);

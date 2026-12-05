@@ -16,6 +16,6 @@ var cli_8h =
       [ "CLI_MODE_VERSION", "cli_8h_aaef5273466ab82020ce2c832dd55ea31.html#aaef5273466ab82020ce2c832dd55ea31a268f967cb46e2c9c9ab06c8cd79352ef", null ]
     ] ],
     [ "cli_parse", "cli_8h_a9429ddc9cd05e04a1acd5865e8a43b84.html#a9429ddc9cd05e04a1acd5865e8a43b84", null ],
-    [ "cli_print_usage", "cli_8h_aade0e964f3beeaca2096097a99048d77.html#aade0e964f3beeaca2096097a99048d77", null ],
+    [ "cli_print_usage", "cli_8h_a2d05f37264d0647876e6fd92c775bfc2.html#a2d05f37264d0647876e6fd92c775bfc2", null ],
     [ "cli_resolve_class_path", "cli_8h_a12d36940e22575ea3586a2bbd2f41068.html#a12d36940e22575ea3586a2bbd2f41068", null ]
 ];

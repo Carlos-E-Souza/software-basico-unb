@@ -20,73 +20,73 @@
 #include "viewer/viewer.h"
 
 /** @brief Escreve a seção General Information. */
-static void print_general_info(FILE *out, const ClassFile *cf)
+static void print_general_info(FILE *output, const ClassFile *class_file)
 {
-    print_section(out, "General Information", -1);
-    print_label(out, 2, "Magic");
-    fprintf(out, "0x%08" PRIX32 "\n", cf->magic);
-    print_number_line(out, 2, "Minor version", cf->minor_version);
-    print_label(out, 2, "Major version");
-    fprintf(out, "%u [%s]\n", (unsigned)cf->major_version,
-            class_file_java_version_name(cf->major_version));
-    print_number_line(out, 2, "Constant pool count", cf->constant_pool_count);
-    print_flags_line(out, 2, cf->access_flags, FLAGS_CLASS);
-    print_ref_line(out, cf, 2, "This class", cf->this_class);
-    print_ref_line(out, cf, 2, "Super class", cf->super_class);
-    print_number_line(out, 2, "Interfaces count", cf->interfaces_count);
-    print_number_line(out, 2, "Fields count", cf->fields_count);
-    print_number_line(out, 2, "Methods count", cf->methods_count);
-    print_number_line(out, 2, "Attributes count", cf->attributes_count);
+    print_section(output, "General Information", -1);
+    print_label(output, 2, "Magic");
+    fprintf(output, "0x%08" PRIX32 "\n", class_file->magic);
+    print_number_line(output, 2, "Minor version", class_file->minor_version);
+    print_label(output, 2, "Major version");
+    fprintf(output, "%u [%s]\n", (unsigned)class_file->major_version,
+            class_file_java_version_name(class_file->major_version));
+    print_number_line(output, 2, "Constant pool count", class_file->constant_pool_count);
+    print_flags_line(output, 2, class_file->access_flags, FLAGS_CLASS);
+    print_ref_line(output, class_file, 2, "This class", class_file->this_class);
+    print_ref_line(output, class_file, 2, "Super class", class_file->super_class);
+    print_number_line(output, 2, "Interfaces count", class_file->interfaces_count);
+    print_number_line(output, 2, "Fields count", class_file->fields_count);
+    print_number_line(output, 2, "Methods count", class_file->methods_count);
+    print_number_line(output, 2, "Attributes count", class_file->attributes_count);
 }
 
 /** @brief Escreve a seção Interfaces. */
-static void print_interfaces(FILE *out, const ClassFile *cf)
+static void print_interfaces(FILE *output, const ClassFile *class_file)
 {
     uint16_t i;
-    print_section(out, "Interfaces", cf->interfaces_count);
-    for (i = 0; i < cf->interfaces_count; i++) {
-        fprintf(out, "  [%u] Interface: ", (unsigned)i);
-        print_cp_ref(out, cf, cf->interfaces[i]);
-        fputc('\n', out);
+    print_section(output, "Interfaces", class_file->interfaces_count);
+    for (i = 0; i < class_file->interfaces_count; i++) {
+        fprintf(output, "  [%u] Interface: ", (unsigned)i);
+        print_cp_ref(output, class_file, class_file->interfaces[i]);
+        fputc('\n', output);
     }
 }
 
 /** @brief Escreve a seção Fields ou Methods. */
-static void print_members(FILE *out, const ClassFile *cf, const char *title,
+static void print_members(FILE *output, const ClassFile *class_file, const char *title,
                           const MemberInfo *members, uint16_t count,
                           FlagContext context)
 {
     uint16_t i;
-    print_section(out, title, count);
+    print_section(output, title, count);
     for (i = 0; i < count; i++) {
-        const MemberInfo *m = &members[i];
+        const MemberInfo *member = &members[i];
         if (i > 0) {
-            fputc('\n', out);
+            fputc('\n', output);
         }
-        fprintf(out, "  [%u] ", (unsigned)i);
-        print_constant(out, cf, m->name_index);
-        fputc('\n', out);
-        print_ref_line(out, cf, 8, "Name", m->name_index);
-        print_ref_line(out, cf, 8, "Descriptor", m->descriptor_index);
-        print_flags_line(out, 8, m->access_flags, context);
-        print_attributes(out, cf, m->attributes, m->attributes_count, 8);
+        fprintf(output, "  [%u] ", (unsigned)i);
+        print_constant(output, class_file, member->name_index);
+        fputc('\n', output);
+        print_ref_line(output, class_file, 8, "Name", member->name_index);
+        print_ref_line(output, class_file, 8, "Descriptor", member->descriptor_index);
+        print_flags_line(output, 8, member->access_flags, context);
+        print_attributes(output, class_file, member->attributes, member->attributes_count, 8);
     }
 }
 
-void viewer_print_class(FILE *out, const ClassFile *class_file,
+void viewer_print_class(FILE *output, const ClassFile *class_file,
                         const char *source_name)
 {
-    fputs("==================================================================\n", out);
-    fprintf(out, " Arquivo: %s\n", source_name != NULL ? source_name : "(memoria)");
-    fputs("==================================================================\n", out);
-    print_general_info(out, class_file);
-    print_constant_pool(out, class_file);
-    print_interfaces(out, class_file);
-    print_members(out, class_file, "Fields", class_file->fields,
+    fputs("==================================================================\n", output);
+    fprintf(output, " Arquivo: %s\n", source_name != NULL ? source_name : "(memoria)");
+    fputs("==================================================================\n", output);
+    print_general_info(output, class_file);
+    print_constant_pool(output, class_file);
+    print_interfaces(output, class_file);
+    print_members(output, class_file, "Fields", class_file->fields,
                   class_file->fields_count, FLAGS_FIELD);
-    print_members(out, class_file, "Methods", class_file->methods,
+    print_members(output, class_file, "Methods", class_file->methods,
                   class_file->methods_count, FLAGS_METHOD);
-    print_section(out, "Attributes", class_file->attributes_count);
-    print_attributes(out, class_file, class_file->attributes,
+    print_section(output, "Attributes", class_file->attributes_count);
+    print_attributes(output, class_file, class_file->attributes,
                      class_file->attributes_count, 2);
 }

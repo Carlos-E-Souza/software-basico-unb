@@ -18,8 +18,8 @@ static void shortest_digits(double magnitude, int max_digits, int is_float,
                             char digits[20], int *exponent)
 {
     char text[40];
-    const char *p;
-    size_t n = 0;
+    const char *cursor;
+    size_t digit_count = 0;
     int precision;
     int subnormal = is_float ? (magnitude < FLT_MIN) : (magnitude < DBL_MIN);
 
@@ -31,16 +31,16 @@ static void shortest_digits(double magnitude, int max_digits, int is_float,
             break;
         }
     }
-    for (p = text; *p != '\0' && *p != 'e' && n < 19; p++) {
-        if (*p >= '0' && *p <= '9') {
-            digits[n++] = *p;
+    for (cursor = text; *cursor != '\0' && *cursor != 'e' && digit_count < 19; cursor++) {
+        if (*cursor >= '0' && *cursor <= '9') {
+            digits[digit_count++] = *cursor;
         }
     }
-    while (n > 1 && digits[n - 1] == '0') {
-        n--;
+    while (digit_count > 1 && digits[digit_count - 1] == '0') {
+        digit_count--;
     }
-    digits[n] = '\0';
-    *exponent = (*p == 'e') ? atoi(p + 1) : 0;
+    digits[digit_count] = '\0';
+    *exponent = (*cursor == 'e') ? atoi(cursor + 1) : 0;
 }
 
 /**
@@ -50,55 +50,55 @@ static void shortest_digits(double magnitude, int max_digits, int is_float,
 static void build_text(char *buffer, size_t size, int negative,
                        const char *digits, int exponent)
 {
-    char out[NUMBER_FORMAT_SIZE + 16];
-    size_t len = strlen(digits), pos = 0;
+    char text[NUMBER_FORMAT_SIZE + 16];
+    size_t length = strlen(digits), position = 0;
     int i;
 
     if (negative) {
-        out[pos++] = '-';
+        text[position++] = '-';
     }
     if (exponent >= -3 && exponent < 7) {
         if (exponent >= 0) {
             for (i = 0; i <= exponent; i++) {
-                out[pos++] = (size_t)i < len ? digits[i] : '0';
+                text[position++] = (size_t)i < length ? digits[i] : '0';
             }
-            out[pos++] = '.';
-            if ((size_t)exponent + 1 < len) {
-                for (i = exponent + 1; (size_t)i < len; i++) {
-                    out[pos++] = digits[i];
+            text[position++] = '.';
+            if ((size_t)exponent + 1 < length) {
+                for (i = exponent + 1; (size_t)i < length; i++) {
+                    text[position++] = digits[i];
                 }
             } else {
-                out[pos++] = '0';
+                text[position++] = '0';
             }
         } else {
-            out[pos++] = '0';
-            out[pos++] = '.';
+            text[position++] = '0';
+            text[position++] = '.';
             for (i = 0; i < -exponent - 1; i++) {
-                out[pos++] = '0';
+                text[position++] = '0';
             }
-            for (i = 0; (size_t)i < len; i++) {
-                out[pos++] = digits[i];
+            for (i = 0; (size_t)i < length; i++) {
+                text[position++] = digits[i];
             }
         }
-        out[pos] = '\0';
+        text[position] = '\0';
     } else {
-        out[pos++] = digits[0];
-        out[pos++] = '.';
-        if (len > 1) {
-            for (i = 1; (size_t)i < len; i++) {
-                out[pos++] = digits[i];
+        text[position++] = digits[0];
+        text[position++] = '.';
+        if (length > 1) {
+            for (i = 1; (size_t)i < length; i++) {
+                text[position++] = digits[i];
             }
         } else {
-            out[pos++] = '0';
+            text[position++] = '0';
         }
-        snprintf(out + pos, sizeof out - pos, "E%d", exponent);
+        snprintf(text + position, sizeof text - position, "E%d", exponent);
     }
-    snprintf(buffer, size, "%s", out);
+    snprintf(buffer, size, "%s", text);
 }
 
 /** @brief Implementação comum de java_format_double() e java_format_float(). */
-static void format_java(char *buffer, size_t size, double value, int max_digits,
-                        int is_float)
+static void format_java_number(char *buffer, size_t size, double value, int max_digits,
+                               int is_float)
 {
     char digits[20];
     int exponent;
@@ -116,10 +116,10 @@ static void format_java(char *buffer, size_t size, double value, int max_digits,
 
 void java_format_double(char *buffer, size_t size, double value)
 {
-    format_java(buffer, size, value, 17, 0);
+    format_java_number(buffer, size, value, 17, 0);
 }
 
 void java_format_float(char *buffer, size_t size, float value)
 {
-    format_java(buffer, size, (double)value, 9, 1);
+    format_java_number(buffer, size, (double)value, 9, 1);
 }

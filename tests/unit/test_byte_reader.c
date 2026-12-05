@@ -13,36 +13,36 @@
 static void test_reads_big_endian(void)
 {
     static const uint8_t data[] = {0xCA, 0xFE, 0xBA, 0xBE, 0x00, 0x34, 0x7F};
-    ByteReader r;
-    uint32_t u4 = 0;
-    uint16_t u2 = 0;
-    uint8_t u1 = 0;
-    br_init(&r, data, sizeof data);
-    ASSERT_TRUE(br_read_u4(&r, &u4));
-    ASSERT_EQ_INT(0xCAFEBABEu, u4);
-    ASSERT_TRUE(br_read_u2(&r, &u2));
-    ASSERT_EQ_INT(52, u2);
-    ASSERT_TRUE(br_read_u1(&r, &u1));
-    ASSERT_EQ_INT(0x7F, u1);
-    ASSERT_EQ_INT(0, br_remaining(&r));
+    ByteReader reader;
+    uint32_t int_value = 0;
+    uint16_t short_value = 0;
+    uint8_t byte_value = 0;
+    byte_reader_init(&reader, data, sizeof data);
+    ASSERT_TRUE(byte_reader_read_u4(&reader, &int_value));
+    ASSERT_EQ_INT(0xCAFEBABEu, int_value);
+    ASSERT_TRUE(byte_reader_read_u2(&reader, &short_value));
+    ASSERT_EQ_INT(52, short_value);
+    ASSERT_TRUE(byte_reader_read_u1(&reader, &byte_value));
+    ASSERT_EQ_INT(0x7F, byte_value);
+    ASSERT_EQ_INT(0, byte_reader_remaining(&reader));
 }
 
 /** @brief Leitura além do fim falha sem alterar a saída nem a posição. */
 static void test_out_of_bounds_does_not_advance(void)
 {
     static const uint8_t data[] = {0x01, 0x02, 0x03};
-    ByteReader r;
-    uint32_t u4 = 77;
-    uint16_t u2 = 0;
+    ByteReader reader;
+    uint32_t int_value = 77;
+    uint16_t short_value = 0;
     const uint8_t *bytes = NULL;
-    br_init(&r, data, sizeof data);
-    ASSERT_TRUE(!br_read_u4(&r, &u4));
-    ASSERT_EQ_INT(77, u4);
-    ASSERT_EQ_INT(0, r.pos);
-    ASSERT_TRUE(br_read_u2(&r, &u2));
-    ASSERT_TRUE(!br_read_u2(&r, &u2));
-    ASSERT_TRUE(!br_read_bytes(&r, 2, &bytes));
-    ASSERT_TRUE(br_read_bytes(&r, 1, &bytes));
+    byte_reader_init(&reader, data, sizeof data);
+    ASSERT_TRUE(!byte_reader_read_u4(&reader, &int_value));
+    ASSERT_EQ_INT(77, int_value);
+    ASSERT_EQ_INT(0, reader.position);
+    ASSERT_TRUE(byte_reader_read_u2(&reader, &short_value));
+    ASSERT_TRUE(!byte_reader_read_u2(&reader, &short_value));
+    ASSERT_TRUE(!byte_reader_read_bytes(&reader, 2, &bytes));
+    ASSERT_TRUE(byte_reader_read_bytes(&reader, 1, &bytes));
     ASSERT_EQ_INT(0x03, bytes[0]);
 }
 
@@ -50,21 +50,21 @@ static void test_out_of_bounds_does_not_advance(void)
 static void test_sub_reader(void)
 {
     static const uint8_t data[] = {0xAA, 0x00, 0x01, 0x00, 0x02, 0xBB};
-    ByteReader r, sub;
-    uint8_t u1;
-    uint16_t u2;
-    br_init(&r, data, sizeof data);
-    ASSERT_TRUE(br_read_u1(&r, &u1));
-    ASSERT_TRUE(br_sub_reader(&r, 4, &sub));
-    ASSERT_EQ_INT(1, br_offset(&sub));
-    ASSERT_TRUE(br_read_u2(&sub, &u2));
-    ASSERT_EQ_INT(1, u2);
-    ASSERT_TRUE(br_read_u2(&sub, &u2));
-    ASSERT_EQ_INT(2, u2);
-    ASSERT_TRUE(!br_read_u1(&sub, &u1));
-    ASSERT_TRUE(br_read_u1(&r, &u1));
-    ASSERT_EQ_INT(0xBB, u1);
-    ASSERT_TRUE(!br_sub_reader(&r, 1, &sub));
+    ByteReader reader, sub_reader;
+    uint8_t byte_value;
+    uint16_t short_value;
+    byte_reader_init(&reader, data, sizeof data);
+    ASSERT_TRUE(byte_reader_read_u1(&reader, &byte_value));
+    ASSERT_TRUE(byte_reader_sub_reader(&reader, 4, &sub_reader));
+    ASSERT_EQ_INT(1, byte_reader_offset(&sub_reader));
+    ASSERT_TRUE(byte_reader_read_u2(&sub_reader, &short_value));
+    ASSERT_EQ_INT(1, short_value);
+    ASSERT_TRUE(byte_reader_read_u2(&sub_reader, &short_value));
+    ASSERT_EQ_INT(2, short_value);
+    ASSERT_TRUE(!byte_reader_read_u1(&sub_reader, &byte_value));
+    ASSERT_TRUE(byte_reader_read_u1(&reader, &byte_value));
+    ASSERT_EQ_INT(0xBB, byte_value);
+    ASSERT_TRUE(!byte_reader_sub_reader(&reader, 1, &sub_reader));
 }
 
 /** @brief MUTF-8 válido: ASCII, NUL em 2 bytes, 2 e 3 bytes e par de surrogates. */
@@ -94,12 +94,12 @@ static void test_mutf8_invalid(void)
     static const uint8_t zero[] = {'a', 0x00};
     static const uint8_t four[] = {0xF0, 0x9F, 0x98, 0x80};
     static const uint8_t lone[] = {0x80};
-    static const uint8_t cut[] = {0xE4, 0xB8};
+    static const uint8_t truncated[] = {0xE4, 0xB8};
     static const uint8_t bad_cont[] = {0xC3, 0x41};
     ASSERT_TRUE(!mutf8_is_valid(zero, sizeof zero));
     ASSERT_TRUE(!mutf8_is_valid(four, sizeof four));
     ASSERT_TRUE(!mutf8_is_valid(lone, sizeof lone));
-    ASSERT_TRUE(!mutf8_is_valid(cut, sizeof cut));
+    ASSERT_TRUE(!mutf8_is_valid(truncated, sizeof truncated));
     ASSERT_TRUE(!mutf8_is_valid(bad_cont, sizeof bad_cont));
     ASSERT_TRUE(mutf8_is_valid(NULL, 0));
 }

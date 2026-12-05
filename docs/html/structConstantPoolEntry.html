@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.15.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM Software Básico: Referência da Estrutura ConstantPoolEntry</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.15.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Busca',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('structConstantPoolEntry.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referência da Estrutura ConstantPoolEntry</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Uma entrada do pool de constantes (<span class="tt">cp_info</span>).  
+ <a href="#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="cp__info_8h_source.html">classfile/cp_info.h</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboração para ConstantPoolEntry:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structConstantPoolEntry__coll__graph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de Dados</h2></td></tr>
+<tr class="memitem:a579c9d5bc7f166a9d5716d7088257d9a" id="r_a579c9d5bc7f166a9d5716d7088257d9a"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structConstantPoolEntry_a579c9d5bc7f166a9d5716d7088257d9a.html#a579c9d5bc7f166a9d5716d7088257d9a">tag</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft anon"><a id="a4ce6798cd2ad1cbb005af4d69cf976c5" name="a4ce6798cd2ad1cbb005af4d69cf976c5"></a>
+union {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:ae61e08a14c680f719d1b82431fb20ae2" id="r_ae61e08a14c680f719d1b82431fb20ae2"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structConstantUtf8.html">ConstantUtf8</a>&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_a83257d24721b796e5706fddff063bdaf.html#a83257d24721b796e5706fddff063bdaf">utf8</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a8bac4d9d56cbcf65cfe97466deaf27f8" id="r_a8bac4d9d56cbcf65cfe97466deaf27f8"><td class="memItemLeft anon">&#160;&#160;&#160;uint32_t&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_a6536d9cd3de09adcc7a9cc6888756dad.html#a6536d9cd3de09adcc7a9cc6888756dad">integer_bytes</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:af5632ab9dc5eefe4cd21bb877915bf5b" id="r_af5632ab9dc5eefe4cd21bb877915bf5b"><td class="memItemLeft anon">&#160;&#160;&#160;uint32_t&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_a0b2e255c057290f00f0363f8aed7f716.html#a0b2e255c057290f00f0363f8aed7f716">float_bytes</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:ab05c582be15660f032392e185bd1ad4b" id="r_ab05c582be15660f032392e185bd1ad4b"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structConstantLongOrDouble.html">ConstantLongOrDouble</a>&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_afb6ae0b4560147aca0c72d7891ad16c0.html#afb6ae0b4560147aca0c72d7891ad16c0">long_or_double</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a8fd5882d9b6dbc10fc3efed215f93962" id="r_a8fd5882d9b6dbc10fc3efed215f93962"><td class="memItemLeft anon">&#160;&#160;&#160;uint16_t&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_af0127f2b79312c8c3e1a50d0e6712965.html#af0127f2b79312c8c3e1a50d0e6712965">class_name_index</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a0ecf38f811143a8a61050b2328eb91dd" id="r_a0ecf38f811143a8a61050b2328eb91dd"><td class="memItemLeft anon">&#160;&#160;&#160;uint16_t&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_aab3a0e6ff8c88924a0ebca306b8e9cae.html#aab3a0e6ff8c88924a0ebca306b8e9cae">string_index</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a583479c106e7a84955663335e924aa62" id="r_a583479c106e7a84955663335e924aa62"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structConstantMemberRef.html">ConstantMemberRef</a>&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_a6dc9e9ff5c92d6a78d1fdf3faa45958f.html#a6dc9e9ff5c92d6a78d1fdf3faa45958f">member_ref</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:ae7144f6da35c76c2191f9d92cff5d9d2" id="r_ae7144f6da35c76c2191f9d92cff5d9d2"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structConstantNameAndType.html">ConstantNameAndType</a>&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_af3ef6e56be9878ec3d0f3bc77aca44df.html#af3ef6e56be9878ec3d0f3bc77aca44df">name_and_type</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a85e59bd7c0608e73c11bce86a6f07ff1" id="r_a85e59bd7c0608e73c11bce86a6f07ff1"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structConstantMethodHandle.html">ConstantMethodHandle</a>&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_a1646f7699f5d3e85f6a4b4daa1e519df.html#a1646f7699f5d3e85f6a4b4daa1e519df">method_handle</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:af1efa9df791d7806d21cd9f6e3c83b94" id="r_af1efa9df791d7806d21cd9f6e3c83b94"><td class="memItemLeft anon">&#160;&#160;&#160;uint16_t&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_aba93db0ca84089ffefeb458c8a146432.html#aba93db0ca84089ffefeb458c8a146432">method_type_index</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:aba97fbafc25f3464e1289debb1203fa2" id="r_aba97fbafc25f3464e1289debb1203fa2"><td class="memItemLeft anon">&#160;&#160;&#160;<a class="el" href="structConstantInvokeDynamic.html">ConstantInvokeDynamic</a>&#160;&#160;&#160;<a class="el" href="structConstantPoolEntry_a090339c1e83ae1a5b78261fc36e4e32d.html#a090339c1e83ae1a5b78261fc36e4e32d">invoke_dynamic</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a4ce6798cd2ad1cbb005af4d69cf976c5" id="r_a4ce6798cd2ad1cbb005af4d69cf976c5"><td class="memItemLeft anonEnd" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><b>info</b></td></tr>
+<tr class="memdesc:a4ce6798cd2ad1cbb005af4d69cf976c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dados da entrada, conforme <code>tag</code>. <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Uma entrada do pool de constantes (<span class="tt">cp_info</span>). </p>
+<p>O campo <code>tag</code> define qual membro da união <code>info</code> é válido. </p>
+
+<p class="definition">Definição na linha <a class="el" href="cp__info_8h_source.html#l00073">73</a> do arquivo <a class="el" href="cp__info_8h_source.html">cp_info.h</a>.</p>
+</div><hr/>A documentação para essa estrutura foi gerada a partir do seguinte arquivo:<ul>
+<li>include/classfile/<a class="el" href="cp__info_8h_source.html">cp_info.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structConstantPoolEntry.html">ConstantPoolEntry</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
+  </ul>
+</div>
+</body>
+</html>
