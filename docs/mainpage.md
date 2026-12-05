@@ -70,9 +70,8 @@ main ─► cli ─┬─► classfile (leitura) ─► viewer (exibição)     
 ## Organização do código
 
 Cada módulo fica em um diretório de `src/` com os headers correspondentes em
-`include/`. Cada arquivo tem **uma responsabilidade** e **cerca de 300 linhas no máximo**:
-arquivos com a mesma responsabilidade ficam juntos até esse limite, e um
-arquivo que passa dele é dividido por responsabilidade; as
+`include/`. Cada arquivo tem **uma responsabilidade**:
+arquivos com a mesma responsabilidade ficam juntos; as
 funções compartilhadas entre as partes são declaradas em um header interno
 (que não faz parte da interface pública do módulo).
 
@@ -91,4 +90,4 @@ funções compartilhadas entre as partes são declaradas em um header interno
 | | `vm`, `interpreter` | Estado da VM, erros fatais, exceções, `main`, laço de execução com a tabela `handlers[256]` e chamada de métodos. |
 | | `exec_*` | Instruções por família: constantes/loads/stores (`exec_load_store`), pilha (`exec_stack`), `int`/`long` (`exec_int`), ponto flutuante/conversões/comparações (`exec_float`), desvios/retornos (`exec_branch`), objetos/campos (`exec_object`), invocação (`exec_invoke`) e arrays (`exec_array`). |
 | | `natives`, `native_*` | Biblioteca simulada em C: tabela de classes nativas, `Object`/`Throwable` (`native_object`), `String`/`StringBuilder` (`native_string`), conversão para texto, `valueOf` e `append` (`native_text`) e `System.out` (`native_print`). |
-| `viewer` | `printer`, `print_*`, `format`, `disassembler` (header interno `printer_internal.h`) | Exibidor: seções gerais, campos e métodos (`printer.c`), formatação geral — flags, MUTF-8, linhas `Rotulo: valor` (`format.c`), pool e representação das constantes (`print_constant_pool.c`), atributos (`print_attributes.c`), StackMapTable (`print_stack_map.c`) e desmontagem do bytecode (`disassembler.c`). |
+| `viewer` | `printer`, `print_*`, `format`, `disassembler` (header interno `printer_internal.h`) | Exibidor: seções gerais, campos e métodos (`printer.c`), formatação geral(flags), MUTF-8, linhas `Rotulo: valor` (`format.c`), pool e representação das constantes (`print_constant_pool.c`), atributos (`print_attributes.c`), StackMapTable (`print_stack_map.c`) e desmontagem do bytecode (`disassembler.c`). |

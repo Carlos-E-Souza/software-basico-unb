@@ -1,13 +1,11 @@
 # Principais estruturas de dados {#estruturas}
 
 Esta página descreve as principais estruturas de dados da JVM.
-Ela é atualizada a cada etapa do projeto, conforme as estruturas são
-implementadas.
 
 ## Leitor de `.class`
 
 O leitor transforma os bytes de um arquivo `.class` em uma árvore de
-estruturas C que segue fielmente o capítulo 4 da especificação da JVM. Os
+estruturas C que segue as especificação da JVM. Os
 nomes dos campos são os mesmos da especificação.
 
 ```
@@ -31,7 +29,7 @@ ClassFile
 | ::MemberInfo | `classfile/class_file.h` | Campo (::FieldInfo) ou método (::MethodInfo): flags, nome, descritor e atributos. |
 | ::AttributeInfo | `classfile/attribute_info.h` | Um atributo já interpretado; `kind` (::AttributeKind) indica o membro válido da união `info`. Atributos desconhecidos guardam os bytes brutos. |
 | ::CodeAttribute | `classfile/attribute_info.h` | Bytecode de um método, `max_stack`, `max_locals`, tabela de exceções (::ExceptionTableEntry) e atributos aninhados (LineNumberTable, LocalVariableTable, StackMapTable). |
-| ::StackMapFrame | `classfile/attribute_info.h` | Quadro do StackMapTable em forma normalizada (todas as formas — *same*, *chop*, *append*, *full* — usam a mesma estrutura). |
+| ::StackMapFrame | `classfile/attribute_info.h` | Quadro do StackMapTable em forma normalizada (todas as formas: *same*, *chop*, *append*, *full*, usam a mesma estrutura). |
 | ::ClassFileError | `classfile/cf_error.h` | Código (::CfStatus), posição no arquivo e mensagem de um erro de leitura. |
 
 ### Garantias do leitor
