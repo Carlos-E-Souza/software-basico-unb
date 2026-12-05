@@ -6,6 +6,6 @@
 #define JVM_VERSION_H
 
 /** @brief Versão do programa no formato "MAJOR.MINOR.PATCH". */
-#define JVM_VERSION "0.1.0"
+#define JVM_VERSION "1.0.0"
 
 #endif /* JVM_VERSION_H */

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;0.1.0</span>
+   <div id="projectname">JVM Software Básico<span id="projectnumber">&#160;1.0.0</span>
    </div>
    <div id="projectbrief">Leitor/exibidor de .class e interpretador de bytecode Java em C99</div>
   </td>
@@ -93,10 +93,10 @@ $(function(){initNavTree('estruturas.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_docs_2estruturas"></a></p>
-<p>Esta página descreve as principais estruturas de dados da JVM. Ela é atualizada a cada etapa do projeto, conforme as estruturas são implementadas.</p>
+<p>Esta página descreve as principais estruturas de dados da JVM.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Leitor de <span class="tt">.class</span></h1>
-<p>O leitor transforma os bytes de um arquivo <span class="tt">.class</span> em uma árvore de estruturas C que segue fielmente o capítulo 4 da especificação da JVM. Os nomes dos campos são os mesmos da especificação.</p>
+<p>O leitor transforma os bytes de um arquivo <span class="tt">.class</span> em uma árvore de estruturas C que segue as especificação da JVM. Os nomes dos campos são os mesmos da especificação.</p>
 <div class="fragment"><div class="line">ClassFile</div>
 <div class="line">├── magic, minor_version, major_version</div>
 <div class="line">├── constant_pool[1..count-1] ── CpInfo { tag, union info }</div>
@@ -124,7 +124,7 @@ Leitor de <span class="tt">.class</span></h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="structCodeAttribute.html" title="Atributo Code: bytecode de um método e suas tabelas.">CodeAttribute</a>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="attribute__info_8h.html" title="Estruturas dos atributos (attribute_info) já interpretados.">classfile/attribute_info.h</a></span>  </td><td class="markdownTableBodyNone">Bytecode de um método, <span class="tt">max_stack</span>, <span class="tt">max_locals</span>, tabela de exceções (<a class="el" href="structExceptionTableEntry.html" title="Entrada da tabela de exceções do atributo Code.">ExceptionTableEntry</a>) e atributos aninhados (LineNumberTable, LocalVariableTable, StackMapTable).  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><a class="el" href="structStackMapFrame.html" title="Um quadro (stack_map_frame) do StackMapTable, em forma normalizada.">StackMapFrame</a>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="attribute__info_8h.html" title="Estruturas dos atributos (attribute_info) já interpretados.">classfile/attribute_info.h</a></span>  </td><td class="markdownTableBodyNone">Quadro do StackMapTable em forma normalizada (todas as formas — <em>same</em>, <em>chop</em>, <em>append</em>, <em>full</em> — usam a mesma estrutura).  </td></tr>
+<td class="markdownTableBodyNone"><a class="el" href="structStackMapFrame.html" title="Um quadro (stack_map_frame) do StackMapTable, em forma normalizada.">StackMapFrame</a>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="attribute__info_8h.html" title="Estruturas dos atributos (attribute_info) já interpretados.">classfile/attribute_info.h</a></span>  </td><td class="markdownTableBodyNone">Quadro do StackMapTable em forma normalizada (todas as formas: <em>same</em>, <em>chop</em>, <em>append</em>, <em>full</em>, usam a mesma estrutura).  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="structClassFileError.html" title="Detalhes de um erro de leitura.">ClassFileError</a>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="cf__error_8h.html" title="Códigos e mensagens de erro da leitura de arquivos .class.">classfile/cf_error.h</a></span>  </td><td class="markdownTableBodyNone">Código (<a class="el" href="cf__error_8h_af394f086da8cb31ecedc8bcff0693755.html#af394f086da8cb31ecedc8bcff0693755" title="Resultado das operações de leitura de .class.">CfStatus</a>), posição no arquivo e mensagem de um erro de leitura.  </td></tr>
 </table>
