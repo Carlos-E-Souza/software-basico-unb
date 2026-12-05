@@ -17,13 +17,12 @@ var searchData=
   ['descriptor_5freturn_14',['descriptor_return',['../descriptor_8c_ab999db8dd1cc20d1bf534e6a27456c4f.html#ab999db8dd1cc20d1bf534e6a27456c4f',1,'descriptor_return(const char *descriptor):&#160;descriptor.c'],['../descriptor_8h_ab999db8dd1cc20d1bf534e6a27456c4f.html#ab999db8dd1cc20d1bf534e6a27456c4f',1,'descriptor_return(const char *descriptor):&#160;descriptor.c']]],
   ['descriptor_5fskip_5ftype_15',['descriptor_skip_type',['../descriptor_8c_a4ca5b7d9d7efefec8944c8bfae1ddb71.html#a4ca5b7d9d7efefec8944c8bfae1ddb71',1,'descriptor_skip_type(const char *p):&#160;descriptor.c'],['../descriptor_8h_a4ca5b7d9d7efefec8944c8bfae1ddb71.html#a4ca5b7d9d7efefec8944c8bfae1ddb71',1,'descriptor_skip_type(const char *p):&#160;descriptor.c']]],
   ['descriptor_5ftype_5fslots_16',['descriptor_type_slots',['../descriptor_8c_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b.html#aa0fb5939eeaaaa4b4dbc95ccc5df0c4b',1,'descriptor_type_slots(const char *type):&#160;descriptor.c'],['../descriptor_8h_aa0fb5939eeaaaa4b4dbc95ccc5df0c4b.html#aa0fb5939eeaaaa4b4dbc95ccc5df0c4b',1,'descriptor_type_slots(const char *type):&#160;descriptor.c']]],
-  ['didática_17',['JVM Didática',['../index.html',1,'']]],
-  ['disassemble_5fcode_18',['disassemble_code',['../disassembler_8c_ab64bb0619bdae0f748ae088401932496.html#ab64bb0619bdae0f748ae088401932496',1,'disassemble_code(FILE *out, const ClassFile *class_file, const CodeAttribute *code, int indent):&#160;disassembler.c'],['../disassembler_8h_ab64bb0619bdae0f748ae088401932496.html#ab64bb0619bdae0f748ae088401932496',1,'disassemble_code(FILE *out, const ClassFile *class_file, const CodeAttribute *code, int indent):&#160;disassembler.c']]],
-  ['disassembler_2ec_19',['disassembler.c',['../disassembler_8c.html',1,'']]],
-  ['disassembler_2eh_20',['disassembler.h',['../disassembler_8h.html',1,'']]],
-  ['do_20código_21',['Organização do código',['../index.html#autotoc_md5',1,'']]],
-  ['do_20leitor_22',['Garantias do leitor',['../estruturas.html#autotoc_md7',1,'']]],
-  ['documentação_23',['Como navegar nesta documentação',['../index.html#autotoc_md4',1,'']]],
-  ['double_5fto_5fint_24',['double_to_int',['../exec__float_8c_a61504a49ffa48fcc760bba443fbb1ebe.html#a61504a49ffa48fcc760bba443fbb1ebe',1,'exec_float.c']]],
-  ['double_5fto_5flong_25',['double_to_long',['../exec__float_8c_a6843c79b5648f82e4f8f5567ea87caa0.html#a6843c79b5648f82e4f8f5567ea87caa0',1,'exec_float.c']]]
+  ['disassemble_5fcode_17',['disassemble_code',['../disassembler_8c_ab64bb0619bdae0f748ae088401932496.html#ab64bb0619bdae0f748ae088401932496',1,'disassemble_code(FILE *out, const ClassFile *class_file, const CodeAttribute *code, int indent):&#160;disassembler.c'],['../disassembler_8h_ab64bb0619bdae0f748ae088401932496.html#ab64bb0619bdae0f748ae088401932496',1,'disassemble_code(FILE *out, const ClassFile *class_file, const CodeAttribute *code, int indent):&#160;disassembler.c']]],
+  ['disassembler_2ec_18',['disassembler.c',['../disassembler_8c.html',1,'']]],
+  ['disassembler_2eh_19',['disassembler.h',['../disassembler_8h.html',1,'']]],
+  ['do_20código_20',['Organização do código',['../index.html#autotoc_md5',1,'']]],
+  ['do_20leitor_21',['Garantias do leitor',['../estruturas.html#autotoc_md7',1,'']]],
+  ['documentação_22',['Como navegar nesta documentação',['../index.html#autotoc_md4',1,'']]],
+  ['double_5fto_5fint_23',['double_to_int',['../exec__float_8c_a61504a49ffa48fcc760bba443fbb1ebe.html#a61504a49ffa48fcc760bba443fbb1ebe',1,'exec_float.c']]],
+  ['double_5fto_5flong_24',['double_to_long',['../exec__float_8c_a6843c79b5648f82e4f8f5567ea87caa0.html#a6843c79b5648f82e4f8f5567ea87caa0',1,'exec_float.c']]]
 ];

@@ -1,6 +1,6 @@
 # Principais estruturas de dados {#estruturas}
 
-Esta página descreve as principais estruturas de dados da JVM didática.
+Esta página descreve as principais estruturas de dados da JVM.
 Ela é atualizada a cada etapa do projeto, conforme as estruturas são
 implementadas.
 

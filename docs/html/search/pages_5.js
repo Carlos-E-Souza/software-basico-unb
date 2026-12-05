@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['interpretador_0',['Interpretador',['../estruturas.html#autotoc_md9',1,'']]]
+  ['garantias_20do_20leitor_0',['Garantias do leitor',['../estruturas.html#autotoc_md7',1,'']]]
 ];

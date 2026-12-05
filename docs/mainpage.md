@@ -1,6 +1,6 @@
-# JVM Didática {#mainpage}
+# JVM Software Básico {#mainpage}
 
-Máquina Virtual Java didática escrita em **C99** e compilada em **32 bits**
+Máquina Virtual Java escrita em **C99** e compilada em **32 bits**
 (`-m32`), desenvolvida para a disciplina de **Software Básico (UnB)**. O
 objetivo é uma JVM funcional e o mais simples possível: sem threads, JIT,
 coleta de lixo ou verificador de bytecode.

@@ -25,7 +25,12 @@
 var NAVTREE =
 [
   [ "JVM Software Básico", "index.html", [
-    [ "JVM Didática", "index.html", "index" ],
+    [ "Modos de operação", "index.html#autotoc_md0", null ],
+    [ "Como compilar", "index.html#autotoc_md1", null ],
+    [ "Uso", "index.html#autotoc_md2", null ],
+    [ "Arquitetura", "index.html#autotoc_md3", null ],
+    [ "Como navegar nesta documentação", "index.html#autotoc_md4", null ],
+    [ "Organização do código", "index.html#autotoc_md5", null ],
     [ "Principais estruturas de dados", "estruturas.html", [
       [ "Leitor de <span class=\"tt\">.class</span>", "estruturas.html#autotoc_md6", [
         [ "Garantias do leitor", "estruturas.html#autotoc_md7", null ]
@@ -63,8 +68,8 @@ var NAVTREEINDEX =
 "annotated.html",
 "cli_8h_aaef5273466ab82020ce2c832dd55ea31.html#aaef5273466ab82020ce2c832dd55ea31a56ab61d1c518d0406c6c4a6d13f28bda",
 "frame_8c_adafb8064c4d6e4d21f6f59140ae1a41d.html#adafb8064c4d6e4d21f6f59140ae1a41d",
-"opcodes_8c_ab52b3afade2468c69be5cc9623c6c272.html#ab52b3afade2468c69be5cc9623c6c272",
-"structFrame_a8d27c42d04d34aa9e1514e2bf8c81899.html#a8d27c42d04d34aa9e1514e2bf8c81899"
+"opcodes_8c_acc43b9c8b81b6d3ae410af0db84497bc.html#acc43b9c8b81b6d3ae410af0db84497bc",
+"structFrame_a91e50d2091184efb52b6d7c0c21fd4b2.html#a91e50d2091184efb52b6d7c0c21fd4b2"
 ];
 
 var SYNCONMSG = 'clique para desativar a sincronização do painel';

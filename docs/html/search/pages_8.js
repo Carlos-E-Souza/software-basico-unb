@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['modos_20de_20operação_0',['Modos de operação',['../index.html#autotoc_md0',1,'']]]
+  ['leitor_0',['Garantias do leitor',['../estruturas.html#autotoc_md7',1,'']]],
+  ['leitor_20de_20class_1',['Leitor de &lt;span class=&quot;tt&quot;&gt;.class&lt;/span&gt;',['../estruturas.html#autotoc_md6',1,'']]]
 ];

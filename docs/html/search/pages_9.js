@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['navegar_20nesta_20documentação_0',['Como navegar nesta documentação',['../index.html#autotoc_md4',1,'']]],
-  ['nesta_20documentação_1',['Como navegar nesta documentação',['../index.html#autotoc_md4',1,'']]]
+  ['modos_20de_20operação_0',['Modos de operação',['../index.html#autotoc_md0',1,'']]]
 ];
