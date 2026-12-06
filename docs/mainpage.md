@@ -56,6 +56,45 @@ main ─► cli ─┬─► classfile (leitura) ─► viewer (exibição)     
   `handlers[256]` por instrução. As classes da biblioteca (`Object`,
   `String`, `StringBuilder`, `System.out`, exceções) são simuladas em C.
 
+## Laço principal do interpretador
+
+A execução é recursiva: cada chamada de método Java vira uma chamada C de
+interpreter_call(), com um `Frame` próprio.
+
+```
+vm_run_main()
+  └─► class_load()                 1. busca e carrega a classe principal
+  └─► vm_call_main()
+        ├─► class_initialize()     2. inicializa a classe (executa <clinit>)
+        └─► interpreter_call()     3. cria o frame de main (frame_create)
+              └─► laço: interpreter_step()
+                    ├─► lê o opcode em code[pc]          4. lê o opcode
+                    └─► handlers[opcode](frame)          5. executa a instrução
+                          └─► invoke* (invoke_method)    6. chama outro método
+                                ├─► class_load() / class_initialize()
+                                └─► interpreter_call()   7. cria novo frame
+                                      └─► laço: interpreter_step() ...  (recursão)
+```
+
+1. **Buscar classe:** class_load() procura a classe já carregada ou lê o
+   `.class` do classpath (ou monta a classe nativa).
+2. **Inicializar:** class_initialize() inicializa antes a superclasse e
+   executa `<clinit>` uma única vez, na primeira utilização ativa.
+3. **Criar frame:** interpreter_call() cria o `Frame` (pilha de operandos e
+   variáveis locais), copia os argumentos para os locais e incrementa a
+   profundidade da VM.
+4. **Ler opcode:** interpreter_step() lê o byte em `code[pc]` e calcula o
+   `pc` da próxima instrução.
+5. **Executar:** chama `handlers[opcode](frame)`, um ponteiro para a função
+   `op_*` da instrução.
+6. **Chamar outro método:** nas instruções `invoke*`, o handler resolve o
+   método pelo nome e pelo descritor, tira os argumentos da pilha do frame
+   atual e chama interpreter_call() de novo.
+7. **Recursão:** o novo frame roda o próprio laço até um `*return`. O
+   resultado volta para a pilha do frame chamador, que continua no `pc`
+   seguinte. Métodos nativos são executados direto em C, sem frame.
+   Com 1024 frames ativos a VM lança `StackOverflowError`.
+
 ## Como navegar nesta documentação
 
 - **Arquivos:** cada arquivo-fonte com suas funções, grafos de inclusão e

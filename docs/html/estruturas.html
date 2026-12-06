@@ -94,7 +94,7 @@ $(function(){initNavTree('estruturas.html','',''); });
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_docs_2estruturas"></a></p>
 <p>Esta página descreve as principais estruturas de dados da JVM.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Leitor de <span class="tt">.class</span></h1>
 <p>O leitor transforma os bytes de um arquivo <span class="tt">.class</span> em uma árvore de estruturas C que segue as especificação da JVM. Os nomes dos campos são os mesmos da especificação.</p>
 <div class="fragment"><div class="line">ClassFile</div>
@@ -128,7 +128,7 @@ Leitor de <span class="tt">.class</span></h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><a class="el" href="structClassFileError.html" title="Detalhes de um erro de leitura.">ClassFileError</a>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="cf__error_8h.html" title="Códigos e mensagens de erro da leitura de arquivos .class.">classfile/cf_error.h</a></span>  </td><td class="markdownTableBodyNone">Código (<a class="el" href="cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daef" title="Resultado das operações de leitura de .class.">ClassFileStatus</a>), posição no arquivo e mensagem de um erro de leitura.  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Garantias do leitor</h2>
 <ul>
 <li>Nenhuma leitura ultrapassa o buffer: arquivos truncados geram <span class="tt"><a class="el" href="cf__error_8h_a129af3df2a6a2db74104961e3498daef.html#a129af3df2a6a2db74104961e3498daefa1ad9b8c1e8fb73467a0bd3e8a4b18afd">CLASS_FILE_ERROR_TRUNCATED</a></span>.</li>
@@ -137,7 +137,7 @@ Garantias do leitor</h2>
 <li>Cada atributo deve consumir exatamente <span class="tt">attribute_length</span> bytes.</li>
 <li>Versões aceitas: <em>major</em> 45 a 52 (Java 1.1 a Java 8).</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Exibidor</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -150,7 +150,7 @@ Exibidor</h1>
 <td class="markdownTableBodyNone"><a class="el" href="printer__internal_8h_a493c6b5df94230d18bb67a17456f16e4.html#a493c6b5df94230d18bb67a17456f16e4" title="Contexto das flags de acesso (o mesmo bit tem significados diferentes).">FlagContext</a>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="printer__internal_8h.html" title="Funções internas do exibidor, compartilhadas entre os arquivos src/viewer/.">viewer/printer_internal.h</a></span>  </td><td class="markdownTableBodyNone">Contexto usado para decodificar flags de acesso (o mesmo bit significa coisas diferentes em classes, campos e métodos, ex.: 0x0020 é <span class="tt"><a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88a59ef122665d2a44976860b18e074e8a2">ACC_SUPER</a></span> ou <span class="tt"><a class="el" href="class__file_8h_a0264ba9838b8a8c36ec892a688141f88.html#a0264ba9838b8a8c36ec892a688141f88ad1b97438d7d91ae90cbe69668b25e0e9">ACC_SYNCHRONIZED</a></span>).  </td></tr>
 </table>
 <p>Fluxo do exibidor: <span class="tt"><a class="el" href="main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Função principal: interpreta os argumentos e despacha para o modo escolhido.">main</a></span> → <a class="el" href="cli_8c_a9429ddc9cd05e04a1acd5865e8a43b84.html#a9429ddc9cd05e04a1acd5865e8a43b84" title="Interpreta os argumentos da linha de comando.">cli_parse()</a> → <a class="el" href="cli_8c_a12d36940e22575ea3586a2bbd2f41068.html#a12d36940e22575ea3586a2bbd2f41068" title="Monta o caminho do arquivo .class a partir do alvo e do classpath.">cli_resolve_class_path()</a> → <a class="el" href="class__file_8c_a0c056cfbb0f4d8ed8a019aa897db0308.html#a0c056cfbb0f4d8ed8a019aa897db0308" title="Lê um arquivo .class do disco e o interpreta.">class_file_load()</a> → <a class="el" href="printer_8c_a5f97d277b076935f6d2548a4af026c30.html#a5f97d277b076935f6d2548a4af026c30" title="Escreve, em formato legível, todas as estruturas de uma classe.">viewer_print_class()</a> → <a class="el" href="disassembler_8c_af45b5865bd96acd8bcb2c1818537601c.html#af45b5865bd96acd8bcb2c1818537601c" title="Escreve o bytecode de um atributo Code, uma instrução por linha.">disassemble_code()</a> para cada atributo Code.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Interpretador</h1>
 <p>Definidas em <span class="tt"><a class="el" href="runtime_8h.html" title="Tipos de tempo de execução do interpretador: slots, campos, objetos, arrays, strings,...">include/vm/runtime.h</a></span>:</p>
 <table class="markdownTable">
@@ -175,7 +175,7 @@ Interpretador</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt"><a class="el" href="structMethodRef.html" title="Método resolvido: do .class (method) ou nativo (native).">MethodRef</a></span>  </td><td class="markdownTableBodyNone">classe dona, <span class="tt"><a class="el" href="class__file_8h_ac4013f8796f3a421c21ebfbd086ea477.html#ac4013f8796f3a421c21ebfbd086ea477" title="Método de uma classe (method_info).">MethodInfo</a></span> ou função nativa  </td><td class="markdownTableBodyNone">Resultado da busca de método na hierarquia.  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Execução</h2>
 <ul>
 <li><b>Despacho:</b> <span class="tt"><a class="el" href="interpreter_8c_ab56992150cd49f8b89feb09aff278304.html#ab56992150cd49f8b89feb09aff278304" title="Executa uma única instrução do frame (usado pelo laço e pelos testes).">interpreter_step()</a></span> valida o tamanho da instrução, define <span class="tt">next_pc</span> e chama <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (montada por interpreter_init()).">handlers</a>[opcode]</span>. Desvios só alteram <span class="tt">next_pc</span>.</li>

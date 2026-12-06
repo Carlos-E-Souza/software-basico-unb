@@ -29,15 +29,16 @@ var NAVTREE =
     [ "Como compilar", "index.html#autotoc_md1", null ],
     [ "Uso", "index.html#autotoc_md2", null ],
     [ "Arquitetura", "index.html#autotoc_md3", null ],
-    [ "Como navegar nesta documentação", "index.html#autotoc_md4", null ],
-    [ "Organização do código", "index.html#autotoc_md5", null ],
+    [ "Laço principal do interpretador", "index.html#autotoc_md4", null ],
+    [ "Como navegar nesta documentação", "index.html#autotoc_md5", null ],
+    [ "Organização do código", "index.html#autotoc_md6", null ],
     [ "Principais estruturas de dados", "estruturas.html", [
-      [ "Leitor de <span class=\"tt\">.class</span>", "estruturas.html#autotoc_md6", [
-        [ "Garantias do leitor", "estruturas.html#autotoc_md7", null ]
+      [ "Leitor de <span class=\"tt\">.class</span>", "estruturas.html#autotoc_md7", [
+        [ "Garantias do leitor", "estruturas.html#autotoc_md8", null ]
       ] ],
-      [ "Exibidor", "estruturas.html#autotoc_md8", null ],
-      [ "Interpretador", "estruturas.html#autotoc_md9", [
-        [ "Execução", "estruturas.html#autotoc_md10", null ]
+      [ "Exibidor", "estruturas.html#autotoc_md9", null ],
+      [ "Interpretador", "estruturas.html#autotoc_md10", [
+        [ "Execução", "estruturas.html#autotoc_md11", null ]
       ] ]
     ] ],
     [ "Estruturas de dados", "annotated.html", [
@@ -68,8 +69,8 @@ var NAVTREEINDEX =
 "annotated.html",
 "cli_8h_aaef5273466ab82020ce2c832dd55ea31.html#aaef5273466ab82020ce2c832dd55ea31a56ab61d1c518d0406c6c4a6d13f28bda",
 "frame_8c_addc027e722604ba2ca0c0ff031e533ba.html#addc027e722604ba2ca0c0ff031e533ba",
-"opcodes_8c_a8ae647213d255e4fd64dcf3a3a840f4a.html#a8ae647213d255e4fd64dcf3a3a840f4a",
-"structFrame_a8d27c42d04d34aa9e1514e2bf8c81899.html#a8d27c42d04d34aa9e1514e2bf8c81899"
+"opcodes_8c_a0a32e474c8c4e83191cc211b4d3be6ee.html#a0a32e474c8c4e83191cc211b4d3be6ee",
+"structFrame_a7a57cfdf1f90073c45a3b7b6100cb9eb.html#a7a57cfdf1f90073c45a3b7b6100cb9eb"
 ];
 
 var SYNCONMSG = 'clique para desativar a sincronização do painel';

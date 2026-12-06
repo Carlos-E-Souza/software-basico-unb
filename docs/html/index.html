@@ -125,6 +125,30 @@ Arquitetura</h1>
 <li><b>Interpretador:</b> <a class="el" href="vm_8c_aae04b0804caee6b8519e7d5c9da146c2.html#aae04b0804caee6b8519e7d5c9da146c2" title="Executa public static void main(String[]) de uma classe.">vm_run_main()</a> carrega a classe principal (e, sob demanda, as demais), executa <span class="tt">&lt;clinit&gt;</span> e chama <span class="tt"><a class="el" href="main_8c_a3c04138a5bfe5d72780bb7e82a18e627.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Função principal: interpreta os argumentos e despacha para o modo escolhido.">main</a></span>. Cada método roda em <a class="el" href="interpreter_8c_a72afe43602d0b57acd148aab687471ca.html#a72afe43602d0b57acd148aab687471ca" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a>, cujo laço chama <a class="el" href="interpreter_8c_ab56992150cd49f8b89feb09aff278304.html#ab56992150cd49f8b89feb09aff278304" title="Executa uma única instrução do frame (usado pelo laço e pelos testes).">interpreter_step()</a>: um índice na tabela <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (montada por interpreter_init()).">handlers</a>[256]</span> por instrução. As classes da biblioteca (<span class="tt"><a class="el" href="structObject.html" title="Objeto do heap (instância, array ou texto).">Object</a></span>, <span class="tt">String</span>, <span class="tt">StringBuilder</span>, <span class="tt">System.out</span>, exceções) são simuladas em C.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Laço principal do interpretador</h1>
+<p>A execução é recursiva: cada chamada de método Java vira uma chamada C de <a class="el" href="interpreter_8c_a72afe43602d0b57acd148aab687471ca.html#a72afe43602d0b57acd148aab687471ca" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a>, com um <span class="tt"><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a></span> próprio.</p>
+<div class="fragment"><div class="line">vm_run_main()</div>
+<div class="line">  └─► class_load()                 1. busca e carrega a classe principal</div>
+<div class="line">  └─► vm_call_main()</div>
+<div class="line">        ├─► class_initialize()     2. inicializa a classe (executa &lt;clinit&gt;)</div>
+<div class="line">        └─► interpreter_call()     3. cria o frame de main (frame_create)</div>
+<div class="line">              └─► laço: interpreter_step()</div>
+<div class="line">                    ├─► lê o opcode em code[pc]          4. lê o opcode</div>
+<div class="line">                    └─► handlers[opcode](frame)          5. executa a instrução</div>
+<div class="line">                          └─► invoke* (invoke_method)    6. chama outro método</div>
+<div class="line">                                ├─► class_load() / class_initialize()</div>
+<div class="line">                                └─► interpreter_call()   7. cria novo frame</div>
+<div class="line">                                      └─► laço: interpreter_step() ...  (recursão)</div>
+</div><!-- fragment --><ol type="1">
+<li><b>Buscar classe:</b> <a class="el" href="class__loader_8c_a298bec00640d7c487cbd84d402f8e9a5.html#a298bec00640d7c487cbd84d402f8e9a5" title="Devolve uma classe carregada, carregando-a se necessário.">class_load()</a> procura a classe já carregada ou lê o <span class="tt">.class</span> do classpath (ou monta a classe nativa).</li>
+<li><b>Inicializar:</b> <a class="el" href="class__hierarchy_8c_a54a964a94958d8f1bf5fffc18d967466.html#a54a964a94958d8f1bf5fffc18d967466" title="Inicializa a classe na primeira utilização ativa.">class_initialize()</a> inicializa antes a superclasse e executa <span class="tt">&lt;clinit&gt;</span> uma única vez, na primeira utilização ativa.</li>
+<li><b>Criar frame:</b> <a class="el" href="interpreter_8c_a72afe43602d0b57acd148aab687471ca.html#a72afe43602d0b57acd148aab687471ca" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a> cria o <span class="tt"><a class="el" href="structFrame.html" title="Frame de um método em execução.">Frame</a></span> (pilha de operandos e variáveis locais), copia os argumentos para os locais e incrementa a profundidade da VM.</li>
+<li><b>Ler opcode:</b> <a class="el" href="interpreter_8c_ab56992150cd49f8b89feb09aff278304.html#ab56992150cd49f8b89feb09aff278304" title="Executa uma única instrução do frame (usado pelo laço e pelos testes).">interpreter_step()</a> lê o byte em <span class="tt">code[pc]</span> e calcula o <span class="tt">pc</span> da próxima instrução.</li>
+<li><b>Executar:</b> chama <span class="tt"><a class="el" href="interpreter_8c_a36fbace314d40c4505b05a91aeebf871.html#a36fbace314d40c4505b05a91aeebf871" title="Tabela de despacho indexada pelo opcode (montada por interpreter_init()).">handlers</a>[opcode](frame)</span>, um ponteiro para a função <span class="tt">op_*</span> da instrução.</li>
+<li><b>Chamar outro método:</b> nas instruções <span class="tt">invoke*</span>, o handler resolve o método pelo nome e pelo descritor, tira os argumentos da pilha do frame atual e chama <a class="el" href="interpreter_8c_a72afe43602d0b57acd148aab687471ca.html#a72afe43602d0b57acd148aab687471ca" title="Chama um método (do .class ou nativo) com os argumentos dados.">interpreter_call()</a> de novo.</li>
+<li><b>Recursão:</b> o novo frame roda o próprio laço até um <span class="tt">*return</span>. O resultado volta para a pilha do frame chamador, que continua no <span class="tt">pc</span> seguinte. Métodos nativos são executados direto em C, sem frame. Com 1024 frames ativos a VM lança <span class="tt">StackOverflowError</span>.</li>
+</ol>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Como navegar nesta documentação</h1>
 <ul>
 <li><b>Arquivos:</b> cada arquivo-fonte com suas funções, grafos de inclusão e código navegável.</li>
@@ -132,7 +156,7 @@ Como navegar nesta documentação</h1>
 <li><b>Estruturas de dados:</b> veja a página <a class="el" href="estruturas.html">Principais estruturas de dados</a>.</li>
 <li><b>Organização do código:</b> veja a seção abaixo.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Organização do código</h1>
 <p>Cada módulo fica em um diretório de <span class="tt">src/</span> com os headers correspondentes em <span class="tt">include/</span>. Cada arquivo tem <b>uma responsabilidade</b>: arquivos com a mesma responsabilidade ficam juntos; as funções compartilhadas entre as partes são declaradas em um header interno (que não faz parte da interface pública do módulo).</p>
 <table class="markdownTable">
