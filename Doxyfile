@@ -37,7 +37,7 @@ WARN_NO_PARAMDOC       = NO
 WARN_AS_ERROR          = FAIL_ON_WARNINGS
 
 #---------------------------------------------------------------- entrada ----
-INPUT                  = src include docs/mainpage.md docs/estruturas.md
+INPUT                  = src include docs/mainpage.md docs/estruturas.md docs/modulos.md
 FILE_PATTERNS          = *.c *.h *.md
 RECURSIVE              = YES
 USE_MDFILE_AS_MAINPAGE = docs/mainpage.md

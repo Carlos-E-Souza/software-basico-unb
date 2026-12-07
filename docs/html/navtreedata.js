@@ -41,6 +41,11 @@ var NAVTREE =
         [ "Execução", "estruturas.html#autotoc_md11", null ]
       ] ]
     ] ],
+    [ "Comunicação entre módulos", "modulos.html", [
+      [ "Visão geral", "modulos.html#autotoc_md12", null ],
+      [ "Exibidor (<span class=\"tt\">viewer</span>)", "modulos.html#autotoc_md13", null ],
+      [ "Interpretador (<span class=\"tt\">vm</span>)", "modulos.html#autotoc_md14", null ]
+    ] ],
     [ "Estruturas de dados", "annotated.html", [
       [ "Estruturas de Dados", "annotated.html", "annotated_dup" ],
       [ "Índice das Estruturas de Dados", "classes.html", null ],
@@ -69,8 +74,8 @@ var NAVTREEINDEX =
 "annotated.html",
 "cli_8h_aaef5273466ab82020ce2c832dd55ea31.html#aaef5273466ab82020ce2c832dd55ea31a56ab61d1c518d0406c6c4a6d13f28bda",
 "frame_8c_addc027e722604ba2ca0c0ff031e533ba.html#addc027e722604ba2ca0c0ff031e533ba",
-"opcodes_8c_a0a32e474c8c4e83191cc211b4d3be6ee.html#a0a32e474c8c4e83191cc211b4d3be6ee",
-"structFrame_a7a57cfdf1f90073c45a3b7b6100cb9eb.html#a7a57cfdf1f90073c45a3b7b6100cb9eb"
+"number__format_8h_a26bdcca0f350ef3c441a56280d497301.html#a26bdcca0f350ef3c441a56280d497301",
+"structFrame.html"
 ];
 
 var SYNCONMSG = 'clique para desativar a sincronização do painel';

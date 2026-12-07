@@ -104,6 +104,8 @@ vm_run_main()
   (*Referências*) e chamadoras (*Referenciado por*), além dos grafos de
   chamada e de chamadoras (diagrama de comunicação entre funções).
 - **Estruturas de dados:** veja a página @ref estruturas.
+- **Comunicação entre módulos:** veja a página @ref modulos (diagramas dos
+  módulos, do exibidor e do interpretador).
 - **Organização do código:** veja a seção abaixo.
 
 ## Organização do código
